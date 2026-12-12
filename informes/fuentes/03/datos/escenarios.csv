@@ -1,0 +1,13 @@
+metodo,escenario,milei
+Regresión (modelo predictivo),Mediana del ingreso (principal),50.09
+Regresión (modelo predictivo),Promedio con rezago,51.10
+Regresión (modelo predictivo),Promedio,53.16
+Regresión (modelo predictivo),Ingreso igual a 2023,50.49
+Random forest,Mediana del ingreso (principal),48.82
+Random forest,Promedio con rezago,49.15
+Random forest,Promedio,50.40
+Random forest,Ingreso igual a 2023,48.79
+Regla simple (voto anterior − pérdida media),Mediana del ingreso (principal),48.63
+Regla simple (voto anterior − pérdida media),Promedio con rezago,48.63
+Regla simple (voto anterior − pérdida media),Promedio,48.63
+Regla simple (voto anterior − pérdida media),Ingreso igual a 2023,48.63
