@@ -110,6 +110,28 @@ vivo(document.getElementById('mapa'),pintar);
    sv.onpointerleave=()=>tip.style.display='none'};
  vivo(sv,draw);}
 
+/* 4b. ingreso del departamento vs. cambio del voto (2023) */
+{const box=document.getElementById('bols'),sv=box.querySelector('svg'),tip=box.querySelector('.tip');
+ const pts=Object.values(P).filter(r=>r[7]!=null&&r[8]!=null).map(r=>({r,x:r[7],y:r[8]}));
+ const n=pts.length,mx=pts.reduce((a,p)=>a+p.x,0)/n,my=pts.reduce((a,p)=>a+p.y,0)/n;
+ const b1=pts.reduce((a,p)=>a+(p.x-mx)*(p.y-my),0)/pts.reduce((a,p)=>a+(p.x-mx)**2,0),b0=my-b1*mx;
+ const draw=()=>{const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;const narrow=W<560;
+   const m={l:44,r:narrow?12:24,t:14,b:44},xl=-15,xh=20,yl=-20,yh=20;
+   const X=v=>m.l+(v-xl)/(xh-xl)*(W-m.l-m.r),Y=v=>m.t+(yh-v)/(yh-yl)*(H-m.t-m.b);let g='';
+   [-15,-10,-5,0,5,10,15,20].forEach(v=>{g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}" stroke="${css(v?'--rule':'--ink2')}" ${v?'':'stroke-dasharray="3 3"'}/><text x="${X(v)}" y="${H-m.b+16}" text-anchor="middle" font-size="12" fill="${css('--mute')}">${v>0?'+':''}${nf(v)}</text>`});
+   [-20,-10,0,10,20].forEach(v=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css(v?'--rule':'--ink2')}" ${v?'':'stroke-dasharray="3 3"'}/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="${css('--mute')}">${v>0?'+':''}${nf(v)}</text>`});
+   g+=`<text x="${X(xl)}" y="${H-6}" font-size="12" fill="${css('--ink2')}">← el ingreso cayó más</text><text x="${X(xh)}" y="${H-6}" text-anchor="end" font-size="12" fill="${css('--ink2')}">cayó menos →</text>`;
+   g+=`<text x="${m.l+6}" y="${m.t+12}" font-size="12" fill="${css('--ink2')}">el oficialismo ganó más ↑</text><text x="${m.l+6}" y="${Y(yl)-6}" font-size="12" fill="${css('--ink2')}">perdió más ↓</text>`;
+   pts.forEach((p,i)=>{g+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="3.2" fill="${css('--s2')}" fill-opacity=".35" stroke="${css('--bg')}" stroke-width="1"/>`});
+   g+=`<line x1="${X(xl)}" y1="${Y(b0+b1*xl)}" x2="${X(xh)}" y2="${Y(b0+b1*xh)}" stroke="${css('--pk')}" stroke-width="2.5"/>`;
+   g+=`<text x="${X(xh)-4}" y="${Y(b0+b1*xh)-10}" text-anchor="end" font-size="12" font-weight="600" fill="${css('--ink')}">tendencia: casi plana</text>`;
+   sv.innerHTML=g;
+   sv.onpointermove=ev=>{const bb=box.getBoundingClientRect(),x=ev.clientX-bb.left,y=ev.clientY-bb.top;let best=null,bd=144;
+     pts.forEach(p=>{const d=(X(p.x)-x)**2+(Y(p.y)-y)**2;if(d<bd){bd=d;best=p}});
+     if(!best){tip.style.display='none';return}const r=best.r;
+     tipAt(box,tip,`<b>${r[0]} · ${r[1]}</b><div>Ingreso: ${sg(r[7])} puntos frente al promedio</div><div>Voto al oficialismo: ${sg(r[8])} puntos frente al promedio</div>`,x,y)};
+   sv.onpointerleave=()=>tip.style.display='none'};
+ vivo(sv,draw);}
 /* 5. predicción vs. resultado 2023 */
 {const box=document.getElementById('disp'),sv=box.querySelector('svg'),tip=box.querySelector('.tip');
  const PERD=['San Juan','San Luis','Chubut','Santa Cruz','Chaco','Santa Fe','Entre Ríos'];

@@ -159,7 +159,8 @@ def preparar():
 
     deptos = {
         r.cod_depto: [r.nom, r.prov, int(r.electores), round(r.milei_2023, 1), round(r.milei_2027, 1),
-                      round(r.uxp_2023_real, 1), round(r.uxp_2023_pred, 1)]
+                      round(r.uxp_2023_real, 1), round(r.uxp_2023_pred, 1),
+                      round(r.ing_desvio_2023, 1), round(r.cambio_desvio_2023, 1)]
         for r in d.itertuples()
     }
     prov = (
