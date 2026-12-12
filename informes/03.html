@@ -94,6 +94,22 @@ section.band:nth-of-type(even){background-image:var(--geoB);background-position:
 #amba{max-width:400px}
 .mapwrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 @media (max-width:760px){.mapwrap{grid-template-columns:minmax(0,1fr)}}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:8px}
+.colhead{display:flex;justify-content:space-between;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:6px}
+.colhead h3{font:600 15px "IBM Plex Sans",sans-serif;margin:0;color:var(--ink)}
+.colhead .seg button{min-height:36px;font-size:13px;padding:0 10px}
+.duo .sub{font-size:14px;margin:0 0 10px}
+.legend i.pt{width:9px;height:9px;border-radius:50%}
+.concepto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;background:var(--plane);border:2px solid var(--plane);margin:14px 0 26px}
+.concepto>div{background:var(--card);padding:20px 22px}
+.concepto h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:28px;line-height:1.1;margin:0 0 8px;color:var(--ink)}
+.concepto p{font-size:15px;margin:0 0 8px;color:var(--ink)}
+.concepto .pred{font-size:14px;color:var(--ink2);margin:0;border-top:1px solid var(--rule);padding-top:8px}
+.kpis.uno{grid-template-columns:minmax(0,1fr);margin:0}
+.kpis.uno .kpi h3{min-height:0}
+.ant.cols2{column-count:2;column-gap:48px;max-width:none}
+.ant.cols2 p{break-inside:avoid}
+@media (max-width:860px){.duo,.concepto{grid-template-columns:minmax(0,1fr)}.ant.cols2{column-count:1}}
 </style></head><body>
 </head>
 <body>
@@ -129,81 +145,82 @@ section.band:nth-of-type(even){background-image:var(--geoB);background-position:
 </div></section>
 
 <section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿Quiénes cambiarían de lado?</p><h2>103 departamentos donde ganó Milei en 2023 pasarían a Kicillof, y ninguno hace el camino inverso</h2>
-<p class="sub" id="subSk"></p></div>
-<div class="seg" id="segSk" role="group" aria-label="Unidad del gráfico"><button data-m="el" aria-pressed="true">Electores</button><button data-m="n" aria-pressed="false">Departamentos</button></div></div>
-<div class="fig sk" id="sankey"><svg role="img" aria-label="Departamentos según quién ganó en 2023 y quién ganaría en 2027"></svg><div class="tip"></div></div>
+<div class="fighead"><div><p class="q">¿Quiénes cambiarían de lado?</p><h2>103 departamentos donde ganó Milei en 2023 pasarían a Kicillof; Milei baja en las 24 provincias, pero ganaría en 12</h2></div></div>
+<div class="duo">
+<div><div class="colhead"><h3>De quién era cada departamento y de quién sería</h3><div class="seg sm" id="segSk" role="group" aria-label="Unidad del gráfico"><button data-m="el" aria-pressed="true">Electores</button><button data-m="n" aria-pressed="false">Departamentos</button></div></div>
+<p class="sub" id="subSk"></p>
+<div class="fig sk" id="sankey"><svg role="img" aria-label="Departamentos según quién ganó en 2023 y quién ganaría en 2027"></svg><div class="tip"></div></div></div>
+<div><div class="colhead"><h3>Cada provincia, de 2023 a 2027</h3></div>
+<p class="sub">% de votos para Milei. Círculo hueco: resultado real de 2023; lleno: proyección para 2027. A la derecha de la línea, gana Milei.</p>
+<div class="fig tall" id="prov"><svg role="img" aria-label="Voto a Milei por provincia, 2023 y 2027 proyectado"></svg><div class="tip"></div></div></div>
+</div>
 <details class="an"><summary>Leer análisis</summary><div class="ant">
-<p>El gráfico no sigue a votantes: sigue a lugares. Cada franja junta a los departamentos según quién ganó ahí en 2023 y quién ganaría en 2027 según el modelo. El ancho es la cantidad de electores que viven en esos departamentos.</p>
-<p>Los 103 departamentos que cambiarían de lado (en rosa) tienen 5,2 millones de electores. En 2023, Milei les había ganado por poco: la mediana es 53,1%. Hay al menos uno en cada una de las 24 provincias, y la mayor cantidad está en Buenos Aires (26), Misiones (9), Corrientes, La Pampa y Santa Cruz (6 cada una).</p>
-<p>Ningún departamento que ganó Massa pasaría a Milei. El modelo supone que Milei, como oficialismo, pierde votos en casi todo el país. Si en 2027 pasara lo contrario, este gráfico estaría al revés.</p>
-</div></details>
-</div></section>
-
-<section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿Cómo queda cada provincia?</p><h2>Milei baja en las 24 provincias, pero ganaría en 12</h2>
-<p class="sub">% de votos para Milei en el balotaje. El círculo hueco es el resultado real de 2023 y el lleno, la proyección para 2027. A la derecha de la línea, gana Milei.</p></div></div>
-<div class="fig tall" id="prov"><svg role="img" aria-label="Voto a Milei por provincia, 2023 y 2027 proyectado"></svg><div class="tip"></div></div>
-<details class="an"><summary>Leer análisis</summary><div class="ant">
-<p>Las provincias que Milei ganaría con más margen son las mismas donde arrasó en 2023: Córdoba (64%), Mendoza (63%) y San Luis (59%). Las que ganaría Kicillof con más margen son Santiago del Estero (70%) y Formosa (60%), donde Massa ya había ganado.</p>
-<p>El grupo que define está en el medio. Misiones, La Pampa, Chubut, Catamarca, La Rioja, Río Negro, Santa Cruz y Corrientes quedan entre 47% y 51%. En todas, Milei había ganado en 2023.</p>
+<p>El gráfico de la izquierda no sigue a votantes: sigue a lugares. Cada franja junta a los departamentos según quién ganó ahí en 2023 y quién ganaría en 2027 según el modelo. El ancho es la cantidad de electores que viven en esos departamentos.</p>
+<p>Los 103 departamentos que cambiarían de lado (en rosa) tienen 5,2 millones de electores. En 2023, Milei les había ganado por poco: la mediana es 53,1%. Hay al menos uno en cada una de las 24 provincias, y la mayor cantidad está en Buenos Aires (26), Misiones (9), Corrientes, La Pampa y Santa Cruz (6 cada una). Ningún departamento que ganó Massa pasaría a Milei: el modelo supone que Milei, como oficialismo, pierde votos en casi todo el país. Si en 2027 pasara lo contrario, este gráfico estaría al revés.</p>
+<p>Por provincia, Milei ganaría con más margen donde arrasó en 2023: Córdoba (64%), Mendoza (63%) y San Luis (59%). Kicillof, en Santiago del Estero (70%) y Formosa (60%), donde Massa ya había ganado. El grupo que define está en el medio: Misiones, La Pampa, Chubut, Catamarca, La Rioja, Río Negro, Santa Cruz y Corrientes quedan entre 47% y 51%, y en todas había ganado Milei.</p>
 <p>La Ciudad de Buenos Aires es la que menos se mueve: de 57,3% a 56,0%. Ahí el voto de Milei en 2023 había quedado por debajo de lo que su perfil social hacía esperar, y el modelo corrige en parte esa diferencia.</p>
 </div></details>
 </div></section>
 
 <section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿Se vota con el bolsillo?</p><h2>Donde el ingreso cayó más, el oficialismo no perdió más votos</h2>
-<p class="sub">Cada punto es un departamento en 2023. En el eje horizontal, cuánto más (a la izquierda) o menos (a la derecha) cayó su ingreso real que el promedio del país entre 2019 y 2023; en el vertical, cuánto más perdió (abajo) o ganó (arriba) el oficialismo que el promedio, frente a 2019.</p></div></div>
-<div class="kpis">
-<div class="kpi hot"><h3>Correlación entre el ingreso del<br>departamento y su voto (2023)</h3><div class="v">0,03</div><div class="c">prácticamente cero; 0,09 y −0,02 en 2015 y 2019</div></div>
-<div class="kpi"><h3>Efecto en el modelo de una caída<br>del ingreso 10% mayor</h3><div class="v">−1,8<span class="u"> puntos</span></div><div class="c">para el oficialismo; no significativo</div></div>
-<div class="kpi"><h3>Elecciones con caída del ingreso<br>real promedio del país</h3><div class="v">3<span class="u"> de 3</span></div><div class="c">y el oficialismo perdió votos en las tres</div></div></div>
-<div class="fig" id="bols"><svg role="img" aria-label="Cambio del ingreso y cambio del voto al oficialismo por departamento, 2023"></svg><div class="tip"></div></div>
-<p class="note">Ingreso: ingreso per cápita familiar real estimado por departamento combinando la EPH con el censo (estimación en áreas pequeñas). Voto: Unión por la Patria en el balotaje 2023 frente al Frente de Todos en 2019. Ambos medidos como diferencia con el promedio de los departamentos.</p>
+<div class="fighead"><div><p class="q">¿Se vota con el bolsillo propio o con el del país?</p><h2>El voto no siguió al ingreso de cada departamento, y eso apunta a la economía del país en su conjunto</h2>
+<p class="sub">La caída del salario real no parece pesar como cuenta propia, sino como juicio sobre cómo le va al país. Son dos maneras de votar con la economía, y los datos permiten empezar a distinguirlas.</p></div></div>
+<div class="concepto">
+<div><h3>Voto egotrópico</h3><p>También llamado "de bolsillo". Se vota según cómo le fue a uno: si mi ingreso cae, castigo al gobierno.</p><p class="pred">Qué deberíamos ver: donde el ingreso cayó más, el oficialismo pierde más votos.</p></div>
+<div><h3>Voto sociotrópico</h3><p>Se vota según cómo se evalúa la economía del país, aunque a uno no le haya ido tan mal.</p><p class="pred">Qué deberíamos ver: el oficialismo pierde cuando la economía general empeora, sin importar cuánto cayó el ingreso en cada lugar.</p></div>
+</div>
+<div class="duo">
+<div><div class="colhead"><h3>Ingreso y voto por departamento, 2023</h3></div>
+<p class="sub">Eje horizontal: cuánto más (izquierda) o menos (derecha) cayó el ingreso real del departamento que el promedio, entre 2019 y 2023. Eje vertical: cuánto más perdió (abajo) o ganó (arriba) el oficialismo que el promedio.</p>
+<div class="fig" id="bols"><svg role="img" aria-label="Cambio del ingreso y cambio del voto al oficialismo por departamento, 2023"></svg><div class="tip"></div></div></div>
+<div class="kpis uno">
+<div class="kpi hot"><h3>Correlación entre el ingreso del departamento y su voto (2023)</h3><div class="v">0,03</div><div class="c">prácticamente cero; 0,09 en 2015 y −0,02 en 2019</div></div>
+<div class="kpi"><h3>Efecto en el modelo de una caída del ingreso 10% mayor</h3><div class="v">−1,8<span class="u"> puntos</span></div><div class="c">para el oficialismo; no significativo</div></div>
+<div class="kpi"><h3>Elecciones con caída del ingreso real promedio del país</h3><div class="v">3<span class="u"> de 3</span></div><div class="c">y el oficialismo perdió votos en las tres</div></div></div>
+</div>
+<p class="note">Ingreso: ingreso per cápita familiar real estimado por departamento combinando la EPH con el censo (estimación en áreas pequeñas). Voto: Unión por la Patria en el balotaje 2023 frente al Frente de Todos en 2019. Ambos, como diferencia con el promedio de los departamentos.</p>
 <details class="an"><summary>Leer análisis</summary><div class="ant">
-<p>El modelo incluye el cambio del ingreso real de cada departamento entre elecciones, y casi no pesa. En 2023, los departamentos donde el ingreso cayó más que en el resto no castigaron más al oficialismo: la nube del gráfico es plana. Lo mismo pasa en 2015 y en 2019. En el modelo, un departamento cuyo ingreso cayó 10% más que el de otro vota al oficialismo apenas 1,8 puntos menos, y esa diferencia no es estadísticamente significativa.</p>
-<p>Pero el oficialismo perdió votos en las tres elecciones, y en las tres el ingreso real promedio del país había caído entre una elección y otra (9,1% hacia 2015, 4,8% hacia 2019 y 9,7% hacia 2023). Lo que no aparece entre departamentos aparece, quizás, en el país en su conjunto: no se vota según lo que le pasó al bolsillo propio, sino según cómo se evalúa la economía en general. La ciencia política lo llama voto sociotrópico (Kinder y Kiewiet, 1981), y para la Argentina es lo que hace que los fundamentos económicos nacionales pronostiquen bien (Ratto y Lewis-Beck).</p>
-<p>Hay que leerlo con cuidado. Con tres elecciones no alcanza para probar el lado agregado: la caída más chica del ingreso (2019) coincidió con la pérdida más grande del oficialismo, aunque fue una primera vuelta y no un balotaje. Los datos son de lugares, no de personas. Y el ingreso por departamento es una estimación con error, lo que tiende a achicar su efecto. Lo que sí muestran es que el bolsillo de cada lugar, medido así, no explica cómo vota.</p>
-<p>Para 2027, el escenario principal supone que el ingreso mediano real está 2% por debajo de 2023. Es una caída chica comparada con las anteriores, y por eso el ingreso casi no mueve la proyección.</p>
+<p>La distinción viene de Kinder y Kiewiet (1979 y 1981), que encontraron en Estados Unidos que la evaluación de la economía nacional anticipaba el voto mucho mejor que la situación económica de cada votante. Desde entonces, buena parte de la literatura sobre voto económico encuentra lo mismo: la gente castiga o premia al gobierno por cómo ve al país más que por su propia billetera. Para la Argentina, es lo que explica que los fundamentos económicos nacionales pronostiquen bien las elecciones (Ratto y Lewis-Beck).</p>
+<p>El modelo de este informe incluye el cambio del ingreso real de cada departamento, y casi no pesa. En 2023, los departamentos donde el ingreso cayó más que en el resto no castigaron más al oficialismo: la nube del gráfico es plana, y lo mismo pasa en 2015 y en 2019. Es lo contrario de lo que esperaríamos si el voto fuera de bolsillo a nivel local.</p>
+<p>En cambio, el oficialismo perdió votos en las tres elecciones, y en las tres el ingreso real promedio del país había caído (9,1% hacia 2015, 4,8% hacia 2019 y 9,7% hacia 2023). Eso es lo que esperaríamos si el voto fuera sociotrópico: la caída del salario real pesa como evaluación del rumbo general, no como cuenta propia.</p>
+<p><b>¿Y la falacia ecológica?</b> Es el riesgo principal de esta lectura, y conviene decirlo con todas las letras. Los datos son de departamentos, no de personas. Que la nube sea plana entre departamentos no prueba que cada persona no vote con su bolsillo: dentro de cada departamento hay gente a la que le fue mejor y gente a la que le fue peor, y el promedio lo esconde. Del mismo modo, que el oficialismo pierda cuando cae el ingreso del país no prueba que cada votante esté juzgando la economía nacional. Kramer (1983) advirtió justamente que en este debate el resultado depende del nivel en que se mide.</p>
+<p>Por eso lo que el informe afirma es más acotado: el ingreso de cada lugar no anticipa cómo vota ese lugar, y lo que sí coincide con las derrotas del oficialismo es la caída general. La lectura sociotrópica es la explicación más consistente con eso, no una prueba. Para distinguir las dos formas de voto en las personas hace falta una encuesta que pregunte por la situación económica propia, por la del país y por el voto, como el Latinobarómetro. Además, con tres elecciones el lado agregado es frágil (la caída más chica, en 2019, coincidió con la pérdida más grande, aunque fue una primera vuelta), y el ingreso por departamento es una estimación con error, lo que tiende a achicar su efecto.</p>
+<p>Para 2027, el escenario principal supone un ingreso mediano real 2% por debajo de 2023. Es una caída chica comparada con las anteriores. Si el voto es sociotrópico, lo que importará es menos esa cifra que cómo se perciba la economía del país en octubre de 2027.</p>
 </div></details>
 </div></section>
 
 <section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿Se puede confiar en el modelo?</p><h2>Puesto a predecir 2023 con lo que se sabía antes, el modelo le ganó a la regla más simple y a la última encuesta</h2>
-<p class="sub">Cada punto es un departamento: en el eje horizontal, lo que el modelo predijo para Unión por la Patria en 2023, entrenado solo con 2015 y 2019; en el vertical, lo que sacó. Sobre la diagonal, el acierto perfecto.</p></div></div>
+<div class="fighead"><div><p class="q">¿Se puede confiar en el modelo?</p><h2>Puesto a predecir 2023, el modelo le ganó a la regla más simple y a la última encuesta, y el 50% resiste otros métodos</h2></div></div>
 <div class="kpis">
-<div class="kpi hot"><h3>Error en el total del país<br>(2023)</h3><div class="v">1,2<span class="u"> puntos</span></div><div class="c">predijo 43,0% para Massa; sacó 44,3%</div></div>
-<div class="kpi"><h3>Error de la regla simple<br>en el total del país</h3><div class="v">4,6<span class="u"> puntos</span></div><div class="c">voto anterior menos la pérdida media</div></div>
-<div class="kpi"><h3>Última encuesta de Zuban Córdoba<br>antes del balotaje 2023</h3><div class="v">5,6<span class="u"> puntos</span></div><div class="c">de error: daba 49,9% a Massa</div></div></div>
-<div class="fig" id="disp"><svg role="img" aria-label="Predicción contra resultado de 2023 por departamento"></svg><div class="tip"></div></div>
+<div class="kpi hot"><h3>Error del modelo en el total del país (2023)</h3><div class="v">1,2<span class="u"> puntos</span></div><div class="c">predijo 43,0% para Massa; sacó 44,3%</div></div>
+<div class="kpi"><h3>Error de la regla simple en el total del país</h3><div class="v">4,6<span class="u"> puntos</span></div><div class="c">voto anterior menos la pérdida media</div></div>
+<div class="kpi"><h3>Última encuesta de Zuban Córdoba antes del balotaje 2023</h3><div class="v">5,6<span class="u"> puntos</span></div><div class="c">de error: daba 49,9% a Massa</div></div></div>
+<div class="duo">
+<div><div class="colhead"><h3>Predicción contra resultado, 2023</h3></div>
+<p class="sub">Cada punto es un departamento: lo que el modelo predijo para Unión por la Patria entrenado solo con 2015 y 2019 (horizontal) y lo que sacó (vertical). Sobre la diagonal, acierto perfecto.</p>
+<div class="legend"><span><i class="pt" style="background:var(--pk)"></i>Provincias donde el peronismo perdió la gobernación en 2023</span><span><i class="pt" style="background:var(--s2);opacity:.35"></i>Resto</span></div>
+<div class="fig" id="disp"><svg role="img" aria-label="Predicción contra resultado de 2023 por departamento"></svg><div class="tip"></div></div></div>
+<div><div class="colhead"><h3>¿Qué tan firme es el 50%?</h3></div>
+<p class="sub">% de votos para Milei en 2027 según el método (filas) y el supuesto de ingreso (puntos). Entre 48,6% y 51,1% en 11 de 12 combinaciones. La regla simple no usa el ingreso: sus cuatro puntos coinciden.</p>
+<div class="legend" id="legEsc"></div>
+<div class="fig sm" id="esc"><svg role="img" aria-label="Proyección según método y supuesto de ingreso"></svg><div class="tip"></div></div></div>
+</div>
 <details class="an"><summary>Leer análisis</summary><div class="ant">
 <p>La prueba es simple: se le esconde al modelo el resultado de 2023, se lo entrena con 2015 y 2019, y se compara lo que predice con lo que pasó. En el total del país erró por 1,2 puntos. Por departamento, el error típico fue de 5,4 puntos, y el modelo explica el 81% de las diferencias entre departamentos.</p>
-<p>Para saber si el modelo aporta algo, hay que compararlo con la regla más simple posible: tomar el voto de cada departamento en la elección anterior y restarle lo que perdieron en promedio los oficialismos. Esa regla, con 2015 y 2019, daba 39,6% para Massa: erró por 4,6 puntos en el total. Por departamento, el error típico de la regla fue de 6,4 puntos contra 5,4 del modelo, y la diferencia es estadísticamente significativa (prueba de Wilcoxon, p < 0,001).</p>
-<p>Los errores no son al azar. Se concentran por provincia: en las siete donde el peronismo perdió la gobernación en 2023 (San Juan, San Luis, Chubut, Santa Cruz, Chaco, Santa Fe y Entre Ríos), el modelo sobrestimó a Massa en todas. Lo que pasa en cada provincia es lo que más le cuesta anticipar.</p>
-<p>Se probó sumarle información para corregir eso: la elección legislativa anterior, las elecciones a gobernador, la confianza en el gobierno de la Universidad Di Tella por provincia, la imagen de los gobernadores y las encuestas de Zuban Córdoba. Ninguna mejoró la predicción de forma consistente, así que quedaron afuera.</p>
-<p>Un dato anecdótico, en línea con lo que encontraron Ratto y Lewis-Beck para la Argentina: la última encuesta de Zuban Córdoba antes del balotaje 2023 erró por 5,6 puntos, y la de 2019, por 7,6. Con dos elecciones no alcanza para decir que el modelo le gana a las encuestas. Sí alcanza para no darlas por más firmes.</p>
-</div></details>
-</div></section>
-
-<section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿Qué tan firme es el 50%?</p><h2>Con otros métodos y otros supuestos de ingreso, Milei queda entre 48,6% y 51,1% en 11 de 12 combinaciones</h2>
-<p class="sub">% de votos para Milei en el balotaje 2027 según el método de proyección (filas) y el supuesto sobre el ingreso de los hogares (puntos). El punto rosa es el escenario principal. La regla simple no usa el ingreso, así que sus cuatro puntos coinciden.</p></div></div>
-<div class="legend" id="legEsc"></div>
-<div class="fig sm" id="esc"><svg role="img" aria-label="Proyección según método y supuesto de ingreso"></svg><div class="tip"></div></div>
-<details class="an"><summary>Leer análisis</summary><div class="ant">
-<p>Hay tres maneras de proyectar. La regla simple toma el voto de Milei en 2023 y le resta lo que perdieron en promedio los oficialismos en 2015, 2019 y 2023 (7,1 puntos): da 48,6%. El random forest, un método de aprendizaje automático, da 48,8%. La regresión, que fue la que mejor predijo 2023, da 50,1%.</p>
-<p>El ingreso de los hogares casi no mueve el resultado. El escenario principal usa la mediana del ingreso de la EPH del primer semestre de 2026, que cayó 2% frente a 2023. El único caso que se despega (53,2%) usa el ingreso promedio, que subió 13,5% empujado por los ingresos más altos. El N° 01 y el N° 02 de Posdata muestran que el sueldo típico no se recuperó así, por eso ese escenario no es el principal.</p>
-<p>Lo que el modelo no sabe: quiénes serán los candidatos, cómo será la campaña, qué pase con la economía de acá a octubre de 2027 y cómo salgan las elecciones a gobernador de ese año. Tampoco vio nunca un balotaje que viene de otro balotaje. Todo eso puede mover el resultado más que cualquier diferencia entre métodos.</p>
+<p>Para saber si el modelo aporta algo, hay que compararlo con la regla más simple posible: tomar el voto de cada departamento en la elección anterior y restarle lo que perdieron en promedio los oficialismos. Esa regla daba 39,6% para Massa: erró por 4,6 puntos en el total. Por departamento, su error típico fue de 6,4 puntos contra 5,4 del modelo, y la diferencia es estadísticamente significativa (prueba de Wilcoxon, p &lt; 0,001).</p>
+<p>Los errores no son al azar. Se concentran por provincia: en las siete donde el peronismo perdió la gobernación en 2023 (San Juan, San Luis, Chubut, Santa Cruz, Chaco, Santa Fe y Entre Ríos), el modelo sobrestimó a Massa en todas. Se probó sumarle la elección legislativa anterior, las elecciones a gobernador, la confianza en el gobierno de la Universidad Di Tella por provincia, la imagen de los gobernadores y las encuestas de Zuban Córdoba. Ninguna mejoró la predicción de forma consistente, así que quedaron afuera.</p>
+<p>Un dato anecdótico, en línea con Ratto y Lewis-Beck: la última encuesta de Zuban Córdoba antes del balotaje 2023 erró por 5,6 puntos, y la de 2019, por 7,6. Con dos elecciones no alcanza para decir que el modelo le gana a las encuestas, pero sí para no darlas por más firmes.</p>
+<p>Sobre la proyección: la regla simple (voto de Milei en 2023 menos la pérdida media de los oficialismos en las tres elecciones, 7,1 puntos) da 48,6%; el random forest, 48,8%; la regresión, que fue la que mejor predijo 2023, 50,1%. El único caso que se despega (53,2%) usa el ingreso promedio, que subió 13,5% empujado por los ingresos más altos; el N° 01 y el N° 02 de Posdata muestran que el sueldo típico no se recuperó así. Lo que el modelo no sabe: candidatos, campaña, la economía de acá a octubre de 2027 y las elecciones a gobernador de ese año. Tampoco vio nunca un balotaje que viene de otro balotaje.</p>
 </div></details>
 </div></section>
 
 <section class="band"><div class="wrap">
 <div class="fighead"><div><p class="q">¿Cómo se hizo?</p><h2>Tres fuentes oficiales, una base por departamento y un modelo que se puso a prueba antes de proyectar</h2></div></div>
-<div class="ant" style="max-width:760px">
+<div class="ant cols2">
 <p><b>Qué se predice.</b> El porcentaje de votos afirmativos del oficialismo nacional en cada departamento, en la vuelta que definió cada elección: el balotaje de 2015 (Scioli), la primera vuelta de 2019 (Macri) y el balotaje de 2023 (Massa). Para 2027, el oficialismo es Milei.</p>
 <p><b>Con qué.</b> El voto al mismo espacio en la elección anterior; nueve indicadores de posición social de los censos 2010 y 2022 (necesidades básicas insatisfechas, nivel educativo, cobertura de salud, asalariados, inquilinos, edad, sexo, ruralidad y computadora en el hogar); y el cambio del ingreso real de cada departamento, estimado combinando la EPH con el censo.</p>
 <p><b>Cómo.</b> Una regresión lineal con esas variables, elegida porque fue la que mejor predijo elecciones que no había visto. Cada departamento cuenta igual al estimar, y los totales del país se calculan ponderando por electores.</p>
-<p><b>Límites.</b> Los datos describen lugares, no personas: que un departamento con más universitarios vote distinto no dice cómo vota cada universitario. Son tres elecciones, una sola de prueba. Y el resultado depende de que 2027 se parezca a 2015, 2019 y 2023.</p>
+<p><b>Límites.</b> Los datos describen lugares, no personas: que un departamento con más universitarios vote distinto no dice cómo vota cada universitario (es la falacia ecológica). El modelo predice el voto de los departamentos, y para eso no necesita suponer nada sobre cada votante. Son tres elecciones, una sola de prueba. Y el resultado depende de que 2027 se parezca a 2015, 2019 y 2023.</p>
 </div>
 </div></section>
 
@@ -352,16 +369,14 @@ vivo(document.getElementById('mapa'),pintar);
  const PERD=['San Juan','San Luis','Chubut','Santa Cruz','Chaco','Santa Fe','Entre Ríos'];
  const pts=Object.values(P).map(r=>({r,x:r[6],y:r[5],hot:PERD.includes(r[1])})).sort((a,b)=>a.hot-b.hot);
  const draw=()=>{const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;
-   const side=Math.min(W,H+80),m={l:48,r:16,t:12,b:40},lo=0,hi=90;
+   const m={l:48,r:16,t:12,b:40},lo=0,hi=90;
    const w=Math.min(W-m.l-m.r,H-m.t-m.b),X=v=>m.l+(v-lo)/(hi-lo)*w,Y=v=>m.t+(hi-v)/(hi-lo)*w;
    let g='';[0,15,30,45,60,75,90].forEach(v=>{g+=`<line x1="${X(lo)}" x2="${X(hi)}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css('--rule')}"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="${css('--mute')}">${v}</text><text x="${X(v)}" y="${Y(lo)+18}" text-anchor="middle" font-size="12" fill="${css('--mute')}">${v}</text>`});
    g+=`<line x1="${X(lo)}" y1="${Y(lo)}" x2="${X(hi)}" y2="${Y(hi)}" stroke="${css('--ink2')}" stroke-dasharray="3 3"/>`;
    g+=`<text x="${X(lo)+w/2}" y="${Y(lo)+36}" text-anchor="middle" font-size="12" fill="${css('--ink2')}">Predicción para Massa (%)</text>`;
    g+=`<text transform="translate(12,${Y(hi/2)}) rotate(-90)" text-anchor="middle" font-size="12" fill="${css('--ink2')}">Resultado real (%)</text>`;
    pts.forEach((p,i)=>{g+=`<circle data-i="${i}" cx="${X(p.x)}" cy="${Y(p.y)}" r="${p.hot?4:3.2}" fill="${css(p.hot?'--pk':'--s2')}" fill-opacity="${p.hot?.9:.35}" stroke="${css('--bg')}" stroke-width="1"/>`});
-   const lx=X(lo)+w+16;if(W-lx>150){g+=`<circle cx="${lx+5}" cy="${m.t+10}" r="4" fill="${css('--pk')}"/><text x="${lx+16}" y="${m.t+14}" font-size="12" fill="${css('--ink')}">Provincias donde el</text><text x="${lx+16}" y="${m.t+30}" font-size="12" fill="${css('--ink')}">peronismo perdió la</text><text x="${lx+16}" y="${m.t+46}" font-size="12" fill="${css('--ink')}">gobernación en 2023</text>`;
-     g+=`<circle cx="${lx+5}" cy="${m.t+70}" r="3.2" fill="${css('--s2')}" fill-opacity=".35"/><text x="${lx+16}" y="${m.t+74}" font-size="12" fill="${css('--ink')}">Resto</text>`;
-     g+=`<text x="${lx}" y="${m.t+104}" font-size="12" fill="${css('--ink2')}">Sobre la diagonal,</text><text x="${lx}" y="${m.t+120}" font-size="12" fill="${css('--ink2')}">acierto perfecto.</text>`}
+
    sv.innerHTML=g;
    sv.onpointermove=ev=>{const b=box.getBoundingClientRect(),x=ev.clientX-b.left,y=ev.clientY-b.top;let best=null,bd=144;
      pts.forEach(p=>{const d=(X(p.x)-x)**2+(Y(p.y)-y)**2;if(d<bd){bd=d;best=p}});

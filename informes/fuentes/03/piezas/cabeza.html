@@ -94,5 +94,21 @@ section.band:nth-of-type(even){background-image:var(--geoB);background-position:
 #amba{max-width:400px}
 .mapwrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 @media (max-width:760px){.mapwrap{grid-template-columns:minmax(0,1fr)}}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:8px}
+.colhead{display:flex;justify-content:space-between;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:6px}
+.colhead h3{font:600 15px "IBM Plex Sans",sans-serif;margin:0;color:var(--ink)}
+.colhead .seg button{min-height:36px;font-size:13px;padding:0 10px}
+.duo .sub{font-size:14px;margin:0 0 10px}
+.legend i.pt{width:9px;height:9px;border-radius:50%}
+.concepto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;background:var(--plane);border:2px solid var(--plane);margin:14px 0 26px}
+.concepto>div{background:var(--card);padding:20px 22px}
+.concepto h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:28px;line-height:1.1;margin:0 0 8px;color:var(--ink)}
+.concepto p{font-size:15px;margin:0 0 8px;color:var(--ink)}
+.concepto .pred{font-size:14px;color:var(--ink2);margin:0;border-top:1px solid var(--rule);padding-top:8px}
+.kpis.uno{grid-template-columns:minmax(0,1fr);margin:0}
+.kpis.uno .kpi h3{min-height:0}
+.ant.cols2{column-count:2;column-gap:48px;max-width:none}
+.ant.cols2 p{break-inside:avoid}
+@media (max-width:860px){.duo,.concepto{grid-template-columns:minmax(0,1fr)}.ant.cols2{column-count:1}}
 </style></head><body>
 </head>
