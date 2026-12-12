@@ -1,0 +1,35 @@
+# Fuentes del informe N° 03: proyección del balotaje 2027 (diciembre 2026)
+
+Todo lo necesario para volver a armar `informes/03.html`.
+
+## Qué hay en esta carpeta
+
+| Archivo | Qué es |
+| --- | --- |
+| `armar.py` | Arma el informe. Lee los datos, calcula totales por provincia y los flujos del gráfico 2023 → 2027, y une las piezas en un solo HTML. |
+| `piezas/cabeza.html` | Estilos (identidad Posdata:) más los del mapa, la barra del balotaje y el gráfico de flujos. |
+| `piezas/cuerpo.html` | Textos: cabecera, preguntas, títulos, cifras destacadas, análisis y P.D. |
+| `piezas/graficos.js` | Gráficos: barra del balotaje, mapa por departamento (con detalle del AMBA), flujos 2023 → 2027, provincias, predicción contra resultado 2023 y escenarios. |
+| `datos/proyeccion_2027_departamento.csv` | Por departamento: electores, % Milei 2023 (real) y 2027 (proyectado), % Unión por la Patria 2023 real y predicho por el modelo entrenado con 2015 y 2019. |
+| `datos/escenarios.csv` | % Milei 2027 según método (regresión, random forest, regla simple) y supuesto de ingreso. |
+| `datos/geo_departamentos.json` | Contornos de los departamentos como trazos SVG ya proyectados (mapa del país y detalle del AMBA). |
+
+## Cómo se arma
+
+Desde esta carpeta:
+
+```
+python armar.py
+```
+
+Escribe `informes/03.html`. Necesita `pandas`.
+
+## De dónde salen los datos
+
+- **Proyección y escenarios**: trabajo final "Predicción de elecciones presidenciales por departamento" (Modelado y Gestión de Datos, UNTREF). Modelo predictivo: regresión lineal del % del oficialismo nacional con voto anterior, nueve indicadores de posición social (censos 2010 y 2022) y cambio del ingreso real (EPH + censo), sin efectos fijos de provincia. Escenario principal de ingreso: mediana del IPCF de la EPH, 1er semestre de 2026 (−2% frente a 2023).
+- **Mapa**: radios censales 2010 (INDEC, copia en source.coop `nlebovits/censo-argentino`) unidos por provincia y departamento, proyección cónica conforme de Lambert y simplificados (2,5 km el país, 120 m el AMBA). Se sacan 94021 y 94028 (Antártida e islas del Atlántico Sur) y 94999. Lezama y Tolhuin no tienen contorno propio en 2010 y quedan dentro de sus departamentos de origen.
+- **Zuban Córdoba**: última encuesta nacional publicada antes de cada elección (informes en zubancordoba.com).
+
+## Para actualizar
+
+Cuando haya EPH nueva o candidatos confirmados, volver a correr la proyección en el repositorio del trabajo y reemplazar los dos CSV de `datos/`. Los textos de `cuerpo.html` tienen cifras escritas a mano: revisarlos.

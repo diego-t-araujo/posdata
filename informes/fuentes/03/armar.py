@@ -1,0 +1,211 @@
+"""Arma el informe N° 03 de Posdata: (proyección del balotaje 2027 por departamento).
+
+Uso (desde esta carpeta):
+    python armar.py            # escribe ../../03.html
+    python armar.py salida.html
+
+Qué hace:
+1. Lee la proyección por departamento (datos/proyeccion_2027_departamento.csv),
+   los escenarios por método (datos/escenarios.csv) y los contornos de los
+   departamentos ya proyectados como trazos SVG (datos/geo_departamentos.json).
+2. Calcula los totales del país y de cada provincia (ponderados por electores) y
+   los flujos del gráfico de quién gana cada departamento en 2023 y en 2027.
+3. Une cabeza.html + cuerpo.html + datos + graficos.js en un solo HTML.
+
+Requiere pandas. Ver README.md para el origen de cada archivo.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+AQUI = Path(__file__).resolve().parent
+DATOS = AQUI / "datos"
+PIEZAS = AQUI / "piezas"
+
+PROVINCIAS = {
+    "BUENOS AIRES": "Buenos Aires", "CATAMARCA": "Catamarca", "CHACO": "Chaco", "CHUBUT": "Chubut",
+    "CIUDAD AUTONOMA DE BUENOS AIRES": "CABA", "CORDOBA": "Córdoba", "CORRIENTES": "Corrientes",
+    "ENTRE RIOS": "Entre Ríos", "FORMOSA": "Formosa", "JUJUY": "Jujuy", "LA PAMPA": "La Pampa",
+    "LA RIOJA": "La Rioja", "MENDOZA": "Mendoza", "MISIONES": "Misiones", "NEUQUEN": "Neuquén",
+    "RIO NEGRO": "Río Negro", "SALTA": "Salta", "SAN JUAN": "San Juan", "SAN LUIS": "San Luis",
+    "SANTA CRUZ": "Santa Cruz", "SANTA FE": "Santa Fe", "SANTIAGO DEL ESTERO": "Santiago del Estero",
+    "TIERRA DEL FUEGO": "Tierra del Fuego", "TUCUMAN": "Tucumán",
+}
+# Los nombres de departamento vienen en mayúsculas y sin tildes: se recuperan las más comunes.
+TILDES = {
+    "Rio": "Río",
+    "Jose": "José",
+    "Martin": "Martín",
+    "Maria": "María",
+    "Garcia": "García",
+    "Lopez": "López",
+    "Gonzalez": "González",
+    "Perez": "Pérez",
+    "Fernandez": "Fernández",
+    "Rodriguez": "Rodríguez",
+    "Marmol": "Mármol",
+    "Moron": "Morón",
+    "Ramon": "Ramón",
+    "Simon": "Simón",
+    "Union": "Unión",
+    "Concepcion": "Concepción",
+    "Constitucion": "Constitución",
+    "Ituzaingo": "Ituzaingó",
+    "Bahia": "Bahía",
+    "Lujan": "Luján",
+    "Cordoba": "Córdoba",
+    "Tucuman": "Tucumán",
+    "Neuquen": "Neuquén",
+    "Junin": "Junín",
+    "Colon": "Colón",
+    "Pehuajo": "Pehuajó",
+    "Bolivar": "Bolívar",
+    "Nicolas": "Nicolás",
+    "Andres": "Andrés",
+    "Ines": "Inés",
+    "Gualeguaychu": "Gualeguaychú",
+    "Cristobal": "Cristóbal",
+    "Maipu": "Maipú",
+    "Saenz": "Sáenz",
+    "Echeverria": "Echeverría",
+    "Avila": "Ávila",
+    "Gomez": "Gómez",
+    "Sanchez": "Sánchez",
+    "Tafi": "Tafí",
+    "Gutierrez": "Gutiérrez",
+    "Ramirez": "Ramírez",
+    "Diaz": "Díaz",
+    "Jimenez": "Jiménez",
+    "Martinez": "Martínez",
+    "Dominguez": "Domínguez",
+    "Vazquez": "Vázquez",
+    "Guemes": "Güemes",
+    "Famailla": "Famaillá",
+    "Oran": "Orán",
+    "Calchaqui": "Calchaquí",
+    "Capitan": "Capitán",
+    "Apostoles": "Apóstoles",
+    "Obera": "Oberá",
+    "Guarani": "Guaraní",
+    "Cainguas": "Cainguás",
+    "Iguazu": "Iguazú",
+    "Frias": "Frías",
+    "Parana": "Paraná",
+    "Federacion": "Federación",
+    "Tobias": "Tobías",
+    "Pirane": "Pirané",
+    "Futaleufu": "Futaleufú",
+    "Martires": "Mártires",
+    "Picun": "Picún",
+    "Leufu": "Leufú",
+    "Ñorquin": "Ñorquín",
+    "Alumine": "Aluminé",
+    "Lacar": "Lácar",
+    "Catan": "Catán",
+    "Loncopue": "Loncopué",
+    "Ñorquinco": "Ñorquincó",
+    "Tunuyan": "Tunuyán",
+    "Malargue": "Malargüe",
+    "Guaymallen": "Guaymallén",
+    "Juarez": "Juárez",
+    "Ischilin": "Ischilín",
+    "Belen": "Belén",
+    "Andalgala": "Andalgalá",
+    "Fiambala": "Fiambalá",
+    "Poman": "Pomán",
+    "Paclin": "Paclín",
+    "Capayan": "Capayán",
+    "Esquiu": "Esquiú",
+    "Barbara": "Bárbara",
+    "Atreuco": "Atreucó",
+    "Utracan": "Utracán",
+    "Catrilo": "Catriló",
+    "Quemu": "Quemú",
+    "Chapaleufu": "Chapaleufú",
+    "Maraco": "Maracó",
+    "Loventue": "Loventué",
+    "Curaco": "Curacó",
+    "Realico": "Realicó",
+}
+MINUS = {"De", "Del", "La", "Las", "Los", "Y", "El"}
+
+
+def nombre(s):
+    out = []
+    for i, w in enumerate(str(s).title().split()):
+        w = TILDES.get(w, w)
+        if i and w in MINUS:
+            w = w.lower()
+        out.append(w)
+    return " ".join(out)
+
+
+def preparar():
+    d = pd.read_csv(DATOS / "proyeccion_2027_departamento.csv", dtype={"cod_depto": str})
+    esc = pd.read_csv(DATOS / "escenarios.csv")
+    geo = json.loads((DATOS / "geo_departamentos.json").read_text(encoding="utf-8"))
+
+    # 94999 (sin datos electorales) estira el mapa hacia el sur: se saca, y se ajusta el alto.
+    geo["main"] = {c: t for c, t in geo["main"].items() if t and c != "94999"}
+    geo["H"] = round(max(float(y) for t in geo["main"].values()
+                         for y in re.findall(r"[ML]?[\d.]+ ([\d.]+)", t)) + 8, 1)
+    d["prov"] = d.provincia.map(PROVINCIAS)
+    assert d.prov.notna().all(), d.provincia[d.prov.isna()].unique()
+    d["nom"] = d.departamento.map(nombre)
+    w = lambda x, c: (x[c] * x.electores).sum() / x.electores.sum()
+
+    deptos = {
+        r.cod_depto: [r.nom, r.prov, int(r.electores), round(r.milei_2023, 1), round(r.milei_2027, 1),
+                      round(r.uxp_2023_real, 1), round(r.uxp_2023_pred, 1),
+                      round(r.ing_desvio_2023, 1), round(r.cambio_desvio_2023, 1)]
+        for r in d.itertuples()
+    }
+    prov = (
+        d.groupby("prov")
+        .apply(lambda x: pd.Series({"m23": w(x, "milei_2023"), "m27": w(x, "milei_2027"),
+                                    "el": x.electores.sum(), "n": len(x)}), include_groups=False)
+        .sort_values("m27")
+    )
+    g23 = d.milei_2023 > 50
+    g27 = d.milei_2027 > 50
+    flujos = []
+    for a, na in [(True, "Milei"), (False, "Massa")]:
+        for b, nb in [(True, "Milei"), (False, "Kicillof")]:
+            sel = d[(g23 == a) & (g27 == b)]
+            flujos.append({"de": na, "a": nb, "n": len(sel), "el": int(sel.electores.sum())})
+
+    pais = {"m23": round(w(d, "milei_2023"), 2), "m27": round(w(d, "milei_2027"), 2),
+            "uxp_real": round(w(d, "uxp_2023_real"), 2), "uxp_pred": round(w(d, "uxp_2023_pred"), 2),
+            "n": len(d), "el": int(d.electores.sum())}
+    return {
+        "pais": pais,
+        "deptos": deptos,
+        "geo": geo,
+        "prov": [[k, round(r.m23, 1), round(r.m27, 1), int(r.el), int(r.n)] for k, r in prov.iterrows()],
+        "flujos": flujos,
+        "esc": esc.values.tolist(),
+    }
+
+
+def armar(salida):
+    datos = preparar()
+    print("País:", datos["pais"])
+    html = (
+        (PIEZAS / "cabeza.html").read_text(encoding="utf-8")
+        + (PIEZAS / "cuerpo.html").read_text(encoding="utf-8")
+        + '<script type="application/json" id="data">\n'
+        + json.dumps(datos, separators=(",", ":"), ensure_ascii=True)
+        + "</script><script>\n"
+        + (PIEZAS / "graficos.js").read_text(encoding="utf-8")
+        + "\n</script></body></html>\n"
+    )
+    Path(salida).write_text(html, encoding="utf-8")
+    return salida
+
+
+if __name__ == "__main__":
+    destino = sys.argv[1] if len(sys.argv) > 1 else str(AQUI.parent.parent / f"{AQUI.name}.html")
+    print("Escrito:", armar(destino))
