@@ -118,7 +118,14 @@ header .rowlab{fill:#D5DCE1}header .axis text{fill:#9FB0C0}header .axis line{str
 .facts div{border-top:2px solid var(--ink);padding-top:10px}.facts p{margin:6px 0 0;color:var(--ink2);font-size:15px}
 @media(max-width:760px){.facts{grid-template-columns:minmax(0,1fr)}}
 
-.parte{background:var(--card);padding:22px max(5vw,16px)}.parte .wrap{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}.parte b{font:500 13px "IBM Plex Mono",monospace;color:var(--ink2);letter-spacing:.04em}.parte span{font-family:"Instrument Serif",serif;font-size:clamp(28px,3vw,38px)}
+.parte{padding:30px max(5vw,16px) 6px}.parte span{display:block;font-family:"Instrument Serif",serif;font-size:clamp(32px,3.6vw,46px);line-height:1.05}.parte p{margin:6px 0 0;color:var(--ink2);max-width:70ch}
+.tabs{position:sticky;top:0;z-index:5;background:var(--abismo);color:var(--papel);padding:0 max(5vw,16px);border-top:1px solid #2A5A68;box-shadow:0 2px 12px rgb(0 0 0/.15)}
+.tabs .wrap{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap}
+.tl{display:flex;overflow-x:auto;scrollbar-width:none}.tl a{flex:none;color:#C9D3DC;text-decoration:none;font-size:15px;padding:0 16px;min-height:52px;display:flex;align-items:center;border-bottom:3px solid transparent}
+.tl a:first-child{padding-left:0}.tl a[aria-current=page]{color:#fff;border-bottom-color:var(--pk)}.tl a:hover{color:#fff}.tl a:focus-visible{outline:3px solid var(--pk);outline-offset:-3px}
+.strip{display:flex;gap:6px 18px;flex-wrap:wrap;font:13px "IBM Plex Mono",monospace;color:#9FB0C0;padding:8px 0}.strip b{color:var(--pk);font-weight:500}
+.strip[hidden]{display:none}
+@media(min-width:861px){.sim .ctl{position:sticky;top:70px}}
 </style></head><body>
 <header class="band"><div class="wrap">
 <div class="brandrow"><div><a class="logo" href="../index.html" aria-label="Posdata: volver al inicio" style="text-decoration:none"><span class="pk">P</span>os<span class="pk">d</span>ata<span class="colon" aria-hidden="true"><i></i><i></i></span></a><div class="slogan">Ah, y una cosa más: ¿quién puede comprar un lote?</div></div><div class="meta"><a href="../index.html#informes" style="color:inherit">← Todos los informes</a> · Informe mensual N° 04 · Diciembre de 2026 · Por Diego Tomás Araujo Poumé</div></div>
@@ -136,8 +143,19 @@ header .rowlab{fill:#D5DCE1}header .axis text{fill:#9FB0C0}header .axis line{str
 <div class="kpi"><h3>Ingreso mediano<br>de los hogares</h3><div class="v">$1,69<span class="u"> millones</span></div><div class="c">por mes, en pesos de octubre de 2026</div></div>
 </div></div></header>
 <div id="hero" hidden><svg></svg><div class="tip"></div></div>
-<div class="parte"><div class="wrap"><b>Parte 1</b><span>La oferta: cuánto vale la tierra</span></div></div>
-<section class="band"><div class="wrap">
+<nav class="tabs" aria-label="Secciones del informe"><div class="wrap">
+<div class="tl"><a href="#oferta">Oferta</a><a href="#demanda">Demanda</a><a href="#cruce">Oferta y demanda</a><a href="#metodo">Cómo se hizo</a></div>
+<div class="strip" id="strip" hidden><span><b id="sOk">–</b> hogares pueden pagar</span><span>Lote <b id="sPr">–</b></span><span>Ahorro <b id="sAh">–</b></span></div>
+</div></nav>
+<div class="vista" id="v-oferta"><div class="parte"><div class="wrap"><span>Cuánto vale la tierra</span><p>Precios pedidos en tres portales, por tamaño, zona y acceso a servicios.</p></div></div>
+<div class="band" style="padding-top:0;padding-bottom:0"><div class="wrap"><div class="kpis">
+<div class="kpi hot"><h3>Lote de menos de 1.000 m²,<br>precio mediano</h3><div class="v">USD 29.250</div><div class="c">USD 78 por m² · 68 avisos</div></div>
+<div class="kpi"><h3>Avisos analizados</h3><div class="v">283</div><div class="c">217 terrenos y 66 campos</div></div>
+<div class="kpi"><h3>Siguen publicados<br>al 14/12/2026</h3><div class="v">249</div><div class="c">38 salieron de la oferta desde el 30/11</div></div>
+<div class="kpi"><h3>Diferencias de precio<br>que explica el modelo</h3><div class="v">86%</div><div class="c">tamaño, tipo, zona y rasgos del aviso</div></div>
+<div class="kpi"><h3>Lote de 300 m²<br>en el primer anillo</h3><div class="v">USD 28.800</div><div class="c">estimado por el modelo, sin financiación</div></div>
+<div class="kpi"><h3>Parte de la brecha entre zonas<br>que explica el acceso</h3><div class="v">49%</div><div class="c">servicios del barrio y colectivo</div></div>
+</div></div></div><section class="band"><div class="wrap">
 <div class="fighead"><div><p class="q">¿Cuánto cuesta el metro cuadrado?</p><h2>Cuanto más grande el terreno, más barato el metro: de USD 78 en lotes chicos a menos de USD 2 en campos de más de 10 ha</h2>
 <p class="sub">Mediana y rango intercuartil de dólares por m², por tramo de superficie. Terrenos y campos con precio válido.</p></div></div>
 <div class="fig dot" id="tramos"><svg role="img" aria-label="Precio por metro cuadrado según tramo de superficie"></svg><div class="tip"></div></div>
@@ -192,7 +210,7 @@ header .rowlab{fill:#D5DCE1}header .axis text{fill:#9FB0C0}header .axis line{str
 <p>Hay que leerlo con cuidado: el acceso se mide por zona, no por lote, y son seis zonas. Los coeficientes son significativos, pero dicen cómo se ordenan las zonas, no cuánto subiría un lote puntual si le llegara la cloaca.</p>
 </div></details>
 </div></section>
-<div class="parte"><div class="wrap"><b>Parte 2</b><span>La demanda: quién puede pagar</span></div></div>
+</div><div class="vista" id="v-demanda" hidden><div class="parte"><div class="wrap"><span>Quién puede pagar un lote</span><p>Ingresos estimados por radio censal y un simulador del plan de pagos.</p></div></div>
 <section class="band"><div class="wrap">
 <div class="fighead"><div><p class="q">¿Y si cambia el plan?</p><h2>Simulador: el precio y el ahorro mueven más que la parte del ingreso</h2>
 <p class="sub">Cada control recalcula cuántos hogares cubren todos los pagos. Un hogar puede destinar al lote lo menor entre la parte elegida de su ingreso y lo que le sobra después de cubrir la canasta básica.</p></div></div>
@@ -239,18 +257,24 @@ header .rowlab{fill:#D5DCE1}header .axis text{fill:#9FB0C0}header .axis line{str
 <p class="sub">Hogares de la EPH que pueden pagar el lote y que la encuesta vuelve a ver al trimestre siguiente: cuántos perdieron un ocupado y quedaron sin capacidad para la cuota media.</p></div></div>
 <div class="cols"><div class="bars" id="mora"></div><div class="ant"><p id="moratxt"></p></div></div>
 </div></section>
-<div class="parte"><div class="wrap"><b>Parte 3</b><span>Oferta y demanda, juntas</span></div></div>
+</div><div class="vista" id="v-cruce" hidden><div class="parte"><div class="wrap"><span>A qué precio cuadran oferta y demanda</span><p>La demanda solvente al precio de mercado de cada zona, con los controles del simulador.</p></div></div>
 <section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿A qué precio cuadran?</p><h2>Al precio de un lote en la expansión Oeste podrían pagarlo 3.900 hogares, casi cuatro veces más que al precio del primer anillo</h2>
-<p class="sub">Hogares sin vivienda propia que pueden pagar un lote de 300 m² al precio que estima el modelo de oferta para cada zona, con el mismo plan de pagos, hasta 30% del ingreso y USD 10.000 ahorrados.</p></div></div>
-<div class="bars" id="puente" style="max-width:900px"></div>
+<div class="fighead"><div><p class="q">¿A qué precio cuadran?</p><h2 id="puenteH">Al precio de un lote en la expansión Oeste podrían pagarlo 3.900 hogares, casi cuatro veces más que al precio del primer anillo</h2>
+<p class="sub" id="puenteS"></p></div></div>
+<div class="sim"><div id="slotCruce"></div><div>
+<div class="kpis">
+<div class="kpi hot"><h3>Hogares que pueden pagar<br>al precio de la expansión Oeste</h3><div class="v" id="pk1">–</div><div class="c" id="pk1c"></div></div>
+<div class="kpi"><h3>Al precio del<br>primer anillo</h3><div class="v" id="pk2">–</div><div class="c" id="pk2c"></div></div>
+<div class="kpi"><h3>Cuántas veces más<br>demanda en el Oeste</h3><div class="v" id="pk3">–</div><div class="c">frente al primer anillo</div></div>
+</div>
+<div class="bars" id="puente"></div><p class="note">Precio de un lote de 300 m² sin vivienda ni financiación, según el modelo de oferta. Los controles de la izquierda son los mismos del simulador.</p></div></div>
 <details class="an"><summary>Leer análisis</summary><div class="ant">
 <p>El lote de USD 28.000 queda al nivel del primer anillo, la zona que más hogares nuevos sumó entre 2010 y 2022. A ese precio, la demanda solvente ronda los 1.100 a 1.300 hogares. En el casco y en la expansión Este, donde el metro cuesta más, ningún hogar sin vivienda propia llega con este plan.</p>
 <p>La curva no es pareja: entre USD 28.000 y USD 19.000 los hogares que pueden pagar se triplican. Es la franja donde está la mayor parte de los ingresos medios. Un lote más barato, por estar más lejos o por tener menos servicios, amplía mucho más la demanda que un plan más largo.</p>
 <p>Pero el modelo de oferta también muestra el otro lado: en la ciudad, la mitad de la diferencia de precio entre zonas se explica por cloaca, agua, gas y colectivo. Un lote más barato porque no tiene servicios no es el mismo producto.</p>
 </div></details>
 </div></section>
-<section class="band"><div class="wrap">
+</div><div class="vista" id="v-metodo" hidden><section class="band"><div class="wrap">
 <div class="fighead"><div><p class="q">¿Cómo se hizo?</p><h2>Tres portales inmobiliarios, el censo 2022 por radio y la EPH reconstruida para una ciudad que no encuesta</h2></div></div>
 <div class="cols" style="align-items:start"><div class="ant"><h3>La oferta</h3>
 <p><b>Avisos.</b> Todos los terrenos y campos en venta en el partido de Mercedes en Zonaprop, Argenprop y Mercado Libre desde el 30/11/2026, actualizados cada semana. Un mismo terreno publicado en varios portales cuenta una vez. Se excluyen superficies inválidas, repetidos y precios simbólicos o en pesos.</p>
@@ -261,7 +285,7 @@ header .rowlab{fill:#D5DCE1}header .axis text{fill:#9FB0C0}header .axis line{str
 <div class="ant"><h3>La demanda</h3><div id="metodo"></div></div></div>
 </div></section>
 
-<footer class="band ps"><div class="wrap"><div class="pd"><div><div class="pdl">P.D.</div><div class="fig2">8.400</div></div>
+</div><footer class="band ps"><div class="wrap"><div class="pd"><div><div class="pdl">P.D.</div><div class="fig2">8.400</div></div>
 <div><p class="pdh">El problema no es la cuota: es el anticipo.</p>
 <p class="pdt">Ningún hogar de Mercedes puede pagar los USD 8.400 del anticipo con lo que le sobra del ingreso de un mes. Con el plan en cuotas, quien no tiene ahorros queda afuera antes de empezar. Si el anticipo se pasa a las cuotas, unos 260 hogares podrían entrar sin ningún ahorro. Para los que ya tienen USD 10.000, en cambio, no cambia nada.</p></div></div>
 <small>Posdata: · Ah, y una cosa más: el dato.</small></div></footer>
@@ -398,7 +422,7 @@ function draw(svg,xs,sel,okSel,dark){
  for(let y=0;y<=ymax;y+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="${ax}" stroke-opacity=".18"/><text x="${L-8}" y="${Y(y)+4}" text-anchor="end" font-size="11" fill="${ax}">${fmt(y)}</text>`;
  for(let a=0;a<=30000;a+=5000)g+=`<text x="${X(a)}" y="${Hh-8}" text-anchor="middle" font-size="11" fill="${ax}">${a?'USD '+a/1000+' mil':'0'}</text>`;
  g+=`<line x1="${L}" x2="${W-R}" y1="${Y(84)}" y2="${Y(84)}" stroke="${ax}" stroke-dasharray="3 4"/><text x="${W-R}" y="${Y(84)-6}" text-anchor="end" font-size="11" fill="${ax}">84</text>`;
- g+=`<path class="line" d="${xs.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('')}" fill="none" stroke="${ln}" stroke-width="2.5"/>`;
+ g+=`<path d="${xs.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('')}" fill="none" stroke="${ln}" stroke-width="2.5"/>`;
  const r=X(sel)>W*.65;
  g+=`<circle cx="${X(sel)}" cy="${Y(okSel)}" r="6" fill="#F66C89"/><text x="${X(sel)+(r?-10:10)}" y="${Y(okSel)-10}" text-anchor="${r?'end':'start'}" font-size="13" font-weight="600" fill="${dark?'#F5F3F0':'currentColor'}">${fmt(okSel)} hogares</text>`;
  svg.innerHTML=g;
@@ -415,6 +439,14 @@ function run(){
  $('k1').textContent=fmt(ok);$('k1c').textContent=`con ${usd(v.ahorro)} ahorrados`;
  $('k3').textContent=ok>=84?fmt(ok/84):'–';
  const mes=ok*v.compra/100/12;$('k4').textContent=mes>0?fmt(84/mes):'–';
+ {const PU=D.puente,hs=PU.map(x=>{const pz=plan(x.z==='Lote del informe'?v.precio:x.p,v.anticipo);let s=0;H.forEach(r=>{if(inU(r[1],v.universo)&&needed(r[2],r[3],pz,v)<=v.ahorro)s+=r[4]});return s}),pm=Math.max(...hs,1);
+ $('puente').innerHTML=PU.map((x,i)=>`<div class="r"><span>${x.z==='Lote del informe'?'Precio del simulador':x.z}<br><small style="color:var(--mute);font-family:'IBM Plex Mono',monospace">${usd(x.z==='Lote del informe'?v.precio:x.p)}</small></span><div class="t"><div class="f${x.z==='Lote del informe'?' a':''}" style="width:${hs[i]/pm*100}%"></div></div><span class="n">${fmt(hs[i])}</span></div>`).join('');
+ const io=PU.findIndex(x=>x.z==='Expansión Oeste'),ia=PU.findIndex(x=>x.z==='Primer anillo');
+ $('pk1').textContent=fmt(hs[io]);$('pk1c').textContent=`lote a ${usd(PU[io].p)}`;$('pk2').textContent=fmt(hs[ia]);$('pk2c').textContent=`lote a ${usd(PU[ia].p)}`;
+ $('pk3').textContent=hs[ia]>0?(hs[io]/hs[ia]).toLocaleString('es-AR',{maximumFractionDigits:1}):'–';
+ $('puenteH').textContent=hs[io]<1?'Con estos valores, ni al precio más bajo de la ciudad alcanza para pagar el lote':(hs[ia]>0?`Al precio de un lote en la expansión Oeste podrían pagarlo ${fmt(Math.round(hs[io]/10)*10)} hogares; al del primer anillo, ${fmt(Math.round(hs[ia]/10)*10)}`:`Al precio de un lote en la expansión Oeste podrían pagarlo ${fmt(Math.round(hs[io]/10)*10)} hogares; al del primer anillo, ninguno`);
+ $('puenteS').textContent=`${{noprop:'Hogares sin vivienda propia',inq:'Hogares inquilinos',todos:'Hogares'}[v.universo]} que pueden pagar un lote de 300 m² al precio que estima el modelo de oferta para cada zona, con ${usd(v.ahorro)} ahorrados y hasta ${v.alfa}% del ingreso.`;
+ $('sOk').textContent=fmt(ok);$('sPr').textContent=usd(v.precio);$('sAh').textContent=usd(v.ahorro);}
  const mx=Math.max(...z,1);
  $('zonasDem').innerHTML=C.zonas.map((n,i)=>[n,z[i]]).filter(x=>x[1]>=1).sort((a,b)=>b[1]-a[1]).map(([n,x])=>`<div class="r"><span>${n}</span><div class="t"><div class="f a" style="width:${x/mx*100}%"></div></div><span class="n">${fmt(x)}</span></div>`).join('')||'<p class="note">Con estos valores, ningún hogar puede pagar.</p>';
  $('perfil').innerHTML=['Jefe asalariado registrado','Dos o más con ingresos','Jefe menor de 45 años'].map((n,k)=>{const a=q[0]?q[k+1]/q[0]*100:0,b=u[0]?u[k+1]/u[0]*100:0;
@@ -428,8 +460,6 @@ $('rasgos').innerHTML=Object.entries(C.rasgos).map(([t,rows])=>`<div><h3>${t}</h
 const m=C.mora;
 $('mora').innerHTML=[['Todos los que pueden pagar',m.estres,1],['Jefe asalariado registrado',m.estres_reg,0],['Jefe no registrado',m.estres_noreg,0]].map(([n,x,a])=>`<div class="r"><span>${n}</span><div class="t"><div class="f${a?' a':''}" style="width:${x/15*100}%"></div></div><span class="n">${pct(x)}</span></div>`).join('');
 $('moratxt').textContent=`Sale de ${fmt(m.pares)} hogares de la EPH que pueden pagar y que la encuesta volvió a ver tres meses después. Es un techo de la mora por trimestre, no la mora: muchos recuperan el ingreso o se atrasan sin dejar de pagar. Si se mira solo la caída del ingreso, sin que nadie pierda el trabajo, la cifra sube a ${pct(m.cae_ingreso)}, pero ahí también entra el ruido de la propia encuesta.`;
-const PU=D.puente,pm=Math.max(...PU.map(x=>x.h));
-$('puente').innerHTML=PU.map(x=>`<div class="r"><span>${x.z}<br><small style="color:var(--mute);font-family:'IBM Plex Mono',monospace">${usd(x.p)}</small></span><div class="t"><div class="f${x.z==='Lote del informe'?' a':''}" style="width:${x.h/pm*100}%"></div></div><span class="n">${fmt(x.h)}</span></div>`).join('');
 const vl=C.validacion;
 $('metodo').innerHTML=[['Ingresos por radio',`Se tomaron ${fmt(C.donantes)} hogares de la EPH de la región pampeana y de los partidos del Gran Buenos Aires, entre el tercer trimestre de 2025 y el segundo de 2026. Para cada uno de los 126 radios censales de Mercedes, se ajustó cuánto pesa cada hogar hasta reproducir lo que dice el censo 2022 de ese radio: tenencia de la vivienda, educación y edad del jefe, jefatura femenina, tamaño y tipo de hogar, hacinamiento, agua, cloaca, combustible, piso y educación del cónyuge. Es una técnica de estimación para áreas pequeñas llamada microsimulación espacial.`],
 ['Si funciona',`Antes de aplicarla a Mercedes, se probó en ${vl.aglomerados.length} ciudades de la región que la EPH sí encuesta, como Concordia, Río Cuarto o San Nicolás: cada una se estimó con el resto de la muestra y se comparó con su dato real. El error medio en el porcentaje de hogares con ingresos de $3,5 millones o más fue de ${pct(vl.calibrado).replace('%','')} puntos, contra ${pct(vl.sin).replace('%','')} sin ajustar por el censo. Lo que no se corrige es el nivel salarial propio de cada ciudad: en Mercedes, eso equivale a unos 250 hogares para arriba o para abajo.`],
@@ -438,6 +468,14 @@ $('metodo').innerHTML=[['Ingresos por radio',`Se tomaron ${fmt(C.donantes)} hoga
 IDS.forEach(i=>$(i).addEventListener('input',run));
 $('reset').addEventListener('click',()=>{for(const[k,x]of Object.entries(DEF))$(k).value=x;run()});
 run();
+// pestañas
+const VS=['oferta','demanda','cruce','metodo'],form=$('f'),slotD=form.parentNode,first=form.nextElementSibling;
+function ver(){let h=location.hash.slice(1);if(!VS.includes(h))h='oferta';
+ VS.forEach(k=>{$('v-'+k).hidden=k!==h;document.querySelector(`.tabs a[href="#${k}"]`).setAttribute('aria-current',k===h?'page':'false')});
+ if(h==='cruce')$('slotCruce').appendChild(form);else if(form.parentNode!==slotD)slotD.insertBefore(form,first);
+ $('strip').hidden=!(h==='demanda'||h==='cruce');
+ requestAnimationFrame(()=>dispatchEvent(new Event('resize')));}
+addEventListener('hashchange',()=>{ver();document.querySelector('.tabs').scrollIntoView({block:'start'})});ver();
 }
 
 </script></body></html>

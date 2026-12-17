@@ -16,7 +16,7 @@ P, OF = AQUI / "piezas", AQUI / "oferta"
 sys.path.insert(0, str(OF))
 from valores_tablero import valores  # noqa: E402
 
-PARTE = '<div class="parte"><div class="wrap"><b>Parte {n}</b><span>{t}</span></div></div>\n'
+PARTE = '<div class="parte"><div class="wrap"><span>{t}</span><p>{x}</p></div></div>\n'
 
 
 def leer(p):
@@ -30,9 +30,15 @@ def armar(salida):
     a = of.index("</header>") + len("</header>")
     b = of.index('<section class="band"><div class="wrap">\n<div class="fighead"><div><p class="q">¿Cómo se hizo?')
     oferta = of[a:b].strip() + "\n"
-    cuerpo = (leer(P / "cabecera.html") + PARTE.format(n=1, t="La oferta: cuánto vale la tierra") + oferta
-              + PARTE.format(n=2, t="La demanda: quién puede pagar") + leer(P / "demanda.html")
-              + leer(P / "puente.html") + leer(P / "metodo_demanda.html") + leer(P / "cierre.html"))
+    k0 = of.index('<div class="kpis">'); k1 = of.index("</div></div></header>")
+    kpis_of = of[k0:k1] + "</div>"
+    cuerpo = (leer(P / "cabecera.html") + leer(P / "pestanas.html")
+              + '<div class="vista" id="v-oferta">' + PARTE.format(t="Cuánto vale la tierra", x="Precios pedidos en tres portales, por tamaño, zona y acceso a servicios.")
+              + '<div class="band" style="padding-top:0;padding-bottom:0"><div class="wrap">' + kpis_of + "</div></div>" + oferta + "</div>"
+              + '<div class="vista" id="v-demanda" hidden>' + PARTE.format(t="Quién puede pagar un lote", x="Ingresos estimados por radio censal y un simulador del plan de pagos.") + leer(P / "demanda.html") + "</div>"
+              + '<div class="vista" id="v-cruce" hidden>' + PARTE.format(t="A qué precio cuadran oferta y demanda", x="La demanda solvente al precio de mercado de cada zona, con los controles del simulador.") + leer(P / "puente.html") + "</div>"
+              + '<div class="vista" id="v-metodo" hidden>' + leer(P / "metodo_demanda.html") + "</div>"
+              + leer(P / "cierre.html"))
     cuerpo = re.sub(r"\{\{(\w+)\}\}", lambda m: str(v[m.group(1)]), cuerpo)
     D = {"hogares": json.loads(leer(AQUI / "datos/hogares.json")), "cuadros": json.loads(leer(AQUI / "datos/cuadros.json")),
          "puente": json.loads(leer(AQUI / "datos/puente.json"))}
