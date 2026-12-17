@@ -1,0 +1,82 @@
+<header class="top" id="top">
+<div class="row1"><a class="logo" href="../index.html" aria-label="Posdata: volver al inicio"><span class="pk">P</span>os<span class="pk">d</span>ata<span class="colon" aria-hidden="true"><i></i><i></i></span></a>
+<div class="meta"><a href="../index.html#informes">← Todos los informes</a> · Informe mensual N° 04 · Diciembre de 2026 · Por Diego Tomás Araujo Poumé</div></div>
+<h1>Un lote cerca del centro de Mercedes cuesta USD 28.000, y uno de cada ocho hogares sin casa propia podría pagarlo si tiene diez mil dólares ahorrados</h1>
+<nav class="tl" aria-label="Secciones del informe"><a href="#oferta">Oferta</a><a href="#demanda">Demanda</a><a href="#requisitos">Requisitos y atrasos</a><a href="#cruce">Oferta y demanda</a><a href="#metodo">Cómo se hizo</a></nav>
+</header>
+
+<main>
+<section class="vista" id="v-oferta" aria-label="Oferta"><div class="grid L-of">
+ <div class="ctl"><h3>Zona</h3><div class="zl" id="zl"></div>
+  <h3 style="margin-top:14px">Comparar por</h3><div class="seg" id="segM"><button type="button" data-m="m2" aria-pressed="true">USD por m²</button><button type="button" data-m="l300" aria-pressed="false">Lote de 300 m²</button></div>
+  <p class="pt">Precios pedidos en Zonaprop, Argenprop y Mercado Libre. El lote de 300 m² lo estima el modelo, sin vivienda ni financiación.</p></div>
+ <div class="kpis">
+  <div class="kpi hot"><h3>Lote de menos de 1.000 m², precio mediano</h3><div class="v">USD {{chicos_precio}}</div><div class="c">USD {{chicos_med}} por m² · {{chicos_n}} avisos</div></div>
+  <div class="kpi"><h3>Avisos analizados</h3><div class="v">{{n}}</div><div class="c">{{terrenos}} terrenos y {{campos}} campos</div></div>
+  <div class="kpi"><h3>Diferencias de precio que explica el modelo</h3><div class="v">{{r2pct}}%</div><div class="c">tamaño, tipo, zona y rasgos</div></div>
+  <div class="kpi"><h3>Brecha entre zonas que explica el acceso</h3><div class="v">{{share_acc}}%</div><div class="c">cloaca, agua, gas y colectivo</div></div>
+ </div>
+ <div class="card"><h2 id="zT">El casco cuesta el doble que el primer anillo; Sur y Oeste, entre un cuarto y la mitad</h2><p class="cap" id="zC"></p><div class="fill"><div class="bars" id="zb"></div><div class="axis" id="zax"></div></div></div>
+ <div class="card" id="zd"></div>
+ <div class="card"><h2>Cuanto más grande el terreno, más barato el metro</h2><p class="cap">USD por m², mediana y rango intercuartil, por tamaño. Escala logarítmica.</p><div class="fill"><div class="bars" id="tb"></div><div class="axis" id="tax"></div></div></div>
+ <div class="card"><h2>El tamaño explica más que la ubicación</h2><p class="cap">Aporte al R² del modelo ({{r2}}), por grupo de variables.</p><div class="fill"><div class="bars" id="sb"></div>
+  <div class="zk xs-hide" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px"><div><b class="pkt">+{{ef_serv}}%</b>por 10 pts más de servicios</div><div><b>+{{ef_par}}%</b>por parada de colectivo cada 1.000 hogares</div><div><b>{{otros_fin}}%</b>si el aviso ofrece financiación</div></div></div></div>
+</div></section>
+
+<section class="vista" id="v-demanda" aria-label="Demanda" hidden><div class="grid L-de">
+ <div class="slot" id="slotD">
+ <form class="ctl" id="f" onsubmit="return false">
+  <h3>Lote y plan de pagos</h3>
+  <label for="precio">Precio del lote <output id="o_precio"></output></label><input type="range" id="precio" min="15000" max="40000" step="500" value="28000">
+  <label for="tc">Dólar ($ por USD) <output id="o_tc"></output></label><input type="range" id="tc" min="1300" max="2200" step="5" value="1645">
+  <label for="anticipo">Anticipo (el resto va a las cuotas) <output id="o_anticipo"></output></label><input type="range" id="anticipo" min="0" max="30" step="5" value="30">
+  <div class="plan" id="plan" aria-label="Plan de pagos"></div><p class="pt" id="plantxt"></p>
+  <h3>Hogares</h3>
+  <label for="ahorro">Ahorro previo <output id="o_ahorro"></output></label><input type="range" id="ahorro" min="0" max="30000" step="1000" value="10000">
+  <label for="alfa">Parte del ingreso para el lote <output id="o_alfa"></output></label><input type="range" id="alfa" min="15" max="45" step="1" value="30">
+  <label for="beta">Consumo mínimo (canastas básicas) <output id="o_beta"></output></label><input type="range" id="beta" min="0.5" max="2" step="0.1" value="1">
+  <label for="universo">Quiénes</label><select id="universo"><option value="noprop">Hogares sin vivienda propia</option><option value="inq">Solo inquilinos</option><option value="todos">Todos los hogares</option></select>
+  <label for="compra">De los que pueden, compran por año <output id="o_compra"></output></label><input type="range" id="compra" min="1" max="20" step="1" value="5">
+  <button type="button" id="reset">Volver al plan original</button>
+ </form></div>
+ <div class="kpis">
+  <div class="kpi hot"><h3>Hogares que pueden pagar el lote</h3><div class="v" id="k1">–</div><div class="c" id="k1c"></div></div>
+  <div class="kpi"><h3>De cada cuántos tiene que comprar uno para vender 84 lotes</h3><div class="v" id="k3">–</div><div class="c">hogares que pueden pagar</div></div>
+  <div class="kpi"><h3>Meses para vender 84 lotes</h3><div class="v" id="k4">–</div><div class="c">con la compra anual elegida</div></div>
+  <div class="kpi"><h3>Ingreso mediano de los hogares</h3><div class="v">$1,69<span class="u"> millones</span></div><div class="c">por mes, pesos de oct-2026</div></div>
+ </div>
+ <div class="card c-curva"><h2 id="cT">Sin ahorro previo no llega nadie: el anticipo filtra más que la cuota</h2><p class="cap">Hogares que pueden pagar según cuánto tengan ahorrado al firmar. El punto rosa es el ahorro elegido; la línea punteada, 84 lotes.</p><svg id="curva" role="img" aria-label="Hogares que pueden pagar según ahorro previo"></svg></div>
+ <div class="card"><h2>Dónde viven</h2><p class="cap">Hogares que pueden pagar, por zona. Las rurales son las peor estimadas.</p><div class="bars" id="zonasDem"></div></div>
+ <div class="card"><h2>Cómo son</h2><p class="cap">Barra rosa: los que pueden pagar. Marca oscura: todo el universo elegido.</p><div class="bars" id="perfil"></div></div>
+</div></section>
+
+<section class="vista" id="v-requisitos" aria-label="Requisitos y atrasos" hidden><div class="grid L-rq">
+ <div class="kpis">
+  <div class="kpi hot"><h3>Hogares que pueden pagar y en tres meses pierden un ingreso y el margen para la cuota</h3><div class="v" id="m1">–</div><div class="c">techo de la mora por trimestre</div></div>
+  <div class="kpi"><h3>Pueden pagar, con dos o más personas con ingresos</h3><div class="v" id="m2">–</div><div class="c" id="m2c"></div></div>
+  <div class="kpi"><h3>Pueden pagar, con jefe asalariado registrado</h3><div class="v" id="m3">–</div><div class="c" id="m3c"></div></div>
+ </div>
+ <div class="card"><h2>Dos ingresos casi cuadruplican la chance</h2><p class="cap">% que puede pagar el lote en el plan original, hogares sin vivienda propia.</p><div class="bars" id="rq1"></div></div>
+ <div class="card"><h2>El recibo de sueldo la duplica</h2><p class="cap">Lo que se puede pedir y comprobar.</p><div class="bars" id="rq0"></div></div>
+ <div class="card"><h2>Un título universitario la sextuplica</h2><p class="cap">Según la educación del jefe o la jefa.</p><div class="bars" id="rq2"></div></div>
+ <div class="card"><h2>Parejas sí; personas solas y monoparentales, casi no</h2><p class="cap">Según el tipo de hogar.</p><div class="bars" id="rq3"></div></div>
+ <div class="card"><h2>Atrasos: el empleo registrado los reduce a la mitad</h2><p class="cap">Hogares que pueden pagar y al trimestre siguiente pierden un ocupado y el margen para la cuota media (panel EPH).</p><div class="bars" id="mora"></div></div>
+ <div class="card pd"><h2>Para leer los atrasos</h2><p id="moratxt"></p></div>
+</div></section>
+
+<section class="vista" id="v-cruce" aria-label="Oferta y demanda" hidden><div class="grid L-cr">
+ <div class="slot" id="slotCruce"></div>
+ <div class="kpis">
+  <div class="kpi hot"><h3>Pueden pagar al precio de la expansión Oeste</h3><div class="v" id="pk1">–</div><div class="c" id="pk1c"></div></div>
+  <div class="kpi"><h3>Al precio del primer anillo</h3><div class="v" id="pk2">–</div><div class="c" id="pk2c"></div></div>
+  <div class="kpi"><h3>Cuántas veces más demanda en el Oeste</h3><div class="v" id="pk3">–</div><div class="c">frente al primer anillo</div></div>
+ </div>
+ <div class="card"><h2 id="puenteH"></h2><p class="cap" id="puenteS"></p><div class="bars" id="puente"></div></div>
+ <div class="card pd"><span class="lbl" style="color:#9FB0C0">P.D.</span><div class="big">8.400</div><h2 style="margin-top:10px">El problema no es la cuota: es el anticipo.</h2>
+  <p>Ningún hogar de Mercedes puede pagar los USD 8.400 del anticipo con lo que le sobra del ingreso de un mes. Quien no tiene ahorros queda afuera antes de empezar. Si el anticipo se pasa a las cuotas, unos 260 hogares podrían entrar sin ningún ahorro.</p>
+  <p>Y el precio pesa: a valores de la expansión Oeste la demanda solvente casi se cuadruplica, pero allí la mitad de la diferencia de precio es falta de servicios.</p></div>
+</div></section>
+
+<section class="vista" id="v-metodo" aria-label="Cómo se hizo" hidden><div class="txt" id="metodo"></div></section>
+</main>
+<div class="foot">Posdata: · Ah, y una cosa más: el dato. · Fuentes: relevamiento propio de Zonaprop, Argenprop y Mercado Libre (30/11 al {{fecha}}); INDEC, censo 2022 y EPH 2025-T3 a 2026-T2.</div>
