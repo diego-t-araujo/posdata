@@ -176,4 +176,13 @@ vivo(document.getElementById('mapa'),pintar);
      tipAt(box,tip,`<b>${corto[near[0].r[0]]||near[0].r[0]}</b>`+near.map(p=>`<div>${p.r[1]}: ${nf(p.r[2],1)}%</div>`).join(''),x,y)};
    sv.onpointerleave=()=>tip.style.display='none'};
  vivo(sv,draw);}
+
+/* pestañas del tablero */
+{const $=id=>document.getElementById(id),VS=['mapa','cambios','prov','bolsillo','conf'];
+ const hh=()=>$('tablero').style.setProperty('--hh',$('dbtop').offsetHeight+'px');
+ const ver=h=>{VS.forEach(k=>{$('v-'+k).hidden=k!==h;document.querySelector(`.db .tl a[data-v="${k}"]`).setAttribute('aria-current',k===h?'page':'false')});hh()};
+ addEventListener('resize',hh);
+ document.addEventListener('click',e=>{const a=e.target.closest('.db .tl a[data-v],a[data-ir]');if(!a)return;e.preventDefault();ver(a.dataset.v||a.dataset.ir);
+   $('tablero').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+ ver('mapa');}
 }

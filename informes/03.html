@@ -94,6 +94,131 @@ section.band:nth-of-type(even){background-image:var(--geoB);background-position:
 #amba{max-width:400px}
 .mapwrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 @media (max-width:760px){.mapwrap{grid-template-columns:minmax(0,1fr)}}
+
+/* tablero */
+.db{color-scheme:light dark;--dbg:light-dark(#ECE9E4,#012a33);--card:light-dark(#FFFFFF,#0A3F4C);--ink:light-dark(#013440,#F5F3F0);--ink2:light-dark(#33444F,#D5DCE1);--mute:light-dark(#5E6266,#A9B2B8);--plane:light-dark(#E9E5DF,#1E4F5D);--rule:light-dark(#E2DED8,#1E4F5D);--pk:#F66C89;--bar:light-dark(#566B81,#8FB3D1);--abismo:#013440;--papel:#F5F3F0;
+--sh:0 1px 2px rgb(1 52 64/.06),0 6px 18px rgb(1 52 64/.09),0 18px 40px -18px rgb(1 52 64/.18);--hh:0px}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+.db *{box-sizing:border-box;min-width:0}
+.db{margin:0;background:var(--dbg);color:var(--ink);font:15px/1.45 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.db a{color:inherit}
+.db .top{background:var(--abismo);color:var(--papel);padding:12px max(2.5vw,14px) 0;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px rgb(0 0 0/.18)}
+.db .row1{display:flex;justify-content:space-between;align-items:flex-end;gap:8px 16px;flex-wrap:wrap}
+.db .logo{font-family:"Instrument Serif",serif;font-size:32px;line-height:1;display:inline-flex;align-items:baseline;color:var(--papel);text-decoration:none}
+.db .logo .pk{color:var(--pk)}
+.db .colon{display:inline-block;position:relative;width:.2em;height:.44em;margin-left:.06em}
+.db .colon i{position:absolute;display:block;border-radius:50%;background:var(--pk)}
+.db .colon i:first-child{width:.12em;height:.12em;top:0;left:.02em}
+.db .colon i:last-child{width:.16em;height:.16em;bottom:0;left:0}
+.db .meta{font:12px "IBM Plex Mono",monospace;color:#9FB0C0}
+.db h1{font:400 clamp(20px,2.1vw,27px)/1.12 "Instrument Serif",serif;margin:8px 0 0;max-width:80ch;text-wrap:balance}
+.db .tl{display:flex;overflow-x:auto;scrollbar-width:none;margin-top:6px;gap:2px}
+.db .tl a{flex:none;color:#C9D3DC;text-decoration:none;font-size:14.5px;padding:0 14px;min-height:44px;display:flex;align-items:center;border-bottom:3px solid transparent}
+.db .tl a:first-child{padding-left:0}
+.db .tl a[aria-current=page]{color:#fff;border-bottom-color:var(--pk)}
+.db .tl a:hover{color:#fff}
+.db a:focus-visible,.db button:focus-visible,.db input:focus-visible,.db select:focus-visible{outline:3px solid var(--pk);outline-offset:2px}
+.db .vista{padding:14px max(2.5vw,14px) 18px}
+.db .grid{display:grid;gap:14px}
+.db .card{background:var(--card);border-radius:12px;box-shadow:var(--sh);padding:14px 16px;display:flex;flex-direction:column;position:relative}
+.db .card h2{font:400 21px/1.1 "Instrument Serif",serif;margin:0 0 2px;text-wrap:balance}
+.db .card .cap{font-size:12.5px;color:var(--mute);margin:2px 0 8px}
+.db .card .fill{flex:1;min-height:0;display:flex;flex-direction:column}
+.db .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.db .kpi{background:var(--card);border-radius:12px;box-shadow:var(--sh);padding:12px 14px}
+.db .kpi h3{font-size:12.5px;font-weight:500;color:var(--ink2);margin:0 0 4px;line-height:1.3}
+.db .kpi .v{font:500 clamp(22px,2.1vw,28px)/1.1 "IBM Plex Mono",monospace;letter-spacing:-.02em;white-space:nowrap}
+.db .kpi .v .u{font:400 .5em "IBM Plex Sans",sans-serif;letter-spacing:0}
+.db .kpi .c{font-size:12.5px;color:var(--ink2);margin-top:3px}
+.db .kpi.hot{background:var(--pk);color:#013440;box-shadow:0 10px 28px -8px rgb(246 108 137/.55),var(--sh)}
+.db .kpi.hot h3,.db .kpi.hot .c{color:#013440}
+.db .ctl{background:var(--abismo);color:var(--papel);border-radius:12px;box-shadow:var(--sh);padding:14px 16px}
+.db .ctl h3{font:500 12px "IBM Plex Mono",monospace;color:#9FB0C0;margin:6px 0 6px;letter-spacing:.03em}
+.db .ctl label{display:block;font-size:13px;color:#D5DCE1;margin:0 0 4px}
+.db .ctl output{float:right;font:500 13px "IBM Plex Mono",monospace;color:#fff}
+.db .ctl input[type=range]{width:100%;height:24px;margin:0 0 4px;accent-color:#F66C89}
+.db .ctl select{width:100%;font:16px "IBM Plex Sans",sans-serif;padding:7px;margin:2px 0 6px;background:#0A3F4C;color:#fff;border:1px solid #2A5A68;border-radius:6px}
+.db .ctl button{font:13.5px "IBM Plex Sans",sans-serif;min-height:40px;padding:0 12px;background:none;color:#fff;border:1px solid #567;border-radius:6px;cursor:pointer;width:100%;margin-top:6px}
+.db .seg{display:flex;border:1px solid #2A5A68;border-radius:6px;overflow:hidden;margin-bottom:6px}
+.db .seg button{flex:1;font:13px "IBM Plex Sans",sans-serif;min-height:36px;border:0;background:none;color:#D5DCE1;cursor:pointer}
+.db .seg button[aria-pressed=true]{background:#F5F3F0;color:#013440}
+.db .big{font:500 clamp(30px,3vw,40px)/1 "IBM Plex Mono",monospace;letter-spacing:-.03em;color:var(--pk)}
+.db .zk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:6px 0}
+.db .zk div{font-size:12.5px;color:var(--ink2)}
+.db .zk b{display:block;font:500 17px "IBM Plex Mono",monospace;color:var(--ink)}
+.db .pd{background:var(--abismo);color:var(--papel)}
+.db .pd .big{font-size:clamp(40px,4vw,56px)}
+.db .pd p{color:#D5DCE1;font-size:14px;margin:6px 0 0}
+.db .pd h2{color:#fff}
+.db .lbl{font:500 12px "IBM Plex Mono",monospace;color:var(--ink2);margin:4px 0 0}
+.db .leg{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:4px}
+.db .leg i{display:inline-block;width:12px;height:8px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.db .txt{max-width:74ch;font-size:15.5px;line-height:1.6}
+.db .txt h2{font:400 26px/1.1 "Instrument Serif",serif;margin:18px 0 6px}
+.db .txt h3{font:500 13px "IBM Plex Mono",monospace;margin:14px 0 4px;color:var(--ink2)}
+.db .foot{font:12px "IBM Plex Mono",monospace;color:var(--mute);padding:4px max(2.5vw,14px) 18px}
+@media(max-height:860px){.db .ctl input[type=range]{height:18px;margin:0 0 2px}
+.db .ctl label{font-size:12.5px;margin:0 0 2px}
+.db .ctl h3{margin:4px 0}
+.db .ctl select{padding:5px}
+.db .ctl button{min-height:36px}
+.db .kpi{padding:10px 12px}
+.db .kpi .v{font-size:24px}
+.db .card{padding:12px 14px}}
+@media(prefers-reduced-motion:no-preference){.db .bars .f{transition:width .25s}
+.db .card,.db .kpi{transition:transform .15s,box-shadow .15s}
+.db .card:hover{transform:translateY(-1px)}}
+/* negritas en rosa */
+b,strong{color:var(--neg);font-weight:600}header.band b,.ps b{color:var(--pk)}
+.db b{color:inherit}.db .zk b{color:var(--ink)}
+/* secciones desplegables */
+details.sec>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:end}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary .q{margin-bottom:8px}details.sec>summary h2{grid-column:1}
+details.sec>summary .abrir{grid-column:2;grid-row:1/3;align-self:center;font:500 14px "IBM Plex Sans",sans-serif;border:1px solid var(--ink);min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+details.sec>summary .abrir::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px;transition:transform .2s}
+details.sec[open]>summary .abrir::after{transform:rotate(-135deg);margin-top:4px}
+details.sec[open]>summary .abrir .a{display:none}details.sec:not([open])>summary .abrir .c{display:none}
+details.sec>summary:hover .abrir{background:var(--ink);color:var(--bg)}
+details.sec>summary:focus-visible{outline:3px solid var(--s1);outline-offset:4px}
+details.sec>.secb{margin-top:14px}
+section.band.plega{padding-top:28px;padding-bottom:28px}
+@media(max-width:600px){details.sec>summary{grid-template-columns:minmax(0,1fr)}details.sec>summary .abrir{grid-column:1;grid-row:auto;justify-self:start}}
+/* tablero de una pantalla */
+.db{scroll-margin-top:0}
+.db .bars .r{margin:0}.db .bars .n{font-size:12.5px}
+.db .kpis{background:none;border:0;margin:0}.db .kpi h3{min-height:0}
+.db .seg{max-width:none;flex:none}.db .seg button{padding:0}
+.db .card h2{max-width:none}
+.db .top{position:sticky;top:0;padding-top:10px}
+.db .dbt{font:400 26px/1 "Instrument Serif",serif;color:#fff}.db .dbt span{font:12px "IBM Plex Mono",monospace;color:#9FB0C0;margin-left:12px}
+.irtab{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font:500 14px "IBM Plex Sans",sans-serif;color:var(--ink);border:1px solid var(--ink);padding:0 16px;min-height:44px;text-decoration:none}
+.irtab:hover{background:var(--ink);color:var(--bg)}
+header .irtab{color:var(--papel);border-color:var(--papel)}
+html{scroll-snap-type:y proximity}.db{scroll-snap-align:start}
+/* tablero del N° 03 */
+.db .ctl .pt{font-size:12px;color:#9FB0C0;margin:0 0 4px;line-height:1.4}
+.db .L-ma{grid-template-columns:250px minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.db .L-ma .ctl{grid-row:1/3}.db .L-ma .kpis{grid-column:2/4}
+.db .L-ca{grid-template-columns:250px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.db .L-ca .ctl{grid-row:1/3}
+.db .L-pr{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.db .L-pr .kpis,.db .L-co .kpis{grid-column:1/-1}
+.db .L-co{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.db .fill>.fig{flex:1;min-height:300px}
+.db .fig.tall{min-height:440px}.db .fig.sk{min-height:320px}
+.db .mapc{min-height:340px}
+.db .ctl .seg button{padding:0 4px}
+.db .ctl .scale{color:#D5DCE1;flex-direction:column;align-items:flex-start;gap:8px;margin:0}
+.db .ctl .scale .bar{width:100%}.db .ctl .scale .flipkey{margin-left:0}
+.db .card.pd{justify-content:center}.db .card.pd h2{color:#fff}
+.db .legend{font-size:12.5px;margin:0 0 4px;color:var(--ink2)}
+@media(min-width:1100px) and (min-height:700px){.db .vista{height:calc(100vh - var(--hh));overflow:auto}.db .vista>.grid{height:100%}}
+@media(max-width:1099px){.db .L-ma,.db .L-ca,.db .L-pr,.db .L-co{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:none}
+.db .L-ma .ctl,.db .L-ca .ctl{grid-row:auto;grid-column:1/-1}.db .L-ma .kpis{grid-column:1/-1}
+.db .L-ca .card,.db .L-pr .card:not(.pd){grid-column:1/-1}.db .card{min-height:260px}}
+@media(max-width:700px){.db .L-ma,.db .L-ca,.db .L-pr,.db .L-co{grid-template-columns:minmax(0,1fr)}.db .L-ma .card,.db .L-co .card,.db .L-pr .card{grid-column:1/-1}}
 </style></head><body>
 </head>
 <body>
@@ -102,109 +227,146 @@ section.band:nth-of-type(even){background-image:var(--geoB);background-position:
 <h1>Un modelo que predijo 2023 con un punto de error ve el balotaje de 2027 empatado</h1>
 <div class="herogrid"><div>
 <p class="lead">En el balotaje de 2023, Milei sacó 55,7%. Un modelo que aprendió cómo votaron los departamentos del país en 2015, 2019 y 2023 lo deja en 50,1% frente a Kicillof. Con otros métodos da entre 48,6% y 50,1%. Puesto a predecir 2023, el mismo modelo erró por 1,2 puntos en el total del país, menos que la regla más simple (4,6) y que la última encuesta de Zuban Córdoba (5,6). Con ese margen, es un empate técnico.</p>
-<p class="lead" style="margin-top:14px">No es una encuesta ni un pronóstico. Es lo que pasaría si cada departamento repitiera el comportamiento de las últimas tres elecciones presidenciales.</p></div>
+<p class="lead" style="margin-top:14px">No es una encuesta ni un pronóstico. Es lo que pasaría si cada departamento repitiera el comportamiento de las últimas tres elecciones presidenciales.</p><a class="irtab" href="#tablero">Ir al tablero ↓</a></div>
 <figure class="hero barra" aria-label="Balotaje 2027 proyectado: Milei 50,1%, Kicillof 49,9%"><div class="lab"><span>Milei</span><span>Kicillof</span></div><svg id="barra"></svg><figcaption class="hcap">Balotaje 2027 proyectado, % de votos afirmativos. La franja marca el rango entre métodos (48,6% a 50,1%); la línea, el 50%.</figcaption></figure></div>
 <div class="kpis">
 <div class="kpi hot"><h3>Milei en el balotaje 2027,<br>según el modelo</h3><div class="v">50,1%</div><div class="c">Kicillof, 49,9%</div></div>
-<div class="kpi"><h3>Milei en el balotaje 2023<br>(resultado real)</h3><div class="v">55,7%</div><div class="c">5,6 puntos más que la proyección</div></div>
-<div class="kpi"><h3>Rango según el método<br>de proyección</h3><div class="v">48,6–50,1%</div><div class="c">regla simple, random forest y regresión</div></div>
-<div class="kpi"><h3>Departamentos donde<br>ganaría Milei</h3><div class="v">248<span class="u"> de 519</span></div><div class="c">en 2023 ganó en 351</div></div>
-<div class="kpi"><h3>Departamentos que pasarían<br>de Milei a Kicillof</h3><div class="v">103</div><div class="c">5,2 millones de electores; ninguno al revés</div></div>
-<div class="kpi"><h3>Error del modelo<br>al predecir 2023</h3><div class="v">1,2<span class="u"> puntos</span></div><div class="c">en el total del país; 5,4 por departamento</div></div>
+<div class="kpi hot"><h3>Milei en el balotaje 2023<br>(resultado real)</h3><div class="v">55,7%</div><div class="c">5,6 puntos más que la proyección</div></div>
+<div class="kpi hot"><h3>Rango según el método<br>de proyección</h3><div class="v">48,6–50,1%</div><div class="c">regla simple, random forest y regresión</div></div>
 </div></div></header>
 
-<section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿Dónde ganaría cada uno?</p><h2>Milei conserva el centro del país y Cuyo; Kicillof gana la provincia de Buenos Aires, el noreste y casi todo el noroeste</h2>
-<p class="sub" id="subMapa"></p></div>
-<div class="seg" id="segMapa" role="group" aria-label="Qué mostrar en el mapa"><button data-m="m27" aria-pressed="true">2027 proyectado</button><button data-m="m23" aria-pressed="false">2023 real</button><button data-m="dif" aria-pressed="false">Cambio</button></div></div>
-<div class="scale" id="escala"></div>
-<div class="mapwrap"><div class="fig" id="mapa"><svg role="img" aria-label="Mapa por departamento del voto a Milei"></svg><div class="tip"></div></div>
-<div class="inset"><h3>Ciudad de Buenos Aires y conurbano</h3><div class="fig" id="amba"><svg role="img" aria-label="Detalle del Área Metropolitana de Buenos Aires"></svg><div class="tip"></div></div></div></div>
-<p class="note">Fuente: elaboración propia en base a resultados electorales por departamento (escrutinio oficial), censos 2010 y 2022 y EPH (INDEC). Proyección del modelo predictivo, escenario principal de ingreso. En gris claro, los departamentos con datos incompletos en alguna elección. Lezama y Tolhuin, creados después de 2010, se ven dentro de los departamentos de los que se separaron.</p>
-<details class="an"><summary>Leer análisis</summary><div class="ant">
+<section class="db" id="tablero" aria-label="Tablero">
+<div class="top" id="dbtop"><div class="row1"><div class="dbt">El tablero<span>Mapa, provincias, ingreso y confianza del modelo, en una pantalla. Mové los controles.</span></div></div>
+<nav class="tl" aria-label="Pestañas del tablero"><a href="#tablero" data-v="mapa">Mapa</a><a href="#tablero" data-v="cambios">Quiénes cambian de lado</a><a href="#tablero" data-v="prov">Provincias</a><a href="#tablero" data-v="bolsillo">Ingreso y voto</a><a href="#tablero" data-v="conf">Confianza en el modelo</a></nav></div>
+
+<section class="vista" id="v-mapa" aria-label="Mapa"><div class="grid L-ma">
+ <div class="ctl"><h3>Mostrar</h3><div class="seg" id="segMapa" role="group" aria-label="Qué mostrar en el mapa"><button type="button" data-m="m27" aria-pressed="true">2027</button><button type="button" data-m="m23" aria-pressed="false">2023 real</button><button type="button" data-m="dif" aria-pressed="false">Cambio</button></div>
+  <h3 style="margin-top:14px">Referencias</h3><div class="scale" id="escala"></div>
+  <p class="pt" style="margin-top:12px">Fuente: elaboración propia en base a resultados electorales por departamento (escrutinio oficial), censos 2010 y 2022 y EPH (INDEC). Proyección del modelo predictivo, escenario principal de ingreso. En gris claro, los departamentos con datos incompletos en alguna elección.</p></div>
+ <div class="kpis">
+  <div class="kpi hot"><h3>Departamentos donde ganaría Milei</h3><div class="v">248<span class="u"> de 519</span></div><div class="c">en 2023 ganó en 351</div></div>
+  <div class="kpi"><h3>Departamentos que pasarían de Milei a Kicillof</h3><div class="v">103</div><div class="c">5,2 millones de electores; ninguno al revés</div></div>
+  <div class="kpi"><h3>Cambio de Milei en el departamento mediano</h3><div class="v">−5,8<span class="u"> puntos</span></div><div class="c">cae más donde había sacado más en 2023</div></div>
+ </div>
+ <div class="card"><h2>Milei conserva el centro del país y Cuyo; Kicillof gana la provincia de Buenos Aires, el noreste y casi todo el noroeste</h2><p class="cap" id="subMapa"></p><div class="fill"><div class="fig mapc" id="mapa"><svg role="img" aria-label="Mapa por departamento del voto a Milei"></svg><div class="tip"></div></div></div></div>
+ <div class="card"><h2>Ciudad de Buenos Aires y conurbano</h2><p class="cap">La provincia de Buenos Aires pesa más que ninguna: Milei sacó 49,4% en 2023 y el modelo lo baja a 44,6%.</p><div class="fill"><div class="fig mapc" id="amba"><svg role="img" aria-label="Detalle del Área Metropolitana de Buenos Aires"></svg><div class="tip"></div></div></div></div>
+</div></section>
+
+<section class="vista" id="v-cambios" aria-label="Quiénes cambian de lado" hidden><div class="grid L-ca">
+ <div class="ctl"><h3>Medir por</h3><div class="seg" id="segSk" role="group" aria-label="Unidad del gráfico"><button type="button" data-m="el" aria-pressed="true">Electores</button><button type="button" data-m="n" aria-pressed="false">Departamentos</button></div>
+  <p class="pt" style="margin-top:12px">El gráfico no sigue a votantes: sigue a lugares. Cada franja junta a los departamentos según quién ganó ahí en 2023 y quién ganaría en 2027 según el modelo.</p></div>
+ <div class="kpis">
+  <div class="kpi hot"><h3>Departamentos que pasarían de Milei a Kicillof</h3><div class="v">103</div><div class="c">26 de ellos en Buenos Aires</div></div>
+  <div class="kpi"><h3>Electores que viven en ellos</h3><div class="v">5,2<span class="u"> millones</span></div><div class="c">hay al menos uno en cada provincia</div></div>
+  <div class="kpi"><h3>Milei en 2023, departamento mediano de ese grupo</h3><div class="v">53,1%</div><div class="c">les había ganado por poco</div></div>
+  <div class="kpi"><h3>Departamentos que pasarían de Massa a Milei</h3><div class="v">0</div><div class="c">el modelo lo baja en casi todo el país</div></div>
+ </div>
+ <div class="card"><h2>103 departamentos donde ganó Milei en 2023 pasarían a Kicillof, y ninguno hace el camino inverso</h2><p class="cap" id="subSk"></p><div class="fill"><div class="fig sk" id="sankey"><svg role="img" aria-label="Departamentos según quién ganó en 2023 y quién ganaría en 2027"></svg><div class="tip"></div></div></div></div>
+</div></section>
+
+<section class="vista" id="v-prov" aria-label="Provincias" hidden><div class="grid L-pr">
+ <div class="kpis">
+  <div class="kpi hot"><h3>Provincias donde ganaría Milei</h3><div class="v">12<span class="u"> de 24</span></div><div class="c">Córdoba, Mendoza y San Luis, con más margen</div></div>
+  <div class="kpi"><h3>Provincias donde Milei baja frente a 2023</h3><div class="v">24<span class="u"> de 24</span></div><div class="c">CABA es la que menos se mueve</div></div>
+  <div class="kpi"><h3>Provincias entre 47% y 51%</h3><div class="v">8</div><div class="c">en todas había ganado Milei en 2023</div></div>
+ </div>
+ <div class="card"><h2>Milei baja en las 24 provincias, pero ganaría en 12</h2><p class="cap">% de votos para Milei en el balotaje. El círculo hueco es el resultado real de 2023 y el lleno, la proyección para 2027. A la derecha de la línea, gana Milei.</p><div class="fill"><div class="fig tall" id="prov"><svg role="img" aria-label="Voto a Milei por provincia, 2023 y 2027 proyectado"></svg><div class="tip"></div></div></div></div>
+ <div class="card pd"><span class="lbl" style="color:#9FB0C0">Dónde se define</span><div class="big">8</div><h2 style="margin-top:10px">Provincias que quedan entre 47% y 51%.</h2>
+  <p>Misiones, La Pampa, Chubut, Catamarca, La Rioja, Río Negro, Santa Cruz y Corrientes. En todas, Milei había ganado en 2023.</p>
+  <p>Las que ganaría Kicillof con más margen son Santiago del Estero (70%) y Formosa (60%), donde Massa ya había ganado.</p></div>
+</div></section>
+
+<section class="vista" id="v-bolsillo" aria-label="Ingreso y voto" hidden><div class="grid L-pr">
+ <div class="kpis">
+  <div class="kpi hot"><h3>Correlación entre el ingreso del departamento y su voto (2023)</h3><div class="v">0,03</div><div class="c">prácticamente cero; 0,09 y −0,02 en 2015 y 2019</div></div>
+  <div class="kpi"><h3>Efecto en el modelo de una caída del ingreso 10% mayor</h3><div class="v">−1,8<span class="u"> puntos</span></div><div class="c">para el oficialismo; no significativo</div></div>
+  <div class="kpi"><h3>Elecciones con caída del ingreso real promedio del país</h3><div class="v">3<span class="u"> de 3</span></div><div class="c">y el oficialismo perdió votos en las tres</div></div>
+ </div>
+ <div class="card"><h2>Donde el ingreso cayó más, el oficialismo no perdió más votos</h2><p class="cap">Cada punto es un departamento en 2023. En el eje horizontal, cuánto más (a la izquierda) o menos (a la derecha) cayó su ingreso real que el promedio del país entre 2019 y 2023; en el vertical, cuánto más perdió (abajo) o ganó (arriba) el oficialismo que el promedio, frente a 2019.</p><div class="fill"><div class="fig" id="bols"><svg role="img" aria-label="Cambio del ingreso y cambio del voto al oficialismo por departamento, 2023"></svg><div class="tip"></div></div></div></div>
+ <div class="card pd"><span class="lbl" style="color:#9FB0C0">Para leer el gráfico</span><h2 style="margin-top:10px">El bolsillo de cada lugar no explica cómo vota.</h2>
+  <p>Ingreso: ingreso per cápita familiar real estimado por departamento combinando la EPH con el censo (estimación en áreas pequeñas).</p>
+  <p>Voto: Unión por la Patria en el balotaje 2023 frente al Frente de Todos en 2019. Ambos medidos como diferencia con el promedio de los departamentos.</p></div>
+</div></section>
+
+<section class="vista" id="v-conf" aria-label="Confianza en el modelo" hidden><div class="grid L-co">
+ <div class="kpis">
+  <div class="kpi hot"><h3>Error del modelo en el total del país (2023)</h3><div class="v">1,2<span class="u"> puntos</span></div><div class="c">predijo 43,0% para Massa; sacó 44,3%</div></div>
+  <div class="kpi"><h3>Error de la regla simple en el total del país</h3><div class="v">4,6<span class="u"> puntos</span></div><div class="c">voto anterior menos la pérdida media</div></div>
+  <div class="kpi"><h3>Última encuesta de Zuban Córdoba antes del balotaje 2023</h3><div class="v">5,6<span class="u"> puntos</span></div><div class="c">de error: daba 49,9% a Massa</div></div>
+  <div class="kpi"><h3>Error típico por departamento</h3><div class="v">5,4<span class="u"> puntos</span></div><div class="c">6,4 con la regla simple</div></div>
+ </div>
+ <div class="card"><h2>Puesto a predecir 2023 con lo que se sabía antes, el modelo le ganó a la regla más simple y a la última encuesta</h2><p class="cap">Cada punto es un departamento: en el eje horizontal, lo que el modelo predijo para Unión por la Patria en 2023, entrenado solo con 2015 y 2019; en el vertical, lo que sacó.</p><div class="fill"><div class="fig" id="disp"><svg role="img" aria-label="Predicción contra resultado de 2023 por departamento"></svg><div class="tip"></div></div></div></div>
+ <div class="card"><h2>Con otros métodos y otros supuestos de ingreso, Milei queda entre 48,6% y 51,1% en 11 de 12 combinaciones</h2><p class="cap">% de votos para Milei en 2027 según el método (filas) y el supuesto sobre el ingreso (puntos). El punto rosa es el escenario principal.</p><div class="legend" id="legEsc"></div><div class="fill"><div class="fig sm" id="esc"><svg role="img" aria-label="Proyección según método y supuesto de ingreso"></svg><div class="tip"></div></div></div></div>
+</div></section>
+
+</section>
+
+<section class="band plega"><div class="wrap">
+<details class="sec"><summary><p class="q">¿Dónde ganaría cada uno?</p><h2>Milei conserva el centro del país y Cuyo; Kicillof gana la provincia de Buenos Aires, el noreste y casi todo el noroeste</h2><span class="abrir" aria-hidden="true"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb"><div class="fighead"><div></div></div>
+<div class="ant" style="max-width:760px">
 <p>En 2023, Milei ganó en 351 de los 519 departamentos con datos completos. En la proyección para 2027 gana en 248. Los que conserva están, sobre todo, en Córdoba, Mendoza, San Luis, Santa Fe, Entre Ríos y la Ciudad de Buenos Aires, donde en 2023 había sacado más de 60%.</p>
 <p>La vista "Cambio" muestra que el modelo le resta votos casi en todas partes: la mediana de los departamentos pierde 5,8 puntos. La caída es más fuerte donde Milei había sacado más en 2023 (correlación de −0,84 entre el voto de 2023 y el cambio). Eso es lo que hace un modelo que aprende del voto anterior: los oficialismos que arrancan muy arriba suelen bajar más.</p>
 <p>La provincia de Buenos Aires pesa más que ninguna. Ahí Milei sacó 49,4% en 2023 y el modelo lo baja a 44,6%. Es la diferencia más grande en votos de todo el país.</p>
-</div></details>
+</div>
+<a class="irtab" href="#tablero" data-ir="mapa">Verlo en el tablero ↑</a></div></details>
 </div></section>
-
-<section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿Quiénes cambiarían de lado?</p><h2>103 departamentos donde ganó Milei en 2023 pasarían a Kicillof, y ninguno hace el camino inverso</h2>
-<p class="sub" id="subSk"></p></div>
-<div class="seg" id="segSk" role="group" aria-label="Unidad del gráfico"><button data-m="el" aria-pressed="true">Electores</button><button data-m="n" aria-pressed="false">Departamentos</button></div></div>
-<div class="fig sk" id="sankey"><svg role="img" aria-label="Departamentos según quién ganó en 2023 y quién ganaría en 2027"></svg><div class="tip"></div></div>
-<details class="an"><summary>Leer análisis</summary><div class="ant">
+<section class="band plega"><div class="wrap">
+<details class="sec"><summary><p class="q">¿Quiénes cambiarían de lado?</p><h2>103 departamentos donde ganó Milei en 2023 pasarían a Kicillof, y ninguno hace el camino inverso</h2><span class="abrir" aria-hidden="true"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb"><div class="fighead"><div></div></div>
+<div class="ant" style="max-width:760px">
 <p>El gráfico no sigue a votantes: sigue a lugares. Cada franja junta a los departamentos según quién ganó ahí en 2023 y quién ganaría en 2027 según el modelo. El ancho es la cantidad de electores que viven en esos departamentos.</p>
 <p>Los 103 departamentos que cambiarían de lado (en rosa) tienen 5,2 millones de electores. En 2023, Milei les había ganado por poco: la mediana es 53,1%. Hay al menos uno en cada una de las 24 provincias, y la mayor cantidad está en Buenos Aires (26), Misiones (9), Corrientes, La Pampa y Santa Cruz (6 cada una).</p>
 <p>Ningún departamento que ganó Massa pasaría a Milei. El modelo supone que Milei, como oficialismo, pierde votos en casi todo el país. Si en 2027 pasara lo contrario, este gráfico estaría al revés.</p>
-</div></details>
+</div>
+<a class="irtab" href="#tablero" data-ir="cambios">Verlo en el tablero ↑</a></div></details>
 </div></section>
-
-<section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿Cómo queda cada provincia?</p><h2>Milei baja en las 24 provincias, pero ganaría en 12</h2>
-<p class="sub">% de votos para Milei en el balotaje. El círculo hueco es el resultado real de 2023 y el lleno, la proyección para 2027. A la derecha de la línea, gana Milei.</p></div></div>
-<div class="fig tall" id="prov"><svg role="img" aria-label="Voto a Milei por provincia, 2023 y 2027 proyectado"></svg><div class="tip"></div></div>
-<details class="an"><summary>Leer análisis</summary><div class="ant">
+<section class="band plega"><div class="wrap">
+<details class="sec"><summary><p class="q">¿Cómo queda cada provincia?</p><h2>Milei baja en las 24 provincias, pero ganaría en 12</h2><span class="abrir" aria-hidden="true"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb"><div class="fighead"><div></div></div>
+<div class="ant" style="max-width:760px">
 <p>Las provincias que Milei ganaría con más margen son las mismas donde arrasó en 2023: Córdoba (64%), Mendoza (63%) y San Luis (59%). Las que ganaría Kicillof con más margen son Santiago del Estero (70%) y Formosa (60%), donde Massa ya había ganado.</p>
 <p>El grupo que define está en el medio. Misiones, La Pampa, Chubut, Catamarca, La Rioja, Río Negro, Santa Cruz y Corrientes quedan entre 47% y 51%. En todas, Milei había ganado en 2023.</p>
 <p>La Ciudad de Buenos Aires es la que menos se mueve: de 57,3% a 56,0%. Ahí el voto de Milei en 2023 había quedado por debajo de lo que su perfil social hacía esperar, y el modelo corrige en parte esa diferencia.</p>
-</div></details>
+</div>
+<a class="irtab" href="#tablero" data-ir="prov">Verlo en el tablero ↑</a></div></details>
 </div></section>
-
-<section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿Se vota con el bolsillo?</p><h2>Donde el ingreso cayó más, el oficialismo no perdió más votos</h2>
-<p class="sub">Cada punto es un departamento en 2023. En el eje horizontal, cuánto más (a la izquierda) o menos (a la derecha) cayó su ingreso real que el promedio del país entre 2019 y 2023; en el vertical, cuánto más perdió (abajo) o ganó (arriba) el oficialismo que el promedio, frente a 2019.</p></div></div>
-<div class="kpis">
-<div class="kpi hot"><h3>Correlación entre el ingreso del<br>departamento y su voto (2023)</h3><div class="v">0,03</div><div class="c">prácticamente cero; 0,09 y −0,02 en 2015 y 2019</div></div>
-<div class="kpi"><h3>Efecto en el modelo de una caída<br>del ingreso 10% mayor</h3><div class="v">−1,8<span class="u"> puntos</span></div><div class="c">para el oficialismo; no significativo</div></div>
-<div class="kpi"><h3>Elecciones con caída del ingreso<br>real promedio del país</h3><div class="v">3<span class="u"> de 3</span></div><div class="c">y el oficialismo perdió votos en las tres</div></div></div>
-<div class="fig" id="bols"><svg role="img" aria-label="Cambio del ingreso y cambio del voto al oficialismo por departamento, 2023"></svg><div class="tip"></div></div>
-<p class="note">Ingreso: ingreso per cápita familiar real estimado por departamento combinando la EPH con el censo (estimación en áreas pequeñas). Voto: Unión por la Patria en el balotaje 2023 frente al Frente de Todos en 2019. Ambos medidos como diferencia con el promedio de los departamentos.</p>
-<details class="an"><summary>Leer análisis</summary><div class="ant">
+<section class="band plega"><div class="wrap">
+<details class="sec"><summary><p class="q">¿Se vota con el bolsillo?</p><h2>Donde el ingreso cayó más, el oficialismo no perdió más votos</h2><span class="abrir" aria-hidden="true"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb"><div class="fighead"><div></div></div>
+<div class="ant" style="max-width:760px">
 <p>El modelo incluye el cambio del ingreso real de cada departamento entre elecciones, y casi no pesa. En 2023, los departamentos donde el ingreso cayó más que en el resto no castigaron más al oficialismo: la nube del gráfico es plana. Lo mismo pasa en 2015 y en 2019. En el modelo, un departamento cuyo ingreso cayó 10% más que el de otro vota al oficialismo apenas 1,8 puntos menos, y esa diferencia no es estadísticamente significativa.</p>
 <p>Pero el oficialismo perdió votos en las tres elecciones, y en las tres el ingreso real promedio del país había caído entre una elección y otra (9,1% hacia 2015, 4,8% hacia 2019 y 9,7% hacia 2023). Lo que no aparece entre departamentos aparece, quizás, en el país en su conjunto: no se vota según lo que le pasó al bolsillo propio, sino según cómo se evalúa la economía en general. La ciencia política lo llama voto sociotrópico (Kinder y Kiewiet, 1981), y para la Argentina es lo que hace que los fundamentos económicos nacionales pronostiquen bien (Ratto y Lewis-Beck).</p>
 <p>Hay que leerlo con cuidado. Con tres elecciones no alcanza para probar el lado agregado: la caída más chica del ingreso (2019) coincidió con la pérdida más grande del oficialismo, aunque fue una primera vuelta y no un balotaje. Los datos son de lugares, no de personas. Y el ingreso por departamento es una estimación con error, lo que tiende a achicar su efecto. Lo que sí muestran es que el bolsillo de cada lugar, medido así, no explica cómo vota.</p>
 <p>Para 2027, el escenario principal supone que el ingreso mediano real está 2% por debajo de 2023. Es una caída chica comparada con las anteriores, y por eso el ingreso casi no mueve la proyección.</p>
-</div></details>
+</div>
+<a class="irtab" href="#tablero" data-ir="bolsillo">Verlo en el tablero ↑</a></div></details>
 </div></section>
-
-<section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿Se puede confiar en el modelo?</p><h2>Puesto a predecir 2023 con lo que se sabía antes, el modelo le ganó a la regla más simple y a la última encuesta</h2>
-<p class="sub">Cada punto es un departamento: en el eje horizontal, lo que el modelo predijo para Unión por la Patria en 2023, entrenado solo con 2015 y 2019; en el vertical, lo que sacó. Sobre la diagonal, el acierto perfecto.</p></div></div>
-<div class="kpis">
-<div class="kpi hot"><h3>Error en el total del país<br>(2023)</h3><div class="v">1,2<span class="u"> puntos</span></div><div class="c">predijo 43,0% para Massa; sacó 44,3%</div></div>
-<div class="kpi"><h3>Error de la regla simple<br>en el total del país</h3><div class="v">4,6<span class="u"> puntos</span></div><div class="c">voto anterior menos la pérdida media</div></div>
-<div class="kpi"><h3>Última encuesta de Zuban Córdoba<br>antes del balotaje 2023</h3><div class="v">5,6<span class="u"> puntos</span></div><div class="c">de error: daba 49,9% a Massa</div></div></div>
-<div class="fig" id="disp"><svg role="img" aria-label="Predicción contra resultado de 2023 por departamento"></svg><div class="tip"></div></div>
-<details class="an"><summary>Leer análisis</summary><div class="ant">
+<section class="band plega"><div class="wrap">
+<details class="sec"><summary><p class="q">¿Se puede confiar en el modelo?</p><h2>Puesto a predecir 2023 con lo que se sabía antes, el modelo le ganó a la regla más simple y a la última encuesta</h2><span class="abrir" aria-hidden="true"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb"><div class="fighead"><div></div></div>
+<div class="ant" style="max-width:760px">
 <p>La prueba es simple: se le esconde al modelo el resultado de 2023, se lo entrena con 2015 y 2019, y se compara lo que predice con lo que pasó. En el total del país erró por 1,2 puntos. Por departamento, el error típico fue de 5,4 puntos, y el modelo explica el 81% de las diferencias entre departamentos.</p>
 <p>Para saber si el modelo aporta algo, hay que compararlo con la regla más simple posible: tomar el voto de cada departamento en la elección anterior y restarle lo que perdieron en promedio los oficialismos. Esa regla, con 2015 y 2019, daba 39,6% para Massa: erró por 4,6 puntos en el total. Por departamento, el error típico de la regla fue de 6,4 puntos contra 5,4 del modelo, y la diferencia es estadísticamente significativa (prueba de Wilcoxon, p < 0,001).</p>
 <p>Los errores no son al azar. Se concentran por provincia: en las siete donde el peronismo perdió la gobernación en 2023 (San Juan, San Luis, Chubut, Santa Cruz, Chaco, Santa Fe y Entre Ríos), el modelo sobrestimó a Massa en todas. Lo que pasa en cada provincia es lo que más le cuesta anticipar.</p>
 <p>Se probó sumarle información para corregir eso: la elección legislativa anterior, las elecciones a gobernador, la confianza en el gobierno de la Universidad Di Tella por provincia, la imagen de los gobernadores y las encuestas de Zuban Córdoba. Ninguna mejoró la predicción de forma consistente, así que quedaron afuera.</p>
 <p>Un dato anecdótico, en línea con lo que encontraron Ratto y Lewis-Beck para la Argentina: la última encuesta de Zuban Córdoba antes del balotaje 2023 erró por 5,6 puntos, y la de 2019, por 7,6. Con dos elecciones no alcanza para decir que el modelo le gana a las encuestas. Sí alcanza para no darlas por más firmes.</p>
-</div></details>
+</div>
+<a class="irtab" href="#tablero" data-ir="conf">Verlo en el tablero ↑</a></div></details>
 </div></section>
-
-<section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿Qué tan firme es el 50%?</p><h2>Con otros métodos y otros supuestos de ingreso, Milei queda entre 48,6% y 51,1% en 11 de 12 combinaciones</h2>
-<p class="sub">% de votos para Milei en el balotaje 2027 según el método de proyección (filas) y el supuesto sobre el ingreso de los hogares (puntos). El punto rosa es el escenario principal. La regla simple no usa el ingreso, así que sus cuatro puntos coinciden.</p></div></div>
-<div class="legend" id="legEsc"></div>
-<div class="fig sm" id="esc"><svg role="img" aria-label="Proyección según método y supuesto de ingreso"></svg><div class="tip"></div></div>
-<details class="an"><summary>Leer análisis</summary><div class="ant">
+<section class="band plega"><div class="wrap">
+<details class="sec"><summary><p class="q">¿Qué tan firme es el 50%?</p><h2>Con otros métodos y otros supuestos de ingreso, Milei queda entre 48,6% y 51,1% en 11 de 12 combinaciones</h2><span class="abrir" aria-hidden="true"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb"><div class="fighead"><div></div></div>
+<div class="ant" style="max-width:760px">
 <p>Hay tres maneras de proyectar. La regla simple toma el voto de Milei en 2023 y le resta lo que perdieron en promedio los oficialismos en 2015, 2019 y 2023 (7,1 puntos): da 48,6%. El random forest, un método de aprendizaje automático, da 48,8%. La regresión, que fue la que mejor predijo 2023, da 50,1%.</p>
 <p>El ingreso de los hogares casi no mueve el resultado. El escenario principal usa la mediana del ingreso de la EPH del primer semestre de 2026, que cayó 2% frente a 2023. El único caso que se despega (53,2%) usa el ingreso promedio, que subió 13,5% empujado por los ingresos más altos. El N° 01 y el N° 02 de Posdata muestran que el sueldo típico no se recuperó así, por eso ese escenario no es el principal.</p>
 <p>Lo que el modelo no sabe: quiénes serán los candidatos, cómo será la campaña, qué pase con la economía de acá a octubre de 2027 y cómo salgan las elecciones a gobernador de ese año. Tampoco vio nunca un balotaje que viene de otro balotaje. Todo eso puede mover el resultado más que cualquier diferencia entre métodos.</p>
-</div></details>
+</div>
+<a class="irtab" href="#tablero" data-ir="conf">Verlo en el tablero ↑</a></div></details>
 </div></section>
-
-<section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿Cómo se hizo?</p><h2>Tres fuentes oficiales, una base por departamento y un modelo que se puso a prueba antes de proyectar</h2></div></div>
+<section class="band plega"><div class="wrap">
+<details class="sec"><summary><p class="q">¿Cómo se hizo?</p><h2>Tres fuentes oficiales, una base por departamento y un modelo que se puso a prueba antes de proyectar</h2><span class="abrir" aria-hidden="true"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb"><div class="fighead"><div></div></div>
 <div class="ant" style="max-width:760px">
 <p><b>Qué se predice.</b> El porcentaje de votos afirmativos del oficialismo nacional en cada departamento, en la vuelta que definió cada elección: el balotaje de 2015 (Scioli), la primera vuelta de 2019 (Macri) y el balotaje de 2023 (Massa). Para 2027, el oficialismo es Milei.</p>
 <p><b>Con qué.</b> El voto al mismo espacio en la elección anterior; nueve indicadores de posición social de los censos 2010 y 2022 (necesidades básicas insatisfechas, nivel educativo, cobertura de salud, asalariados, inquilinos, edad, sexo, ruralidad y computadora en el hogar); y el cambio del ingreso real de cada departamento, estimado combinando la EPH con el censo.</p>
 <p><b>Cómo.</b> Una regresión lineal con esas variables, elegida porque fue la que mejor predijo elecciones que no había visto. Cada departamento cuenta igual al estimar, y los totales del país se calculan ponderando por electores.</p>
 <p><b>Límites.</b> Los datos describen lugares, no personas: que un departamento con más universitarios vote distinto no dice cómo vota cada universitario. Son tres elecciones, una sola de prueba. Y el resultado depende de que 2027 se parezca a 2015, 2019 y 2023.</p>
-</div>
+<p class="note">Fuente: elaboración propia en base a resultados electorales por departamento (escrutinio oficial), censos 2010 y 2022 y EPH (INDEC). Proyección del modelo predictivo, escenario principal de ingreso. En gris claro, los departamentos con datos incompletos en alguna elección. Lezama y Tolhuin, creados después de 2010, se ven dentro de los departamentos de los que se separaron.</p>
+</div></div></details>
 </div></section>
 
 <footer class="band ps"><div class="wrap"><div class="pd"><div><div class="pdl">P.D.</div><div class="fig2">50,1</div></div>
@@ -391,6 +553,15 @@ vivo(document.getElementById('mapa'),pintar);
      tipAt(box,tip,`<b>${corto[near[0].r[0]]||near[0].r[0]}</b>`+near.map(p=>`<div>${p.r[1]}: ${nf(p.r[2],1)}%</div>`).join(''),x,y)};
    sv.onpointerleave=()=>tip.style.display='none'};
  vivo(sv,draw);}
+
+/* pestañas del tablero */
+{const $=id=>document.getElementById(id),VS=['mapa','cambios','prov','bolsillo','conf'];
+ const hh=()=>$('tablero').style.setProperty('--hh',$('dbtop').offsetHeight+'px');
+ const ver=h=>{VS.forEach(k=>{$('v-'+k).hidden=k!==h;document.querySelector(`.db .tl a[data-v="${k}"]`).setAttribute('aria-current',k===h?'page':'false')});hh()};
+ addEventListener('resize',hh);
+ document.addEventListener('click',e=>{const a=e.target.closest('.db .tl a[data-v],a[data-ir]');if(!a)return;e.preventDefault();ver(a.dataset.v||a.dataset.ir);
+   $('tablero').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+ ver('mapa');}
 }
 
 </script></body></html>
