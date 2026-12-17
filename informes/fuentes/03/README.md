@@ -7,9 +7,9 @@ Todo lo necesario para volver a armar `informes/03.html`.
 | Archivo | Qué es |
 | --- | --- |
 | `armar.py` | Arma el informe. Lee los datos, calcula totales por provincia y los flujos del gráfico 2023 → 2027, y une las piezas en un solo HTML. |
-| `piezas/cabeza.html` | Estilos (identidad Posdata:) más los del mapa, la barra del balotaje y el gráfico de flujos. |
-| `piezas/cuerpo.html` | Textos: cabecera, preguntas, títulos, cifras destacadas, análisis y P.D. |
-| `piezas/graficos.js` | Gráficos: barra del balotaje, mapa por departamento (con detalle del AMBA), flujos 2023 → 2027, provincias, predicción contra resultado 2023 y escenarios. |
+| `piezas/cabeza.html` | Estilos (identidad Posdata:) más los del mapa, la barra del balotaje y el gráfico de flujos, y los del tablero y las secciones plegables tomados del N° 04. |
+| `piezas/cuerpo.html` | Textos: cabecera, tablero de una pantalla (pestañas mapa, quiénes cambian de lado, provincias, ingreso y voto, confianza en el modelo), apartados con pregunta, análisis y P.D. `armar.py` pliega cada apartado: se ve la pregunta y el título, el análisis se abre. |
+| `piezas/graficos.js` | Gráficos: barra del balotaje, mapa por departamento (con detalle del AMBA), flujos 2023 → 2027, provincias, ingreso contra voto, predicción contra resultado 2023 y escenarios; y las pestañas del tablero. |
 | `datos/proyeccion_2027_departamento.csv` | Por departamento: electores, % Milei 2023 (real) y 2027 (proyectado), % Unión por la Patria 2023 real y predicho por el modelo entrenado con 2015 y 2019. |
 | `datos/escenarios.csv` | % Milei 2027 según método (regresión, random forest, regla simple) y supuesto de ingreso. |
 | `datos/geo_departamentos.json` | Contornos de los departamentos como trazos SVG ya proyectados (mapa del país y detalle del AMBA). |

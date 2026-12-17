@@ -176,4 +176,17 @@ vivo(document.getElementById('mapa'),pintar);
      tipAt(box,tip,`<b>${corto[near[0].r[0]]||near[0].r[0]}</b>`+near.map(p=>`<div>${p.r[1]}: ${nf(p.r[2],1)}%</div>`).join(''),x,y)};
    sv.onpointerleave=()=>tip.style.display='none'};
  vivo(sv,draw);}
+
+/* provincias que definen (tarjeta oscura) */
+{const F=D.prov.filter(r=>r[2]>=47&&r[2]<=51).sort((a,b)=>b[2]-a[2]),X=v=>(v-45)/10*100;
+ document.getElementById('filo').innerHTML='<div class="hd"><span></span><span><span>45%</span><span>50%</span><span>55%</span></span><span>Milei</span></div>'+F.map(r=>{const a=Math.min(r[2],50),z=Math.max(r[2],50),c=r[2]>50?'#D9B47E':'#A9C8E2';
+  return `<div class="r"><span>${r[0]}</span><div class="t"><b style="left:${X(a)}%;width:${X(z)-X(a)}%;background:${c}"></b></div><span class="n">${nf(r[2],1)}</span></div>`}).join('');}
+/* pestañas del tablero */
+{const $=id=>document.getElementById(id),VS=['mapa','cambios','prov'];
+ const hh=()=>$('tablero').style.setProperty('--hh',$('dbtop').offsetHeight+'px');
+ const ver=h=>{VS.forEach(k=>{$('v-'+k).hidden=k!==h;document.querySelector(`.db .tl a[data-v="${k}"]`).setAttribute('aria-current',k===h?'page':'false')});hh()};
+ addEventListener('resize',hh);
+ document.addEventListener('click',e=>{const a=e.target.closest('.db .tl a[data-v],a[data-ir]');if(!a)return;e.preventDefault();ver(a.dataset.v||a.dataset.ir);
+   $('tablero').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+ ver('mapa');}
 }

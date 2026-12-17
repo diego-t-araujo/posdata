@@ -10,7 +10,9 @@ Qué hace:
    departamentos ya proyectados como trazos SVG (datos/geo_departamentos.json).
 2. Calcula los totales del país y de cada provincia (ponderados por electores) y
    los flujos del gráfico de quién gana cada departamento en 2023 y en 2027.
-3. Une cabeza.html + cuerpo.html + datos + graficos.js en un solo HTML.
+3. Une cabeza.html + cuerpo.html + datos + graficos.js en un solo HTML. Cada
+   apartado con pregunta queda plegado (se ve la pregunta y el título, el
+   análisis se abre), como en el N° 04; los gráficos van en el tablero.
 
 Requiere pandas. Ver README.md para el origen de cada archivo.
 """
@@ -190,12 +192,30 @@ def preparar():
     }
 
 
+SEC = re.compile(r'<section class="band"><div class="wrap">\n(.*?)\n?</div></section>', re.S)
+QH = re.compile(r'<p class="q">(.*?)</p><h2([^>]*)>(.*?)</h2>', re.S)
+
+
+def plegar(html):
+    """Cada sección con pregunta queda como desplegable: se ve la pregunta y el título, el resto se abre."""
+    def una(m):
+        body = m.group(1)
+        q = QH.search(body)
+        if not q:
+            return m.group(0)
+        resto = body[:q.start()] + body[q.end():]
+        resumen = (f'<summary><p class="q">{q.group(1)}</p><h2{q.group(2)}>{q.group(3)}</h2>'
+                   '<span class="abrir" aria-hidden="true"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary>')
+        return f'<section class="band plega"><div class="wrap">\n<details class="sec">{resumen}<div class="secb">{resto}</div></details>\n</div></section>'
+    return SEC.sub(una, html)
+
+
 def armar(salida):
     datos = preparar()
     print("País:", datos["pais"])
     html = (
         (PIEZAS / "cabeza.html").read_text(encoding="utf-8")
-        + (PIEZAS / "cuerpo.html").read_text(encoding="utf-8")
+        + plegar((PIEZAS / "cuerpo.html").read_text(encoding="utf-8"))
         + '<script type="application/json" id="data">\n'
         + json.dumps(datos, separators=(",", ":"), ensure_ascii=True)
         + "</script><script>\n"
