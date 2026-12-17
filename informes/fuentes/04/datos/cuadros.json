@@ -1,0 +1,115 @@
+{
+ "cbt_ae": 546925.7,
+ "tc": 1645.0,
+ "hogares": 26205,
+ "mediana_itf": 1686536,
+ "rasgos": {
+  "Jefe asalariado registrado": [
+   {
+    "grupo": "No",
+    "hogares": 5929,
+    "pct": 8.4
+   },
+   {
+    "grupo": "Sí",
+    "hogares": 3714,
+    "pct": 19.1
+   }
+  ],
+  "Perceptores de ingreso": [
+   {
+    "grupo": "Uno o ninguno",
+    "hogares": 5158,
+    "pct": 5.6
+   },
+   {
+    "grupo": "Dos o más",
+    "hogares": 4485,
+    "pct": 20.5
+   }
+  ],
+  "Educación del jefe": [
+   {
+    "grupo": "Hasta secundario incompleto",
+    "hogares": 3260,
+    "pct": 5.6
+   },
+   {
+    "grupo": "Secundario completo",
+    "hogares": 4168,
+    "pct": 12.0
+   },
+   {
+    "grupo": "Terciario completo",
+    "hogares": 1172,
+    "pct": 13.5
+   },
+   {
+    "grupo": "Universitario completo",
+    "hogares": 1043,
+    "pct": 35.2
+   }
+  ],
+  "Tipo de hogar": [
+   {
+    "grupo": "Extendido o compuesto",
+    "hogares": 993,
+    "pct": 9.8
+   },
+   {
+    "grupo": "Monoparental",
+    "hogares": 1478,
+    "pct": 4.9
+   },
+   {
+    "grupo": "Pareja sola",
+    "hogares": 1105,
+    "pct": 24.4
+   },
+   {
+    "grupo": "Pareja con hijos",
+    "hogares": 2818,
+    "pct": 20.4
+   },
+   {
+    "grupo": "Unipersonal",
+    "hogares": 3248,
+    "pct": 5.9
+   }
+  ]
+ },
+ "mora": {
+  "pares": 687,
+  "estres": 7.8,
+  "estres_reg": 5.6,
+  "estres_noreg": 10.3,
+  "cae_ingreso": 32.2
+ },
+ "validacion": {
+  "calibrado": 2.8,
+  "sin": 3.8,
+  "med_calibrado": 7.9,
+  "med_sin": 9.9,
+  "aglomerados": [
+   "Gran La Plata",
+   "Bahía Blanca",
+   "Gran Santa Fe",
+   "Gran Paraná",
+   "Concordia",
+   "Santa Rosa–Toay",
+   "Mar del Plata",
+   "Río Cuarto",
+   "San Nicolás–V. Constitución"
+  ]
+ },
+ "zonas": [
+  "Casco central",
+  "Primer anillo",
+  "Expansión Norte",
+  "Expansión Este",
+  "Expansión Sur",
+  "Expansión Oeste",
+  "Rural"
+ ],
+ "donantes": 19747
+}
