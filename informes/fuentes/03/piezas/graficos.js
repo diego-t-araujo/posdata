@@ -137,13 +137,16 @@ vivo(document.getElementById('mapa'),pintar);
  const PERD=['San Juan','San Luis','Chubut','Santa Cruz','Chaco','Santa Fe','Entre Ríos'];
  const pts=Object.values(P).map(r=>({r,x:r[6],y:r[5],hot:PERD.includes(r[1])})).sort((a,b)=>a.hot-b.hot);
  const draw=()=>{const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;
-   const m={l:48,r:16,t:12,b:40},lo=0,hi=90;
+   const side=Math.min(W,H+80),m={l:48,r:16,t:12,b:40},lo=0,hi=90;
    const w=Math.min(W-m.l-m.r,H-m.t-m.b),X=v=>m.l+(v-lo)/(hi-lo)*w,Y=v=>m.t+(hi-v)/(hi-lo)*w;
    let g='';[0,15,30,45,60,75,90].forEach(v=>{g+=`<line x1="${X(lo)}" x2="${X(hi)}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css('--rule')}"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="${css('--mute')}">${v}</text><text x="${X(v)}" y="${Y(lo)+18}" text-anchor="middle" font-size="12" fill="${css('--mute')}">${v}</text>`});
    g+=`<line x1="${X(lo)}" y1="${Y(lo)}" x2="${X(hi)}" y2="${Y(hi)}" stroke="${css('--ink2')}" stroke-dasharray="3 3"/>`;
    g+=`<text x="${X(lo)+w/2}" y="${Y(lo)+36}" text-anchor="middle" font-size="12" fill="${css('--ink2')}">Predicción para Massa (%)</text>`;
    g+=`<text transform="translate(12,${Y(hi/2)}) rotate(-90)" text-anchor="middle" font-size="12" fill="${css('--ink2')}">Resultado real (%)</text>`;
    pts.forEach((p,i)=>{g+=`<circle data-i="${i}" cx="${X(p.x)}" cy="${Y(p.y)}" r="${p.hot?4:3.2}" fill="${css(p.hot?'--pk':'--s2')}" fill-opacity="${p.hot?.9:.35}" stroke="${css('--bg')}" stroke-width="1"/>`});
+   const lx=X(lo)+w+16;if(W-lx>150){g+=`<circle cx="${lx+5}" cy="${m.t+10}" r="4" fill="${css('--pk')}"/><text x="${lx+16}" y="${m.t+14}" font-size="12" fill="${css('--ink')}">Provincias donde el</text><text x="${lx+16}" y="${m.t+30}" font-size="12" fill="${css('--ink')}">peronismo perdió la</text><text x="${lx+16}" y="${m.t+46}" font-size="12" fill="${css('--ink')}">gobernación en 2023</text>`;
+     g+=`<circle cx="${lx+5}" cy="${m.t+70}" r="3.2" fill="${css('--s2')}" fill-opacity=".35"/><text x="${lx+16}" y="${m.t+74}" font-size="12" fill="${css('--ink')}">Resto</text>`;
+     g+=`<text x="${lx}" y="${m.t+104}" font-size="12" fill="${css('--ink2')}">Sobre la diagonal,</text><text x="${lx}" y="${m.t+120}" font-size="12" fill="${css('--ink2')}">acierto perfecto.</text>`}
    sv.innerHTML=g;
    sv.onpointermove=ev=>{const b=box.getBoundingClientRect(),x=ev.clientX-b.left,y=ev.clientY-b.top;let best=null,bd=144;
      pts.forEach(p=>{const d=(X(p.x)-x)**2+(Y(p.y)-y)**2;if(d<bd){bd=d;best=p}});
