@@ -1,0 +1,23 @@
+.fig.dot{min-height:0}.fig.dot>svg{position:static;width:100%;height:auto;display:block}
+.rowlab{font:13px "IBM Plex Sans",sans-serif;fill:var(--ink2)}
+.axis text{font:12px "IBM Plex Mono",monospace;fill:var(--mute)}.axis line{stroke:var(--rule)}
+.val{font:500 12.5px "IBM Plex Mono",monospace;fill:var(--ink)}
+.hit{fill:transparent;cursor:default}.hit:hover+.mk,.grp:hover .mk{stroke:var(--ink);stroke-width:1.5}
+.twocol{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,4vw,56px);align-items:start}
+@media(max-width:860px){.twocol{grid-template-columns:minmax(0,1fr)}}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+table.t th{font:500 12px "IBM Plex Mono",monospace;color:var(--ink2);text-align:right;padding:6px 8px;border-bottom:2px solid var(--ink);vertical-align:bottom}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:right;font-family:"IBM Plex Mono",monospace;font-size:13px}
+table.t td:first-child{font-family:"IBM Plex Sans",sans-serif;font-size:14px}
+table.t tr.hl td{background:light-dark(#FDEFF2,#0A3F4C)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:640px){table.t{min-width:560px}table.t td{white-space:nowrap}}
+.tw{overflow-x:auto}
+.chip{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.hero .lab2{font:500 13px "IBM Plex Mono",monospace;color:#C9D3DC;margin-bottom:6px}
+header .rowlab{fill:#D5DCE1}header .axis text{fill:#9FB0C0}header .axis line{stroke:#2A5A68}header .val{fill:#F5F3F0}
+.big{font-family:"IBM Plex Mono",monospace;font-size:clamp(28px,3.2vw,40px);color:var(--pk);line-height:1.05;letter-spacing:-.02em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:18px 0 6px}
+.facts div{border-top:2px solid var(--ink);padding-top:10px}.facts p{margin:6px 0 0;color:var(--ink2);font-size:15px}
+@media(max-width:760px){.facts{grid-template-columns:minmax(0,1fr)}}
