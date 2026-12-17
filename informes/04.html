@@ -269,8 +269,8 @@ html{scroll-snap-type:y proximity}.db{scroll-snap-align:start}
 <h1>Un lote cerca del centro de Mercedes cuesta USD 28.000, y uno de cada ocho hogares sin casa propia podría pagarlo si tiene diez mil dólares ahorrados</h1>
 <div class="herogrid"><div>
 <p class="lead">Este informe junta las dos puntas del mercado de suelo de Mercedes. <b>La oferta:</b> 283 terrenos y campos publicados en Zonaprop, Argenprop y Mercado Libre, y un modelo que explica <b>86% de sus diferencias de precio</b>. <b>La demanda:</b> cuánto ganan los 26.205 hogares del partido, estimado radio por radio con la EPH y el censo 2022.</p>
-<p class="lead" style="margin-top:14px"><b>El cruce</b> es un lote de 300 m² con servicios a USD 28.000, pagado en dos años: 30% al firmar, siete cuotas trimestrales, un refuerzo al año y 20% contra entrega. Con hasta el 30% del ingreso y USD 10.000 ahorrados, lo pueden pagar <b>unos 1.200 de los 9.643 hogares</b> que no son dueños de su vivienda.</p><a class="irtab" href="#tablero">Ir al tablero ↓</a></div>
-<figure class="hero" aria-label="Hogares sin vivienda propia que pueden pagar el lote según el ahorro previo"><svg id="curvaH" role="img"></svg><figcaption class="hcap">Hogares sin vivienda propia que pueden pagar un lote de USD 28.000 según cuánto tengan ahorrado al firmar. La línea punteada marca 84 hogares, la cantidad de lotes de un loteo típico.</figcaption></figure></div>
+<p class="lead" style="margin-top:14px"><b>El cruce</b> es el loteo que propone la Municipalidad de Mercedes: 94 lotes con luz, agua y cloaca, 84 a la venta, por un fideicomiso al costo de USD 26.000 a 30.000 por lote, pagado en dos años: 30% al firmar, un refuerzo del 20% al año, siete cuotas trimestrales y 20% contra entrega. Con hasta el 30% del ingreso y USD 10.000 ahorrados, lo pueden pagar <b>unos 1.200 de los 9.643 hogares</b> que no son dueños de su vivienda.</p><a class="irtab" href="#tablero">Ir al tablero ↓</a></div>
+<figure class="hero" aria-label="Hogares sin vivienda propia que pueden pagar el lote según el ahorro previo"><svg id="curvaH" role="img"></svg><figcaption class="hcap">Hogares sin vivienda propia que pueden pagar un lote de USD 28.000 según cuánto tengan ahorrado al firmar. La línea punteada marca 84 hogares, los lotes que la Municipalidad pone a la venta.</figcaption></figure></div>
 <div class="kpis">
 <div class="kpi hot"><h3>Lote de 300 m²<br>en el primer anillo</h3><div class="v">USD 28.800</div><div class="c">en la expansión Oeste, USD 18.600</div></div>
 <div class="kpi hot"><h3>Avisos de terrenos<br>y campos analizados</h3><div class="v">283</div><div class="c">relevados cada semana desde el 30/11</div></div>
@@ -312,7 +312,7 @@ html{scroll-snap-type:y proximity}.db{scroll-snap-align:start}
   <label for="beta">Consumo mínimo (canastas básicas) <output id="o_beta"></output></label><input type="range" id="beta" min="0.5" max="2" step="0.1" value="1">
   <label for="universo">Quiénes</label><select id="universo"><option value="noprop">Hogares sin vivienda propia</option><option value="inq">Solo inquilinos</option><option value="todos">Todos los hogares</option></select>
   <label for="compra">De los que pueden, compran por año <output id="o_compra"></output></label><input type="range" id="compra" min="1" max="20" step="1" value="5">
-  <button type="button" id="reset">Volver al plan original</button>
+  <button type="button" id="reset">Volver al plan municipal</button>
  </form></div>
  <div class="kpis">
   <div class="kpi hot"><h3>Hogares que pueden pagar el lote</h3><div class="v" id="k1">–</div><div class="c" id="k1c"></div></div>
@@ -331,7 +331,7 @@ html{scroll-snap-type:y proximity}.db{scroll-snap-align:start}
   <div class="kpi"><h3>Pueden pagar, con dos o más personas con ingresos</h3><div class="v" id="m2">–</div><div class="c" id="m2c"></div></div>
   <div class="kpi"><h3>Pueden pagar, con jefe asalariado registrado</h3><div class="v" id="m3">–</div><div class="c" id="m3c"></div></div>
  </div>
- <div class="card"><h2>Dos ingresos casi cuadruplican la chance</h2><p class="cap">% que puede pagar el lote en el plan original, hogares sin vivienda propia.</p><div class="bars" id="rq1"></div></div>
+ <div class="card"><h2>Dos ingresos casi cuadruplican la chance</h2><p class="cap">% que puede pagar el lote en el plan municipal, hogares sin vivienda propia.</p><div class="bars" id="rq1"></div></div>
  <div class="card"><h2>El recibo de sueldo la duplica</h2><p class="cap">Lo que se puede pedir y comprobar.</p><div class="bars" id="rq0"></div></div>
  <div class="card"><h2>Un título universitario la sextuplica</h2><p class="cap">Según la educación del jefe o la jefa.</p><div class="bars" id="rq2"></div></div>
  <div class="card"><h2>Parejas sí; personas solas y monoparentales, casi no</h2><p class="cap">Según el tipo de hogar.</p><div class="bars" id="rq3"></div></div>
@@ -413,11 +413,11 @@ html{scroll-snap-type:y proximity}.db{scroll-snap-align:start}
 
 <section class="band plega"><div class="wrap">
 <details class="sec"><summary><p class="q">¿Qué dice el tablero?</p><h2>El ahorro previo filtra más que la cuota, y el precio de la zona cambia todo</h2><span class="abrir" aria-hidden="true"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb"><div class="fighead"><div></div></div>
-<div class="ant" style="max-width:760px"><p>Con el plan original, <b>ningún hogar llega sin ahorros</b>: el anticipo de USD 8.400 no sale del ingreso de un mes. Con USD 10.000 ahorrados pueden pagar <b>unos 1.200 de los 9.643 hogares</b> sin vivienda propia; con USD 15.000, unos 2.270. Las secciones que siguen leen los resultados del tablero con los valores del plan original.</p></div></div></details>
+<div class="ant" style="max-width:760px"><p>Con el plan municipal, <b>ningún hogar llega sin ahorros</b>: el anticipo de USD 8.400 no sale del ingreso de un mes. Con USD 10.000 ahorrados pueden pagar <b>unos 1.200 de los 9.643 hogares</b> sin vivienda propia; con USD 15.000, unos 2.270. Las secciones que siguen leen los resultados del tablero con los valores del plan municipal.</p></div></div></details>
 </div></section>
 <section class="band plega"><div class="wrap">
 <details class="sec"><summary><p class="q">¿Qué pedirles a las familias?</p><h2>Dos ingresos en el hogar casi cuadruplican la chance de poder pagar; un título universitario la sextuplica</h2><span class="abrir" aria-hidden="true"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb"><div class="fighead"><div>
-<p class="sub">% de hogares sin vivienda propia que pueden pagar el lote en el plan original (USD 28.000, hasta 30% del ingreso, USD 10.000 ahorrados), según cada rasgo.</p></div></div>
+<p class="sub">% de hogares sin vivienda propia que pueden pagar el lote en el plan municipal (USD 28.000, hasta 30% del ingreso, USD 10.000 ahorrados), según cada rasgo.</p></div></div>
 <div class="cols" id="rasgosN"></div>
 <details class="an" open><summary>Leer análisis</summary><div class="ant">
 <p>Un loteo no puede pedir declaraciones de ingresos que nadie verifica, pero sí rasgos que se pueden acreditar. El que más separa es <b>tener dos o más personas con ingresos</b>: entre esos hogares puede pagar el 20,5%; con uno solo, el 5,6%. Que el jefe sea <b>asalariado registrado duplica la chance</b> (19,1% contra 8,4%) y además es lo que se puede comprobar con un recibo de sueldo.</p>
@@ -433,7 +433,7 @@ html{scroll-snap-type:y proximity}.db{scroll-snap-align:start}
 </div></section>
 <section class="band plega"><div class="wrap">
 <details class="sec"><summary><p class="q">¿A qué precio cuadran?</p><h2>Al precio de un lote en la expansión Oeste podrían pagarlo 3.900 hogares, casi cuatro veces más que al precio del primer anillo</h2><span class="abrir" aria-hidden="true"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb"><div class="fighead"><div>
-<p class="sub">Hogares sin vivienda propia que pueden pagar un lote de 300 m² al precio que estima el modelo de oferta para cada zona, con el plan original, hasta 30% del ingreso y USD 10.000 ahorrados.</p></div></div>
+<p class="sub">Hogares sin vivienda propia que pueden pagar un lote de 300 m² al precio que estima el modelo de oferta para cada zona, con el plan municipal, hasta 30% del ingreso y USD 10.000 ahorrados.</p></div></div>
 <div class="bars" id="puenteN" style="max-width:900px"></div>
 <details class="an" open><summary>Leer análisis</summary><div class="ant">
 <p>El lote de USD 28.000 queda al nivel del primer anillo, la zona que más hogares nuevos sumó entre 2010 y 2022. A ese precio, la demanda solvente ronda <b>los 1.100 a 1.300 hogares</b>. En el casco y en la expansión Este, donde el metro cuesta más, ningún hogar sin vivienda propia llega con este plan.</p>
@@ -589,7 +589,7 @@ function ofertaPinta(){
  $('zd').innerHTML=`<h2>${z.z}</h2><div class="big" style="font-size:clamp(26px,2.4vw,34px);margin-top:2px">${usd(z.p300)}</div><p class="cap" style="margin:0">lote de 300 m², estimado por el modelo</p>
  <div class="zk"><div><b>USD ${nf(z.med)}</b>por m², mediana</div><div><b>${z.efecto>0?'+':''}${z.efecto}%</b>frente al primer anillo</div>${sv?`<div class="xs-hide"><b>${nf(z.hog)}</b>hogares (censo 2022)</div><div class="xs-hide"><b>${z.paradas==null?'—':nf(z.paradas,1)}</b>paradas cada 1.000 hogares</div>`:''}</div>
  ${sv?`<div class="bars" style="flex:none">${[['Cloaca',z.cloaca],['Agua de red',z.agua],['Gas de red',z.gas]].map(([n,x])=>`<div class="r"><span>${n}</span><div class="t"><div class="f" style="width:${x}%"></div></div><span class="n">${nf(x)}%</span></div>`).join('')}</div>`:'<p class="cap">Sin datos de acceso para este grupo.</p>'}
- <p style="margin:auto 0 0;padding-top:6px;font-size:12.5px;color:var(--ink2)">A este precio, con el plan original y USD 10.000 ahorrados, podrían pagarlo <b style="color:var(--ink);font-family:'IBM Plex Mono',monospace">${fmt(hp)}</b> hogares sin vivienda propia.</p>`;
+ <p style="margin:auto 0 0;padding-top:6px;font-size:12.5px;color:var(--ink2)">A este precio, con el plan municipal y USD 10.000 ahorrados, podrían pagarlo <b style="color:var(--ink);font-family:'IBM Plex Mono',monospace">${fmt(hp)}</b> hogares sin vivienda propia.</p>`;
 }
 const nf=(v,d=0)=>v==null?'—':v.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b){zsel=b.dataset.z;ofertaPinta()}const m=e.target.closest('#segM button');if(m){modo=m.dataset.m;document.querySelectorAll('#segM button').forEach(x=>x.setAttribute('aria-pressed',x===m));ofertaPinta()}});
@@ -663,7 +663,7 @@ $('metodo').innerHTML=[['Ingresos por radio',`Se tomaron ${fmt(C.donantes)} hoga
 IDS.forEach(i=>$(i).addEventListener('input',run));
 $('reset').addEventListener('click',()=>{for(const[k,x]of Object.entries(DEF))$(k).value=x;run()});
 run();ofertaPinta();
-// relato (valores del plan original)
+// relato (valores del plan municipal)
 {const R=C.rasgos;$('rasgosN').innerHTML=Object.entries(R).map(([t,rows])=>`<div><h3>${t}</h3><div class="bars">`+rows.map(r=>`<div class="r"><span>${r.grupo}</span><div class="t"><div class="f${r.pct>=19?' a':''}" style="width:${Math.min(r.pct/40*100,100)}%"></div></div><span class="n">${pct(r.pct)}</span></div>`).join('')+'</div></div>').join('');
  $('moraN').innerHTML=[['Todos los que pueden pagar',m.estres,1],['Jefe asalariado registrado',m.estres_reg,0],['Jefe no registrado',m.estres_noreg,0]].map(([n,x,a])=>`<div class="r"><span>${n}</span><div class="t"><div class="f${a?' a':''}" style="width:${x/15*100}%"></div></div><span class="n">${pct(x)}</span></div>`).join('');
  $('moratxtN').innerHTML=$('moratxt').innerHTML;

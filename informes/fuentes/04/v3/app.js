@@ -27,7 +27,7 @@ function ofertaPinta(){
  $('zd').innerHTML=`<h2>${z.z}</h2><div class="big" style="font-size:clamp(26px,2.4vw,34px);margin-top:2px">${usd(z.p300)}</div><p class="cap" style="margin:0">lote de 300 m², estimado por el modelo</p>
  <div class="zk"><div><b>USD ${nf(z.med)}</b>por m², mediana</div><div><b>${z.efecto>0?'+':''}${z.efecto}%</b>frente al primer anillo</div>${sv?`<div class="xs-hide"><b>${nf(z.hog)}</b>hogares (censo 2022)</div><div class="xs-hide"><b>${z.paradas==null?'—':nf(z.paradas,1)}</b>paradas cada 1.000 hogares</div>`:''}</div>
  ${sv?`<div class="bars" style="flex:none">${[['Cloaca',z.cloaca],['Agua de red',z.agua],['Gas de red',z.gas]].map(([n,x])=>`<div class="r"><span>${n}</span><div class="t"><div class="f" style="width:${x}%"></div></div><span class="n">${nf(x)}%</span></div>`).join('')}</div>`:'<p class="cap">Sin datos de acceso para este grupo.</p>'}
- <p style="margin:auto 0 0;padding-top:6px;font-size:12.5px;color:var(--ink2)">A este precio, con el plan original y USD 10.000 ahorrados, podrían pagarlo <b style="color:var(--ink);font-family:'IBM Plex Mono',monospace">${fmt(hp)}</b> hogares sin vivienda propia.</p>`;
+ <p style="margin:auto 0 0;padding-top:6px;font-size:12.5px;color:var(--ink2)">A este precio, con el plan municipal y USD 10.000 ahorrados, podrían pagarlo <b style="color:var(--ink);font-family:'IBM Plex Mono',monospace">${fmt(hp)}</b> hogares sin vivienda propia.</p>`;
 }
 const nf=(v,d=0)=>v==null?'—':v.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b){zsel=b.dataset.z;ofertaPinta()}const m=e.target.closest('#segM button');if(m){modo=m.dataset.m;document.querySelectorAll('#segM button').forEach(x=>x.setAttribute('aria-pressed',x===m));ofertaPinta()}});
@@ -101,7 +101,7 @@ $('metodo').innerHTML=[['Ingresos por radio',`Se tomaron ${fmt(C.donantes)} hoga
 IDS.forEach(i=>$(i).addEventListener('input',run));
 $('reset').addEventListener('click',()=>{for(const[k,x]of Object.entries(DEF))$(k).value=x;run()});
 run();ofertaPinta();
-// relato (valores del plan original)
+// relato (valores del plan municipal)
 {const R=C.rasgos;$('rasgosN').innerHTML=Object.entries(R).map(([t,rows])=>`<div><h3>${t}</h3><div class="bars">`+rows.map(r=>`<div class="r"><span>${r.grupo}</span><div class="t"><div class="f${r.pct>=19?' a':''}" style="width:${Math.min(r.pct/40*100,100)}%"></div></div><span class="n">${pct(r.pct)}</span></div>`).join('')+'</div></div>').join('');
  $('moraN').innerHTML=[['Todos los que pueden pagar',m.estres,1],['Jefe asalariado registrado',m.estres_reg,0],['Jefe no registrado',m.estres_noreg,0]].map(([n,x,a])=>`<div class="r"><span>${n}</span><div class="t"><div class="f${a?' a':''}" style="width:${x/15*100}%"></div></div><span class="n">${pct(x)}</span></div>`).join('');
  $('moratxtN').innerHTML=$('moratxt').innerHTML;
