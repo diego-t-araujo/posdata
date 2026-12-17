@@ -1,18 +1,19 @@
-"""Arma el informe N° 04 de Posdata: (oferta y demanda de lotes en Mercedes) en formato tablero.
+"""Arma el informe N° 04 de Posdata: (oferta y demanda de lotes en Mercedes): informe largo con un tablero de una pantalla en el medio.
 
 Uso (desde esta carpeta):
     python armar.py            # escribe ../../04.html
     python armar.py salida.html
 
-Une v2/cabeza.html + v2/cuerpo.html + datos + v2/app.js en un solo HTML. Pestañas: oferta, demanda,
-requisitos y atrasos, oferta y demanda, método. Las cifras {{clave}} se completan con
+Orden: cabecera · secciones de oferta (oferta/cuerpo.html, del tablero de precios) · tablero
+(v3/tablero.html: pestañas oferta, demanda, requisitos y atrasos, oferta y demanda) · relato de la
+demanda y el cruce · método · P.D. Las cifras {{clave}} se completan con
 oferta/valores_tablero.py desde oferta/datos_tablero.json.
 """
 import json, re, sys
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
-V, OF = AQUI / "v2", AQUI / "oferta"
+V, OF = AQUI / "v3", AQUI / "oferta"
 sys.path.insert(0, str(OF))
 from valores_tablero import valores  # noqa: E402
 
@@ -24,11 +25,16 @@ def leer(p):
 def armar(salida):
     T = json.loads(leer(OF / "datos_tablero.json"))
     v = valores(T)
-    cuerpo = re.sub(r"\{\{(\w+)\}\}", lambda m: str(v[m.group(1)]), leer(V / "cuerpo.html"))
+    of = leer(OF / "cuerpo.html")
+    i = of.index("</header>") + len("</header>")
+    j = of.index('<section class="band"><div class="wrap">\n<div class="fighead"><div><p class="q">¿Cómo se hizo?')
+    cuerpo = (leer(V / "cabecera.html") + of[i:j] + leer(V / "tablero.html") + leer(V / "relato.html")
+              + leer(V / "metodo.html") + leer(V / "cierre.html"))
+    cuerpo = re.sub(r"\{\{(\w+)\}\}", lambda m: str(v[m.group(1)]), cuerpo)
     D = {"hogares": json.loads(leer(AQUI / "datos/hogares.json")), "cuadros": json.loads(leer(AQUI / "datos/cuadros.json")),
          "puente": json.loads(leer(AQUI / "datos/puente.json"))}
     html = (leer(V / "cabeza.html") + cuerpo
-            + "<script>window.DATOS=" + json.dumps(T, ensure_ascii=False) + ";</script>\n"
+            + "<script>window.DATOS=" + json.dumps(T, ensure_ascii=False) + ";</script>\n<script>" + leer(OF / "graficos.js") + "</script>\n"
             + '<script type="application/json" id="data">\n' + json.dumps(D, separators=(",", ":"), ensure_ascii=True)
             + "</script><script>\n" + leer(V / "app.js") + "\n</script></body></html>\n")
     Path(salida).write_text(html, encoding="utf-8")

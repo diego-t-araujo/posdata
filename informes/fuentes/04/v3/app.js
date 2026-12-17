@@ -94,19 +94,27 @@ $('mora').classList.add('few');const m=C.mora;$('m1').textContent=pct(m.estres);
 $('mora').innerHTML=[['Todos los que pueden pagar',m.estres,1],['Jefe asalariado registrado',m.estres_reg,0],['Jefe no registrado',m.estres_noreg,0]].map(([n,x,a])=>`<div class="r"><span>${n}</span><div class="t"><div class="f${a?' a':''}" style="width:${x/15*100}%"></div></div><span class="n">${pct(x)}</span></div>`).join('');
 $('moratxt').textContent=`Sale de ${fmt(m.pares)} hogares de la EPH que pueden pagar y que la encuesta volvió a ver tres meses después. Es un techo de la mora por trimestre, no la mora: muchos recuperan el ingreso o se atrasan sin dejar de pagar. Si se mira solo la caída del ingreso, sin que nadie pierda el trabajo, la cifra sube a ${pct(m.cae_ingreso)}, pero ahí también entra el ruido de la propia encuesta.`;
 const vl=C.validacion;
-$('metodo').innerHTML='<h2>Cómo se hizo</h2><h3>La oferta</h3>'+OFM+'<h3>La demanda</h3>'+[['Ingresos por radio',`Se tomaron ${fmt(C.donantes)} hogares de la EPH de la región pampeana y de los partidos del Gran Buenos Aires, entre el tercer trimestre de 2025 y el segundo de 2026. Para cada uno de los 126 radios censales de Mercedes, se ajustó cuánto pesa cada hogar hasta reproducir lo que dice el censo 2022 de ese radio: tenencia de la vivienda, educación y edad del jefe, jefatura femenina, tamaño y tipo de hogar, hacinamiento, agua, cloaca, combustible, piso y educación del cónyuge. Es una técnica de estimación para áreas pequeñas llamada microsimulación espacial.`],
+$('metodo').innerHTML=[['Ingresos por radio',`Se tomaron ${fmt(C.donantes)} hogares de la EPH de la región pampeana y de los partidos del Gran Buenos Aires, entre el tercer trimestre de 2025 y el segundo de 2026. Para cada uno de los 126 radios censales de Mercedes, se ajustó cuánto pesa cada hogar hasta reproducir lo que dice el censo 2022 de ese radio: tenencia de la vivienda, educación y edad del jefe, jefatura femenina, tamaño y tipo de hogar, hacinamiento, agua, cloaca, combustible, piso y educación del cónyuge. Es una técnica de estimación para áreas pequeñas llamada microsimulación espacial.`],
 ['Si funciona',`Antes de aplicarla a Mercedes, se probó en ${vl.aglomerados.length} ciudades de la región que la EPH sí encuesta, como Concordia, Río Cuarto o San Nicolás: cada una se estimó con el resto de la muestra y se comparó con su dato real. El error medio en el porcentaje de hogares con ingresos de $3,5 millones o más fue de ${pct(vl.calibrado).replace('%','')} puntos, contra ${pct(vl.sin).replace('%','')} sin ajustar por el censo. Lo que no se corrige es el nivel salarial propio de cada ciudad: en Mercedes, eso equivale a unos 250 hogares para arriba o para abajo.`],
 ['Quién puede pagar',`Cada hogar destina al lote lo menor entre la parte elegida de su ingreso y lo que le sobra después de cubrir la canasta básica total ($ ${fmt(C.cbt_ae)} por adulto equivalente en octubre de 2026). Con eso se calcula cuánto necesita tener ahorrado al firmar para cumplir todos los pagos. Las cuotas se ajustan por salarios, así que se toman constantes en términos reales, al dólar de $ ${fmt(C.tc)}.`],
-['Límites',`La EPH no pregunta por ahorros ni patrimonio, así que el ahorro previo es un supuesto: es lo que más falta saber. Tampoco entran los hijos adultos que viven con sus padres y podrían formar un hogar propio. La compra anual del simulador es un supuesto.`]].map(([t,x])=>`<p><b>${t}.</b> ${x}</p>`).join('')+LECT;
+['Límites',`La EPH no pregunta por ahorros ni patrimonio, así que el ahorro previo es un supuesto: es lo que más falta saber. Tampoco entran los hijos adultos que viven con sus padres y podrían formar un hogar propio. La compra anual del simulador es un supuesto.`]].map(([t,x])=>`<p><b>${t}.</b> ${x}</p>`).join('');
 IDS.forEach(i=>$(i).addEventListener('input',run));
 $('reset').addEventListener('click',()=>{for(const[k,x]of Object.entries(DEF))$(k).value=x;run()});
 run();ofertaPinta();
-// pestañas
-const VS=['oferta','demanda','requisitos','cruce','metodo'],form=$('f');
-function ver(){let h=location.hash.slice(1);if(!VS.includes(h))h='oferta';
- VS.forEach(k=>{$('v-'+k).hidden=k!==h;document.querySelector(`.tl a[href="#${k}"]`).setAttribute('aria-current',k===h?'page':'false')});
- (h==='cruce'?$('slotCruce'):$('slotD')).appendChild(form);
- hh();requestAnimationFrame(()=>last&&draw($('curva'),...last,false));}
-function hh(){document.documentElement.style.setProperty('--hh',$('top').offsetHeight+'px')}
-addEventListener('resize',hh);addEventListener('hashchange',()=>{ver();scrollTo(0,0)});ver();
+// relato (valores del plan original)
+{const R=C.rasgos;$('rasgosN').innerHTML=Object.entries(R).map(([t,rows])=>`<div><h3>${t}</h3><div class="bars">`+rows.map(r=>`<div class="r"><span>${r.grupo}</span><div class="t"><div class="f${r.pct>=19?' a':''}" style="width:${Math.min(r.pct/40*100,100)}%"></div></div><span class="n">${pct(r.pct)}</span></div>`).join('')+'</div></div>').join('');
+ $('moraN').innerHTML=[['Todos los que pueden pagar',m.estres,1],['Jefe asalariado registrado',m.estres_reg,0],['Jefe no registrado',m.estres_noreg,0]].map(([n,x,a])=>`<div class="r"><span>${n}</span><div class="t"><div class="f${a?' a':''}" style="width:${x/15*100}%"></div></div><span class="n">${pct(x)}</span></div>`).join('');
+ $('moratxtN').textContent=$('moratxt').textContent;
+ const PU=D.puente,pm=Math.max(...PU.map(x=>x.h));$('puenteN').innerHTML=PU.map(x=>`<div class="r"><span>${x.z}<br><small style="color:var(--mute);font-family:'IBM Plex Mono',monospace">${usd(x.p)}</small></span><div class="t"><div class="f${x.z==='Lote del informe'?' a':''}" style="width:${x.h/pm*100}%"></div></div><span class="n">${fmt(x.h)}</span></div>`).join('');}
+// curva de la cabecera (plan original)
+{const pl=plan(DEF.precio,DEF.anticipo),S=H.map(r=>needed(r[2],r[3],pl,DEF)),xs=curva(S,DEF),hv=[xs,DEF.ahorro,xs[DEF.ahorro/1000][1]];$('hk1').textContent=fmt(hv[2]);
+ const roH=new ResizeObserver(()=>draw($('curvaH'),...hv,true));roH.observe($('curvaH'));}
+// pestañas del tablero
+const VS=['oferta','demanda','requisitos','cruce'],form=$('f');
+function ver(h){VS.forEach(k=>{$('v-'+k).hidden=k!==h;document.querySelector(`.db .tl a[data-v="${k}"]`).setAttribute('aria-current',k===h?'page':'false')});
+ (h==='cruce'?$('slotCruce'):$('slotD')).appendChild(form);hh();requestAnimationFrame(()=>last&&draw($('curva'),...last,false));}
+function hh(){$('tablero').style.setProperty('--hh',$('dbtop').offsetHeight+'px')}
+addEventListener('resize',hh);
+document.addEventListener('click',e=>{const a=e.target.closest('.db .tl a[data-v],a[data-ir]');if(!a)return;e.preventDefault();ver(a.dataset.v||a.dataset.ir);$('tablero').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+ver('oferta');
 }
