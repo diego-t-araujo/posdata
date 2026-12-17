@@ -197,6 +197,12 @@ section.band.plega{padding-top:28px;padding-bottom:28px}
 .irtab:hover{background:var(--ink);color:var(--bg)}
 header .irtab{color:var(--papel);border-color:var(--papel)}
 html{scroll-snap-type:y proximity}.db{scroll-snap-align:start}
+.concepto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;background:var(--plane);border:2px solid var(--plane);margin:14px 0 26px}
+.concepto>div{background:var(--card);padding:20px 22px}
+.concepto h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:28px;line-height:1.1;margin:0 0 8px;color:var(--ink)}
+.concepto p{font-size:15px;margin:0 0 8px;color:var(--ink)}
+.concepto .pred{font-size:14px;color:var(--ink2);margin:0;border-top:1px solid var(--rule);padding-top:8px}
+@media (max-width:860px){.concepto{grid-template-columns:minmax(0,1fr)}}
 /* tablero del N° 03 */
 .db .tl a i{font:500 11px "IBM Plex Mono",monospace;font-style:normal;color:#6F8797;margin-right:8px}
 .db .tl a[aria-current=page] i{color:var(--pk)}
