@@ -233,6 +233,22 @@ header .rowlab{fill:#D5DCE1}header .axis text{fill:#9FB0C0}header .axis line{str
 @media(prefers-reduced-motion:no-preference){.db .bars .f{transition:width .25s}
 .db .card,.db .kpi{transition:transform .15s,box-shadow .15s}
 .db .card:hover{transform:translateY(-1px)}}
+/* negritas en rosa */
+b,strong{color:var(--neg);font-weight:600}header.band b,.ps b{color:var(--pk)}
+.db b{color:inherit}.db .zk b{color:var(--ink)}
+/* secciones desplegables */
+details.sec>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:end}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary .q{margin-bottom:8px}details.sec>summary h2{grid-column:1}
+details.sec>summary .abrir{grid-column:2;grid-row:1/3;align-self:center;font:500 14px "IBM Plex Sans",sans-serif;border:1px solid var(--ink);min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+details.sec>summary .abrir::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px;transition:transform .2s}
+details.sec[open]>summary .abrir::after{transform:rotate(-135deg);margin-top:4px}
+details.sec[open]>summary .abrir .a{display:none}details.sec:not([open])>summary .abrir .c{display:none}
+details.sec>summary:hover .abrir{background:var(--ink);color:var(--bg)}
+details.sec>summary:focus-visible{outline:3px solid var(--s1);outline-offset:4px}
+details.sec>.secb{margin-top:14px}
+section.band.plega{padding-top:28px;padding-bottom:28px}
+@media(max-width:600px){details.sec>summary{grid-template-columns:minmax(0,1fr)}details.sec>summary .abrir{grid-column:1;grid-row:auto;justify-self:start}}
 /* tablero de una pantalla */
 .db{scroll-margin-top:0}
 .db .bars .r{margin:0}.db .bars .n{font-size:12.5px}
@@ -252,76 +268,15 @@ html{scroll-snap-type:y proximity}.db{scroll-snap-align:start}
 <div class="brandrow"><div><a class="logo" href="../index.html" aria-label="Posdata: volver al inicio" style="text-decoration:none"><span class="pk">P</span>os<span class="pk">d</span>ata<span class="colon" aria-hidden="true"><i></i><i></i></span></a><div class="slogan">Ah, y una cosa más: ¿quién puede comprar un lote?</div></div><div class="meta"><a href="../index.html#informes" style="color:inherit">← Todos los informes</a> · Informe mensual N° 04 · Diciembre de 2026 · Por Diego Tomás Araujo Poumé</div></div>
 <h1>Un lote cerca del centro de Mercedes cuesta USD 28.000, y uno de cada ocho hogares sin casa propia podría pagarlo si tiene diez mil dólares ahorrados</h1>
 <div class="herogrid"><div>
-<p class="lead">Este informe junta las dos puntas del mercado de suelo de Mercedes. La oferta: 283 terrenos y campos publicados en Zonaprop, Argenprop y Mercado Libre, y un modelo que explica 86% de sus diferencias de precio. La demanda: cuánto ganan los 26.205 hogares del partido, estimado radio por radio con la EPH y el censo 2022.</p>
-<p class="lead" style="margin-top:14px">El cruce es un lote de 300 m² con servicios a USD 28.000, pagado en dos años: 30% al firmar, siete cuotas trimestrales, un refuerzo al año y 20% contra entrega. Con hasta el 30% del ingreso y USD 10.000 ahorrados, lo pueden pagar unos 1.200 de los 9.643 hogares que no son dueños de su vivienda.</p><a class="irtab" href="#tablero">Ir al tablero ↓</a></div>
+<p class="lead">Este informe junta las dos puntas del mercado de suelo de Mercedes. <b>La oferta:</b> 283 terrenos y campos publicados en Zonaprop, Argenprop y Mercado Libre, y un modelo que explica <b>86% de sus diferencias de precio</b>. <b>La demanda:</b> cuánto ganan los 26.205 hogares del partido, estimado radio por radio con la EPH y el censo 2022.</p>
+<p class="lead" style="margin-top:14px"><b>El cruce</b> es un lote de 300 m² con servicios a USD 28.000, pagado en dos años: 30% al firmar, siete cuotas trimestrales, un refuerzo al año y 20% contra entrega. Con hasta el 30% del ingreso y USD 10.000 ahorrados, lo pueden pagar <b>unos 1.200 de los 9.643 hogares</b> que no son dueños de su vivienda.</p><a class="irtab" href="#tablero">Ir al tablero ↓</a></div>
 <figure class="hero" aria-label="Hogares sin vivienda propia que pueden pagar el lote según el ahorro previo"><svg id="curvaH" role="img"></svg><figcaption class="hcap">Hogares sin vivienda propia que pueden pagar un lote de USD 28.000 según cuánto tengan ahorrado al firmar. La línea punteada marca 84 hogares, la cantidad de lotes de un loteo típico.</figcaption></figure></div>
 <div class="kpis">
-<div class="kpi"><h3>Lote de 300 m²<br>en el primer anillo</h3><div class="v">USD 28.800</div><div class="c">en la expansión Oeste, USD 18.600</div></div>
-<div class="kpi"><h3>Avisos de terrenos<br>y campos analizados</h3><div class="v">283</div><div class="c">relevados cada semana desde el 30/11</div></div>
-<div class="kpi"><h3>Parte de la brecha entre zonas<br>que explica el acceso</h3><div class="v">49%</div><div class="c">cloaca, agua, gas y colectivo</div></div>
+<div class="kpi hot"><h3>Lote de 300 m²<br>en el primer anillo</h3><div class="v">USD 28.800</div><div class="c">en la expansión Oeste, USD 18.600</div></div>
+<div class="kpi hot"><h3>Avisos de terrenos<br>y campos analizados</h3><div class="v">283</div><div class="c">relevados cada semana desde el 30/11</div></div>
 <div class="kpi hot"><h3>Hogares sin vivienda propia<br>que pueden pagar el lote</h3><div class="v" id="hk1">1.206</div><div class="c">con USD 10.000 ahorrados (±250)</div></div>
-<div class="kpi"><h3>Los que pueden pagarlo<br>sin ahorro previo</h3><div class="v">0</div><div class="c">el anticipo es de USD 8.400</div></div>
-<div class="kpi"><h3>Ingreso mediano<br>de los hogares</h3><div class="v">$1,69<span class="u"> millones</span></div><div class="c">por mes, en pesos de octubre de 2026</div></div>
 </div></div></header>
 <div id="hero" hidden><svg></svg><div class="tip"></div></div>
-
-
-<section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿Cuánto cuesta el metro cuadrado?</p><h2>Cuanto más grande el terreno, más barato el metro: de USD 78 en lotes chicos a menos de USD 2 en campos de más de 10 ha</h2>
-<p class="sub">Mediana y rango intercuartil de dólares por m², por tramo de superficie. Terrenos y campos con precio válido.</p></div></div>
-<div class="fig dot" id="tramos"><svg role="img" aria-label="Precio por metro cuadrado según tramo de superficie"></svg><div class="tip"></div></div>
-<div class="tw"><table class="t" id="tabTramos"><thead><tr><th>Tramo</th><th>Avisos</th><th>Superficie mediana</th><th>USD/m² cuartil 1</th><th>USD/m² mediana</th><th>USD/m² cuartil 3</th></tr></thead><tbody></tbody></table></div>
-<p class="note">Fuente: relevamiento propio de avisos en Zonaprop, Argenprop y Mercado Libre, partido de Mercedes, del 30/11 al 14/12/2026. Precios publicados (de oferta), no de cierre. Se excluyen precios simbólicos, en pesos o por hectárea.</p>
-<details class="an"><summary>Leer análisis</summary><div class="ant">
-<p>El tamaño es lo que más mueve el precio por metro. No es una rareza de Mercedes: los terrenos grandes se venden para otros usos (quintas, chacras, producción) y el comprador paga por el conjunto, no por el metro.</p>
-<p>Por eso comparar zonas con el promedio simple engaña: una zona con lotes más grandes parece más barata aunque no lo sea. El modelo de más abajo compara a igual tamaño.</p>
-</div></details>
-</div></section>
-
-<section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿Dónde está más cara la tierra?</p><h2>El casco y el primer anillo concentran los lotes chicos y caros; en la expansión Sur y Oeste el metro cuesta entre un cuarto y la mitad</h2>
-<p class="sub" id="subZonas"></p></div>
-<div class="seg" id="segZonas" role="group" aria-label="Qué mostrar por zona"><button data-m="m2" aria-pressed="true">USD por m²</button><button data-m="l300" aria-pressed="false">Lote de 300 m²</button></div></div>
-<div class="fig dot" id="zonas"><svg role="img" aria-label="Precio por zona"></svg><div class="tip"></div></div>
-<p class="note">Lotes de menos de 5.000 m². Las zonas siguen el estudio de demanda: casco a menos de 1 km de la plaza, primer anillo de 1 a 2,5 km, expansión por sector. Los avisos se ubicaron por sus calles, sin geocodificarlos uno a uno; los que solo dan una calle quedan como "Ciudad sin ubicar". Se omiten zonas con menos de 3 avisos (Expansión Norte y Fracciones).</p>
-<details class="an"><summary>Leer análisis</summary><div class="ant">
-<p>A igual tamaño de lote, el casco central se ofrece 152% más caro que el primer anillo, y la expansión Este 62% más. La expansión Sur está a la par del primer anillo (−5%), mientras que la Oeste (−35%), el periurbano (−31%) y las otras localidades del partido (−46%) quedan bastante por debajo.</p>
-<p>Llevado a un lote de 300 m², el tamaño típico de un loteo social: USD 28.800 en el primer anillo, USD 27.500 en la expansión Sur y USD 18.600 en la Oeste.</p>
-</div></details>
-</div></section>
-
-<section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿Qué explica las diferencias de precio?</p><h2>El tamaño explica casi la mitad de lo que el modelo logra explicar; la ubicación, un tercio</h2>
-<p class="sub">Aporte de cada grupo de variables al R² del modelo (0,86), repartido con el método de Shapley. Logaritmo del USD por m², 283 avisos.</p></div></div>
-<div class="twocol"><div class="fig dot" id="shap"><svg role="img" aria-label="Aporte de cada variable a la explicación del precio"></svg><div class="tip"></div></div>
-<div class="facts" style="grid-template-columns:minmax(0,1fr)">
-<div><div class="big">−33%</div><p>los avisos que ofrecen financiación piden menos por metro, a igual tamaño y zona</p></div>
-<div><div class="big">+39%</div><p>los campos con casa o mejoras se publican más caros que los que no las tienen</p></div>
-</div></div>
-<details class="an"><summary>Leer análisis</summary><div class="ant">
-<p>El modelo es una regresión lineal del logaritmo del precio por m² con el tamaño (con un término cuadrático, porque la caída se suaviza en superficies grandes), si es lote o campo, la zona, si tiene vivienda o mejoras, si menciona financiación y si está sobre ruta o en un barrio cerrado. Explica 86% de la variación.</p>
-<p>El método de Shapley reparte ese 86% entre los grupos de variables promediando cuánto suma cada uno al entrar en todos los órdenes posibles. Así no depende de qué variable se pone primero.</p>
-</div></details>
-</div></section>
-
-<section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿Cuánto pesa el acceso?</p><h2>Servicios y colectivo explican la mitad de la brecha entre zonas de la ciudad; el resto es ubicación que el censo no mide</h2>
-<p class="sub">Lotes de la ciudad ubicados en una zona (69 avisos). R² de modelos que suman, en orden, el acceso del barrio. La zona como categoría marca el techo.</p></div></div>
-<div class="twocol"><div><div class="fig dot" id="escalera"><svg role="img" aria-label="Cuánto explica cada modelo"></svg><div class="tip"></div></div>
-<div class="facts" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-<div><div class="big">+13%</div><p>por m² cada 10 puntos más de hogares con cloaca, agua de red y gas en la zona</p></div>
-<div><div class="big">+7%</div><p>por m² por cada parada de colectivo más cada 1.000 hogares</p></div></div></div>
-<div><div class="fig dot" id="dispersion"><svg role="img" aria-label="Servicios de la zona y diferencia de precio"></svg><div class="tip"></div></div>
-<p class="note" style="margin-top:4px">Eje horizontal: promedio de hogares con cloaca, agua de red y gas de red o envasado distinto de garrafa y leña (censo 2022). Eje vertical: diferencia de precio por m² frente al primer anillo, a igual tamaño.</p></div></div>
-<div class="tw"><table class="t" id="tabAcceso"><thead><tr><th>Zona</th><th>Hogares 2022</th><th>Km a la plaza</th><th>% con cloaca</th><th>% con agua de red</th><th>% sin garrafa ni leña</th><th>Paradas cada 1.000 hogares</th><th>USD/m² mediana</th></tr></thead><tbody></tbody></table></div>
-<p class="note">Fuente: INDEC, Censo 2022 por radio (radios asignados a cada zona por su centroide); paradas de colectivo con datos SUBE; relevamiento propio de avisos.</p>
-<details class="an"><summary>Leer análisis</summary><div class="ant">
-<p>Con solo el tamaño y la financiación, el modelo de la ciudad explica 64% de las diferencias. Sumando el índice de servicios llega a 69%, y con el colectivo a 75%. Si en lugar del acceso se usa la zona como categoría, llega a 86%. El acceso explica entonces 49% de lo que agrega saber en qué zona está el lote.</p>
-<p>El caso que no cierra es la expansión Este: tiene pocos servicios de red, pero se ofrece cara. Ahí pesan el colectivo (es la zona con más paradas por hogar) y probablemente la cercanía a la ruta 5 y a barrios nuevos, que el censo no mide.</p>
-<p>Hay que leerlo con cuidado: el acceso se mide por zona, no por lote, y son seis zonas. Los coeficientes son significativos, pero dicen cómo se ordenan las zonas, no cuánto subiría un lote puntual si le llegara la cloaca.</p>
-</div></details>
-</div></section>
-
 <section class="db" id="tablero" aria-label="Tablero">
 <div class="top" id="dbtop"><div class="row1"><div class="dbt">El tablero<span>Oferta, demanda y cruce, en una pantalla. Mové los controles.</span></div></div>
 <nav class="tl" aria-label="Pestañas del tablero"><a href="#tablero" data-v="oferta">Oferta</a><a href="#tablero" data-v="demanda">Demanda</a><a href="#tablero" data-v="requisitos">Requisitos y atrasos</a><a href="#tablero" data-v="cruce">Oferta y demanda</a></nav></div>
@@ -398,46 +353,104 @@ html{scroll-snap-type:y proximity}.db{scroll-snap-align:start}
 </div></section>
 
 </section>
-<section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿Qué dice el tablero?</p><h2>El ahorro previo filtra más que la cuota, y el precio de la zona cambia todo</h2></div></div>
-<div class="ant" style="max-width:760px"><p>Con el plan original, ningún hogar llega sin ahorros: el anticipo de USD 8.400 no sale del ingreso de un mes. Con USD 10.000 ahorrados pueden pagar unos 1.200 de los 9.643 hogares sin vivienda propia; con USD 15.000, unos 2.270. Las secciones que siguen leen los resultados del tablero con los valores del plan original.</p></div>
+
+
+<section class="band plega"><div class="wrap">
+<details class="sec"><summary><p class="q">¿Cuánto cuesta el metro cuadrado?</p><h2>Cuanto más grande el terreno, más barato el metro: de USD 78 en lotes chicos a menos de USD 2 en campos de más de 10 ha</h2><span class="abrir" aria-hidden="true"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb"><div class="fighead"><div>
+<p class="sub">Mediana y rango intercuartil de dólares por m², por tramo de superficie. Terrenos y campos con precio válido.</p></div></div>
+<div class="fig dot" id="tramos"><svg role="img" aria-label="Precio por metro cuadrado según tramo de superficie"></svg><div class="tip"></div></div>
+<div class="tw"><table class="t" id="tabTramos"><thead><tr><th>Tramo</th><th>Avisos</th><th>Superficie mediana</th><th>USD/m² cuartil 1</th><th>USD/m² mediana</th><th>USD/m² cuartil 3</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Fuente: relevamiento propio de avisos en Zonaprop, Argenprop y Mercado Libre, partido de Mercedes, del 30/11 al 14/12/2026. Precios publicados (de oferta), no de cierre. Se excluyen precios simbólicos, en pesos o por hectárea.</p>
+<details class="an" open><summary>Leer análisis</summary><div class="ant">
+<p><b>El tamaño es lo que más mueve el precio por metro.</b> No es una rareza de Mercedes: los terrenos grandes se venden para otros usos (quintas, chacras, producción) y el comprador paga por el conjunto, no por el metro.</p>
+<p>Por eso <b>comparar zonas con el promedio simple engaña</b>: una zona con lotes más grandes parece más barata aunque no lo sea. El modelo de más abajo compara a igual tamaño.</p>
+</div></details></div></details>
 </div></section>
-<section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿Qué pedirles a las familias?</p><h2>Dos ingresos en el hogar casi cuadruplican la chance de poder pagar; un título universitario la sextuplica</h2>
+
+<section class="band plega"><div class="wrap">
+<details class="sec"><summary><p class="q">¿Dónde está más cara la tierra?</p><h2>El casco y el primer anillo concentran los lotes chicos y caros; en la expansión Sur y Oeste el metro cuesta entre un cuarto y la mitad</h2><span class="abrir" aria-hidden="true"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb"><div class="fighead"><div>
+<p class="sub" id="subZonas"></p></div>
+<div class="seg" id="segZonas" role="group" aria-label="Qué mostrar por zona"><button data-m="m2" aria-pressed="true">USD por m²</button><button data-m="l300" aria-pressed="false">Lote de 300 m²</button></div></div>
+<div class="fig dot" id="zonas"><svg role="img" aria-label="Precio por zona"></svg><div class="tip"></div></div>
+<p class="note">Lotes de menos de 5.000 m². Las zonas siguen el estudio de demanda: casco a menos de 1 km de la plaza, primer anillo de 1 a 2,5 km, expansión por sector. Los avisos se ubicaron por sus calles, sin geocodificarlos uno a uno; los que solo dan una calle quedan como "Ciudad sin ubicar". Se omiten zonas con menos de 3 avisos (Expansión Norte y Fracciones).</p>
+<details class="an" open><summary>Leer análisis</summary><div class="ant">
+<p>A igual tamaño de lote, el casco central se ofrece <b>152% más caro</b> que el primer anillo, y la expansión Este 62% más. La expansión Sur está a la par del primer anillo (−5%), mientras que la Oeste (−35%), el periurbano (−31%) y las otras localidades del partido (−46%) quedan bastante por debajo.</p>
+<p>Llevado a un lote de 300 m², el tamaño típico de un loteo social: <b>USD 28.800 en el primer anillo</b>, USD 27.500 en la expansión Sur y <b>USD 18.600 en la Oeste</b>.</p>
+</div></details></div></details>
+</div></section>
+
+<section class="band plega"><div class="wrap">
+<details class="sec"><summary><p class="q">¿Qué explica las diferencias de precio?</p><h2>El tamaño explica casi la mitad de lo que el modelo logra explicar; la ubicación, un tercio</h2><span class="abrir" aria-hidden="true"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb"><div class="fighead"><div>
+<p class="sub">Aporte de cada grupo de variables al R² del modelo (0,86), repartido con el método de Shapley. Logaritmo del USD por m², 283 avisos.</p></div></div>
+<div class="twocol"><div class="fig dot" id="shap"><svg role="img" aria-label="Aporte de cada variable a la explicación del precio"></svg><div class="tip"></div></div>
+<div class="facts" style="grid-template-columns:minmax(0,1fr)">
+<div><div class="big">−33%</div><p>los avisos que ofrecen financiación piden menos por metro, a igual tamaño y zona</p></div>
+<div><div class="big">+39%</div><p>los campos con casa o mejoras se publican más caros que los que no las tienen</p></div>
+</div></div>
+<details class="an" open><summary>Leer análisis</summary><div class="ant">
+<p>El modelo es una regresión lineal del logaritmo del precio por m² con el tamaño (con un término cuadrático, porque la caída se suaviza en superficies grandes), si es lote o campo, la zona, si tiene vivienda o mejoras, si menciona financiación y si está sobre ruta o en un barrio cerrado. Explica <b>86% de la variación</b>.</p>
+<p>El método de Shapley reparte ese 86% entre los grupos de variables promediando cuánto suma cada uno al entrar en todos los órdenes posibles. Así no depende de qué variable se pone primero.</p>
+</div></details></div></details>
+</div></section>
+
+<section class="band plega"><div class="wrap">
+<details class="sec"><summary><p class="q">¿Cuánto pesa el acceso?</p><h2>Servicios y colectivo explican la mitad de la brecha entre zonas de la ciudad; el resto es ubicación que el censo no mide</h2><span class="abrir" aria-hidden="true"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb"><div class="fighead"><div>
+<p class="sub">Lotes de la ciudad ubicados en una zona (69 avisos). R² de modelos que suman, en orden, el acceso del barrio. La zona como categoría marca el techo.</p></div></div>
+<div class="twocol"><div><div class="fig dot" id="escalera"><svg role="img" aria-label="Cuánto explica cada modelo"></svg><div class="tip"></div></div>
+<div class="facts" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<div><div class="big">+13%</div><p>por m² cada 10 puntos más de hogares con cloaca, agua de red y gas en la zona</p></div>
+<div><div class="big">+7%</div><p>por m² por cada parada de colectivo más cada 1.000 hogares</p></div></div></div>
+<div><div class="fig dot" id="dispersion"><svg role="img" aria-label="Servicios de la zona y diferencia de precio"></svg><div class="tip"></div></div>
+<p class="note" style="margin-top:4px">Eje horizontal: promedio de hogares con cloaca, agua de red y gas de red o envasado distinto de garrafa y leña (censo 2022). Eje vertical: diferencia de precio por m² frente al primer anillo, a igual tamaño.</p></div></div>
+<div class="tw"><table class="t" id="tabAcceso"><thead><tr><th>Zona</th><th>Hogares 2022</th><th>Km a la plaza</th><th>% con cloaca</th><th>% con agua de red</th><th>% sin garrafa ni leña</th><th>Paradas cada 1.000 hogares</th><th>USD/m² mediana</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Fuente: INDEC, Censo 2022 por radio (radios asignados a cada zona por su centroide); paradas de colectivo con datos SUBE; relevamiento propio de avisos.</p>
+<details class="an" open><summary>Leer análisis</summary><div class="ant">
+<p>Con solo el tamaño y la financiación, el modelo de la ciudad explica 64% de las diferencias. Sumando el índice de servicios llega a 69%, y con el colectivo a 75%. Si en lugar del acceso se usa la zona como categoría, llega a 86%. El acceso explica entonces <b>49% de lo que agrega saber en qué zona está el lote</b>.</p>
+<p><b>El caso que no cierra es la expansión Este</b>: tiene pocos servicios de red, pero se ofrece cara. Ahí pesan el colectivo (es la zona con más paradas por hogar) y probablemente la cercanía a la ruta 5 y a barrios nuevos, que el censo no mide.</p>
+<p>Hay que leerlo con cuidado: <b>el acceso se mide por zona, no por lote</b>, y son seis zonas. Los coeficientes son significativos, pero dicen cómo se ordenan las zonas, no cuánto subiría un lote puntual si le llegara la cloaca.</p>
+</div></details></div></details>
+</div></section>
+
+<section class="band plega"><div class="wrap">
+<details class="sec"><summary><p class="q">¿Qué dice el tablero?</p><h2>El ahorro previo filtra más que la cuota, y el precio de la zona cambia todo</h2><span class="abrir" aria-hidden="true"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb"><div class="fighead"><div></div></div>
+<div class="ant" style="max-width:760px"><p>Con el plan original, <b>ningún hogar llega sin ahorros</b>: el anticipo de USD 8.400 no sale del ingreso de un mes. Con USD 10.000 ahorrados pueden pagar <b>unos 1.200 de los 9.643 hogares</b> sin vivienda propia; con USD 15.000, unos 2.270. Las secciones que siguen leen los resultados del tablero con los valores del plan original.</p></div></div></details>
+</div></section>
+<section class="band plega"><div class="wrap">
+<details class="sec"><summary><p class="q">¿Qué pedirles a las familias?</p><h2>Dos ingresos en el hogar casi cuadruplican la chance de poder pagar; un título universitario la sextuplica</h2><span class="abrir" aria-hidden="true"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb"><div class="fighead"><div>
 <p class="sub">% de hogares sin vivienda propia que pueden pagar el lote en el plan original (USD 28.000, hasta 30% del ingreso, USD 10.000 ahorrados), según cada rasgo.</p></div></div>
 <div class="cols" id="rasgosN"></div>
 <details class="an" open><summary>Leer análisis</summary><div class="ant">
-<p>Un loteo no puede pedir declaraciones de ingresos que nadie verifica, pero sí rasgos que se pueden acreditar. El que más separa es tener dos o más personas con ingresos: entre esos hogares puede pagar el 20,5%; con uno solo, el 5,6%. Que el jefe sea asalariado registrado duplica la chance (19,1% contra 8,4%) y además es lo que se puede comprobar con un recibo de sueldo.</p>
-<p>Las parejas, con o sin hijos, son las que más califican (alrededor del 20%). Las personas solas y los hogares monoparentales casi no llegan (5% a 6%), aunque son muchos: entre los dos suman 4.700 de los 9.600 hogares sin vivienda propia.</p>
+<p>Un loteo no puede pedir declaraciones de ingresos que nadie verifica, pero sí rasgos que se pueden acreditar. El que más separa es <b>tener dos o más personas con ingresos</b>: entre esos hogares puede pagar el 20,5%; con uno solo, el 5,6%. Que el jefe sea <b>asalariado registrado duplica la chance</b> (19,1% contra 8,4%) y además es lo que se puede comprobar con un recibo de sueldo.</p>
+<p>Las parejas, con o sin hijos, son las que más califican (alrededor del 20%). <b>Las personas solas y los hogares monoparentales casi no llegan</b> (5% a 6%), aunque son muchos: entre los dos suman 4.700 de los 9.600 hogares sin vivienda propia.</p>
 </div></details>
-<a class="irtab" href="#tablero" data-ir="requisitos">Probarlo en el tablero ↑</a>
+<a class="irtab" href="#tablero" data-ir="requisitos">Probarlo en el tablero ↑</a></div></details>
 </div></section>
 
-<section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿Cuántos se atrasarían?</p><h2>Uno de cada trece hogares que pueden pagar pierde un ingreso y se queda sin margen en tres meses</h2>
+<section class="band plega"><div class="wrap">
+<details class="sec"><summary><p class="q">¿Cuántos se atrasarían?</p><h2>Uno de cada trece hogares que pueden pagar pierde un ingreso y se queda sin margen en tres meses</h2><span class="abrir" aria-hidden="true"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb"><div class="fighead"><div>
 <p class="sub">Hogares de la EPH que pueden pagar el lote y que la encuesta vuelve a ver al trimestre siguiente: cuántos perdieron un ocupado y quedaron sin capacidad para la cuota media.</p></div></div>
-<div class="cols"><div class="bars" id="moraN"></div><div class="ant"><p id="moratxtN"></p></div></div>
+<div class="cols"><div class="bars" id="moraN"></div><div class="ant"><p id="moratxtN"></p></div></div></div></details>
 </div></section>
-<section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿A qué precio cuadran?</p><h2>Al precio de un lote en la expansión Oeste podrían pagarlo 3.900 hogares, casi cuatro veces más que al precio del primer anillo</h2>
+<section class="band plega"><div class="wrap">
+<details class="sec"><summary><p class="q">¿A qué precio cuadran?</p><h2>Al precio de un lote en la expansión Oeste podrían pagarlo 3.900 hogares, casi cuatro veces más que al precio del primer anillo</h2><span class="abrir" aria-hidden="true"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb"><div class="fighead"><div>
 <p class="sub">Hogares sin vivienda propia que pueden pagar un lote de 300 m² al precio que estima el modelo de oferta para cada zona, con el plan original, hasta 30% del ingreso y USD 10.000 ahorrados.</p></div></div>
 <div class="bars" id="puenteN" style="max-width:900px"></div>
 <details class="an" open><summary>Leer análisis</summary><div class="ant">
-<p>El lote de USD 28.000 queda al nivel del primer anillo, la zona que más hogares nuevos sumó entre 2010 y 2022. A ese precio, la demanda solvente ronda los 1.100 a 1.300 hogares. En el casco y en la expansión Este, donde el metro cuesta más, ningún hogar sin vivienda propia llega con este plan.</p>
-<p>La curva no es pareja: entre USD 28.000 y USD 19.000 los hogares que pueden pagar se triplican. Es la franja donde está la mayor parte de los ingresos medios. Un lote más barato, por estar más lejos o por tener menos servicios, amplía mucho más la demanda que un plan más largo.</p>
-<p>Pero el modelo de oferta también muestra el otro lado: en la ciudad, la mitad de la diferencia de precio entre zonas se explica por cloaca, agua, gas y colectivo. Un lote más barato porque no tiene servicios no es el mismo producto.</p>
+<p>El lote de USD 28.000 queda al nivel del primer anillo, la zona que más hogares nuevos sumó entre 2010 y 2022. A ese precio, la demanda solvente ronda <b>los 1.100 a 1.300 hogares</b>. En el casco y en la expansión Este, donde el metro cuesta más, ningún hogar sin vivienda propia llega con este plan.</p>
+<p>La curva no es pareja: <b>entre USD 28.000 y USD 19.000 los hogares que pueden pagar se triplican</b>. Es la franja donde está la mayor parte de los ingresos medios. Un lote más barato, por estar más lejos o por tener menos servicios, amplía mucho más la demanda que un plan más largo.</p>
+<p>Pero el modelo de oferta también muestra el otro lado: en la ciudad, la mitad de la diferencia de precio entre zonas se explica por cloaca, agua, gas y colectivo. <b>Un lote más barato porque no tiene servicios no es el mismo producto.</b></p>
 </div></details>
-<a class="irtab" href="#tablero" data-ir="cruce">Mover los supuestos en el tablero ↑</a>
+<a class="irtab" href="#tablero" data-ir="cruce">Mover los supuestos en el tablero ↑</a></div></details>
 </div></section>
-<section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿Cómo se hizo?</p><h2>Tres portales inmobiliarios, el censo 2022 por radio y la EPH reconstruida para una ciudad que no encuesta</h2></div></div>
+<section class="band plega"><div class="wrap">
+<details class="sec"><summary><p class="q">¿Cómo se hizo?</p><h2>Tres portales inmobiliarios, el censo 2022 por radio y la EPH reconstruida para una ciudad que no encuesta</h2><span class="abrir" aria-hidden="true"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb"><div class="fighead"><div></div></div>
 <div class="cols" style="align-items:start"><div class="ant"><h3>La oferta</h3>
 <p><b>Avisos.</b> Todos los terrenos y campos en venta en el partido de Mercedes en Zonaprop, Argenprop y Mercado Libre desde el 30/11/2026, actualizados cada semana. Un mismo terreno publicado en varios portales cuenta una vez. Se excluyen superficies inválidas, repetidos y precios simbólicos o en pesos.</p>
 <p><b>Ubicación.</b> Cada aviso se asignó a una zona a partir de sus calles. El análisis es por zona, no por lote.</p>
 <p><b>Acceso.</b> Para cada zona, el porcentaje de hogares con cloaca, agua de red y gas (censo 2022) y las paradas de colectivo cada 1.000 hogares (SUBE).</p>
 <p><b>Modelo.</b> Regresión lineal del logaritmo del precio por m², con errores robustos. El aporte de cada variable se mide con la descomposición de Shapley del R².</p>
 <p><b>Límites.</b> Son precios pedidos, no pagados. Una parte de los avisos de la ciudad no se pudo ubicar en una zona.</p></div>
-<div class="ant"><h3>La demanda</h3><div id="metodo"></div></div></div>
+<div class="ant"><h3>La demanda</h3><div id="metodo"></div></div></div></div></details>
 </div></section>
 
 <footer class="band ps"><div class="wrap"><div class="pd"><div><div class="pdl">P.D.</div><div class="fig2">8.400</div></div>
@@ -641,7 +654,7 @@ Object.values(C.rasgos).forEach((rows,k)=>{if(rows.length<4)$('rq'+k).classList.
 {const R=Object.values(C.rasgos);$('m2').textContent=pct(R[1][1].pct);$('m2c').textContent=`contra ${pct(R[1][0].pct)} con uno solo`;$('m3').textContent=pct(R[0][1].pct);$('m3c').textContent=`contra ${pct(R[0][0].pct)} si no lo es`}
 $('mora').classList.add('few');const m=C.mora;$('m1').textContent=pct(m.estres);
 $('mora').innerHTML=[['Todos los que pueden pagar',m.estres,1],['Jefe asalariado registrado',m.estres_reg,0],['Jefe no registrado',m.estres_noreg,0]].map(([n,x,a])=>`<div class="r"><span>${n}</span><div class="t"><div class="f${a?' a':''}" style="width:${x/15*100}%"></div></div><span class="n">${pct(x)}</span></div>`).join('');
-$('moratxt').textContent=`Sale de ${fmt(m.pares)} hogares de la EPH que pueden pagar y que la encuesta volvió a ver tres meses después. Es un techo de la mora por trimestre, no la mora: muchos recuperan el ingreso o se atrasan sin dejar de pagar. Si se mira solo la caída del ingreso, sin que nadie pierda el trabajo, la cifra sube a ${pct(m.cae_ingreso)}, pero ahí también entra el ruido de la propia encuesta.`;
+$('moratxt').innerHTML=`Sale de ${fmt(m.pares)} hogares de la EPH que pueden pagar y que la encuesta volvió a ver tres meses después. Es <b>un techo de la mora por trimestre, no la mora</b>: muchos recuperan el ingreso o se atrasan sin dejar de pagar. Si se mira solo la caída del ingreso, sin que nadie pierda el trabajo, la cifra sube a ${pct(m.cae_ingreso)}, pero ahí también entra el ruido de la propia encuesta.`;
 const vl=C.validacion;
 $('metodo').innerHTML=[['Ingresos por radio',`Se tomaron ${fmt(C.donantes)} hogares de la EPH de la región pampeana y de los partidos del Gran Buenos Aires, entre el tercer trimestre de 2025 y el segundo de 2026. Para cada uno de los 126 radios censales de Mercedes, se ajustó cuánto pesa cada hogar hasta reproducir lo que dice el censo 2022 de ese radio: tenencia de la vivienda, educación y edad del jefe, jefatura femenina, tamaño y tipo de hogar, hacinamiento, agua, cloaca, combustible, piso y educación del cónyuge. Es una técnica de estimación para áreas pequeñas llamada microsimulación espacial.`],
 ['Si funciona',`Antes de aplicarla a Mercedes, se probó en ${vl.aglomerados.length} ciudades de la región que la EPH sí encuesta, como Concordia, Río Cuarto o San Nicolás: cada una se estimó con el resto de la muestra y se comparó con su dato real. El error medio en el porcentaje de hogares con ingresos de $3,5 millones o más fue de ${pct(vl.calibrado).replace('%','')} puntos, contra ${pct(vl.sin).replace('%','')} sin ajustar por el censo. Lo que no se corrige es el nivel salarial propio de cada ciudad: en Mercedes, eso equivale a unos 250 hogares para arriba o para abajo.`],
@@ -653,7 +666,7 @@ run();ofertaPinta();
 // relato (valores del plan original)
 {const R=C.rasgos;$('rasgosN').innerHTML=Object.entries(R).map(([t,rows])=>`<div><h3>${t}</h3><div class="bars">`+rows.map(r=>`<div class="r"><span>${r.grupo}</span><div class="t"><div class="f${r.pct>=19?' a':''}" style="width:${Math.min(r.pct/40*100,100)}%"></div></div><span class="n">${pct(r.pct)}</span></div>`).join('')+'</div></div>').join('');
  $('moraN').innerHTML=[['Todos los que pueden pagar',m.estres,1],['Jefe asalariado registrado',m.estres_reg,0],['Jefe no registrado',m.estres_noreg,0]].map(([n,x,a])=>`<div class="r"><span>${n}</span><div class="t"><div class="f${a?' a':''}" style="width:${x/15*100}%"></div></div><span class="n">${pct(x)}</span></div>`).join('');
- $('moratxtN').textContent=$('moratxt').textContent;
+ $('moratxtN').innerHTML=$('moratxt').innerHTML;
  const PU=D.puente,pm=Math.max(...PU.map(x=>x.h));$('puenteN').innerHTML=PU.map(x=>`<div class="r"><span>${x.z}<br><small style="color:var(--mute);font-family:'IBM Plex Mono',monospace">${usd(x.p)}</small></span><div class="t"><div class="f${x.z==='Lote del informe'?' a':''}" style="width:${x.h/pm*100}%"></div></div><span class="n">${fmt(x.h)}</span></div>`).join('');}
 // curva de la cabecera (plan original)
 {const pl=plan(DEF.precio,DEF.anticipo),S=H.map(r=>needed(r[2],r[3],pl,DEF)),xs=curva(S,DEF),hv=[xs,DEF.ahorro,xs[DEF.ahorro/1000][1]];$('hk1').textContent=fmt(hv[2]);
@@ -666,6 +679,7 @@ function hh(){$('tablero').style.setProperty('--hh',$('dbtop').offsetHeight+'px'
 addEventListener('resize',hh);
 document.addEventListener('click',e=>{const a=e.target.closest('.db .tl a[data-v],a[data-ir]');if(!a)return;e.preventDefault();ver(a.dataset.v||a.dataset.ir);$('tablero').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 ver('oferta');
+document.querySelectorAll('details.sec').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)dispatchEvent(new Event('resize'))}));
 }
 
 </script></body></html>

@@ -22,14 +22,32 @@ def leer(p):
     return Path(p).read_text(encoding="utf-8")
 
 
+SEC = re.compile(r'<section class="band"><div class="wrap">\n(.*?)\n?</div></section>', re.S)
+QH = re.compile(r'<p class="q">(.*?)</p><h2([^>]*)>(.*?)</h2>', re.S)
+
+
+def plegar(html):
+    """Cada sección con pregunta queda como desplegable: se ve la pregunta y el título, el resto se abre."""
+    def una(m):
+        body = m.group(1)
+        q = QH.search(body)
+        if not q:
+            return m.group(0)
+        resto = (body[:q.start()] + body[q.end():]).replace('<details class="an">', '<details class="an" open>')
+        resumen = (f'<summary><p class="q">{q.group(1)}</p><h2{q.group(2)}>{q.group(3)}</h2>'
+                   '<span class="abrir" aria-hidden="true"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary>')
+        return f'<section class="band plega"><div class="wrap">\n<details class="sec">{resumen}<div class="secb">{resto}</div></details>\n</div></section>'
+    return SEC.sub(una, html)
+
+
 def armar(salida):
     T = json.loads(leer(OF / "datos_tablero.json"))
     v = valores(T)
     of = leer(OF / "cuerpo.html")
     i = of.index("</header>") + len("</header>")
     j = of.index('<section class="band"><div class="wrap">\n<div class="fighead"><div><p class="q">¿Cómo se hizo?')
-    cuerpo = (leer(V / "cabecera.html") + of[i:j] + leer(V / "tablero.html") + leer(V / "relato.html")
-              + leer(V / "metodo.html") + leer(V / "cierre.html"))
+    cuerpo = (leer(V / "cabecera.html") + leer(V / "tablero.html")
+              + plegar(of[i:j] + leer(V / "relato.html") + leer(V / "metodo.html")) + leer(V / "cierre.html"))
     cuerpo = re.sub(r"\{\{(\w+)\}\}", lambda m: str(v[m.group(1)]), cuerpo)
     D = {"hogares": json.loads(leer(AQUI / "datos/hogares.json")), "cuadros": json.loads(leer(AQUI / "datos/cuadros.json")),
          "puente": json.loads(leer(AQUI / "datos/puente.json"))}

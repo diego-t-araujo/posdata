@@ -22,8 +22,8 @@
 <div class="tw"><table class="t" id="tabTramos"><thead><tr><th>Tramo</th><th>Avisos</th><th>Superficie mediana</th><th>USD/m² cuartil 1</th><th>USD/m² mediana</th><th>USD/m² cuartil 3</th></tr></thead><tbody></tbody></table></div>
 <p class="note">Fuente: relevamiento propio de avisos en Zonaprop, Argenprop y Mercado Libre, partido de Mercedes, del 30/11 al {{fecha}}. Precios publicados (de oferta), no de cierre. Se excluyen precios simbólicos, en pesos o por hectárea.</p>
 <details class="an"><summary>Leer análisis</summary><div class="ant">
-<p>El tamaño es lo que más mueve el precio por metro. No es una rareza de Mercedes: los terrenos grandes se venden para otros usos (quintas, chacras, producción) y el comprador paga por el conjunto, no por el metro.</p>
-<p>Por eso comparar zonas con el promedio simple engaña: una zona con lotes más grandes parece más barata aunque no lo sea. El modelo de más abajo compara a igual tamaño.</p>
+<p><b>El tamaño es lo que más mueve el precio por metro.</b> No es una rareza de Mercedes: los terrenos grandes se venden para otros usos (quintas, chacras, producción) y el comprador paga por el conjunto, no por el metro.</p>
+<p>Por eso <b>comparar zonas con el promedio simple engaña</b>: una zona con lotes más grandes parece más barata aunque no lo sea. El modelo de más abajo compara a igual tamaño.</p>
 </div></details>
 </div></section>
 
@@ -34,8 +34,8 @@
 <div class="fig dot" id="zonas"><svg role="img" aria-label="Precio por zona"></svg><div class="tip"></div></div>
 <p class="note">Lotes de menos de 5.000 m². Las zonas siguen el estudio de demanda: casco a menos de 1 km de la plaza, primer anillo de 1 a 2,5 km, expansión por sector. Los avisos se ubicaron por sus calles, sin geocodificarlos uno a uno; los que solo dan una calle quedan como "Ciudad sin ubicar". Se omiten zonas con menos de 3 avisos (Expansión Norte y Fracciones).</p>
 <details class="an"><summary>Leer análisis</summary><div class="ant">
-<p>A igual tamaño de lote, el casco central se ofrece {{ef_cc}}% más caro que el primer anillo, y la expansión Este {{ef_ee}}% más. La expansión Sur está a la par del primer anillo ({{ef_es}}%), mientras que la Oeste ({{ef_eo}}%), el periurbano ({{ef_pe}}%) y las otras localidades del partido ({{ef_ol}}%) quedan bastante por debajo.</p>
-<p>Llevado a un lote de 300 m², el tamaño típico de un loteo social: USD {{p300_pa}} en el primer anillo, USD {{p300_es}} en la expansión Sur y USD {{p300_eo}} en la Oeste.</p>
+<p>A igual tamaño de lote, el casco central se ofrece <b>{{ef_cc}}% más caro</b> que el primer anillo, y la expansión Este {{ef_ee}}% más. La expansión Sur está a la par del primer anillo ({{ef_es}}%), mientras que la Oeste ({{ef_eo}}%), el periurbano ({{ef_pe}}%) y las otras localidades del partido ({{ef_ol}}%) quedan bastante por debajo.</p>
+<p>Llevado a un lote de 300 m², el tamaño típico de un loteo social: <b>USD {{p300_pa}} en el primer anillo</b>, USD {{p300_es}} en la expansión Sur y <b>USD {{p300_eo}} en la Oeste</b>.</p>
 </div></details>
 </div></section>
 
@@ -48,7 +48,7 @@
 <div><div class="big">+{{otros_viv}}%</div><p>los campos con casa o mejoras se publican más caros que los que no las tienen</p></div>
 </div></div>
 <details class="an"><summary>Leer análisis</summary><div class="ant">
-<p>El modelo es una regresión lineal del logaritmo del precio por m² con el tamaño (con un término cuadrático, porque la caída se suaviza en superficies grandes), si es lote o campo, la zona, si tiene vivienda o mejoras, si menciona financiación y si está sobre ruta o en un barrio cerrado. Explica {{r2pct}}% de la variación.</p>
+<p>El modelo es una regresión lineal del logaritmo del precio por m² con el tamaño (con un término cuadrático, porque la caída se suaviza en superficies grandes), si es lote o campo, la zona, si tiene vivienda o mejoras, si menciona financiación y si está sobre ruta o en un barrio cerrado. Explica <b>{{r2pct}}% de la variación</b>.</p>
 <p>El método de Shapley reparte ese {{r2pct}}% entre los grupos de variables promediando cuánto suma cada uno al entrar en todos los órdenes posibles. Así no depende de qué variable se pone primero.</p>
 </div></details>
 </div></section>
@@ -65,9 +65,9 @@
 <div class="tw"><table class="t" id="tabAcceso"><thead><tr><th>Zona</th><th>Hogares 2022</th><th>Km a la plaza</th><th>% con cloaca</th><th>% con agua de red</th><th>% sin garrafa ni leña</th><th>Paradas cada 1.000 hogares</th><th>USD/m² mediana</th></tr></thead><tbody></tbody></table></div>
 <p class="note">Fuente: INDEC, Censo 2022 por radio (radios asignados a cada zona por su centroide); paradas de colectivo con datos SUBE; relevamiento propio de avisos.</p>
 <details class="an"><summary>Leer análisis</summary><div class="ant">
-<p>Con solo el tamaño y la financiación, el modelo de la ciudad explica {{e0}}% de las diferencias. Sumando el índice de servicios llega a {{e1}}%, y con el colectivo a {{e2}}%. Si en lugar del acceso se usa la zona como categoría, llega a {{e3}}%. El acceso explica entonces {{share_acc}}% de lo que agrega saber en qué zona está el lote.</p>
-<p>El caso que no cierra es la expansión Este: tiene pocos servicios de red, pero se ofrece cara. Ahí pesan el colectivo (es la zona con más paradas por hogar) y probablemente la cercanía a la ruta 5 y a barrios nuevos, que el censo no mide.</p>
-<p>Hay que leerlo con cuidado: el acceso se mide por zona, no por lote, y son seis zonas. Los coeficientes son significativos, pero dicen cómo se ordenan las zonas, no cuánto subiría un lote puntual si le llegara la cloaca.</p>
+<p>Con solo el tamaño y la financiación, el modelo de la ciudad explica {{e0}}% de las diferencias. Sumando el índice de servicios llega a {{e1}}%, y con el colectivo a {{e2}}%. Si en lugar del acceso se usa la zona como categoría, llega a {{e3}}%. El acceso explica entonces <b>{{share_acc}}% de lo que agrega saber en qué zona está el lote</b>.</p>
+<p><b>El caso que no cierra es la expansión Este</b>: tiene pocos servicios de red, pero se ofrece cara. Ahí pesan el colectivo (es la zona con más paradas por hogar) y probablemente la cercanía a la ruta 5 y a barrios nuevos, que el censo no mide.</p>
+<p>Hay que leerlo con cuidado: <b>el acceso se mide por zona, no por lote</b>, y son seis zonas. Los coeficientes son significativos, pero dicen cómo se ordenan las zonas, no cuánto subiría un lote puntual si le llegara la cloaca.</p>
 </div></details>
 </div></section>
 
