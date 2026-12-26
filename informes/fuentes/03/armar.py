@@ -8,11 +8,12 @@ Qué hace:
 1. Lee la proyección por departamento (datos/proyeccion_2027_departamento.csv),
    los escenarios por método (datos/escenarios.csv) y los contornos de los
    departamentos ya proyectados como trazos SVG (datos/geo_departamentos.json).
-2. Calcula los totales del país y de cada provincia (ponderados por electores) y
-   los flujos del gráfico de quién gana cada departamento en 2023 y en 2027.
+2. Calcula los totales del país y de cada provincia (ponderados por electores).
+   Los KPI del tablero y los flujos 2023 → 2027 se calculan en graficos.js, para
+   el país o la provincia elegida.
 3. Une cabeza.html + cuerpo.html + datos + graficos.js en un solo HTML. Cada
    apartado con pregunta queda plegado (se ve la pregunta y el título, el
-   análisis se abre), como en el N° 04; los gráficos van en el tablero.
+   análisis se abre), como en el informe de Mercedes (fuentes/04).
 
 Requiere pandas. Ver README.md para el origen de cada archivo.
 """
@@ -166,7 +167,7 @@ def preparar():
     w = lambda x, c: (x[c] * x.electores).sum() / x.electores.sum()
 
     deptos = {
-        r.cod_depto: [r.nom, r.prov, int(r.electores), round(r.milei_2023, 1), round(r.milei_2027, 1),
+        r.cod_depto: [r.nom, r.prov, int(r.electores), round(r.milei_2023, 2), round(r.milei_2027, 2),
                       round(r.uxp_2023_real, 1), round(r.uxp_2023_pred, 1),
                       round(r.ing_desvio_2023, 1), round(r.cambio_desvio_2023, 1)]
         for r in d.itertuples()
@@ -177,14 +178,6 @@ def preparar():
                                     "el": x.electores.sum(), "n": len(x)}), include_groups=False)
         .sort_values("m27")
     )
-    g23 = d.milei_2023 > 50
-    g27 = d.milei_2027 > 50
-    flujos = []
-    for a, na in [(True, "Milei"), (False, "Massa")]:
-        for b, nb in [(True, "Milei"), (False, "Kicillof")]:
-            sel = d[(g23 == a) & (g27 == b)]
-            flujos.append({"de": na, "a": nb, "n": len(sel), "el": int(sel.electores.sum())})
-
     pais = {"m23": round(w(d, "milei_2023"), 2), "m27": round(w(d, "milei_2027"), 2),
             "uxp_real": round(w(d, "uxp_2023_real"), 2), "uxp_pred": round(w(d, "uxp_2023_pred"), 2),
             "n": len(d), "el": int(d.electores.sum())}
@@ -193,7 +186,6 @@ def preparar():
         "deptos": deptos,
         "geo": geo,
         "prov": [[k, round(r.m23, 1), round(r.m27, 1), int(r.el), int(r.n)] for k, r in prov.iterrows()],
-        "flujos": flujos,
         "esc": esc.values.tolist(),
     }
 

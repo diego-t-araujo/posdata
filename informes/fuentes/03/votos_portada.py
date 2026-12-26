@@ -12,7 +12,7 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 SALIDA = AQUI.parents[1] / "img" / "portada-03-votos.svg"
-CORAL, VIOLETA = "#F66C89", "#8F7BEA"  # Milei, Kicillof
+MILEI, KICILLOF = "#8F7BEA", "#F66C89"  # violeta (el color de La Libertad Avanza) y coral
 FILAS, R_MIN, R_MAX, PUNTO = 5, 116, 212, 9.2
 
 with open(AQUI / "datos" / "proyeccion_2027_departamento.csv", encoding="utf-8") as f:
@@ -30,7 +30,7 @@ ancho, alto = 2 * (R_MAX + PUNTO + 1), R_MAX + 2 * PUNTO + 2
 cx, cy = ancho / 2, R_MAX + PUNTO + 1
 circulos = "".join(
     f'<circle cx="{cx + r * math.cos(a):.1f}" cy="{cy - r * math.sin(a):.1f}" r="{PUNTO}" '
-    f'fill="{CORAL if i < round(milei) else VIOLETA}"/>' for i, (a, r) in enumerate(puntos))
+    f'fill="{MILEI if i < round(milei) else KICILLOF}"/>' for i, (a, r) in enumerate(puntos))
 SALIDA.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {ancho:.1f} {alto:.1f}" '
                   f'width="{ancho:.0f}" height="{alto:.0f}">{circulos}</svg>\n', encoding="utf-8")
 print(f"Milei {milei:.1f}, Kicillof {100 - milei:.1f}; {len(puntos)} puntos, por fila {por_fila}")
