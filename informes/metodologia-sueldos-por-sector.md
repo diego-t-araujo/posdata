@@ -1,0 +1,30 @@
+# Metodología del informe de sueldos por sector
+
+Documento metodológico del informe N° 02 de Posdata, [Todos los sueldos perdieron desde 2017, pero el del Estado perdió más](https://diego-t-araujo.github.io/posdata/informes/02.html), noviembre de 2026.
+
+## 1. Fuentes y universo
+
+- **EPH-INDEC**, primer trimestre de cada año, 2017 a 2026. Los ingresos corresponden a diciembre, enero y febrero.
+- **IPC, canasta básica total y salario mínimo**, promedio de diciembre a febrero de cada año.
+- **Tres sectores de asalariados.** Privado registrado (con descuento jubilatorio), privado informal (sin descuento) y público (establecimiento estatal). Sin servicio doméstico ni planes de empleo.
+
+## 2. Cálculos
+
+- **Sueldo.** Ingreso mensual mediano de la ocupación principal, en pesos de comienzos de 2026, deflactado por IPC. Es lo que la persona cobra, así que no hace falta pasar de bruto a neto como en el N° 01.
+- **Brechas.** Cociente entre los sueldos medianos de dos sectores.
+- **A iguales características.** Diferencia en el sueldo por hora frente al privado registrado entre trabajadores con la misma educación, edad, sexo y región. En 2026, para el sector público, el rango de error va de −11% a −2%.
+- **Canasta.** Canasta básica total de un hogar de cuatro integrantes, 3,09 adultos equivalentes. La vista por hogares usa el ingreso total del hogar según el sector de quien lo encabeza.
+- **Salario mínimo.** Canastas de una familia de cuatro que compra un salario mínimo.
+
+## 3. Límites
+
+- Es el ingreso declarado en la encuesta, no el que figura en un recibo.
+- Las respuestas se concentran en números redondos, y a veces la mediana de dos sectores cae en el mismo valor. Con promedios el resultado es parecido.
+- La EPH junta en una sola categoría a la Nación, las provincias y los municipios.
+- La diferencia a iguales características no es el precio puro de trabajar en un sector. También recoge lo que la encuesta no mide, como la estabilidad del puesto.
+- La vista por hogares usa la canasta de una familia de cuatro, no la composición real de cada hogar.
+- La relación entre el sueldo público y el salario mínimo (correlación de 0,88) se apoya en diez años. Describe que se movieron juntos, no que uno cause al otro.
+
+## 4. Reproducción
+
+Las series, los textos y el código están en [`informes/fuentes/02`](fuentes/02). El cálculo desde los microdatos de la EPH no está publicado en el repositorio.
