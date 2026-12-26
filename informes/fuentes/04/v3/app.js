@@ -102,10 +102,7 @@ IDS.forEach(i=>$(i).addEventListener('input',run));
 $('reset').addEventListener('click',()=>{for(const[k,x]of Object.entries(DEF))$(k).value=x;run()});
 run();ofertaPinta();
 // relato (valores del plan municipal)
-{const R=C.rasgos;$('rasgosN').innerHTML=Object.entries(R).map(([t,rows])=>`<div><h3>${t}</h3><div class="bars">`+rows.map(r=>`<div class="r"><span>${r.grupo}</span><div class="t"><div class="f${r.pct>=19?' a':''}" style="width:${Math.min(r.pct/40*100,100)}%"></div></div><span class="n">${pct(r.pct)}</span></div>`).join('')+'</div></div>').join('');
- $('moraN').innerHTML=[['Todos los que pueden pagar',m.estres,1],['Jefe asalariado registrado',m.estres_reg,0],['Jefe no registrado',m.estres_noreg,0]].map(([n,x,a])=>`<div class="r"><span>${n}</span><div class="t"><div class="f${a?' a':''}" style="width:${x/15*100}%"></div></div><span class="n">${pct(x)}</span></div>`).join('');
- $('moratxtN').innerHTML=$('moratxt').innerHTML;
- const PU=D.puente,pm=Math.max(...PU.map(x=>x.h));$('puenteN').innerHTML=PU.map(x=>`<div class="r"><span>${x.z}<br><small style="color:var(--mute);font-family:'IBM Plex Mono',monospace">${usd(x.p)}</small></span><div class="t"><div class="f${x.z==='Lote del informe'?' a':''}" style="width:${x.h/pm*100}%"></div></div><span class="n">${fmt(x.h)}</span></div>`).join('');}
+{const PU=D.puente,pm=Math.max(...PU.map(x=>x.h));$('puenteN').innerHTML=PU.map(x=>`<div class="r"><span>${x.z}<br><small style="color:var(--mute);font-family:'IBM Plex Mono',monospace">${usd(x.p)}</small></span><div class="t"><div class="f${x.z==='Lote del informe'?' a':''}" style="width:${x.h/pm*100}%"></div></div><span class="n">${fmt(x.h)}</span></div>`).join('');}
 // curva de la cabecera (plan original)
 {const pl=plan(DEF.precio,DEF.anticipo),S=H.map(r=>needed(r[2],r[3],pl,DEF)),xs=curva(S,DEF),hv=[xs,DEF.ahorro,xs[DEF.ahorro/1000][1]];$('hk1').textContent=fmt(hv[2]);
  const roH=new ResizeObserver(()=>draw($('curvaH'),...hv,true));roH.observe($('curvaH'));}

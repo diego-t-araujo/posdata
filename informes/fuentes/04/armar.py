@@ -4,9 +4,8 @@ Uso (desde esta carpeta):
     python armar.py            # escribe ../../../tecnica/estudio-mercado-vivienda.html
     python armar.py salida.html
 
-Orden: cabecera · secciones de oferta (oferta/cuerpo.html, del tablero de precios) · tablero
-(v3/tablero.html: pestañas oferta, demanda, requisitos y atrasos, oferta y demanda) · relato de la
-demanda y el cruce · método · P.D. Las cifras {{clave}} se completan con
+Orden: cabecera · tablero (v3/tablero.html: pestañas oferta, demanda, requisitos y atrasos, oferta y
+demanda) · lectura (dos desplegables, precio y demanda) · método (un desplegable) · P.D. Las cifras {{clave}} se completan con
 oferta/valores_tablero.py desde oferta/datos_tablero.json.
 """
 import json, re, sys
@@ -33,7 +32,7 @@ def plegar(html):
         q = QH.search(body)
         if not q:
             return m.group(0)
-        resto = (body[:q.start()] + body[q.end():]).replace('<details class="an">', '<details class="an" open>')
+        resto = body[:q.start()] + body[q.end():]
         resumen = (f'<summary><p class="q">{q.group(1)}</p><h2{q.group(2)}>{q.group(3)}</h2>'
                    '<span class="abrir" aria-hidden="true"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary>')
         return f'<section class="band plega"><div class="wrap">\n<details class="sec">{resumen}<div class="secb">{resto}</div></details>\n</div></section>'
@@ -43,11 +42,8 @@ def plegar(html):
 def armar(salida):
     T = json.loads(leer(OF / "datos_tablero.json"))
     v = valores(T)
-    of = leer(OF / "cuerpo.html")
-    i = of.index("</header>") + len("</header>")
-    j = of.index('<section class="band"><div class="wrap">\n<div class="fighead"><div><p class="q">¿Cómo se hizo?')
     cuerpo = (leer(V / "cabecera.html") + leer(V / "tablero.html")
-              + plegar(of[i:j] + leer(V / "relato.html") + leer(V / "metodo.html")) + leer(V / "cierre.html"))
+              + plegar(leer(V / "lectura.html") + leer(V / "metodo.html")) + leer(V / "cierre.html"))
     cuerpo = re.sub(r"\{\{(\w+)\}\}", lambda m: str(v[m.group(1)]), cuerpo)
     D = {"hogares": json.loads(leer(AQUI / "datos/hogares.json")), "cuadros": json.loads(leer(AQUI / "datos/cuadros.json")),
          "puente": json.loads(leer(AQUI / "datos/puente.json"))}
