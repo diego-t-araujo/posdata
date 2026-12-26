@@ -8,7 +8,6 @@ const DEF={precio:28000,tc:1645,anticipo:30,ahorro:10000,alfa:30,beta:1,universo
 const IDS=Object.keys(DEF);
 const T=window.DATOS;
 const OFM=`<p><b>Avisos.</b> Todos los terrenos y campos en venta en el partido de Mercedes en Zonaprop, Argenprop y Mercado Libre desde el 30/11/2026, actualizados cada semana. Un mismo terreno publicado en varios portales cuenta una vez. Se excluyen superficies inválidas, repetidos y precios simbólicos o en pesos.</p><p><b>Ubicación y acceso.</b> Cada aviso se asignó a una zona a partir de sus calles. Para cada zona, el porcentaje de hogares con cloaca, agua de red y gas (censo 2022) y las paradas de colectivo cada 1.000 hogares (SUBE).</p><p><b>Modelo.</b> Regresión lineal del logaritmo del precio por m², con errores robustos; el aporte de cada grupo de variables se mide con la descomposición de Shapley del R². Son precios pedidos, no pagados.</p>`;
-const LECT=`<h2>Lecturas</h2><p><b>Requisitos.</b> Un loteo no puede pedir declaraciones de ingresos que nadie verifica, pero sí rasgos que se pueden acreditar. Tener dos o más personas con ingresos es lo que más separa; que el jefe sea asalariado registrado duplica la chance y se comprueba con un recibo de sueldo. Personas solas y hogares monoparentales casi no llegan, aunque suman 4.700 de los 9.600 hogares sin vivienda propia.</p><p><b>Precio.</b> El lote de USD 28.000 queda al nivel del primer anillo, la zona que más hogares nuevos sumó entre 2010 y 2022. Entre USD 28.000 y USD 19.000 los hogares que pueden pagar se triplican: es la franja donde está la mayor parte de los ingresos medios. Pero en la ciudad la mitad de la diferencia de precio entre zonas se explica por cloaca, agua, gas y colectivo: un lote más barato porque no tiene servicios no es el mismo producto.</p>`;
 const ZL=T.zonas.filter(z=>z.n>=3&&z.z!=='Ciudad sin ubicar');let zsel='Primer anillo',modo='m2';
 const lg=(x,a,b)=>(Math.log(x)-Math.log(a))/(Math.log(b)-Math.log(a))*100;
 function rngRow(lab,sub,r,a,b,sel,val,click){return `<div class="r${sel?' sel':''}"${click?` role="button" tabindex="0" data-z="${click}" style="cursor:pointer"`:''}><span>${lab}${sub?`<small>${sub}</small>`:''}</span><div class="rng"><i style="left:${lg(r.p25,a,b)}%;width:${lg(r.p75,a,b)-lg(r.p25,a,b)}%"></i><b style="left:${lg(r.med,a,b)}%"></b></div><span class="n">${val}</span></div>`}
@@ -55,7 +54,7 @@ function draw(svg,xs,sel,okSel,dark){
  for(let a=0;a<=30000;a+=5000)g+=`<text x="${X(a)}" y="${Hh-8}" text-anchor="middle" font-size="11" fill="${ax}">${a?a/1000+' mil':'0'}</text>`;
  g+=`<line x1="${L}" x2="${W-R}" y1="${Y(84)}" y2="${Y(84)}" stroke="${ax}" stroke-dasharray="3 4"/><text x="${W-R}" y="${Y(84)-6}" text-anchor="end" font-size="11" fill="${ax}">84</text>`;
  g+=`<path d="${xs.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('')}" fill="none" stroke="${ln}" stroke-width="2.5"/>`;
- const r=X(sel)>W*.65;
+ const r=X(sel)-L>110; // a la izquierda del punto, donde la curva no lo tapa
  g+=`<circle cx="${X(sel)}" cy="${Y(okSel)}" r="6" fill="#F66C89"/><text x="${X(sel)+(r?-10:10)}" y="${Y(okSel)-10}" text-anchor="${r?'end':'start'}" font-size="13" font-weight="600" fill="${dark?'#F5F3F0':'currentColor'}">${fmt(okSel)} hogares</text>`;
  svg.innerHTML=g;
 }
@@ -87,12 +86,6 @@ function run(){
   return `<div class="r"><span>${n}</span><div class="t"><div class="f a" style="width:${a}%"></div><i class="tick" style="left:${b}%"></i></div><span class="n">${Math.round(a)}% <small>vs ${Math.round(b)}%</small></span></div>`}).join('');
 }
 const ro=new ResizeObserver(()=>last&&draw($('curva'),...last,false));ro.observe($('curva'));
-// requisitos
-Object.values(C.rasgos).forEach((rows,k)=>{if(rows.length<4)$('rq'+k).classList.add('few');$('rq'+k).innerHTML=rows.map(r=>`<div class="r"><span>${r.grupo}</span><div class="t"><div class="f${r.pct>=19?' a':''}" style="width:${Math.min(r.pct/40*100,100)}%"></div></div><span class="n">${pct(r.pct)}</span></div>`).join('')});
-{const R=Object.values(C.rasgos);$('m2').textContent=pct(R[1][1].pct);$('m2c').textContent=`contra ${pct(R[1][0].pct)} con uno solo`;$('m3').textContent=pct(R[0][1].pct);$('m3c').textContent=`contra ${pct(R[0][0].pct)} si no lo es`}
-$('mora').classList.add('few');const m=C.mora;$('m1').textContent=pct(m.estres);
-$('mora').innerHTML=[['Todos los que pueden pagar',m.estres,1],['Jefe asalariado registrado',m.estres_reg,0],['Jefe no registrado',m.estres_noreg,0]].map(([n,x,a])=>`<div class="r"><span>${n}</span><div class="t"><div class="f${a?' a':''}" style="width:${x/15*100}%"></div></div><span class="n">${pct(x)}</span></div>`).join('');
-$('moratxt').innerHTML=`Sale de ${fmt(m.pares)} hogares de la EPH que pueden pagar y que la encuesta volvió a ver tres meses después. Es <b>un techo de la mora por trimestre, no la mora</b>: muchos recuperan el ingreso o se atrasan sin dejar de pagar. Si se mira solo la caída del ingreso, sin que nadie pierda el trabajo, la cifra sube a ${pct(m.cae_ingreso)}, pero ahí también entra el ruido de la propia encuesta.`;
 const vl=C.validacion;
 $('metodo').innerHTML=[['Ingresos por radio',`Se tomaron ${fmt(C.donantes)} hogares de la EPH de la región pampeana y de los partidos del Gran Buenos Aires, entre el tercer trimestre de 2025 y el segundo de 2026. Para cada uno de los 126 radios censales de Mercedes, se ajustó cuánto pesa cada hogar hasta reproducir lo que dice el censo 2022 de ese radio: tenencia de la vivienda, educación y edad del jefe, jefatura femenina, tamaño y tipo de hogar, hacinamiento, agua, cloaca, combustible, piso y educación del cónyuge. Es una técnica de estimación para áreas pequeñas llamada microsimulación espacial.`],
 ['Si funciona',`Antes de aplicarla a Mercedes, se probó en ${vl.aglomerados.length} ciudades de la región que la EPH sí encuesta, como Concordia, Río Cuarto o San Nicolás: cada una se estimó con el resto de la muestra y se comparó con su dato real. El error medio en el porcentaje de hogares con ingresos de $3,5 millones o más fue de ${pct(vl.calibrado).replace('%','')} puntos, contra ${pct(vl.sin).replace('%','')} sin ajustar por el censo. Lo que no se corrige es el nivel salarial propio de cada ciudad: en Mercedes, eso equivale a unos 250 hogares para arriba o para abajo.`],
@@ -102,12 +95,17 @@ IDS.forEach(i=>$(i).addEventListener('input',run));
 $('reset').addEventListener('click',()=>{for(const[k,x]of Object.entries(DEF))$(k).value=x;run()});
 run();ofertaPinta();
 // relato (valores del plan municipal)
-{const PU=D.puente,pm=Math.max(...PU.map(x=>x.h));$('puenteN').innerHTML=PU.map(x=>`<div class="r"><span>${x.z}<br><small style="color:var(--mute);font-family:'IBM Plex Mono',monospace">${usd(x.p)}</small></span><div class="t"><div class="f${x.z==='Lote del informe'?' a':''}" style="width:${x.h/pm*100}%"></div></div><span class="n">${fmt(x.h)}</span></div>`).join('');}
+{const R=C.rasgos,g=(t,n)=>R[t].find(r=>r.grupo===n).pct;
+ $('rasgosN').innerHTML=[['Dos o más con ingresos','Uno o ninguno',g('Perceptores de ingreso','Dos o más'),g('Perceptores de ingreso','Uno o ninguno')],
+  ['Jefe con empleo registrado','Sin empleo registrado',g('Jefe asalariado registrado','Sí'),g('Jefe asalariado registrado','No')],
+  ['Jefe universitario','Secundario incompleto o menos',g('Educación del jefe','Universitario completo'),g('Educación del jefe','Hasta secundario incompleto')],
+  ['Pareja con hijos','Personas solas',g('Tipo de hogar','Pareja con hijos'),g('Tipo de hogar','Unipersonal')]]
+ .map(([a,b,x,y])=>`<div class="par">`+[[a,x,1],[b,y,0]].map(([n,v,h])=>`<div class="r"><span>${n}</span><div class="t"><div class="f${h?' a':''}" style="width:${v/40*100}%"></div></div><span class="n">${pct(v)}</span></div>`).join('')+'</div>').join('');}
 // curva de la cabecera (plan original)
 {const pl=plan(DEF.precio,DEF.anticipo),S=H.map(r=>needed(r[2],r[3],pl,DEF)),xs=curva(S,DEF),hv=[xs,DEF.ahorro,xs[DEF.ahorro/1000][1]];$('hk1').textContent=fmt(hv[2]);
  const roH=new ResizeObserver(()=>draw($('curvaH'),...hv,true));roH.observe($('curvaH'));}
 // pestañas del tablero
-const VS=['oferta','demanda','requisitos','cruce'],form=$('f');
+const VS=['oferta','demanda','cruce'],form=$('f');
 function ver(h){VS.forEach(k=>{$('v-'+k).hidden=k!==h;document.querySelector(`.db .tl a[data-v="${k}"]`).setAttribute('aria-current',k===h?'page':'false')});
  (h==='cruce'?$('slotCruce'):$('slotD')).appendChild(form);hh();requestAnimationFrame(()=>last&&draw($('curva'),...last,false));}
 function hh(){$('tablero').style.setProperty('--hh',$('dbtop').offsetHeight+'px')}

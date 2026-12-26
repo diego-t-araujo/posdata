@@ -4,7 +4,7 @@ Uso (desde esta carpeta):
     python armar.py            # escribe ../../../tecnica/estudio-mercado-vivienda.html
     python armar.py salida.html
 
-Orden: cabecera · tablero (v3/tablero.html: pestañas oferta, demanda, requisitos y atrasos, oferta y
+Orden: cabecera · tablero (v3/tablero.html: pestañas oferta, demanda, oferta y
 demanda) · lectura (dos desplegables, precio y demanda) · método (un desplegable) · P.D. Las cifras {{clave}} se completan con
 oferta/valores_tablero.py desde oferta/datos_tablero.json.
 """

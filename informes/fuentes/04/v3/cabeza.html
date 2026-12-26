@@ -205,8 +205,6 @@ header .rowlab{fill:#D5DCE1}header .axis text{fill:#9FB0C0}header .axis line{str
 .db .L-de .slot{grid-row:1/4}
 .db .L-de .kpis{grid-column:2/4}
 .db .L-de .c-curva{grid-row:2/4}
-.db .L-rq{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr) minmax(0,1fr)}
-.db .L-rq .kpis{grid-column:1/4}
 .db .L-cr{grid-template-columns:290px minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
 .db .L-cr .slot{grid-row:1/3}
 .db .L-cr .kpis{grid-column:2/4}
@@ -223,12 +221,12 @@ header .rowlab{fill:#D5DCE1}header .axis text{fill:#9FB0C0}header .axis line{str
 .db .card{padding:12px 14px}}
 @media(min-width:1100px) and (min-height:700px){.db .vista:not(#v-metodo){height:calc(100vh - var(--hh));overflow:auto}
 .db .vista>.grid{height:100%}}
-@media(max-width:1099px){.db .L-of,.db .L-de,.db .L-rq,.db .L-cr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:none}
+@media(max-width:1099px){.db .L-of,.db .L-de,.db .L-cr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:none}
 .db .L-of .ctl,.db .L-de .slot,.db .L-cr .slot,.db .L-de .c-curva{grid-row:auto}
-.db .L-of .kpis,.db .L-de .kpis,.db .L-rq .kpis,.db .L-cr .kpis{grid-column:1/-1}
+.db .L-of .kpis,.db .L-de .kpis,.db .L-cr .kpis{grid-column:1/-1}
 .db .L-of .ctl,.db .L-de .slot,.db .L-cr .slot{grid-column:1/-1}
 .db .card{min-height:260px}}
-@media(max-width:700px){.db .L-of,.db .L-de,.db .L-rq,.db .L-cr{grid-template-columns:minmax(0,1fr)}
+@media(max-width:700px){.db .L-of,.db .L-de,.db .L-cr{grid-template-columns:minmax(0,1fr)}
 .db .bars .r{grid-template-columns:minmax(0,8em) minmax(0,1fr) 4.2em}
 .db .axis{margin-left:calc(8em + 16px)}}
 @media(prefers-reduced-motion:no-preference){.db .bars .f{transition:width .25s}
@@ -250,6 +248,10 @@ details.sec>summary:hover .abrir{background:var(--ink);color:var(--bg)}
 details.sec>summary:focus-visible{outline:3px solid var(--s1);outline-offset:4px}
 details.sec>.secb{margin-top:14px}
 section.band.plega{padding-top:28px;padding-bottom:28px}
+/* después del tablero vuelve el Abismo: se usan los valores oscuros de la paleta */
+section.band.plega:nth-of-type(n){color-scheme:dark;background:#013440;color:var(--ink)}
+.pares .par{padding:10px 0;border-top:1px solid var(--rule)}.pares .par:first-child{border-top:0}
+.bars.pares .r{grid-template-columns:minmax(0,14em) minmax(0,1fr) 4em}
 @media(max-width:600px){details.sec>summary{grid-template-columns:minmax(0,1fr)}details.sec>summary .abrir{grid-column:1;grid-row:auto;justify-self:start}}
 /* tablero de una pantalla */
 .db{scroll-margin-top:0}
