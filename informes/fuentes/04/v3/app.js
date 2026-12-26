@@ -23,10 +23,13 @@ function ofertaPinta(){
  const sm=Math.max(...T.shap.map(x=>x.v));$('sb').innerHTML=T.shap.map(x=>`<div class="r"><span>${x.g}</span><div class="t"><div class="f${x.g==='Ubicación (zona)'?' a':''}" style="width:${x.v/sm*100}%"></div></div><span class="n">${nf(x.v,2)}</span></div>`).join('');
  const z=T.zonas.find(x=>x.z===zsel),pl=plan(z.p300,DEF.anticipo);let hp=0;H.forEach(r=>{if(r[1]!==0&&needed(r[2],r[3],pl,DEF)<=DEF.ahorro)hp+=r[4]});
  const sv=z.serv!=null;
- $('zd').innerHTML=`<h2>${z.z}</h2><div class="big" style="font-size:clamp(26px,2.4vw,34px);margin-top:2px">${usd(z.p300)}</div><p class="cap" style="margin:0">lote de 300 m², estimado por el modelo</p>
- <div class="zk"><div><b>USD ${nf(z.med)}</b>por m², mediana</div><div><b>${z.efecto>0?'+':''}${z.efecto}%</b>frente al primer anillo</div>${sv?`<div class="xs-hide"><b>${nf(z.hog)}</b>hogares (censo 2022)</div><div class="xs-hide"><b>${z.paradas==null?'—':nf(z.paradas,1)}</b>paradas cada 1.000 hogares</div>`:''}</div>
- ${sv?`<div class="bars" style="flex:none">${[['Cloaca',z.cloaca],['Agua de red',z.agua],['Gas de red',z.gas]].map(([n,x])=>`<div class="r"><span>${n}</span><div class="t"><div class="f" style="width:${x}%"></div></div><span class="n">${nf(x)}%</span></div>`).join('')}</div>`:'<p class="cap">Sin datos de acceso para este grupo.</p>'}
- <p style="margin:auto 0 0;padding-top:6px;font-size:12.5px;color:var(--ink2)">A este precio, con el plan municipal y USD 10.000 ahorrados, podrían pagarlo <b style="color:var(--ink);font-family:'IBM Plex Mono',monospace">${fmt(hp)}</b> hogares sin vivienda propia.</p>`;
+ $('z1h').textContent=`Lote de 300 m² en ${z.z}`;$('z1').textContent=usd(z.p300);
+ $('z2').textContent='USD '+nf(z.med);$('z2c').textContent=`la mitad pide entre ${nf(z.p25)} y ${nf(z.p75)} · ${z.n} avisos`;
+ {const d=Math.round((z.p300/DEF.precio-1)*100);$('z3').textContent=(d>0?'+':d<0?'−':'')+Math.abs(d)+'%';}
+ $('z4').textContent=fmt(hp);
+ $('zd').innerHTML=`<h2>Cómo es la zona: ${z.z}</h2><p class="cap">Hogares con cada servicio, censo 2022. Colectivos, SUBE.</p>
+ ${sv?`<div class="bars" style="flex:none">${[['Cloaca',z.cloaca],['Agua de red',z.agua],['Gas de red',z.gas]].map(([n,x])=>`<div class="r"><span>${n}</span><div class="t"><div class="f" style="width:${x}%"></div></div><span class="n">${nf(x)}%</span></div>`).join('')}</div>
+ <div class="zk" style="margin-top:auto!important"><div><b>${nf(z.hog)}</b>hogares</div><div><b>${z.paradas==null?'—':nf(z.paradas,1)}</b>paradas cada 1.000 hogares</div><div><b>${nf(z.inq)}%</b>alquila</div><div><b>${z.efecto>0?'+':z.efecto<0?'−':''}${Math.abs(z.efecto)}%</b>${z.efecto===0?'es la zona de referencia':'de precio frente al primer anillo'}</div></div>`:'<p class="cap">Sin datos de acceso para este grupo.</p>'}`;
 }
 const nf=(v,d=0)=>v==null?'—':v.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b){zsel=b.dataset.z;ofertaPinta()}const m=e.target.closest('#segM button');if(m){modo=m.dataset.m;document.querySelectorAll('#segM button').forEach(x=>x.setAttribute('aria-pressed',x===m));ofertaPinta()}});
@@ -45,6 +48,9 @@ function needed(itf,adeq,pl,v){
 const inU=(t,u)=>u==='todos'||(u==='inq'?t===1:t!==0);
 const vals=()=>{const o={};IDS.forEach(k=>o[k]=k==='universo'?$(k).value:+$(k).value);return o};
 function curva(S,v){const xs=[];for(let a=0;a<=30000;a+=1000){let s=0;H.forEach((r,i)=>{if(inU(r[1],v.universo)&&S[i]<=a)s+=r[4]});xs.push([a,s])}return xs}
+// ingreso mediano (ponderado) de los hogares del universo que cumplen f
+const HI=H.map((r,i)=>i).sort((a,b)=>H[a][2]-H[b][2]);
+function mediana(f,v){const L=HI.filter(i=>inU(H[i][1],v.universo)&&f(i)),t=L.reduce((s,i)=>s+H[i][4],0);let a=0;for(const i of L){a+=H[i][4];if(a>=t/2)return H[i][2]}return null}
 let last=null;
 function draw(svg,xs,sel,okSel,dark){
  const W=svg.clientWidth||600,Hh=svg.clientHeight||280,L=54,R=34,T=16,B=30;
@@ -69,7 +75,14 @@ function run(){
  H.forEach((r,i)=>{if(!inU(r[1],v.universo))return;for(let k=0;k<4;k++)u[k]+=r[4+k];if(S[i]<=v.ahorro){ok+=r[4];z[r[0]]+=r[4];for(let k=0;k<4;k++)q[k]+=r[4+k]}});
  $('k1').textContent=fmt(ok);$('k1c').textContent=`con ${usd(v.ahorro)} ahorrados`;
  $('k3').textContent=ok>=84?fmt(ok/84):'–';
- const mes=ok*v.compra/100/12;$('k4').textContent=mes>0?fmt(84/mes):'–';
+ const mes=ok*v.compra/100/12;$('k4').textContent=mes>0?fmt(84/mes):'–';$('k4c').textContent=`si compra el ${v.compra}% por año`;
+ const mill=x=>x==null?'–':'$'+nf(x/1e6,1),PQ={noprop:'hogares sin vivienda propia',inq:'inquilinos',todos:'hogares'}[v.universo];
+ $('k5').innerHTML=(x=>x==null?'–':mill(x)+'<span class="u"> millones</span>')(mediana(i=>S[i]<=v.ahorro,v));$('k5c').textContent=`por mes, contra ${mill(mediana(()=>1,v))} de todos los ${PQ}`;
+ $('pk0').textContent=fmt(ok);$('pk0c').textContent=`lote a ${usd(v.precio)}`;
+ {const cuenta=(X,a)=>H.reduce((s,r,i)=>s+(inU(r[1],v.universo)&&X[i]<=a?r[4]:0),0),n0=cuenta(S,0),pz=plan(v.precio,0),n1=cuenta(H.map(r=>needed(r[2],r[3],pz,v)),0),hog=n=>Math.round(n)<1?'no llega ningún hogar':`llegan ${fmt(n)} hogares`;
+ $('pdN').textContent=usd(pl.a*v.precio);
+ $('pdH').textContent=pl.a?(n1>n0*1.1+1?'El anticipo deja más hogares afuera que la cuota':'Con estos valores, lo que frena es la cuota'):'Sin anticipo, lo que decide es la cuota';
+ $('pdT').textContent=pl.a?`Es lo que hay que tener al firmar. Sin ahorro previo ${hog(n0)}. Si todo el anticipo pasara a las cuotas, ${n1<1?'tampoco llegaría ninguno':`podrían entrar ${fmt(n1)} hogares sin ahorros`}.`:`No hay que juntar nada antes de firmar. Sin ahorro previo ${hog(n0)}.`;}
  {const PU=D.puente,hs=PU.map(x=>{const pz=plan(x.z==='Lote del informe'?v.precio:x.p,v.anticipo);let s=0;H.forEach(r=>{if(inU(r[1],v.universo)&&needed(r[2],r[3],pz,v)<=v.ahorro)s+=r[4]});return s}),pm=Math.max(...hs,1);
  $('puente').innerHTML=PU.map((x,i)=>`<div class="r"><span>${x.z==='Lote del informe'?'Precio del simulador':x.z}<small>${usd(x.z==='Lote del informe'?v.precio:x.p)}</small></span><div class="t"><div class="f${x.z==='Lote del informe'?' a':''}" style="width:${hs[i]/pm*100}%"></div></div><span class="n">${fmt(hs[i])}</span></div>`).join('');
  const io=PU.findIndex(x=>x.z==='Expansión Oeste'),ia=PU.findIndex(x=>x.z==='Primer anillo');
