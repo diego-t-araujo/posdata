@@ -7,7 +7,6 @@ Todo lo necesario para volver a armar `informes/03.html`.
 | Archivo | Qué es |
 | --- | --- |
 | `armar.py` | Arma el informe. Lee los datos, calcula totales por provincia y los flujos del gráfico 2023 → 2027, y une las piezas en un solo HTML. |
-| `mapa_portada.py` | Dibuja el mapa del bloque P.D. de la portada (`informes/img/portada-03-mapa.svg`) y muestra los totales que se citan ahí. Si cambia la proyección, correrlo y actualizar a mano las cifras de `index.html`. |
 | `piezas/cabeza.html` | Estilos (identidad Posdata:) más los del mapa, la barra del balotaje y el gráfico de flujos, y los del tablero y las secciones plegables tomados del N° 04. |
 | `piezas/cuerpo.html` | Textos: cabecera, tablero de una pantalla (pestañas mapa, quiénes cambian de lado, provincias, ingreso y voto, confianza en el modelo), apartados con pregunta, análisis y P.D. `armar.py` pliega cada apartado: se ve la pregunta y el título, el análisis se abre. |
 | `piezas/graficos.js` | Gráficos: barra del balotaje, mapa por departamento (con detalle del AMBA), flujos 2023 → 2027, provincias, ingreso contra voto, predicción contra resultado 2023 y escenarios; y las pestañas del tablero. |
@@ -28,7 +27,7 @@ Escribe `informes/03.html`. Necesita `pandas`.
 ## De dónde salen los datos
 
 - **Proyección y escenarios**: trabajo final "Predicción de elecciones presidenciales por departamento" (Modelado y Gestión de Datos, UNTREF). Modelo predictivo: regresión lineal del % del oficialismo nacional con voto anterior, nueve indicadores de posición social (censos 2010 y 2022) y cambio del ingreso real (EPH + censo), sin efectos fijos de provincia. Escenario principal de ingreso: mediana del IPCF de la EPH, 1er semestre de 2026 (−2% frente a 2023).
-- **Mapa**: radios censales 2010 (INDEC, copia en source.coop `nlebovits/censo-argentino`) unidos por provincia y departamento, proyección cónica conforme de Lambert y simplificados (2,5 km el país, 120 m el AMBA). Se sacan 94021 y 94028 (Antártida e islas del Atlántico Sur) y 94999. Lezama y Tolhuin no tienen contorno propio en 2010 y quedan dentro de sus departamentos de origen.
+- **Mapa**: radios censales 2010 (INDEC, copia en source.coop `nlebovits/censo-argentino`) unidos por provincia y departamento, proyección cónica conforme de Lambert y simplificados (2,5 km el país, 120 m el AMBA). Se sacan 94021 y 94028 (Antártida e islas del Atlántico Sur). De 94999 se dibujan solo las Islas Malvinas, como sin dato. Lezama y Tolhuin no tienen contorno propio en 2010 y quedan dentro de sus departamentos de origen.
 - **Latinobarómetro** (latinobarometro.org): regresión logística de la aprobación del gobierno contra la evaluación económica del país y la personal, Argentina, olas 2011, 2013, 2015, 2018, 2020, 2023 y 2024. Coeficientes con todas las olas: país a futuro 0,73, personal a futuro 0,29 (≈ 2,5 veces). Los microdatos no se redistribuyen; el cálculo está en el repositorio del trabajo.
 - **Zuban Córdoba**: última encuesta nacional publicada antes de cada elección (informes en zubancordoba.com).
 

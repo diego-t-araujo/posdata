@@ -44,6 +44,7 @@ function mapa(id,paths,H,W){
   sv.addEventListener('pointermove',ev=>{const p=ev.target.closest('path');if(!p){tip.style.display='none';return}
     const r=P[p.dataset.c],b=box.getBoundingClientRect();
     const html=r?`<b>${r[0]} · ${r[1]}</b><div>Milei 2023: ${nf(r[3],1)}%</div><div>Milei 2027: ${nf(r[4],1)}% (${sg(r[4]-r[3])})</div><div style="color:var(--ink2)">${nf(r[2])} electores</div>${flip(r)?'<div style="color:var(--neg)">Pasaría a Kicillof</div>':''}`
+      :p.dataset.c==='94999'?'<b>Islas Malvinas</b><div style="color:var(--ink2)">sin dato electoral</div>'
       :'<b>Sin dato</b><div style="color:var(--ink2)">datos incompletos en alguna elección</div>';
     tipAt(box,tip,html,ev.clientX-b.left,ev.clientY-b.top)});
   sv.addEventListener('pointerleave',()=>tip.style.display='none');

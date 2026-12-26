@@ -145,13 +145,19 @@ def nombre(s):
     return " ".join(out)
 
 
+def malvinas(trazo):
+    """Deja solo las Islas Malvinas: el contorno 94999 trae también Georgias y Sandwich, más al este."""
+    islas = re.findall(r"M[^M]*", trazo)
+    return "".join(i for i in islas if float(re.match(r"M([\d.]+)", i).group(1)) < 200)
+
+
 def preparar():
     d = pd.read_csv(DATOS / "proyeccion_2027_departamento.csv", dtype={"cod_depto": str})
     esc = pd.read_csv(DATOS / "escenarios.csv")
     geo = json.loads((DATOS / "geo_departamentos.json").read_text(encoding="utf-8"))
 
-    # 94999 (sin datos electorales) estira el mapa hacia el sur: se saca, y se ajusta el alto.
-    geo["main"] = {c: t for c, t in geo["main"].items() if t and c != "94999"}
+    # De 94999 (islas del Atlántico Sur) quedan las Malvinas, sin dato; el resto estira el mapa.
+    geo["main"] = {c: malvinas(t) if c == "94999" else t for c, t in geo["main"].items() if t}
     geo["H"] = round(max(float(y) for t in geo["main"].values()
                          for y in re.findall(r"[ML]?[\d.]+ ([\d.]+)", t)) + 8, 1)
     d["prov"] = d.provincia.map(PROVINCIAS)
