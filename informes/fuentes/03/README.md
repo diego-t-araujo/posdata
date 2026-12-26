@@ -7,6 +7,7 @@ Todo lo necesario para volver a armar `informes/03.html`.
 | Archivo | Qué es |
 | --- | --- |
 | `armar.py` | Arma el informe. Lee los datos, calcula totales por provincia y los flujos del gráfico 2023 → 2027, y une las piezas en un solo HTML. |
+| `mapa_portada.py` | Dibuja el mapa del bloque P.D. de la portada (`informes/img/portada-03-mapa.svg`) y muestra los totales que se citan ahí. Si cambia la proyección, correrlo y actualizar a mano las cifras de `index.html`. |
 | `piezas/cabeza.html` | Estilos (identidad Posdata:) más los del mapa, la barra del balotaje y el gráfico de flujos, y los del tablero y las secciones plegables tomados del N° 04. |
 | `piezas/cuerpo.html` | Textos: cabecera, tablero de una pantalla (pestañas mapa, quiénes cambian de lado, provincias, ingreso y voto, confianza en el modelo), apartados con pregunta, análisis y P.D. `armar.py` pliega cada apartado: se ve la pregunta y el título, el análisis se abre. |
 | `piezas/graficos.js` | Gráficos: barra del balotaje, mapa por departamento (con detalle del AMBA), flujos 2023 → 2027, provincias, ingreso contra voto, predicción contra resultado 2023 y escenarios; y las pestañas del tablero. |
