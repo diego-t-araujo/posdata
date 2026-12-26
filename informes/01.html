@@ -6,241 +6,345 @@
 <style>
 /* VOICE: Posdata: — informe de sociología con datos, sobrio, el dato primero.
    IDEA: una carta que termina en posdata: el detalle que cambia la lectura.
-   PICTURE: series largas a escala real; la serie protagonista en rosa, el resto en azules.
-   COLOUR and TYPE: Abismo, Petróleo, Pizarra, Papel; Rosa solo para el dato. Instrument Serif, IBM Plex Sans y Plex Mono.
-   LAYOUT: cabecera sobre Abismo con logo y cifras clave, láminas sobre Papel, bloque P.D. al cierre. */
-:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#013440);--card:light-dark(#F5F3F0,#0A3F4C);--ink:light-dark(#013440,#F5F3F0);--ink2:light-dark(#33444F,#D5DCE1);--mute:light-dark(#5E6266,#A9B2B8);--plane:light-dark(#E7E3DD,#1E4F5D);--rule:light-dark(#E9E6E1,#1E4F5D);--acc:#F66C89;--pk:#F66C89;--neg:light-dark(#C7375A,#F66C89);
---abismo:#013440;--papel:#F5F3F0;
---s1:#F66C89;--s2:light-dark(#013440,#F5F3F0);--s3:light-dark(#B5AEA4,#8C877F);--s4:light-dark(#7A736A,#C9C3BA);--s5:light-dark(#9C958B,#A9A39A)}
+   PICTURE: series largas a escala real; la serie protagonista en rosa, el resto en Abismo, azul y grises.
+   COLOUR and TYPE: Abismo, Petróleo, Pizarra, Papel; Rosa para el dato. Instrument Serif, IBM Plex Sans y Plex Mono.
+   LAYOUT: cabecera sobre Abismo sin fila de cifras, tablero claro sobre Abismo, tres apartados y P.D., como en el informe de Mercedes. */
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#013440);--card:light-dark(#F5F3F0,#0A3F4C);--ink:light-dark(#013440,#F5F3F0);--ink2:light-dark(#33444F,#D5DCE1);--mute:light-dark(#5E6266,#A9B2B8);--plane:light-dark(#E7E3DD,#1E4F5D);--rule:light-dark(#E9E6E1,#1E4F5D);--pk:#F66C89;--neg:light-dark(#C7375A,#F66C89);
+--abismo:#013440;--papel:#F5F3F0;--s1:#F66C89;--s2:light-dark(#013440,#F5F3F0);--s3:light-dark(#B5AEA4,#8C877F);--s4:light-dark(#4F86AD,#8FB3D1);--s5:light-dark(#8C877F,#A9A39A)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-header.band{background:var(--abismo);color:var(--papel);--ink:var(--papel);--ink2:#D5DCE1;--card:var(--abismo);--plane:#2A5A68;--rule:#2A5A68}
-.logo{font-family:"Instrument Serif",serif;font-size:clamp(34px,4vw,46px);line-height:1;display:flex;align-items:baseline;gap:0;color:var(--papel)}
-.logo .pk{color:var(--pk)}.colon{display:inline-block;position:relative;width:.2em;height:.44em;margin-left:.06em}.colon i{position:absolute;border-radius:50%;background:var(--pk)}.colon i:first-child{width:.12em;height:.12em;top:0;left:.02em}.colon i:last-child{width:.16em;height:.16em;bottom:0;left:0}
-.colon i{display:block;border-radius:50%;background:var(--pk)}.colon i:first-child{width:.12em;height:.12em;margin-left:.02em}.colon i:last-child{width:.16em;height:.16em}
-.slogan{font-family:"Instrument Serif",serif;font-style:italic;font-size:19px;color:#C9D3DC;margin-top:4px}
-.meta{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:#9FB0C0;margin-top:22px;letter-spacing:.01em}
-.brandrow{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid #2A5A68}
-@media(min-width:761px){.brandrow{flex-wrap:nowrap}.brandrow>div:first-child{flex:none}.brandrow .meta{text-align:right}}
-h1{font-family:"Instrument Serif",serif;font-size:clamp(38px,5.2vw,64px);line-height:1.02;font-weight:400;text-wrap:balance;margin:26px 0 16px;max-width:19ch}
-.lead{font-size:17px;max-width:70ch;color:var(--ink2);margin:0}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:2px;background:var(--plane);margin-top:32px;border:2px solid var(--plane)}
-.kpi{background:var(--card);padding:18px 18px 16px}
-.kpis.top5{grid-template-columns:repeat(3,minmax(0,1fr))}
-.kpis.top5 .kpi h3{min-height:2.9em}.kpis.top5 .kpi .c{min-height:2.9em}
-@media(max-width:760px){.kpis.top5{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:440px){.kpis.top5{grid-template-columns:minmax(0,1fr)}.kpis.top5 .kpi h3,.kpis.top5 .kpi .c{min-height:0}.kpis.top5 h3 br{content:"";display:inline}.kpis.top5 h3 br::after{content:" "}}
-.kpi h3{font-size:14px;font-weight:500;color:var(--ink2);margin:0 0 6px}
-.kpi .v{font-family:"IBM Plex Mono",monospace;font-size:clamp(26px,3vw,34px);font-weight:500;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
-.kpi .c{font-size:14px;color:var(--ink2);margin-top:6px}.kpi.hot{background:var(--pk);color:#013440}.kpi.hot h3,.kpi.hot .c{color:#013440}
-.fighead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end;margin-bottom:10px}
-h2{font-family:"Instrument Serif",serif;font-size:clamp(26px,2.8vw,34px);line-height:1.08;font-weight:400;margin:0;max-width:40ch;text-wrap:balance}
-.sub{color:var(--ink2);font-size:15px;margin:6px 0 0;max-width:70ch}
-.seg{display:flex;border:1px solid var(--ink);flex:none}.seg button{font:inherit;font-size:14px;background:none;color:var(--ink);border:0;padding:0 14px;min-height:44px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}button:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
-.fig{position:relative;min-height:360px}.fig.sm{min-height:260px}.fig svg text{font-family:"IBM Plex Mono",monospace}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink2);margin:4px 0 8px}.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
-.tip{position:absolute;pointer-events:none;background:var(--card);font-family:"IBM Plex Mono",monospace;border:1px solid var(--rule);box-shadow:0 2px 10px rgb(0 0 0/.12);padding:8px 10px;font-size:13px;line-height:1.45;white-space:nowrap;display:none;z-index:2}
-.tip b{display:block;margin-bottom:2px}.tip span{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
-section+section{border-top:1px solid var(--plane)}
-.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
-table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-weight:600;color:var(--ink2);vertical-align:bottom;white-space:normal}
-.neg{color:var(--neg)}.ctrls{display:flex;gap:10px;flex-wrap:wrap}.notes{color:var(--ink2);font-size:15px;max-width:70ch}.notes li{margin-bottom:8px}
-.ps{background:var(--abismo);color:var(--papel)}.ps .pd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
-.ps .pdl{font-family:"Instrument Serif",serif;font-size:clamp(28px,3vw,38px);color:#C9D3DC}.ps .fig2{font-family:"IBM Plex Mono",monospace;font-size:clamp(40px,5vw,66px);white-space:nowrap;color:var(--pk);line-height:1;letter-spacing:-.03em}
-.ps p{margin:0;font-family:"Instrument Serif",serif;font-size:clamp(22px,2.4vw,30px);line-height:1.2;max-width:40ch}.ps small{display:block;margin-top:26px;font-size:13px;color:#9FB0C0;font-family:"IBM Plex Mono",monospace}
-@media(max-width:600px){.ps .pd{grid-template-columns:minmax(0,1fr)}}
-.per{display:grid;grid-template-columns:minmax(130px,.75fr) minmax(0,1.25fr) minmax(0,1fr);gap:0 22px;align-items:center;font-size:14px}
-.per>div{padding:12px 0;border-bottom:1px solid var(--rule)}.per .hd{font-size:13px;color:var(--ink2);padding:0 0 8px;font-weight:500}
-.per .t b{display:block;font-weight:600}.per .t span{color:var(--ink2);font-size:13px}
-.dv{position:relative;height:34px}.dv .z{position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1px solid var(--ink2)}
-.dv .bar{position:absolute;height:12px;border-radius:2px}.dv .bar.m{top:2px;background:var(--s1)}.dv .bar.p{top:18px;background:var(--s2)}
-.dv .lb{position:absolute;font-size:12px;line-height:12px;white-space:nowrap;font-variant-numeric:tabular-nums}.dv .lb.m{top:2px}.dv .lb.p{top:18px}
-.dbw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}.dd{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:64px;text-align:right}.db{position:relative;height:44px}.db .ln{position:absolute;top:21px;height:2px;background:var(--ink)}.db .dt{position:absolute;top:16px;width:12px;height:12px;border-radius:50%;margin-left:-6px;border:2px solid var(--ink)}
-.db .dt.e{background:var(--ink)}.db .dt.s{background:var(--bg)}.db .lb{position:absolute;font-size:12px;white-space:nowrap;transform:translateX(-50%);font-variant-numeric:tabular-nums}.db .lb.e{font-weight:600}
-@media(max-width:600px){.per{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.per .t{grid-column:1/-1;border-bottom:0;padding-bottom:0}.per .hd.h0{display:none}}
-.slicer{margin:6px 0 4px;max-width:100%}.slicer .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
-.slicer .rng{font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
-.dual{position:relative;height:44px}.dual .trk{position:absolute;left:11px;right:11px;top:20px;height:4px;background:var(--plane);border-radius:2px}
-.dual .fl{position:absolute;top:0;height:4px;background:var(--ink);border-radius:2px}
-.dual input{position:absolute;inset:0;width:100%;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none;height:44px}
-.dual input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:22px;height:22px;border-radius:50%;background:var(--bg);border:3px solid var(--ink);cursor:grab}
-.dual input::-moz-range-thumb{pointer-events:auto;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--ink);cursor:grab}
-.dual input:focus-visible::-webkit-slider-thumb{outline:3px solid var(--s1);outline-offset:2px}
-.seg.sm button{min-height:36px;padding:0 12px;font-size:13px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px;align-items:center}
-.chip{font:inherit;font-size:14px;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border:1px solid var(--rule);background:var(--card);color:var(--ink2);cursor:pointer;border-radius:18px}
-.chip i{width:18px;height:4px;border-radius:2px;opacity:.35}.chip[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}.chip[aria-pressed=true] i{opacity:1}
-.chip.ghost{border-style:dashed}.chipsep{width:1px;height:22px;background:var(--rule);margin:0 4px}
-.chip:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
-.yb{display:flex;align-items:flex-end;gap:clamp(4px,1.2vw,14px);height:300px;padding-top:8px;border-bottom:1px solid var(--ink2)}
-.yc{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
-.ybar{width:100%;max-width:64px;background:var(--plane);border-radius:4px 4px 0 0}.yc.last .ybar{background:var(--s1)}
-.yv{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:500;margin-bottom:6px;font-variant-numeric:tabular-nums;white-space:nowrap}.yy{position:absolute;bottom:-24px;font-size:12px;color:var(--mute)}
-.yb{margin-bottom:34px}
-@media(max-width:600px){.yv{font-size:10px}.yy{font-size:11px}.yc .pc{display:none}}
-details.an{margin-top:22px;border-top:2px solid var(--ink);max-width:760px}
-details.an summary{list-style:none;cursor:pointer;font-family:"Instrument Serif",serif;font-size:21px!important;font-weight:400!important;display:flex;align-items:center;gap:10px;min-height:48px;font-weight:600;font-size:16px}
-details.an summary::-webkit-details-marker{display:none}
-details.an summary::before{content:"";width:9px;height:9px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg);transition:transform .2s;margin:0 4px}
-details.an[open] summary::before{transform:rotate(45deg)}details.an summary:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
-.ant{padding:4px 0 8px;font-size:17px;line-height:1.6}.ant p{margin:0 0 14px;max-width:68ch}
-@media(prefers-reduced-motion:reduce){details.an summary::before{transition:none}}
-.bc .bar{rx:2}
-.kpi .v .u{font-family:"IBM Plex Sans",sans-serif;font-size:.5em;letter-spacing:0;font-weight:500}
-.q{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(24px,2.6vw,32px);line-height:1.15;color:var(--ink2);margin:0 0 14px;max-width:34ch;padding-left:16px;border-left:3px solid var(--ink)}
-.herogrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
-.hero{margin:0;position:relative;min-height:280px;display:flex;flex-direction:column}.hero svg{width:100%;flex:1;min-height:250px;overflow:visible}
-.hcap{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#9FB0C0;margin-top:8px}
-@media(max-width:860px){.herogrid{grid-template-columns:minmax(0,1fr)}.hero{min-height:220px}.hero svg{min-height:200px}}
-h1.ctr{text-align:center;margin:28px auto 0;max-width:34ch;font-size:clamp(34px,4.6vw,58px);line-height:1.04}
-.herogrid{align-items:center}.herotext .lead{margin-top:0}.herogrid{margin-top:8px}
-.kpis.fl5{grid-template-columns:repeat(5,minmax(0,1fr))}.kpis.fl5 .kpi h3{min-height:2.9em}.kpis.fl5 .kpi .c{min-height:2.9em}
-@media(max-width:1100px){.kpis.fl5{grid-template-columns:repeat(6,minmax(0,1fr))}.kpis.fl5 .kpi{grid-column:span 2}.kpis.fl5 .kpi:nth-child(n+4){grid-column:span 3}}
-@media(max-width:700px){.kpis.fl5{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis.fl5 .kpi,.kpis.fl5 .kpi:nth-child(n+4){grid-column:span 1}.kpis.fl5 .kpi:last-child{grid-column:span 2}}
-@media(max-width:440px){.kpis.fl5{grid-template-columns:minmax(0,1fr)}.kpis.fl5 .kpi:last-child{grid-column:span 1}.kpis.fl5 .kpi h3,.kpis.fl5 .kpi .c{min-height:0}}
-.hb{display:grid;grid-template-columns:minmax(120px,max-content) minmax(0,1fr);gap:6px 16px;align-items:center;font-size:14px;max-width:960px}
-.hb .nm{color:var(--ink);text-align:right}.hb .nm.tot{font-weight:600}
-.hb .tr{position:relative;height:26px}.hb .z{position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1px solid var(--ink2)}
-.hb .br{position:absolute;top:6px;height:14px;border-radius:2px}.hb .vl{position:absolute;top:5px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;white-space:nowrap}
-@media(max-width:600px){.hb{grid-template-columns:minmax(0,1fr)}.hb .nm{text-align:left;margin-top:6px}}
-.kpis.fl3{grid-template-columns:repeat(3,minmax(0,1fr))}.kpis.fl3 .kpi h3{min-height:2.9em}
-@media(max-width:700px){.kpis.fl3{grid-template-columns:minmax(0,1fr)}.kpis.fl3 .kpi h3{min-height:0}}
-.ps .pdh{font-size:clamp(30px,3.6vw,46px)!important;line-height:1.05!important;margin:0 0 14px!important}
-.ps .pdt{font-family:"IBM Plex Sans",sans-serif!important;font-size:17px!important;line-height:1.55!important;color:#D5DCE1;max-width:62ch!important}
-header.band,footer.ps{position:relative;overflow:hidden;isolation:isolate}
+header.band{background:var(--abismo);color:var(--papel);--ink:var(--papel);--ink2:#D5DCE1;--card:var(--abismo);--plane:#2A5A68;--rule:#2A5A68;position:relative;overflow:hidden;isolation:isolate}
 header.band>.wrap,footer.ps>.wrap{position:relative;z-index:1}
 header.band::before{content:"";position:absolute;z-index:0;width:min(78vw,820px);aspect-ratio:1;border-radius:50%;border:1px solid #2A5A68;right:-18%;top:-34%;pointer-events:none}
 header.band::after{content:"";position:absolute;z-index:0;width:min(46vw,480px);aspect-ratio:1;border-radius:50%;border:1px solid #1E4F5D;right:-4%;top:6%;pointer-events:none}
-footer.ps::before{content:"";position:absolute;z-index:0;width:min(70vw,620px);aspect-ratio:1;border-radius:50%;border:1px solid #2A5A68;left:-26%;bottom:-70%;pointer-events:none}
-footer.ps::after{content:"";position:absolute;z-index:0;width:9px;height:9px;border-radius:50%;background:#F66C89;opacity:.55;right:5%;bottom:30px;pointer-events:none;box-shadow:0 -16px 0 -1px rgba(246,108,137,.9)}
-@media(max-width:600px){header.band::before{width:520px;right:-60%;top:-12%}header.band::after{width:300px;right:-40%;top:30%}}
-section.band{position:relative;isolation:isolate;background-repeat:no-repeat;background-image:var(--geoA);background-position:right top}
-section.band:nth-of-type(even){background-image:var(--geoB);background-position:left bottom}
-:root{--geoA:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%220%22%20r%3D%22150%22%20fill%3D%22none%22%20stroke%3D%22%23E2DDD5%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%220%22%20r%3D%22205%22%20fill%3D%22none%22%20stroke%3D%22%23ECE8E2%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22222%22%20cy%3D%2258%22%20r%3D%223.5%22%20fill%3D%22%23B9C2CA%22/%3E%3Ccircle%20cx%3D%22222%22%20cy%3D%2271%22%20r%3D%223.5%22%20fill%3D%22%23B9C2CA%22/%3E%3C/svg%3E");--geoB:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22300%22%20r%3D%22150%22%20fill%3D%22none%22%20stroke%3D%22%23E2DDD5%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22300%22%20r%3D%22205%22%20fill%3D%22none%22%20stroke%3D%22%23ECE8E2%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%22232%22%20r%3D%223.5%22%20fill%3D%22%23B9C2CA%22/%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%22245%22%20r%3D%223.5%22%20fill%3D%22%23B9C2CA%22/%3E%3C/svg%3E")}
-@media(prefers-color-scheme:dark){:root{--geoA:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%220%22%20r%3D%22150%22%20fill%3D%22none%22%20stroke%3D%22%231E4F5D%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%220%22%20r%3D%22205%22%20fill%3D%22none%22%20stroke%3D%22%23174452%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22222%22%20cy%3D%2258%22%20r%3D%223.5%22%20fill%3D%22%23566B81%22/%3E%3Ccircle%20cx%3D%22222%22%20cy%3D%2271%22%20r%3D%223.5%22%20fill%3D%22%23566B81%22/%3E%3C/svg%3E");--geoB:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22300%22%20r%3D%22150%22%20fill%3D%22none%22%20stroke%3D%22%231E4F5D%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22300%22%20r%3D%22205%22%20fill%3D%22none%22%20stroke%3D%22%23174452%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%22232%22%20r%3D%223.5%22%20fill%3D%22%23566B81%22/%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%22245%22%20r%3D%223.5%22%20fill%3D%22%23566B81%22/%3E%3C/svg%3E")}}
-.q::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:light-dark(#B9C2CA,#566B81);vertical-align:.55em;margin-right:12px;box-shadow:0 8px 0 light-dark(#B9C2CA,#566B81)}
-@media(max-width:700px){section.band,section.band:nth-of-type(even){background-size:190px 190px;background-position:right top;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%220%22%20r%3D%22150%22%20fill%3D%22none%22%20stroke%3D%22%23E2DDD5%22/%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%220%22%20r%3D%22205%22%20fill%3D%22none%22%20stroke%3D%22%23ECE8E2%22/%3E%3C/svg%3E")}}
-@media(max-width:700px) and (prefers-color-scheme:dark){section.band,section.band:nth-of-type(even){background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%220%22%20r%3D%22150%22%20fill%3D%22none%22%20stroke%3D%22%231E4F5D%22/%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%220%22%20r%3D%22205%22%20fill%3D%22none%22%20stroke%3D%22%23174452%22/%3E%3C/svg%3E")}}
-pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
-@media(max-width:600px){table{font-size:13px}th,td{padding:6px}}
-@media(prefers-reduced-motion:no-preference){.line{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.1s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}}
-</style></head><body>
+.logo{font-family:"Instrument Serif",serif;font-size:clamp(34px,4vw,46px);line-height:1;display:flex;align-items:baseline;color:var(--papel)}
+.logo .pk{color:var(--pk)}.colon{display:inline-block;position:relative;width:.2em;height:.44em;margin-left:.06em}
+.colon i{position:absolute;display:block;border-radius:50%;background:var(--pk)}.colon i:first-child{width:.12em;height:.12em;top:0;left:.02em}.colon i:last-child{width:.16em;height:.16em;bottom:0;left:0}
+.slogan{font-family:"Instrument Serif",serif;font-style:italic;font-size:19px;color:#C9D3DC;margin-top:4px}
+.meta{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:#9FB0C0;letter-spacing:.01em}
+.brandrow{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid #2A5A68}
+@media(min-width:761px){.brandrow{flex-wrap:nowrap}.brandrow>div:first-child{flex:none}.brandrow .meta{text-align:right}}
+h1{font-family:"Instrument Serif",serif;font-weight:400;text-wrap:balance;text-align:center;margin:28px auto 0;max-width:30ch;font-size:clamp(34px,4.6vw,58px);line-height:1.04}
+.lead{font-size:17px;max-width:70ch;color:var(--ink2);margin:0}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:28px}
+.hero{margin:0;min-height:280px;display:flex;flex-direction:column}.hero svg{width:100%;flex:1;min-height:250px;overflow:visible}
+.hcap{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#9FB0C0;margin-top:8px}
+@media(max-width:860px){.herogrid{grid-template-columns:minmax(0,1fr);margin-top:22px}.hero{min-height:220px}.hero svg{min-height:200px}}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--plane);border:2px solid var(--plane);margin:18px 0 22px}
+.kpi{background:var(--card);padding:18px 18px 16px}.kpi h3{font-size:14px;font-weight:500;color:var(--ink2);margin:0 0 6px;min-height:2.9em}
+.kpi .v{font-family:"IBM Plex Mono",monospace;font-size:clamp(26px,3vw,34px);font-weight:500;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.kpi .v .u{font-family:"IBM Plex Sans",sans-serif;font-size:.5em;letter-spacing:0}
+.kpi .c{font-size:14px;color:var(--ink2);margin-top:6px}.kpi.hot{background:var(--pk);color:#013440}.kpi.hot h3,.kpi.hot .c{color:#013440}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.kpis{grid-template-columns:minmax(0,1fr)}.kpi h3{min-height:0}}
+.fighead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end;margin-bottom:10px}
+.q{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(24px,2.6vw,32px);line-height:1.15;color:var(--ink2);margin:0 0 14px;max-width:46ch;padding-left:16px;border-left:3px solid var(--ink)}
+h2{font-family:"Instrument Serif",serif;font-size:clamp(26px,2.8vw,34px);line-height:1.08;font-weight:400;margin:0;max-width:40ch;text-wrap:balance}
+.sub{color:var(--ink2);font-size:15px;margin:6px 0 0;max-width:70ch}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--ink);flex:0 1 auto;max-width:100%}.seg button{font:inherit;font-size:14px;background:none;color:var(--ink);border:0;padding:0 14px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}button:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+.fig{position:relative;min-height:360px}.fig.sm{min-height:250px}.fig svg text{font-family:"IBM Plex Mono",monospace}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink2);margin:4px 0 8px}.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.tip{position:absolute;pointer-events:none;background:var(--card);font-family:"IBM Plex Mono",monospace;border:1px solid var(--rule);box-shadow:0 2px 10px rgb(0 0 0/.12);padding:8px 10px;font-size:13px;line-height:1.45;white-space:nowrap;display:none;z-index:2}
+.tip b{display:block;margin-bottom:2px}.tip span{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+section+section{border-top:1px solid var(--plane)}
+.ant{padding:4px 0 8px;font-size:17px;line-height:1.6}.ant p{margin:0 0 14px;max-width:68ch}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0;max-width:80ch}
+.ps{background:var(--abismo);color:var(--papel);position:relative;overflow:hidden;isolation:isolate}
+.ps .pd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
+.ps .pdl{font-family:"Instrument Serif",serif;font-size:clamp(28px,3vw,38px);color:#C9D3DC}.ps .fig2{font-family:"IBM Plex Mono",monospace;font-size:clamp(56px,7vw,96px);color:var(--pk);line-height:1;letter-spacing:-.03em}
+.ps .pdh{font-family:"Instrument Serif",serif;font-size:clamp(30px,3.6vw,46px);line-height:1.05;margin:0 0 14px;max-width:24ch}
+.ps .pdt{font-size:17px;line-height:1.55;color:#D5DCE1;max-width:62ch;margin:0}.ps small{display:block;margin-top:26px;font-size:13px;color:#9FB0C0;font-family:"IBM Plex Mono",monospace}
+@media(max-width:600px){.ps .pd{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.line{stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 1.1s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}}
+
+/* tablero */
+/* el panel queda siempre claro por dentro, aunque el sistema esté en modo oscuro */
+.db{color-scheme:light;--dbg:light-dark(#ECE9E4,#012a33);--card:light-dark(#FFFFFF,#0A3F4C);--ink:light-dark(#013440,#F5F3F0);--ink2:light-dark(#33444F,#D5DCE1);--mute:light-dark(#5E6266,#A9B2B8);--plane:light-dark(#E9E5DF,#1E4F5D);--rule:light-dark(#E2DED8,#1E4F5D);--pk:#F66C89;--bar:light-dark(#566B81,#8FB3D1);--abismo:#013440;--papel:#F5F3F0;
+--sh:0 1px 2px rgb(1 52 64/.06),0 6px 18px rgb(1 52 64/.09),0 18px 40px -18px rgb(1 52 64/.18);--hh:0px}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+.db *{box-sizing:border-box;min-width:0}
+.db{margin:0;background:var(--abismo);color:var(--ink);font:15px/1.45 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.db a{color:inherit}
+.db .top{background:var(--abismo);color:var(--papel);padding:12px max(5vw,16px,(100% - 1240px)/2) 0;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px rgb(0 0 0/.18)}
+.db .row1{display:flex;justify-content:space-between;align-items:flex-end;gap:8px 16px;flex-wrap:wrap}
+.db .logo{font-family:"Instrument Serif",serif;font-size:32px;line-height:1;display:inline-flex;align-items:baseline;color:var(--papel);text-decoration:none}
+.db .logo .pk{color:var(--pk)}
+.db .colon{display:inline-block;position:relative;width:.2em;height:.44em;margin-left:.06em}
+.db .colon i{position:absolute;display:block;border-radius:50%;background:var(--pk)}
+.db .colon i:first-child{width:.12em;height:.12em;top:0;left:.02em}
+.db .colon i:last-child{width:.16em;height:.16em;bottom:0;left:0}
+.db .meta{font:12px "IBM Plex Mono",monospace;color:#9FB0C0}
+.db h1{font:400 clamp(20px,2.1vw,27px)/1.12 "Instrument Serif",serif;margin:8px 0 0;max-width:80ch;text-wrap:balance}
+.db .tl{display:flex;overflow-x:auto;scrollbar-width:none;margin-top:6px;gap:2px}
+.db .tl a{flex:none;color:#C9D3DC;text-decoration:none;font-size:14.5px;padding:0 14px;min-height:44px;display:flex;align-items:center;border-bottom:3px solid transparent}
+.db .tl a:first-child{padding-left:0}
+.db .tl a[aria-current=page]{color:#fff;border-bottom-color:var(--pk)}
+.db .tl a:hover{color:#fff}
+.db a:focus-visible,.db button:focus-visible,.db input:focus-visible,.db select:focus-visible{outline:3px solid var(--pk);outline-offset:2px}
+.db .vista{padding:14px max(5vw,16px,(100% - 1240px)/2) 18px;border-top:0}
+.db .grid{display:grid;gap:14px;background:var(--dbg);border-radius:16px;padding:14px}
+.db .card{background:var(--card);border-radius:12px;box-shadow:var(--sh);padding:14px 16px;display:flex;flex-direction:column;position:relative}
+.db .card h2{font:400 21px/1.1 "Instrument Serif",serif;margin:0 0 2px;text-wrap:balance}
+.db .card .cap{font-size:12.5px;color:var(--mute);margin:2px 0 8px}
+.db .card .fill{flex:1;min-height:0;display:flex;flex-direction:column}
+.db .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.db .kpi{background:var(--card);border-radius:12px;box-shadow:var(--sh);padding:12px 14px}
+.db .kpi h3{font-size:12.5px;font-weight:500;color:var(--ink2);margin:0 0 4px;line-height:1.3}
+.db .kpi .v{font:500 clamp(22px,2.1vw,28px)/1.1 "IBM Plex Mono",monospace;letter-spacing:-.02em;white-space:nowrap}
+.db .kpi .v .u{font:400 .5em "IBM Plex Sans",sans-serif;letter-spacing:0}
+.db .kpi .c{font-size:12.5px;color:var(--ink2);margin-top:3px}
+/* KPI alternados: rosa, Abismo, rosa, Abismo (en dos columnas, en damero) */
+.db .kpi{background:var(--pk);color:#013440}.db .kpi h3,.db .kpi .c{color:#013440}
+.db .kpi:nth-child(even){background:#013440;color:#F5F3F0}.db .kpi:nth-child(even) h3{color:#F5F3F0}.db .kpi:nth-child(even) .c{color:#C9D3DC}
+@media(max-width:700px){.db .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+.db .kpi:nth-child(4n+3){background:#013440;color:#F5F3F0}.db .kpi:nth-child(4n+3) h3{color:#F5F3F0}.db .kpi:nth-child(4n+3) .c{color:#C9D3DC}
+.db .kpi:nth-child(4n){background:var(--pk);color:#013440}.db .kpi:nth-child(4n) h3,.db .kpi:nth-child(4n) .c{color:#013440}}
+.db .ctl{background:var(--abismo);color:var(--papel);border-radius:12px;box-shadow:var(--sh);padding:14px 16px}
+.db .ctl h3{font:500 12px "IBM Plex Mono",monospace;color:#9FB0C0;margin:6px 0 6px;letter-spacing:.03em}
+.db .ctl label{display:block;font-size:13px;color:#D5DCE1;margin:0 0 4px}
+.db .ctl output{float:right;font:500 13px "IBM Plex Mono",monospace;color:#fff}
+.db .ctl input[type=range]{width:100%;height:24px;margin:0 0 4px;accent-color:#F66C89}
+.db .ctl select{width:100%;font:16px "IBM Plex Sans",sans-serif;padding:7px;margin:2px 0 6px;background:#0A3F4C;color:#fff;border:1px solid #2A5A68;border-radius:6px}
+.db .ctl button{font:13.5px "IBM Plex Sans",sans-serif;min-height:40px;padding:0 12px;background:none;color:#fff;border:1px solid #567;border-radius:6px;cursor:pointer;width:100%;margin-top:6px}
+.db .seg{display:flex;border:1px solid #2A5A68;border-radius:6px;overflow:hidden;margin-bottom:6px}
+.db .seg button{flex:1;font:13px "IBM Plex Sans",sans-serif;min-height:36px;border:0;background:none;color:#D5DCE1;cursor:pointer}
+.db .seg button[aria-pressed=true]{background:#F5F3F0;color:#013440}
+.db .lbl{font:500 12px "IBM Plex Mono",monospace;color:var(--ink2);margin:4px 0 0}
+.db .leg{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:4px}
+.db .leg i{display:inline-block;width:12px;height:8px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.db .foot{font:12px "IBM Plex Mono",monospace;color:var(--mute);padding:4px max(2.5vw,14px) 18px}
+@media(max-height:860px){.db .grid{gap:10px;padding:10px}.db .vista{padding-top:10px;padding-bottom:12px}
+.db .ctl input[type=range]{height:18px;margin:0 0 2px}
+.db .ctl label{font-size:12.5px;margin:0 0 2px}
+.db .ctl h3{margin:4px 0}
+.db .ctl select{padding:5px}
+.db .ctl button{min-height:36px}
+.db .kpi{padding:10px 12px}
+.db .kpi .v{font-size:24px}
+.db .card{padding:12px 14px}}
+/* negritas en rosa */
+b,strong{color:var(--neg);font-weight:600}header.band b,.ps b{color:var(--pk)}
+.db b{color:inherit}
+/* secciones desplegables */
+details.sec>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:end}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary .q{margin-bottom:8px}details.sec>summary h2{grid-column:1}
+details.sec>summary .abrir{grid-column:2;grid-row:1/3;align-self:center;font:500 14px "IBM Plex Sans",sans-serif;border:1px solid var(--ink);min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+details.sec>summary .abrir::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px;transition:transform .2s}
+details.sec[open]>summary .abrir::after{transform:rotate(-135deg);margin-top:4px}
+details.sec[open]>summary .abrir .a{display:none}details.sec:not([open])>summary .abrir .c{display:none}
+details.sec>summary:hover .abrir{background:var(--ink);color:var(--bg)}
+details.sec>summary:focus-visible{outline:3px solid var(--s1);outline-offset:4px}
+details.sec>.secb{margin-top:14px}
+section.band.plega{padding-top:28px;padding-bottom:28px}
+/* después del tablero sigue el Abismo: se usan los valores oscuros de la paleta */
+section.band.plega:nth-of-type(n),section.band.metodo:nth-of-type(n){color-scheme:dark;background:#013440;color:var(--ink)}
+.metodo{padding-top:24px;padding-bottom:24px}.metodo .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}.metodo p{margin:0;color:var(--ink2)}.metodo .irtab{margin-top:0}
+.twocol{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,4vw,56px);align-items:start}
+@media(max-width:860px){.twocol{grid-template-columns:minmax(0,1fr)}}
+.twocol .sub{margin:4px 0 10px}.twocol .fig+.sub{margin-top:30px}
+.bars .r{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.4em;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.bars .t{height:16px;background:var(--plane)}.bars .f{height:100%;background:var(--pk)}
+.bars .n{text-align:right;font:13px "IBM Plex Mono",monospace}
+.fig svg text.rl{font-family:"IBM Plex Sans",sans-serif}
+@media(max-width:600px){details.sec>summary{grid-template-columns:minmax(0,1fr)}details.sec>summary .abrir{grid-column:1;grid-row:auto;justify-self:start}}
+/* tablero de una pantalla */
+.db{scroll-margin-top:0}
+.db .bars .r{margin:0}.db .bars .n{font-size:12.5px}
+.db .kpis{background:none;border:0;margin:0}.db .kpi h3{min-height:0}
+.db .seg{max-width:none;flex:none}.db .seg button{padding:0}
+.db .card h2{max-width:none}
+.db .top{position:sticky;top:0;padding-top:10px}
+.db .dbt{font:400 26px/1 "Instrument Serif",serif;color:#fff}.db .dbt span{font:12px "IBM Plex Mono",monospace;color:#9FB0C0;margin-left:12px}
+.irtab{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font:500 14px "IBM Plex Sans",sans-serif;color:var(--ink);border:1px solid var(--ink);padding:0 16px;min-height:44px;text-decoration:none}
+.irtab:hover{background:var(--ink);color:var(--bg)}
+header .irtab{color:var(--papel);border-color:var(--papel)}
+html{scroll-snap-type:y proximity}.db{scroll-snap-align:start}
+/* panel de controles */
+.db .ctl{display:flex;flex-direction:column;height:100%}
+.db .ctl .fuente{margin-top:auto;padding-top:12px;border-top:1px solid #2A5A68}
+.db .ctl .pt{font-size:12px;color:#9FB0C0;margin:0 0 4px;line-height:1.4}
+.db .ctl .seg button{padding:0 4px;margin:0;width:auto;border:0;border-radius:0}
+.db .card h2{font-size:22px}
+.db .slot{grid-row:1/3}.db .kpis{grid-column:2/-1}
+.db .L-ma{grid-template-columns:250px minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.db .L-ca{grid-template-columns:250px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.db .L-pr{grid-template-columns:250px minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.db .fill>.fig{flex:1;min-height:300px}
+@media(min-width:1100px) and (min-height:700px){.db .vista{height:calc(100vh - var(--hh));overflow:auto}.db .vista>.grid{height:100%}}
+@media(max-width:1099px){.db .L-ma,.db .L-ca,.db .L-pr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:none}
+.db .slot,.db .kpis,.db .L-ca .card,.db .L-pr .card{grid-row:auto;grid-column:1/-1}
+.db .card{min-height:260px}}
+@media(max-width:700px){.db .L-ma,.db .L-ca,.db .L-pr{grid-template-columns:minmax(0,1fr)}.db .L-ma .card{grid-column:1/-1}
+.db .kpi .v{font-size:20px}}
+/* respuesta al tocar: los botones ceden apenas, el resto cambia rápido y sin rebotes */
+:root{--sale:cubic-bezier(.23,1,.32,1)}
+.irtab,.seg button,details.sec>summary .abrir,.db .tl a{transition:background-color .15s ease,color .15s ease,transform .16s var(--sale)}
+@media(prefers-reduced-motion:no-preference){.irtab:active,details.sec>summary:active .abrir{transform:scale(.97)}.seg button:active{transform:scale(.98)}
+details.sec[open]>.secb{transition:opacity .22s var(--sale),transform .22s var(--sale)}
+@starting-style{details.sec[open]>.secb{opacity:0;transform:translateY(-6px)}}}
+.ant p,.pdt,.sub,.lead{text-wrap:pretty}
+.bars .n,.kpi .v{font-variant-numeric:tabular-nums}
+@media(hover:none){.irtab:hover,details.sec>summary:hover .abrir{background:none;color:var(--ink)}header .irtab:hover{color:var(--papel)}}
+@media(max-width:700px){.db .kpi:nth-child(3){order:1}
+.db .kpi:nth-child(3){background:var(--pk);color:#013440}.db .kpi:nth-child(3) h3,.db .kpi:nth-child(3) .c{color:#013440}
+.db .kpi:nth-child(4){background:#013440;color:#F5F3F0}.db .kpi:nth-child(4) h3{color:#F5F3F0}.db .kpi:nth-child(4) .c{color:#C9D3DC}}
+/* controles dentro del panel oscuro */
+.db .ctl{--ink:#F5F3F0;--ink2:#D5DCE1;--bg:#013440;--plane:#2A5A68;--rule:#2A5A68;color-scheme:dark}
+.db .ctl>div[data-solo]+.fuente{margin-top:auto}.db .ctl .grupo{margin-bottom:16px}
+.db .ctl .seg button{white-space:nowrap}
+.db .ctl .hd2{display:flex;justify-content:space-between;align-items:baseline}
+.db .L-uno{grid-template-columns:250px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+@media(max-width:1099px){.db .L-uno{grid-template-columns:minmax(0,1fr);grid-template-rows:none}}
+.db .legend{font-size:13px;margin:0 0 8px}
+.db .kpi .v .n{font:400 20px/1.15 "Instrument Serif",serif;letter-spacing:0;white-space:normal;display:block}
+.db .kpi h3,.db .kpi .c{text-wrap:pretty}
+.vert{margin:4px 0 0}
+.twocol .ant h3{font:400 24px/1.12 "Instrument Serif",serif;margin:0 0 12px;text-wrap:balance}
+.ps .fig2{font-size:clamp(40px,5vw,66px)}
+.slicer .rng{font:500 13px "IBM Plex Mono",monospace;color:#fff;font-variant-numeric:tabular-nums}
+.dual{position:relative;height:36px;margin-top:4px}.dual .trk{position:absolute;left:11px;right:11px;top:16px;height:4px;background:var(--plane);border-radius:2px}
+.dual .fl{position:absolute;top:0;height:4px;background:var(--pk);border-radius:2px}
+.db .ctl .dual input[type=range]{position:absolute;inset:0;width:100%;height:36px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.dual input::-webkit-slider-runnable-track{background:none}.dual input::-moz-range-track{background:none}
+.dual input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:20px;height:20px;border-radius:50%;background:#013440;border:3px solid var(--pk);cursor:grab}
+.dual input::-moz-range-thumb{pointer-events:auto;width:14px;height:14px;border-radius:50%;background:#013440;border:3px solid var(--pk);cursor:grab}
+.db .dual input:focus-visible{outline:none}.dual input:focus-visible::-webkit-slider-thumb{outline:3px solid #fff;outline-offset:2px}.dual input:focus-visible::-moz-range-thumb{outline:3px solid #fff;outline-offset:2px}
+.db .ctl .chip{display:flex;align-items:center;gap:10px;text-align:left;border:0;padding:0 6px;margin:0 -6px;width:calc(100% + 12px);min-height:34px;color:#9FB0C0}
+.db .ctl .chip i{width:20px;height:4px;border-radius:2px;flex:none;opacity:.35}.db .ctl .chip[aria-pressed=true]{color:#fff}.db .ctl .chip[aria-pressed=true] i{opacity:1}
+@media(hover:hover){.db .ctl .chip:hover{background:#0A3F4C}}
+.hb{display:grid;grid-template-columns:minmax(110px,15em) minmax(0,1fr);gap:4px 14px;align-content:space-evenly;align-items:center;font-size:13.5px;line-height:1.25;flex:1}
+.hb .nm{text-align:right}.hb .nm.tot{font-weight:600}
+.hb .tr{position:relative;height:24px}.hb .z{position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--ink2)}
+.hb .br{position:absolute;top:5px;height:14px;border-radius:2px}.hb .vl{position:absolute;top:4px;font:12.5px/16px "IBM Plex Mono",monospace;white-space:nowrap}
+.exp{display:flex;flex-direction:column;justify-content:space-evenly;gap:18px;flex:1}.exp .t{height:26px;background:var(--plane);border-radius:2px;margin-top:6px}.exp .t i{display:block;height:100%;border-radius:2px;min-width:2px}
+.exp .l{display:flex;justify-content:space-between;gap:12px;font-size:14px}.exp .l span:last-child{font:500 14px "IBM Plex Mono",monospace}
+.db .card .pie{margin:8px 0 0;padding-top:12px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--ink2)}
+.yb{display:flex;align-items:flex-end;gap:clamp(4px,.7vw,10px);flex:1;min-height:220px;margin-bottom:26px;border-bottom:1px solid var(--ink2)}
+.yc{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.yb .yc{align-self:stretch;height:auto}
+.ybar{width:100%;max-width:52px;background:light-dark(#B9C4CC,#566B81);border-radius:3px 3px 0 0}.yc.last .ybar{background:var(--pk)}
+.yv{font:500 12px "IBM Plex Mono",monospace;margin-bottom:5px}.yy{position:absolute;bottom:-22px;font:12px "IBM Plex Mono",monospace;color:var(--mute)}
+.per{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;gap:2px}
+.per .r{display:grid;grid-template-columns:minmax(118px,.8fr) minmax(0,1.2fr) minmax(0,1fr) 62px;gap:0 14px;align-items:center;font:inherit;font-size:13.5px;text-align:left;color:inherit;background:none;border:0;border-radius:8px;padding:8px 10px;margin:0 -10px;width:calc(100% + 20px);cursor:pointer}
+.per .r[aria-pressed=true]{background:#EFEBE4}@media(hover:hover){.per .r:not([aria-pressed=true]):hover{background:#F7F5F1}}
+.per .hd{display:grid;grid-template-columns:minmax(118px,.8fr) minmax(0,1.2fr) minmax(0,1fr) 62px;gap:0 14px;font-size:12px;color:var(--mute)}
+.per .t b{display:block;font-weight:600;line-height:1.2}.per .t span{color:var(--mute);font-size:12px}
+.dv{position:relative;height:34px}.dv .z{position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1px solid var(--ink2)}
+.dv .bar{position:absolute;height:12px;border-radius:2px}.dv .bar.m{top:2px;background:var(--s1)}.dv .bar.p{top:18px;background:var(--s2)}
+.dv .lb{position:absolute;font:11.5px/12px "IBM Plex Mono",monospace;white-space:nowrap}.dv .lb.m{top:2px}.dv .lb.p{top:18px}
+.mz{position:relative;height:44px}.mz .ln{position:absolute;top:21px;height:2px;background:var(--ink)}.mz .dt{position:absolute;top:16px;width:12px;height:12px;border-radius:50%;margin-left:-6px;border:2px solid var(--ink);background:#fff}.mz .dt.e{background:var(--ink)}
+.mz .lb{position:absolute;font:11.5px "IBM Plex Mono",monospace;white-space:nowrap;transform:translateX(-50%)}.mz .lb.e{font-weight:500}
+.per .dd{font:500 13px "IBM Plex Mono",monospace;text-align:right;white-space:nowrap}
+@media(max-width:600px){.per .hd{display:none}.per .r{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 62px}.per .t{grid-column:1/-1;margin-bottom:6px}.hb{grid-template-columns:minmax(0,1fr)}.hb .nm{text-align:left;margin-top:4px}.yb{min-height:240px}.yv{font-size:10px}.yv .pc,.yy .pc{display:none}}
+</style></head>
+<body>
 <header class="band"><div class="wrap">
 <div class="brandrow"><div><a class="logo" href="../index.html" aria-label="Posdata: volver al inicio" style="text-decoration:none"><span class="pk">P</span>os<span class="pk">d</span>ata<span class="colon" aria-hidden="true"><i></i><i></i></span></a><div class="slogan">Ah, y una cosa más: ¿qué onda nuestros laburos y nuestros sueldos?</div></div><div class="meta"><a href="../index.html#informes" style="color:inherit">← Todos los informes</a> · Informe mensual N° 01 · Noviembre de 2026 · Por <a href="https://www.linkedin.com/in/araujo-poume-tomas/" target="_blank" rel="noopener" style="color:inherit">Diego Tomás Araujo Poumé</a></div></div>
-<h1 class="ctr">Menos asalariados, más monotributo y un salario mediano que no se recupera</h1>
-<div class="herogrid"><div class="herotext">
-<p class="lead">En agosto de 2026 había 9,45 millones de asalariados registrados, 419 mil menos que en noviembre de 2023. En el mismo período el monotributo sumó 201 mil personas. El salario mediano está 3,3% por debajo de un año atrás en términos reales, y la distancia con el promedio llegó a su punto más alto desde 2017. El salario mínimo es de $398.800 desde noviembre y perdió 41% de poder de compra desde noviembre de 2023.</p></div>
+<h1>Menos asalariados, más monotributo y un salario mediano que no se recupera</h1>
+<div class="herogrid"><div>
+<p class="lead"><b>En agosto de 2026 había 9,45 millones de asalariados registrados, 419 mil menos que en noviembre de 2023.</b> En el mismo período el monotributo sumó 201 mil personas. <b>El salario mediano compra 3,3% menos que hace un año</b> y la distancia con el promedio llegó a su punto más alto desde 2017.</p>
+<p class="lead" style="margin-top:14px">Un sueldo mediano neto <b>ya no alcanza para la canasta de pobreza de una familia de cuatro.</b> Cubre el 90%, y hace un año cubría el 96%. El salario mínimo, de $398.800 desde noviembre, perdió 41% de poder de compra desde noviembre de 2023.</p><a class="irtab" href="#tablero">Ir al tablero ↓</a></div>
 <figure class="hero" aria-label="Salario mediano real desde 2017"><svg></svg><figcaption class="hcap">Salario mediano real del sector privado registrado, ago-2017 a ago-2026, en pesos de agosto de 2026. La línea gris es el promedio.</figcaption></figure></div>
-<div class="kpis top5">
-<div class="kpi"><h3>Asalariados registrados<br>privados y públicos</h3><div class="v">9.451 mil</div><div class="c">−419 mil desde nov‑2023&nbsp;· −160 mil en un año</div></div>
-<div class="kpi"><h3>Monotributistas<br>(sin monotributo social)</h3><div class="v">2.239 mil</div><div class="c">+201 mil desde nov‑2023&nbsp;· +73 mil en un año</div></div>
-<div class="kpi hot"><h3>Salario mediano real<br>variación interanual</h3><div class="v">−3,3%</div><div class="c">$1.736.710 brutos en ago‑2026</div></div>
-<div class="kpi"><h3>Salario promedio real<br>variación interanual</h3><div class="v">−1,5%</div><div class="c">$2.304.102 brutos en ago‑2026</div></div>
-<div class="kpi"><h3>Salario mínimo, vital y móvil<br>noviembre de 2026</h3><div class="v">$398.800</div><div class="c">−41,0% real desde nov‑2023&nbsp;· 22% del salario mediano</div></div>
-<div class="kpi"><h3>Cuánto de la canasta de pobreza<br>cubre un sueldo mediano neto</h3><div class="v">90%</div><div class="c">de la canasta total de una familia de 4 en ago‑2026&nbsp;· 96% un año antes</div></div>
-</div></div></header>
+</div></header>
 
-<section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿Hay menos trabajo, o el trabajo cambió de forma?</p><h2>El empleo asalariado cae desde fines de 2023 y el monotributo es lo único que crece</h2>
-<p class="sub">Puestos registrados por modalidad, índice noviembre de 2023 = 100. El monotributo social queda fuera del gráfico: cayó a un tercio por cambios en el régimen. La línea azul oscura y gruesa es el total registrado, que incluye al monotributo social: de ahí su salto a fines de 2024. Serie original, sin desestacionalizar: para leer la tendencia, comparar contra el mismo mes de otro año. Tocá cada serie para mostrarla u ocultarla.</p></div>
-</div>
-<div class="kpis fl3" style="margin:18px 0 22px"><div class="kpi hot"><h3>Asalariados privados<br>registrados</h3><div class="v">6.073 mil</div><div class="c">−313 mil desde nov‑2023&nbsp;· −132 mil en un año</div></div><div class="kpi"><h3>Asalariados públicos<br>registrados</h3><div class="v">3.378 mil</div><div class="c">−106 mil desde nov‑2023&nbsp;· −28 mil en un año</div></div><div class="kpi"><h3>Monotributistas<br>(sin monotributo social)</h3><div class="v">2.239 mil</div><div class="c">+201 mil desde nov‑2023&nbsp;· +73 mil en un año</div></div></div>
-<div id="slE"></div>
-<div class="chips" id="legE" aria-label="Series visibles"></div>
-<div class="fig" id="figE"><svg role="img" aria-label="Índice de empleo registrado por modalidad"></svg><div class="tip"></div></div>
-<details class="an"><summary>Leer análisis</summary><div class="ant"><p>Entre noviembre de 2023 y agosto de 2026, el sector privado perdió 313 mil puestos asalariados registrados, en términos netos. El sector público perdió 106 mil. En el mismo período, 201 mil personas más se anotaron en el monotributo.</p><p>El empleo privado registrado llegó a su máximo en agosto de 2023, con 6,39 millones de puestos. Hoy tiene 6,07 millones. Es casi la misma cantidad que en agosto de 2019: lo que se ganó en cuatro años se perdió en menos de tres.</p><p>¿Los que perdieron un empleo asalariado se hicieron monotributistas? Estos datos no alcanzan para decirlo. El SIPA cuenta puestos, no sigue a personas. Un monotributista nuevo puede ser un ex asalariado, pero también alguien que antes trabajaba sin registrar. Lo que sí muestran es que el trabajo registrado cambió de forma. Hay menos empleo en relación de dependencia y más trabajo por cuenta propia, que no tiene aguinaldo, vacaciones pagas ni indemnización.</p><p>Una advertencia para leer el gráfico: la serie no está desestacionalizada. En abril de 2026 se perdieron 52 mil puestos privados. Pero abril cae todos los años (49 mil en 2024, 51 mil en 2019), probablemente porque terminan los trabajos de temporada. La comparación que vale es contra el mismo mes del año anterior: contra agosto de 2025 hay 132 mil asalariados privados menos.</p></div></details>
-</div></section>
-<section class="band" id="flujos"><div class="wrap">
-<div class="fighead"><div><p class="q">¿Se despide más, o se contrata menos?</p><h2>Se despide poco, pero casi no se contrata: el empleo privado lleva once meses sin crecer</h2>
-<p class="sub">Encuesta de Indicadores Laborales (EIL) de la Secretaría de Trabajo, septiembre de 2026. Empresas privadas registradas de 10 o más trabajadores (5 o más en algunos aglomerados) de 11 aglomerados urbanos: unos 3,7 millones de puestos.</p></div></div>
-<div class="kpis fl3" style="margin:18px 0 26px">
-<div class="kpi hot"><h3>Tasa de entrada<br>(incorporaciones)</h3><div class="v">1,9</div><div class="c">cada 100 trabajadores en el mes</div></div>
-<div class="kpi"><h3>Tasa de salida<br>(desvinculaciones)</h3><div class="v">1,9</div><div class="c">cada 100: entra la misma cantidad que sale</div></div>
-<div class="kpi"><h3>Expectativas netas<br>de contratación</h3><div class="v">+0,6%</div><div class="c">4,2% espera sumar personal y 3,6% reducirlo</div></div>
-</div>
-<div class="fighead" style="margin-bottom:6px"><div><h3 style="font-size:18px;margin:0">Variación del empleo privado registrado</h3><p class="sub" id="subF" style="margin-top:2px"></p></div>
-<div class="ctrls"><div class="seg sm" id="fCorte" role="group" aria-label="Corte"></div><div class="seg sm" id="fPer" role="group" aria-label="Período"></div></div></div>
-<div class="legend"><span><i style="background:var(--s2)"></i>Crece</span><span><i style="background:var(--pk)"></i>Cae</span></div>
-<div class="hb" id="figF" role="img" aria-label="Variación del empleo por rama, tamaño o aglomerado"></div>
-<p class="sub" style="margin-top:10px">Fuente: Secretaría de Trabajo, Encuesta de Indicadores Laborales, informe de noviembre de 2026 con datos de septiembre.</p>
-<details class="an"><summary>Leer análisis</summary><div class="ant">
-<p>En septiembre de 2026, de cada 100 trabajadores de las empresas relevadas entraron 1,9 y salieron 1,9. Por eso el empleo quedó igual que en agosto. Pero quedó igual en un nivel más bajo: contra septiembre de 2025 hay 0,8% menos puestos, y ya van once meses sin crecimiento.</p>
-<p>El problema no parece ser una ola de despidos. Los despidos sin causa y por fin del período de prueba fueron 0,6 cada 100 trabajadores, menos que hace un año. En un universo de 3,7 millones de puestos, eso equivale a unos 22 mil despidos en el mes. Lo que falta es contratación. Las empresas incorporan poco, y la rotación está entre las más bajas de la serie: en los septiembres de 2005 a 2012, según el gráfico del propio informe, la tasa de entrada solía estar entre 2,3 y 3,6.</p>
-<p>La caída no es pareja. En el último año perdieron puestos Transporte (−2,0%), Servicios financieros y a las empresas (−1,7%), la Industria (−1,5%) y la Construcción (−1,3%). Solo crecieron los Servicios comunales, sociales y personales (+0,3%) y Comercio (+0,2%). Por tamaño, cayeron las empresas chicas y las grandes (−1,2% cada una), mientras que las medianas se sostuvieron. Por región, el Gran Buenos Aires cae más que el interior (−0,9% contra −0,5%).</p>
-<p>Las empresas miran los próximos tres meses con algo de optimismo: el saldo de expectativas es positivo (+0,6%) y más alto que el promedio del año. Pero el dato que más pesa es otro: el 92% de las empresas no espera cambiar su dotación. El escenario más probable es que el empleo siga quieto.</p>
-<p>Un cuidado al cruzar con el apartado anterior: la EIL cubre empresas de 10 o más trabajadores en 11 aglomerados, unos 3,7 millones de puestos. El SIPA cubre a todos los asalariados privados registrados del país, unos 6,1 millones. La EIL además llega un mes más tarde, hasta septiembre.</p>
-</div></details>
+<section class="db" id="tablero" aria-label="Tablero">
+<div class="top" id="dbtop"><div class="row1"><div class="dbt">El tablero<span>Empleo, sueldos y canasta en una pantalla. Mové los controles.</span></div></div>
+<nav class="tl" aria-label="Pestañas del tablero"><a href="#tablero" data-v="empleo">Empleo</a><a href="#tablero" data-v="contrata">Contrataciones</a><a href="#tablero" data-v="sueldos">Sueldos</a><a href="#tablero" data-v="canasta">Canasta</a><a href="#tablero" data-v="brecha">Brecha</a></nav></div>
+
+<section class="vista" id="v-empleo" aria-label="Empleo"><div class="grid L-uno">
+ <div class="slot" id="slot-empleo"><div class="ctl" id="ctl">
+  <div class="grupo" data-solo="empleo sueldos canasta" id="slP"></div>
+  <div data-solo="empleo"><h3>Series, tocá para mostrar u ocultar</h3><div id="legE"></div></div>
+  <div data-solo="contrata"><div class="grupo"><h3>Comparar con</h3><div class="seg" id="fPer" role="group" aria-label="Período"></div></div><h3><label for="fCorte" style="all:unset">Ver por</label></h3><select id="fCorte"><option value="rama">Rama de actividad</option><option value="tam">Tamaño de empresa</option><option value="agl">Aglomerado</option></select></div>
+  <div data-solo="sueldos"><div class="grupo"><h3>Unidad</h3><div class="seg" id="rUni" role="group" aria-label="Unidad del gráfico de salarios"></div></div><h3>Salario mínimo</h3><div class="seg" id="rSM" role="group" aria-label="Salario mínimo"></div></div>
+  <div data-solo="canasta"><h3>Sueldo</h3><div class="seg" id="cSal" role="group" aria-label="Salario"></div><div class="seg" id="cNet" role="group" aria-label="Salario bruto o neto"></div>
+   <h3 style="margin-top:12px">Canasta</h3><div class="seg" id="cCan" role="group" aria-label="Canasta"></div>
+   <h3 style="margin-top:12px"><label for="cHog" style="all:unset">Hogar</label></h3><select id="cHog"></select><p class="pt" id="hogDesc"></p></div>
+  <div data-solo="brecha"><h3><label for="perSel" style="all:unset">Período</label></h3><select id="perSel"></select><p class="pt" style="margin-top:12px">La brecha es cuánto supera el salario promedio al mediano. Si sube, los salarios de arriba se alejan del trabajador del medio.</p></div>
+  <p class="pt fuente" id="fuente"></p></div></div>
+ <div class="kpis" aria-live="polite" id="kE"></div>
+ <div class="card"><h2>El empleo asalariado cae desde fines de 2023 y el monotributo es lo único que crece</h2><p class="cap">Puestos registrados por modalidad, noviembre de 2023 = 100. El total incluye al monotributo social, y de ahí su salto a fines de 2024.</p><div class="fill"><div class="fig" id="figE"><svg role="img" aria-label="Índice de empleo registrado por modalidad"></svg><div class="tip"></div></div></div></div>
 </div></section>
 
-<section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿Cuánto compra hoy un sueldo, comparado con antes?</p><h2>El salario mediano real está 1,5% abajo de noviembre de 2023 y 20% abajo de 2017</h2>
-<p class="sub" id="subR"></p></div>
-<div class="ctrls"><div class="seg" role="group" aria-label="Unidad del gráfico de salarios"><button id="rPesos" aria-pressed="true">En pesos</button><button id="rIdx" aria-pressed="false">Base 100</button></div>
-<div class="seg" role="group" aria-label="Salario mínimo"><button id="smOn" aria-pressed="false">Agregar salario mínimo</button></div></div></div>
-<div class="kpis fl3" style="margin:18px 0 22px"><div class="kpi hot"><h3>Salario mediano real<br>contra noviembre de 2023</h3><div class="v">−1,5%</div><div class="c">$1.736.710 brutos en ago‑2026</div></div><div class="kpi"><h3>Salario mediano real<br>contra agosto de 2017</h3><div class="v">−20,4%</div><div class="c">lo perdido en la crisis de 2018‑2019 no se recuperó</div></div><div class="kpi"><h3>Salario promedio real<br>contra noviembre de 2023</h3><div class="v">+1,3%</div><div class="c">pero −13,1% contra ago‑2017</div></div></div>
-<div id="slR"></div>
-<div class="legend" id="legR"></div>
-<div class="fig" id="figR"><svg role="img" aria-label="Salario real mediano y promedio"></svg><div class="tip"></div></div>
-<details class="an"><summary>Leer análisis</summary><div class="ant"><p>El salario real de los asalariados privados registrados cayó de golpe con la devaluación de diciembre de 2023. En enero de 2024, la mediana compraba 10,5% menos que en noviembre. Durante 2024 recuperó buena parte. Desde fines de 2025 vuelve a perder: en agosto de 2026 la mediana está 3,3% abajo de un año atrás y 1,5% abajo de noviembre de 2023.</p><p>En el plazo largo el cuadro es peor. Quien cobra el salario mediano gana hoy 20% menos en términos reales que en agosto de 2017. El promedio perdió 13%. Lo que se perdió en la crisis de 2018-2019 nunca se recuperó.</p><p>El salario mínimo siguió otro camino. Perdió 41% de poder de compra desde noviembre de 2023. Hoy equivale al 22% del salario mediano; en 2017 equivalía al 43%. Con esa distancia, el mínimo pesa cada vez menos como referencia para los salarios formales. Sí sigue importando para quienes cobran montos atados a él, como el seguro de desempleo.</p><p>Lo que este gráfico no muestra: son remuneraciones brutas de asalariados privados registrados. No incluye a los informales ni a los estatales. Y está deflactado con un IPC que todavía usa la canasta de consumo de 2004.</p></div></details>
+<section class="vista" id="v-contrata" aria-label="Contrataciones" hidden><div class="grid L-pr">
+ <div class="slot" id="slot-contrata"></div>
+ <div class="kpis" aria-live="polite" id="kF"></div>
+ <div class="card"><h2 id="tF"></h2><p class="cap" id="subF"></p><div class="hb" id="figF" role="img" aria-label="Variación del empleo por rama, tamaño o aglomerado"></div></div>
+ <div class="card"><h2>Nueve de cada diez empresas no esperan cambiar su dotación</h2><p class="cap">Qué esperan las empresas para los próximos tres meses.</p>
+  <div class="exp"><div><div class="l"><span>No espera cambios</span><span>92%</span></div><div class="t"><i style="width:92%;background:#566B81"></i></div></div>
+  <div><div class="l"><span>Espera sumar personal</span><span>4,2%</span></div><div class="t"><i style="width:4.2%;background:var(--s2)"></i></div></div>
+  <div><div class="l"><span>Espera reducirlo</span><span>3,6%</span></div><div class="t"><i style="width:3.6%;background:var(--pk)"></i></div></div></div>
+  <p class="pie">Los despidos fueron 0,6 cada 100 trabajadores en el mes, menos que hace un año. Lo que falta es contratación.</p></div>
 </div></section>
 
-<section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿El salario le está ganando o perdiendo a la inflación?</p><h2>La mediana lleva 11 meses seguidos de caída real interanual</h2>
-<p class="sub">Variación real de la remuneración mediana y promedio contra el mismo mes del año anterior. La zona roja marca pérdida de poder de compra.</p></div></div>
-<div class="kpis fl3" style="margin:18px 0 22px"><div class="kpi hot"><h3>Salario mediano real<br>variación interanual</h3><div class="v">−3,3%</div><div class="c">en ago‑2026&nbsp;· 11 meses seguidos en negativo</div></div><div class="kpi"><h3>Salario promedio real<br>variación interanual</h3><div class="v">−1,5%</div><div class="c">en ago‑2026&nbsp;· negativo en 8 de los últimos 12 meses</div></div><div class="kpi"><h3>Inflación<br>interanual (IPC)</h3><div class="v">33,5%</div><div class="c">contra subas nominales de 29,2% (mediana) y 31,6% (promedio)</div></div></div>
-<div id="slV"></div>
-<div class="legend" id="legV"></div>
-<div class="fig sm" id="figV"><svg role="img" aria-label="Variación interanual real de la mediana y el promedio"></svg><div class="tip"></div></div>
-<details class="an"><summary>Leer análisis</summary><div class="ant"><p>La mediana lleva 11 meses seguidos por debajo del mismo mes del año anterior, desde octubre de 2025. El promedio estuvo más cerca de cero, y en abril de 2026 quedó apenas arriba (+0,1%).</p><p>El pico de fines de 2024, de casi +16%, no fue una mejora excepcional. Esos meses se comparaban contra los peores, los de la devaluación de diciembre de 2023. Es un efecto de base. Por eso esta serie hay que leerla junto con el nivel del gráfico anterior.</p><p>La pregunta para los próximos meses es si la caída se frena. La inflación mensual subió de 1,7% en agosto a 2,2% en octubre. Si las paritarias no acompañan esa suba, la caída real interanual va a seguir.</p></div></details>
-
-</div></section>
-<section class="band" id="canastas"><div class="wrap">
-<div class="fighead"><div><p class="q">¿Alcanza un sueldo para que una familia no sea pobre?</p><h2>Un sueldo mediano neto ya no alcanza para la canasta de pobreza de una familia de cuatro</h2>
-<p class="sub">Qué parte de la canasta del hogar compra un sueldo del sector privado registrado. 100% es la canasta completa: debajo de esa línea, un solo sueldo no alcanza para que el hogar no sea pobre (o indigente, con la canasta alimentaria). Serie sin junio ni diciembre, los meses con aguinaldo.</p></div></div>
-<div class="kpis" id="kC" style="margin:18px 0 22px"></div>
-<div class="ctrls" style="margin-bottom:6px">
-<div class="seg sm" id="cSal" role="group" aria-label="Salario"></div>
-<div class="seg sm" id="cCan" role="group" aria-label="Canasta"></div>
-<div class="seg sm" id="cHog" role="group" aria-label="Tipo de hogar"></div>
-<div class="seg sm" id="cNet" role="group" aria-label="Salario bruto o neto"></div></div>
-<p class="sub" id="hogDesc" style="margin:4px 0 10px"></p>
-<div id="slC"></div>
-<div class="legend"><span><i style="background:var(--s2)"></i>Cubre la canasta completa</span><span><i style="background:var(--pk)"></i>No llega a cubrirla</span></div>
-<div class="fig" id="figC"><svg role="img" aria-label="Porcentaje de la canasta que cubre el salario"></svg><div class="tip"></div></div>
-<details class="an"><summary>Leer análisis</summary><div class="ant">
-<p>En agosto de 2026, un sueldo mediano neto del sector privado registrado cubría el 90% de la canasta básica total de una familia de cuatro integrantes. Con un solo sueldo, esa familia queda por debajo de la línea de pobreza. En bruto, antes de descontar los aportes, el mismo sueldo cubría el 108%.</p>
-<p>Hace un año, la misma cuenta daba 96% en neto. La cobertura cayó más que el salario real (−3,3%) porque la canasta subió más que el IPC: 38,3% contra 33,5% interanual. Los bienes y servicios que forman la canasta se encarecieron más rápido que el promedio de los precios.</p>
-<p>No es una situación nueva. En neto, el sueldo mediano no llegó a cubrir la canasta en 80 de los 97 meses de la serie (sin contar junio ni diciembre). Solo la superó entre 2017 y agosto de 2018, con un máximo de 113% en julio de 2017. El punto más bajo fue marzo de 2024: 73% en neto y 88% en bruto.</p>
-<p>Esta comparación supone que en el hogar trabaja una sola persona, y muchos hogares tienen dos ingresos o más. Además usa el salario de los asalariados privados registrados, que suele ser más alto que el de los informales. La EPH permite hacer la misma cuenta con los ingresos reales de cada hogar.</p>
-</div></details>
-</div></section>
-<section class="band" id="brecha"><div class="wrap">
-<div class="fighead"><div><p class="q">¿Los aumentos llegan parejo a todos?</p><h2>La brecha entre el salario promedio y el mediano se abrió 3,7 puntos desde noviembre de 2023</h2>
-<p class="sub">Brecha = cuánto supera el salario promedio al mediano, en %. Si sube, los salarios de arriba de la distribución se alejan del trabajador del medio.</p></div></div>
-<div class="kpis" id="kB" style="margin:18px 0 22px"></div>
-<div class="fighead" style="margin-bottom:4px"><div><h3 style="font-size:18px;margin:0 0 4px">Brecha promedio de enero a agosto de cada año</h3>
-<p class="sub" id="subYB" style="margin-bottom:10px"></p></div></div>
-<div class="yb" id="figB" role="img" aria-label="Brecha promedio de enero a agosto por año"></div>
-<div style="margin-top:28px">
-<div><div class="fighead" style="margin-bottom:4px"><h3 style="font-size:18px;margin:0">Cómo se abrió la brecha, por período</h3><div class="seg sm"><button id="perOld" aria-pressed="false">Ver períodos anteriores</button></div></div>
-<div class="legend"><span><i style="background:var(--s1)"></i>Mediana</span><span><i style="background:var(--s2)"></i>Promedio</span><span>○ brecha al inicio → ● al final</span></div>
-<div class="per" id="perB"></div>
-<p class="sub">Se comparan meses de agosto o noviembre para evitar el aguinaldo y los meses de bonos. Cuando la barra rosa (mediana) queda por debajo de la oscura (promedio), la brecha se abre.</p></div>
-</div>
-<details class="an"><summary>Leer análisis</summary><div class="ant">
-<p>La brecha mide cuánto se separa el salario promedio del salario del trabajador del medio. Si los aumentos llegan parejo a todos, la brecha queda quieta. Si llegan más a los que ya ganan más, sube.</p>
-<p>Desde noviembre de 2023 la brecha pasó de 29,0% a 32,7%. No se abrió porque cayeran los dos salarios: el promedio subió 1,3% en términos reales y la mediana bajó 1,5%. En el último año la tendencia siguió: la brecha sumó 2,4 puntos. Medida en enero-agosto, 2026 marca 36,4%, el valor más alto desde 2017.</p>
-<p>Hay dos explicaciones posibles, y estos datos no permiten elegir entre ellas. Una es que los aumentos se concentran arriba, en ramas con salarios altos. La otra es de composición: si se pierden puestos de salarios bajos, el promedio sube aunque nadie cobre más. Para separarlas hace falta la remuneración por rama de actividad o los percentiles de la EPH.</p>
-<p>En perspectiva, la brecha viene subiendo desde antes: en 2017 era de 25,9% (enero-agosto). En la crisis de 2018-2019 se abrió porque la mediana cayó más que el promedio. Lo distinto de estos tres años es el camino: ahora el promedio sube y la mediana no.</p>
-<p>Dos cuidados más. Entre enero y abril la brecha es más alta (36% en promedio, contra 27-29% el resto del año), probablemente por los bonos anuales y por el momento en que cierran las paritarias de los salarios altos. Y no es una medida completa de desigualdad: no dice qué pasa en cada punta de la distribución.</p>
-</div></details>
+<section class="vista" id="v-sueldos" aria-label="Sueldos" hidden><div class="grid L-pr">
+ <div class="slot" id="slot-sueldos"></div>
+ <div class="kpis" aria-live="polite" id="kR"></div>
+ <div class="card"><h2>El sueldo mediano no recuperó lo que perdió en 2018 y 2019</h2><p class="cap" id="subR"></p><div class="legend" id="legR"></div><div class="fill"><div class="fig" id="figR"><svg role="img" aria-label="Salario real mediano y promedio"></svg><div class="tip"></div></div></div></div>
+ <div class="card"><h2>Hace 11 meses que la mediana pierde contra la inflación</h2><p class="cap">Variación real contra el mismo mes del año anterior.</p><div class="fill"><div class="fig" id="figV"><svg role="img" aria-label="Variación interanual real de la mediana y el promedio"></svg><div class="tip"></div></div></div></div>
 </div></section>
 
+<section class="vista" id="v-canasta" aria-label="Canasta" hidden><div class="grid L-uno">
+ <div class="slot" id="slot-canasta"></div>
+ <div class="kpis" aria-live="polite" id="kC"></div>
+ <div class="card"><h2 id="tC"></h2><p class="cap">Qué parte de la canasta del hogar compra un solo sueldo del sector privado registrado. En rosa, los meses en que no llega.</p><div class="fill"><div class="fig" id="figC"><svg role="img" aria-label="Porcentaje de la canasta que cubre el salario"></svg><div class="tip"></div></div></div></div>
+</div></section>
 
+<section class="vista" id="v-brecha" aria-label="Brecha" hidden><div class="grid L-pr">
+ <div class="slot" id="slot-brecha"></div>
+ <div class="kpis" aria-live="polite" id="kB"></div>
+ <div class="card"><h2>Desde noviembre de 2023 el promedio sube y la mediana baja</h2><p class="cap">Variación real de cada salario y brecha al inicio (círculo vacío) y al final (lleno). Tocá un período.</p><div class="legend"><span><i style="background:var(--s1)"></i>Mediana</span><span><i style="background:var(--s2)"></i>Promedio</span></div><div class="per" id="perB"></div></div>
+ <div class="card"><h2>La brecha de 2026 es la más alta desde 2017</h2><p class="cap">Brecha promedio de enero a agosto de cada año, en %.</p><div class="yb" id="figB" role="img" aria-label="Brecha promedio de enero a agosto por año"></div></div>
+</div></section>
+</section>
+
+<section class="band plega"><div class="wrap"><details class="sec"><summary><p class="q">¿Hay menos trabajo, o el trabajo cambió de forma?</p><h2>Se despide poco, pero casi no se contrata, y crece el trabajo por cuenta propia</h2><span class="abrir"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb">
+<div class="twocol"><div class="ant"><h3>Menos asalariados y más monotributistas</h3>
+<p><b>Entre noviembre de 2023 y agosto de 2026 se perdieron 313 mil puestos asalariados privados y 106 mil públicos.</b> En el mismo período, 201 mil personas más se anotaron en el monotributo.</p>
+<p>El empleo privado registrado llegó a su máximo en agosto de 2023, con 6,39 millones de puestos. Hoy tiene 6,07 millones, casi lo mismo que en agosto de 2019. <b>Lo que se ganó en cuatro años se perdió en menos de tres.</b></p>
+<p>¿Los que perdieron un empleo asalariado se hicieron monotributistas? Estos datos no alcanzan para decirlo. El SIPA cuenta puestos, no sigue a personas, y un monotributista nuevo también puede ser alguien que antes trabajaba sin registrar. Lo que sí muestran es que <b>el trabajo registrado cambió de forma. Hay menos empleo en relación de dependencia y más trabajo por cuenta propia,</b> que no tiene aguinaldo, vacaciones pagas ni indemnización.</p>
+<p>La serie no está desestacionalizada. En abril de 2026 se perdieron 52 mil puestos privados, pero abril cae todos los años (49 mil en 2024, 51 mil en 2019), probablemente porque terminan los trabajos de temporada. La comparación que vale es contra el mismo mes del año anterior, y contra agosto de 2025 hay 132 mil asalariados privados menos.</p>
+<a class="irtab" href="#tablero" data-ir="empleo">Ver el empleo ↑</a></div>
+<div class="ant"><h3>Entra la misma gente que sale</h3>
+<p><b>En septiembre de 2026, de cada 100 trabajadores de las empresas relevadas entraron 1,9 y salieron 1,9.</b> El empleo quedó igual que en agosto, pero en un nivel más bajo. Contra septiembre de 2025 hay 0,8% menos puestos, y ya van once meses sin crecimiento.</p>
+<p><b>El problema no parece ser una ola de despidos.</b> Los despidos sin causa y por fin del período de prueba fueron 0,6 cada 100 trabajadores, menos que hace un año. En 3,7 millones de puestos, son unos 22 mil en el mes. <b>Lo que falta es contratación.</b> En los septiembres de 2005 a 2012, según el gráfico del propio informe, la tasa de entrada solía estar entre 2,3 y 3,6.</p>
+<p><b>La caída no es pareja.</b> En el último año perdieron puestos Transporte (−2,0%), Servicios financieros y a las empresas (−1,7%), la Industria (−1,5%) y la Construcción (−1,3%). Solo crecieron los Servicios comunales, sociales y personales (+0,3%) y Comercio (+0,2%). Cayeron las empresas chicas y las grandes (−1,2% cada una), mientras que las medianas se sostuvieron. El Gran Buenos Aires cae más que el interior (−0,9% contra −0,5%).</p>
+<p>Las empresas miran los próximos tres meses con algo de optimismo. El saldo de expectativas es positivo (+0,6%) y más alto que el promedio del año. Pero <b>el 92% no espera cambiar su dotación, y el escenario más probable es que el empleo siga quieto.</b></p>
+<a class="irtab" href="#tablero" data-ir="contrata">Ver las contrataciones ↑</a></div></div>
+</div></details></div></section>
+
+<section class="band plega"><div class="wrap"><details class="sec"><summary><p class="q">¿Alcanza un sueldo para que una familia no sea pobre?</p><h2>Un sueldo mediano neto compra 20% menos que en 2017 y no cubre la canasta de una familia de cuatro</h2><span class="abrir"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb">
+<div class="twocol"><div class="ant"><h3>El sueldo perdió contra los precios</h3>
+<p><b>El salario real cayó de golpe con la devaluación de diciembre de 2023.</b> En enero de 2024, la mediana compraba 10,5% menos que en noviembre. Durante 2024 recuperó buena parte, y <b>desde fines de 2025 vuelve a perder.</b> En agosto de 2026 está 3,3% abajo de un año atrás y 1,5% abajo de noviembre de 2023.</p>
+<p>En el plazo largo el cuadro es peor. <b>Quien cobra el salario mediano gana hoy 20% menos en términos reales que en agosto de 2017.</b> El promedio perdió 13%. Lo que se perdió en la crisis de 2018 y 2019 nunca se recuperó.</p>
+<p>La mediana lleva 11 meses seguidos por debajo del mismo mes del año anterior. El pico de fines de 2024, de casi +16%, no fue una mejora excepcional, porque esos meses se comparaban contra los de la devaluación. La inflación mensual subió de 1,7% en agosto a 2,2% en octubre. Si las paritarias no acompañan esa suba, la caída va a seguir.</p>
+<p><b>El salario mínimo perdió 41% desde noviembre de 2023.</b> Hoy equivale al 22% del salario mediano, y en 2017 equivalía al 43%. Pesa cada vez menos como referencia para los salarios formales, pero sigue importando para quienes cobran montos atados a él, como el seguro de desempleo.</p>
+<a class="irtab" href="#tablero" data-ir="sueldos">Ver los sueldos ↑</a></div>
+<div class="ant"><h3>Con un solo sueldo no alcanza</h3>
+<p><b>En agosto de 2026, un sueldo mediano neto cubría el 90% de la canasta básica total de una familia de cuatro.</b> Con ese único ingreso, la familia queda por debajo de la línea de pobreza. En bruto, antes de descontar los aportes, el mismo sueldo cubría el 108%.</p>
+<p>Hace un año, la misma cuenta daba 96% en neto. <b>La cobertura cayó más que el salario real porque la canasta subió más que el IPC,</b> 38,3% contra 33,5% interanual.</p>
+<p><b>No es una situación nueva.</b> En neto, el sueldo mediano no llegó a cubrir la canasta en 80 de los 97 meses de la serie. Solo la superó entre 2017 y agosto de 2018, con un máximo de 113% en julio de 2017. El punto más bajo fue marzo de 2024, con 73%.</p>
+<p>Esta comparación supone que en el hogar trabaja una sola persona, y muchos hogares tienen dos ingresos o más. Además usa el salario de los asalariados privados registrados, que suele ser más alto que el de los informales.</p>
+<a class="irtab" href="#tablero" data-ir="canasta">Ver la canasta ↑</a></div></div>
+</div></details></div></section>
+
+<section class="band plega"><div class="wrap"><details class="sec"><summary><p class="q">¿Los aumentos llegan parejo a todos?</p><h2>La brecha entre el salario promedio y el mediano se abrió 3,7 puntos desde noviembre de 2023</h2><span class="abrir"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb">
+<div class="twocol"><div class="ant">
+<p>La brecha mide cuánto se separa el salario promedio del salario del trabajador del medio. Si los aumentos llegan parejo a todos, queda quieta. Si llegan más a los que ya ganan más, sube.</p>
+<p><b>Desde noviembre de 2023 la brecha pasó de 29,0% a 32,7%.</b> No se abrió porque cayeran los dos salarios. <b>El promedio subió 1,3% en términos reales y la mediana bajó 1,5%.</b> En el último año sumó 2,4 puntos. Medida de enero a agosto, 2026 marca 36,4%, el valor más alto desde 2017.</p>
+<p>La brecha viene subiendo desde antes. En 2017 era de 25,9% (enero a agosto), y en la crisis de 2018 y 2019 se abrió porque la mediana cayó más que el promedio. <b>Lo distinto de estos tres años es que el promedio sube y la mediana no.</b></p>
+<a class="irtab" href="#tablero" data-ir="brecha">Ver la brecha ↑</a></div>
+<div class="ant"><p><b>Hay dos explicaciones posibles, y estos datos no permiten elegir entre ellas.</b> Una es que los aumentos se concentran arriba, en ramas con salarios altos. La otra es de composición, porque si se pierden puestos de salarios bajos el promedio sube aunque nadie cobre más. Para separarlas hace falta la remuneración por rama de actividad o los percentiles de la EPH.</p>
+<p>Entre enero y abril la brecha es más alta (36% en promedio, contra 27 a 29% el resto del año), probablemente por los bonos anuales y por el momento en que cierran las paritarias de los salarios altos.</p>
+<p>No es una medida completa de desigualdad, porque no dice qué pasa en cada punta de la distribución.</p></div></div>
+</div></details></div></section>
+
+<section class="band metodo"><div class="wrap"><p>¿Cómo se hizo? Fuentes, cálculos y límites.</p><a class="irtab" href="https://github.com/diego-t-araujo/posdata/blob/main/informes/metodologia-empleo-y-salario.md">Ver la metodología en GitHub →</a></div></section>
 
 <footer class="band ps"><div class="wrap"><div class="pd"><div><div class="pdl">P.D.</div><div class="fig2">8 de cada 10</div></div>
 <div><p class="pdh">No sos vos, es el mercado laboral.</p>
@@ -253,14 +357,19 @@ const D=JSON.parse(document.getElementById('data').textContent);
 const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const lab=d=>MES[+d.slice(5)-1]+'-'+d.slice(2,4);
 const nf=(v,dec=0)=>v==null?'–':v.toLocaleString('es-AR',{minimumFractionDigits:dec,maximumFractionDigits:dec});
-const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-const NS='http://www.w3.org/2000/svg';
+const css=v=>getComputedStyle(document.getElementById('tablero')).getPropertyValue(v).trim();
+const $=id=>document.getElementById(id);
+const sig=(v,d=0)=>(v>0?'+':v<0?'−':'')+nf(Math.abs(v),d);
+/* tarjetas de cifras: [título, valor, aclaración]; rosa y Abismo se alternan por CSS */
+const kpis=(id,f)=>{$(id).innerHTML=f.map(k=>`<div class="kpi"><h3>${k[0]}</h3><div class="v">${k[1]}</div><div class="c">${k[2]}</div></div>`).join('')};
+const segs=(id,opts,def,fn)=>{const el=$(id);el.innerHTML=opts.map((o,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===def}">${o[0]}</button>`).join('');
+  el.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;[...el.children].forEach(x=>x.setAttribute('aria-pressed',x===b));fn(opts[+b.dataset.i][1])}};
 function nice(lo,hi,n){const st=(hi-lo)/n,p=10**Math.floor(Math.log10(st)),m=[1,2,2.5,5,10].find(k=>k*p>=st)*p;const out=[];for(let v=Math.ceil(lo/m)*m;v<=hi+1e-9;v+=m)out.push(+v.toFixed(6));return out}
 function chart(id,o){
   const box=document.getElementById(id),s=box.querySelector('svg'),tip=box.querySelector('.tip');
-  let st={};const vis=()=>o.series.filter(se=>!se.off);
+  let st={},t0;const vis=()=>o.series.filter(se=>!se.off);
   const draw=()=>{
-    const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+    const W=s.clientWidth,H=s.clientHeight;if(!W)return;t0??=performance.now();/* el trazo se anima solo la primera vez */
     const narrow=W<520,ends=!narrow&&o.ends!==false;
     const m={l:narrow?44:58,r:ends?(o.endW||150):12,t:12,b:28};
     const iEnd=o.to?o.to():o.dates.length-1;const idx=o.dates.map((d,i)=>i).filter(i=>i>=o.from()&&i<=iEnd&&o.keep(i));
@@ -281,10 +390,10 @@ function chart(id,o){
     const endsY=[];
     vis().forEach(se=>{const pts=idx.filter(i=>se.v[i]!=null).map(i=>[X(i),Y(se.v[i])]);if(!pts.length)return;
       const dstr='M'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L');
-      g+=`<path ${se.dash?`stroke-dasharray="${se.dash}"`:'class="line" pathLength="1000" style="--len:1000"'} d="${dstr}" fill="none" stroke="${css(se.c)}" stroke-width="${se.w||2}" stroke-linejoin="round" stroke-linecap="round"/>`;
+      g+=`<path ${se.dash?`stroke-dasharray="${se.dash}"`:(performance.now()-t0<300?'class="line" pathLength="1000" style="--len:1000"':'')} d="${dstr}" fill="none" stroke="${css(se.c)}" stroke-width="${se.w||2}" stroke-linejoin="round" stroke-linecap="round"/>`;
       const last=pts[pts.length-1];endsY.push({y:last[1],x:last[0],se,v:se.v[idx[idx.length-1]],i:idx[idx.length-1]})});
     if(ends){endsY.sort((a,b)=>a.y-b.y);for(let k=1;k<endsY.length;k++)if(endsY[k].y-endsY[k-1].y<17)endsY[k].y=endsY[k-1].y+17;
-      endsY.forEach(e=>{g+=`<circle cx="${e.x}" cy="${Y(e.v)}" r="4" fill="${css(e.se.c)}" stroke="${css('--bg')}" stroke-width="2"/><text x="${e.x+10}" y="${e.y+4}" font-size="13" fill="${css('--ink')}"><tspan font-weight="600">${o.fv(e.v)}</tspan> <tspan fill="${css('--ink2')}">${e.se.s||e.se.n}</tspan>${e.se.ia&&e.se.ia[e.i]!=null?`<tspan fill="${css('--ink2')}"> · </tspan><tspan font-weight="600" fill="${css(e.se.ia[e.i]<0?'--neg':'--ink')}">${e.se.ia[e.i]>0?'+':''}${nf(e.se.ia[e.i],1)}% i.a.</tspan>`:''}</text>`})}
+      endsY.forEach(e=>{g+=`<circle cx="${e.x}" cy="${Y(e.v)}" r="4" fill="${css(e.se.c)}" stroke="${css('--bg')}" stroke-width="2"/><text x="${e.x+10}" y="${e.y+4}" font-size="13" fill="${css('--ink')}"><tspan font-weight="600">${o.fv(e.v)}</tspan> <tspan fill="${css('--ink2')}">${e.se.s||e.se.n}</tspan>${!o.sinIa&&e.se.ia&&e.se.ia[e.i]!=null?`<tspan fill="${css('--ink2')}"> · </tspan><tspan font-weight="600" fill="${css(e.se.ia[e.i]<0?'--neg':'--ink')}">${e.se.ia[e.i]>0?'+':''}${nf(e.se.ia[e.i],1)}% i.a.</tspan>`:''}</text>`})}
     g+=`<g id="${id}h"></g><rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" fill="transparent"/>`;
     s.innerHTML=g;st={X,Y,idx,m,H,W};
   };
@@ -303,33 +412,32 @@ function chart(id,o){
   new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   return draw;
 }
-const cls=v=>v<0?' class="neg"':'';
 const sw=se=>se.dash?`background:repeating-linear-gradient(90deg,var(${se.c}) 0 ${se.dash.split(' ')[0]}px,transparent 0 ${(+se.dash.split(' ')[0])+(+se.dash.split(' ')[1])}px)`:`background:var(${se.c})`;
 const legend=(id,ser)=>document.getElementById(id).innerHTML=ser.map(se=>`<span><i style="${sw(se)}"></i>${se.n}</span>`).join('');
 const E=D.emp,R=D.rem;
-/* segmentador reutilizable */
-function slicer(host,dates,min,onChange){
-  const el=document.getElementById(host),N=dates.length-1,span=N-min;
-  const pres=[[12,'12 meses'],[36,'3 años'],[60,'5 años'],[0,'Todo']].filter(p=>p[0]===0||p[0]<span);
-  el.className='slicer';
-  el.innerHTML=`<div class="top"><div class="rng"><span></span> a <span></span></div><div class="seg sm" role="group" aria-label="Períodos rápidos">${pres.map(p=>`<button data-m="${p[0]}">${p[1]}</button>`).join('')}</div></div>
-  <div class="dual"><div class="trk"><div class="fl"></div></div><input type="range" aria-label="Inicio del período"><input type="range" aria-label="Fin del período"></div>`;
-  const [A,B]=el.querySelectorAll('input'),fill=el.querySelector('.fl'),[lA,lB]=el.querySelectorAll('.rng span'),bt=[...el.querySelectorAll('button')];
-  [A,B].forEach(x=>{x.min=min;x.max=N;x.step=1});A.value=Math.max(min,N-35);B.value=N;
-  const upd=src=>{let a=+A.value,b=+B.value;if(b-a<6){if(src===A)a=Math.max(min,b-6);else b=Math.min(N,a+6);A.value=a;B.value=b}
-    const p=v=>(v-min)/span*100;fill.style.left=p(a)+'%';fill.style.width=(p(b)-p(a))+'%';
-    lA.textContent=lab(dates[a]);lB.textContent=lab(dates[b]);A.setAttribute('aria-valuetext',lab(dates[a]));B.setAttribute('aria-valuetext',lab(dates[b]));
-    const cur=b===N?(a===min?0:N-a+1):-1;bt.forEach(x=>x.setAttribute('aria-pressed',+x.dataset.m===cur));onChange(a,b)};
-  A.oninput=()=>upd(A);B.oninput=()=>upd(B);
-  bt.forEach(x=>x.onclick=()=>{const m=+x.dataset.m;B.value=N;A.value=m?Math.max(min,N-m+1):min;upd()});
-  return upd;
-}
+const isSac=i=>/-(06|12)$/.test(R.d[i]);
+/* período: uno solo para Empleo, Sueldos y Canasta */
+const N23='2023-11',per={a:E.d.indexOf(N23),b:E.d.length-1};
+const oyentes=[];
+{const el=$('slP'),F=E.d,N=F.length-1,PRE=[[N-12,'1 año'],[F.indexOf(N23),'nov-23'],[N-60,'5 años'],[0,'Todo']];
+ el.classList.add('slicer');
+ el.innerHTML=`<div class="hd2"><h3>Período</h3><span class="rng"></span></div><div class="dual"><div class="trk"><div class="fl"></div></div><input type="range" aria-label="Inicio del período"><input type="range" aria-label="Fin del período"></div><div class="seg" role="group" aria-label="Períodos rápidos">${PRE.map(p=>`<button type="button" data-a="${p[0]}">${p[1]}</button>`).join('')}</div>`;
+ const [A,B]=el.querySelectorAll('input'),fl=el.querySelector('.fl'),bt=[...el.querySelectorAll('button')];
+ [A,B].forEach(x=>{x.min=0;x.max=N;x.step=1});A.value=per.a;B.value=per.b;
+ const upd=src=>{let a=+A.value,b=+B.value;if(b-a<6){if(src===A)a=Math.max(0,b-6);else b=Math.min(N,a+6);if(b-a<6)a=b-6<0?0:b-6,b=a+6;A.value=a;B.value=b}
+  per.a=a;per.b=b;const p=v=>v/N*100;fl.style.left=p(a)+'%';fl.style.width=p(b)-p(a)+'%';
+  el.querySelector('.rng').textContent=lab(F[a])+' a '+lab(F[b]);A.setAttribute('aria-valuetext',lab(F[a]));B.setAttribute('aria-valuetext',lab(F[b]));
+  bt.forEach(x=>x.setAttribute('aria-pressed',b===N&&+x.dataset.a===a));oyentes.forEach(f=>f())};
+ A.oninput=()=>upd(A);B.oninput=()=>upd(B);bt.forEach(x=>x.onclick=()=>{A.value=x.dataset.a;B.value=N;upd()});
+ var iniciar=upd;}
+/* el mismo período en la serie de remuneraciones; las comparaciones saltean los meses con aguinaldo */
+const rI=k=>Math.max(0,R.d.indexOf(E.d[k])),rem=()=>{let a=rI(per.a),b=rI(per.b);const a0=a,b0=b;while(isSac(a))a++;while(isSac(b))b--;return {a,b,a0,b0}};
 /* ilustración de cabecera */
 {const sv=document.querySelector('.hero svg');
  const pts=R.d.map((d,i)=>({d,i,v:R.med[i],p:R.prom[i]})).filter(o=>!isSacH(o.i)&&o.d>='2017-08');
  function isSacH(i){return /-(06|12)$/.test(R.d[i])}
  const draw=()=>{const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;const narrow=W<420;
-   const m={l:4,r:narrow?70:96,t:28,b:22};const all=pts.flatMap(o=>[o.v,o.p]);
+   const m={l:4,r:narrow?92:96,t:28,b:22};const all=pts.flatMap(o=>[o.v,o.p]);
    const lo=Math.min(...all)*0.9,hi=Math.max(...all)*1.04;
    const X=k=>m.l+k/(pts.length-1)*(W-m.l-m.r),Y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);
    const path=key=>'M'+pts.map((o,k)=>X(k).toFixed(1)+','+Y(o[key]).toFixed(1)).join('L');
@@ -351,63 +459,59 @@ function slicer(host,dates,min,onChange){
 /* empleo */
 const serE=[{n:'Total registrado',s:'Total',c:'--ink',v:E.total.map(v=>+(v/E.total[E.d.indexOf('2023-11')]*100).toFixed(2)),w:2.75},{n:'Asalariados privados',s:'Privados',c:'--s1',v:E.priv_i},{n:'Asalariados públicos',s:'Públicos',c:'--s2',v:E.pub_i,off:true,dash:'7 4'},{n:'Casas particulares',s:'Casas part.',c:'--s3',v:E.casas_i,off:true,dash:'2 4',w:2.5},{n:'Monotributo',s:'Monotributo',c:'--s4',v:E.mono_i},{n:'Autónomos',s:'Autónomos',c:'--s5',v:E.auto_i,off:true,dash:'10 4'}];
 const keyE=['total','priv','pub','casas','mono','auto'];
-let eA=0,eB=E.d.length-1;
-const drawE=chart('figE',{dates:E.d,series:serE,from:()=>eA,to:()=>eB,keep:()=>true,ref:100,fy:v=>nf(v,Number.isInteger(v)?0:1),fv:v=>nf(v,1),endW:140,
+const drawE=chart('figE',{dates:E.d,series:serE,from:()=>per.a,to:()=>per.b,keep:()=>true,ref:100,fy:v=>nf(v,Number.isInteger(v)?0:1),fv:v=>nf(v,1),endW:140,
   extra:i=>`<div style="color:var(--ink2);margin-top:4px">Puestos: ${serE.filter(se=>!se.off).map((se,k)=>`${se.s} ${nf(E[keyE[serE.indexOf(se)]][i],0)} mil`).join(' · ')}</div>`});
-{const box=document.getElementById('legE');
- const paint=()=>{box.innerHTML=serE.map((se,k)=>`<button class="chip" data-k="${k}" aria-pressed="${!se.off}"><i style="${sw(se)}"></i>${se.n}</button>`).join('')+`<span class="chipsep"></span><button class="chip ghost" data-all="1">Todas</button><button class="chip ghost" data-all="0">Solo total</button>`};
+{const box=$('legE');
+ const paint=()=>{box.innerHTML=serE.map((se,k)=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${!se.off}"><i style="${sw(se)}"></i>${se.n}</button>`).join('')};
  paint();
- box.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;
-   if(b.dataset.all!=null)serE.forEach(se=>se.off=b.dataset.all==='0'&&se!==serE[0]);
-   else{const se=serE[+b.dataset.k];se.off=!se.off}
-   paint();drawE()};}
-slicer('slE',E.d,0,(a,b)=>{eA=a;eB=b;drawE()})();
+ box.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const se=serE[+b.dataset.k];if(!se.off&&serE.filter(x=>!x.off).length===1)return;se.off=!se.off;const k=b.dataset.k;paint();box.querySelector(`[data-k="${k}"]`).focus({preventScroll:true});drawE()};
+ oyentes.push(()=>{const {a,b}=per,sum=i=>E.priv[i]+E.pub[i],k=(t,f)=>[t,nf(f(b),0)+'<span class="u"> mil</span>',`${sig(Math.round(f(b)-f(a)))} mil desde ${lab(E.d[a])}`];
+  kpis('kE',[k('Asalariados privados',i=>E.priv[i]),k('Asalariados públicos',i=>E.pub[i]),k('Monotributistas, sin el social',i=>E.mono[i]),k('Asalariados, privados y públicos',sum)]);drawE()});}
 /* flujos EIL */
 {const EIL={rama:[['Total',0.0,-0.8],['Industria manufacturera',-0.1,-1.5],['Construcción',0.3,-1.3],['Comercio, restaurantes y hoteles',0.1,0.2],['Transporte, almacenamiento y comunicaciones',0.1,-2.0],['Servicios financieros y a las empresas',-0.2,-1.7],['Servicios comunales, sociales y personales',0.3,0.3]],
   tam:[['Total',0.0,-0.8],['10 a 49 trabajadores',0.1,-1.2],['50 a 199 trabajadores',0.2,0.0],['200 y más trabajadores',-0.1,-1.2]],
   agl:[['Total aglomerados',0.0,-0.8],['Gran Buenos Aires',-0.1,-0.9],['Aglomerados del interior',0.4,-0.5],['Gran La Plata',1.7,2.5],['Gran Mendoza',0.4,0.5],['Gran Rosario',0.3,0.1],['Gran Mar del Plata',0.4,0.0],['Gran Córdoba',0.2,-1.4],['Gran Santa Fe',-0.3,-1.4],['Gran Jujuy',0.1,-1.8],['Gran Tucumán',0.1,-1.9],['Gran Bahía Blanca',0.2,-2.5],['Gran Paraná',0.3,-3.6]]};
- let corte='rama',per=2;const box=document.getElementById('figF'),sub=document.getElementById('subF');
- const draw=()=>{let rows=EIL[corte].slice();const nfix=corte==='agl'?3:1;const head=rows.splice(0,nfix);rows.sort((a,b)=>b[per]-a[per]);rows=[...head,...rows];
-   const M=Math.max(...rows.map(r=>Math.abs(r[per])),0.5)*1.35;
-   sub.textContent=(per===2?'Septiembre de 2026 contra septiembre de 2025':'Septiembre de 2026 contra agosto de 2026')+(corte==='rama'?', por rama de actividad.':corte==='tam'?', por tamaño de empresa.':', por aglomerado.');
-   box.innerHTML=rows.map((r,k)=>{const v=r[per],w=Math.abs(v)/M*50,l=v<0?50-w:50,c=v<0?'--pk':'--s2';
+ let corte='rama',col=2;const box=$('figF'),sub=$('subF');
+ const draw=()=>{let rows=EIL[corte].slice();const nfix=corte==='agl'?3:1;const head=rows.splice(0,nfix);rows.sort((a,b)=>b[col]-a[col]);rows=[...head,...rows];
+   const M=Math.max(...rows.map(r=>Math.abs(r[col])),0.5)*1.35;
+   sub.textContent=(col===2?'Septiembre de 2026 contra septiembre de 2025':'Septiembre de 2026 contra agosto de 2026')+(corte==='rama'?', por rama de actividad.':corte==='tam'?', por tamaño de empresa.':', por aglomerado.');
+   box.innerHTML=rows.map((r,k)=>{const v=r[col],w=Math.abs(v)/M*50,l=v<0?50-w:50,c=v<0?'--pk':'--s2';
      const lbl=(v>0?'+':v<0?'−':'')+nf(Math.abs(v),1)+'%';
      return `<div class="nm${k<nfix?' tot':''}"${k===nfix-1&&nfix>1?' style="padding-bottom:8px"':''}>${r[0]}</div><div class="tr"><div class="z"></div>${v!==0?`<div class="br" style="left:${l}%;width:${Math.max(w,.4)}%;background:var(${c})"></div>`:''}<div class="vl" style="${v<0?`right:${100-l}%;margin-right:6px`:`left:${l+w}%;margin-left:6px`}">${lbl}</div></div>`}).join('')};
- const seg=(id,opts,def,set)=>{const el=document.getElementById(id);el.innerHTML=opts.map((o,i)=>`<button data-i="${i}" aria-pressed="${i===def}">${o[0]}</button>`).join('');
-   el.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;[...el.children].forEach(x=>x.setAttribute('aria-pressed',x===b));set(opts[+b.dataset.i][1]);draw()}};
- seg('fCorte',[['Por rama','rama'],['Por tamaño','tam'],['Por aglomerado','agl']],0,v=>corte=v);
- seg('fPer',[['Último año',2],['Último mes',1]],0,v=>per=v);
- draw();}
+ const G={rama:'rama',tam:'tamaño',agl:'aglomerado'};
+ const todo=()=>{draw();const T=EIL[corte][0],F=EIL[corte].slice(corte==='agl'?3:1).sort((a,b)=>a[col]-b[col]),mn=F[0],mx=F[F.length-1],v=r=>sig(r[col],1)+'%',cmp=col===2?'contra sep-25':'contra ago-26';
+  $('tF').textContent={rama:['En un mes, el empleo quedó igual','En un año, solo crecieron Comercio y los Servicios comunales'],tam:['En un mes, solo cayeron las empresas grandes','En un año, cayeron las empresas chicas y las grandes'],agl:['En un mes, el interior creció y el Gran Buenos Aires cayó','En un año, cayeron el Gran Buenos Aires y buena parte del interior']}[corte][col-1];
+  kpis('kF',[['Empleo privado en empresas',v(T),`en sep-26, ${cmp}`],['Entradas y salidas en el mes','1,9<span class="u"> cada 100</span>','entra la misma cantidad que sale'],[col===2||mn[col]<0?`Donde más cae, por ${G[corte]}`:`Donde menos crece, por ${G[corte]}`,v(mn),mn[0]],[`Donde ${mx[col]>0?'más crece':'no cayó'}, por ${G[corte]}`,v(mx),mx[0]]])};
+ $('fCorte').onchange=ev=>{corte=ev.target.value;todo()};
+ segs('fPer',[['Un año atrás',2],['Un mes atrás',1]],0,v=>{col=v;todo()});
+ todo();}
 /* salarios */
 const yoy=a=>a.map((v,i)=>i<12||v==null||a[i-12]==null?null:+((v/a[i-12]-1)*100).toFixed(1));
 const smvm_ia=yoy(R.smvm);
 const i23r=R.d.indexOf('2023-11');
-let modo='pesos',conSM=false,sac=false,rA=0,rB=R.d.length-1;const isSac=i=>/-(06|12)$/.test(R.d[i]);
+let modo='pesos',conSM=false;
 const money=v=>'$'+nf(v/1000,0)+' mil';
 const base=[{n:'Promedio',c:'--s2',v:R.prom,ia:R.prom_ia},{n:'Mediana',c:'--s1',v:R.med,ia:R.med_ia}],sm={n:'Salario mínimo',s:'SMVM',c:'--s4',v:R.smvm,ia:smvm_ia};
 const idxv=a=>a.map(v=>+(v/a[i23r]*100).toFixed(1));
 const serR=[];
-const oR={dates:R.d,series:serR,from:()=>rA,to:()=>rB,keep:i=>sac||!isSac(i),endW:250,
+const oR={dates:R.d,series:serR,from:()=>rem().a0,to:()=>rem().b0,keep:i=>!isSac(i),endW:166,sinIa:true,
   extra:i=>`<div style="color:var(--ink2);margin-top:4px">Var. real i.a.: mediana ${nf(R.med_ia[i],1)}% · promedio ${nf(R.prom_ia[i],1)}%${conSM?` · SMVM ${nf(smvm_ia[i],1)}%`:''}</div><div style="color:var(--ink2)">Nominal: mediana $${nf(R.med_n[i])} · promedio $${nf(R.prom_n[i])}${conSM?` · SMVM $${nf(R.smvm_n[i])} (${nf(R.smvm_n[i]/R.med_n[i]*100,0)}% de la mediana)`:''}</div>`};
 const setR=()=>{serR.length=0;(conSM?[...base,sm]:base).forEach(se=>serR.push({...se,v:modo=='pesos'?se.v:idxv(se.v)}));
-  if(modo=='pesos'){oR.fy=v=>'$'+nf(v/1e6,1)+'M';oR.fv=money;oR.ref=null}else{oR.fy=v=>nf(v,0);oR.fv=v=>nf(v,1);oR.ref=100}
+  if(modo=='pesos'){oR.fy=v=>'$'+nf(v/1e6,Math.round(v/1e4)%10?2:1)+'M';oR.fv=money;oR.ref=null}else{oR.fy=v=>nf(v,0);oR.fv=v=>nf(v,1);oR.ref=100}
   legend('legR',serR);
-  document.getElementById('subR').textContent=modo=='pesos'?'Remuneración bruta mensual de asalariados registrados del sector privado, en pesos de agosto de 2026 (deflactada por IPC-INDEC). Serie sin junio ni diciembre, los meses con aguinaldo. Al final de cada línea, la variación real contra el mismo mes del año anterior.':'Remuneración bruta real, índice noviembre de 2023 = 100 (deflactada por IPC-INDEC). Serie sin junio ni diciembre, los meses con aguinaldo. Al final de cada línea, la variación real contra el mismo mes del año anterior.'};
+  $('subR').textContent=(modo=='pesos'?'Remuneración bruta mensual, en pesos de agosto de 2026.':'Remuneración bruta real, noviembre de 2023 = 100.')+' Sin junio ni diciembre, los meses con aguinaldo.'};
 setR();
 const drawR=chart('figR',oR);
-const bP=document.getElementById('rPesos'),bI=document.getElementById('rIdx'),smOn=document.getElementById('smOn');
-bP.onclick=()=>{modo='pesos';bP.setAttribute('aria-pressed','true');bI.setAttribute('aria-pressed','false');setR();drawR()};
-bI.onclick=()=>{modo='idx';bI.setAttribute('aria-pressed','true');bP.setAttribute('aria-pressed','false');setR();drawR()};
-smOn.onclick=()=>{conSM=!conSM;smOn.setAttribute('aria-pressed',conSM);smOn.textContent=conSM?'Quitar salario mínimo':'Agregar salario mínimo';setR();drawR()};
-slicer('slR',R.d,0,(a,b)=>{rA=a;rB=b;drawR()})();
+segs('rUni',[['En pesos','pesos'],['Base 100','idx']],0,v=>{modo=v;setR();drawR()});
+segs('rSM',[['Sin mínimo',false],['Con mínimo',true]],0,v=>{conSM=v;setR();drawR()});
 /* cobertura de canastas */
 {const HOG=[{ae:1,n:'1 adulto',d:'Un adulto equivalente: varón de 30 a 45 años.'},{ae:2.46,n:'3 personas',d:'Hogar de 3 integrantes: mujer de 35 años, su hijo de 18 y su madre de 61 (2,46 adultos equivalentes).'},{ae:3.09,n:'4 personas',d:'Hogar de 4 integrantes: varón de 35 años, mujer de 31, un hijo de 6 y una hija de 8 (3,09 adultos equivalentes).'},{ae:3.25,n:'5 personas',d:'Hogar de 5 integrantes: pareja de 30 años con tres hijos de 5, 3 y 1 año (3,25 adultos equivalentes).'}];
- let can='cbt',hog=HOG[2],neto=true,sal='med',cA=0,cB=R.d.length-1;const NETO=0.83;
+ let can='cbt',hog=HOG[2],neto=true,sal='med';const NETO=0.83;
  const cov=k=>R[k+'_n'].map((v,i)=>R[can][i]==null||isNaN(R[can][i])?null:(v*(neto?NETO:1))/(R[can][i]*hog.ae)*100);
  const pc=v=>nf(v,0)+'%';
  const box=document.getElementById('figC'),sv=box.querySelector('svg'),tip=box.querySelector('.tip');let st={};
  const draw=()=>{const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;const narrow=W<520;
-   const v=cov(sal);const idx=[];for(let i=cA;i<=cB;i++)if(!isSac(i)&&v[i]!=null)idx.push(i);if(!idx.length)return;
+   const v=cov(sal);const idx=[];for(let i=rem().a0;i<=rem().b0;i++)if(!isSac(i)&&v[i]!=null)idx.push(i);if(!idx.length)return;
    const m={l:narrow?40:52,r:narrow?10:16,t:22,b:28};
    const hi=Math.max(115,...idx.map(i=>v[i]))*1.06;
    let ty=nice(0,hi,narrow?4:5);const top=Math.max(hi,ty[ty.length-1]);
@@ -436,63 +540,55 @@ slicer('slR',R.d,0,(a,b)=>{rA=a;rB=b;drawR()})();
  new ResizeObserver(draw).observe(sv);
  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
  new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
- const kC=document.getElementById('kC'),dC=document.getElementById('hogDesc');
- const upd=()=>{dC.textContent=hog.d;
-   const vm=cov('med'),vp=cov('prom');let L=R.d.length-1;while(isSac(L)||vm[L]==null)L--;
-   const P=R.d.indexOf((+R.d[L].slice(0,4)-1)+R.d[L].slice(4));
-   const cn=can==='cbt'?'canasta básica total':'canasta básica alimentaria',nb=neto?'neto':'bruto';
-   const nc=v=>nf(v/100,2)+'<span class="u"> canastas</span>';
-   kC.innerHTML=[[`Sueldo mediano ${nb}: cuántas ${can==='cbt'?'canastas básicas totales':'canastas básicas alimentarias'} alcanza a comprar`,nc(vm[L]),`en ${lab(R.d[L])}&nbsp;· ${nf(vm[P]/100,2)} un año antes`],
-     [`Sueldo promedio ${nb}: cuántas ${can==='cbt'?'canastas básicas totales':'canastas básicas alimentarias'} alcanza a comprar`,nc(vp[L]),`en ${lab(R.d[L])}&nbsp;· ${nf(vp[P]/100,2)} un año antes`],
-     [`${can==='cbt'?'Canasta básica total':'Canasta básica alimentaria'} del hogar (${hog.n})`,'$'+nf(R[can][L]*hog.ae),`en ${lab(R.d[L])}`]]
-     .map((k,i)=>`<div class="kpi${i==0?' hot':''}"><h3>${k[0]}</h3><div class="v">${k[1]}</div><div class="c">${k[2]}</div></div>`).join('');
+ const upd=()=>{$('hogDesc').textContent=hog.d;const {a0,b0,b:L}=rem(),vm=cov('med'),vp=cov('prom'),vs=cov(sal),P=L-12;
+   const nb=neto?'neto':'bruto',nc=v=>nf(v/100,2)+'<span class="u"> canastas</span>',ant=v=>`en ${lab(R.d[L])}${P>=0&&v[P]!=null?`, ${nf(v[P]/100,2)} un año antes`:''}`,qs=sal==='med'?'mediano':'promedio';
+   let n=0,ok=0;for(let i=a0;i<=b0;i++)if(!isSac(i)&&vs[i]!=null){n++;if(vs[i]>=100)ok++}
+   $('tC').textContent=`Un sueldo ${qs} ${nb} ${vs[L]<200?`cubre el ${pc(vs[L])} de la canasta`:`compra ${nf(vs[L]/100,1)} canastas`} de ${can==='cbt'?'pobreza':'indigencia'} de ${hog.ae===1?'un adulto':'una familia de '+{3:'tres',4:'cuatro',5:'cinco'}[hog.n[0]]}`;
+   kpis('kC',[[`Compra un sueldo mediano ${nb}`,nc(vm[L]),ant(vm)],[`Compra un sueldo promedio ${nb}`,nc(vp[L]),ant(vp)],[`Meses en que alcanzó un sueldo ${qs}`,`${ok}<span class="u"> de ${n}</span>`,`entre ${lab(R.d[a0])} y ${lab(R.d[b0])}, sin aguinaldos`],[`${can==='cbt'?'Canasta total':'Canasta alimentaria'} del hogar`,'$'+nf(R[can][L]*hog.ae),`por mes, en ${lab(R.d[L])}`]]);
    draw()};
- const seg=(id,opts,def,set)=>{const el=document.getElementById(id);el.innerHTML=opts.map((o,i)=>`<button data-i="${i}" aria-pressed="${i===def}">${o.n}</button>`).join('');
-   el.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;[...el.children].forEach(x=>x.setAttribute('aria-pressed',x===b));set(opts[+b.dataset.i]);upd()}};
- seg('cSal',[{n:'Sueldo mediano',v:'med'},{n:'Sueldo promedio',v:'prom'}],0,o=>sal=o.v);
- seg('cCan',[{n:'Canasta total (pobreza)',v:'cbt'},{n:'Canasta alimentaria (indigencia)',v:'cba'}],0,o=>can=o.v);
- seg('cHog',HOG,2,o=>hog=o);
- seg('cNet',[{n:'Neto estimado',v:true},{n:'Bruto',v:false}],0,o=>neto=o.v);
- slicer('slC',R.d,0,(a,b)=>{cA=a;cB=b;upd()})();}
+ segs('cSal',[['Mediano','med'],['Promedio','prom']],0,v=>{sal=v;upd()});
+ segs('cNet',[['Neto',true],['Bruto',false]],0,v=>{neto=v;upd()});
+ segs('cCan',[['Pobreza','cbt'],['Indigencia','cba']],0,v=>{can=v;upd()});
+ $('cHog').innerHTML=HOG.map((h,i)=>`<option value="${i}"${h===hog?' selected':''}>${h.n}</option>`).join('');$('cHog').onchange=ev=>{hog=HOG[ev.target.value];upd()};
+ oyentes.push(upd);}
 /* variación interanual */
 const serV=[{n:'Promedio',c:'--s2',v:R.prom_ia},{n:'Mediana',c:'--s1',v:R.med_ia}];
-legend('legV',serV);
-let vA=12,vB=R.d.length-1;
-const drawV=chart('figV',{dates:R.d,series:serV,from:()=>vA,to:()=>vB,keep:()=>true,ref:0,shade:{at:0,label:'Pérdida real interanual'},fy:v=>(v>0?'+':'')+nf(v,Number.isInteger(v)?0:1)+'%',fv:v=>(v>0?'+':'')+nf(v,1)+'%',endW:130});
-slicer('slV',R.d,12,(a,b)=>{vA=a;vB=b;drawV()})();
+const drawV=chart('figV',{dates:R.d,series:serV,from:()=>rem().a0,to:()=>rem().b0,keep:()=>true,ref:0,shade:{at:0,label:'Pierde contra la inflación'},fy:v=>(v>0?'+':'')+nf(v,Number.isInteger(v)?0:1)+'%',fv:v=>(v>0?'+':'')+nf(v,1)+'%',endW:120});
+oyentes.push(()=>{const {a,b}=rem(),v=(k,x=b,y=a)=>(R[k][x]/R[k][y]-1)*100,ds='desde '+lab(R.d[a]);let n=0;for(let i=b;i>=0&&R.med_ia[i]<0&&R.med_ia[i]!=null;i--)n++;
+ kpis('kR',[['Sueldo mediano real',sig(v('med'),1)+'%',`${ds}, hoy $${nf(R.med[b])} brutos`],['Sueldo promedio real',sig(v('prom'),1)+'%',`${ds}, hoy $${nf(R.prom[b])} brutos`],['Mediano contra un año atrás',R.med_ia[b]==null?'–':sig(R.med_ia[b],1)+'%',R.med_ia[b]==null?'sin dato del año anterior':n>1?`${n} meses seguidos en baja`:`en ${lab(R.d[b])}`],['Salario mínimo real',sig(v('smvm'),1)+'%',`${ds}, es el ${nf(R.smvm[b]/R.med[b]*100,0)}% del mediano`]].map(k=>(k[2]=b===rI(E.d.length-1)?k[2]:k[2].replace('hoy',`en ${lab(R.d[b])},`),k)));
+ drawR();drawV()});
 /* brecha */
 const br=R.ratio.map(v=>+((v-1)*100).toFixed(1));
-const mm=br.map((v,i)=>i<11?null:+(br.slice(i-11,i+1).reduce((a,b)=>a+b,0)/12).toFixed(1));
 const yrs=[...new Set(R.d.map(d=>d.slice(0,4)))].filter(y=>y>='2017');
 const ea=yrs.map(y=>{const v=R.d.map((d,k)=>d.slice(0,4)===y&&+d.slice(5)<=8?br[k]:null).filter(v=>v!=null);return {y,v:v.reduce((a,b)=>a+b,0)/v.length,n:v.length}}).filter(r=>r.n===8);
-{const box=document.getElementById('figB'),sb=document.getElementById('subYB');
- const rows=ea;const mx=Math.max(...rows.map(r=>r.v))*1.12;
- sb.textContent='2017 a 2026. Se comparan siempre los mismos ocho meses porque 2026 tiene datos hasta agosto y porque la brecha cambia según la época del año.';
- box.innerHTML=rows.map((r,k)=>`<div class="yc${k===rows.length-1?' last':''}" title="${r.y}: ${nf(r.v,1)}%"><div class="yv">${nf(r.v,1)}<span class="pc">%</span></div><div class="ybar" style="height:${r.v/mx*100}%"></div><div class="yy"><span class="pc">${r.y.slice(0,2)}</span>${r.y.slice(2)}</div></div>`).join('');}
-{const L=R.d.length-1,P=R.d.indexOf((+R.d[L].slice(0,4)-1)+R.d[L].slice(4)),N23=R.d.indexOf('2023-11');
- const pp=(a,b)=>{const d=a-b;return (d>0?'+':'')+nf(d,1)+' pp'};
- const e26=ea[ea.length-1],e23=ea.find(r=>r.y==='2023');
- document.getElementById('kB').innerHTML=[
-  ['Brecha en '+lab(R.d[L]),nf(br[L],1)+'%',pp(br[L],br[N23])+' desde nov‑2023&nbsp;· '+pp(br[L],br[P])+' en un año'],
-  ['Promedio enero-agosto '+e26.y,nf(e26.v,1)+'%',pp(e26.v,e23.v)+' contra ene‑ago 2023&nbsp;· el más alto desde 2017'],
-  ['Brecha en nov-23',nf(br[N23],1)+'%','punto de partida de la comparación'],
- ].map((k,i)=>`<div class="kpi${i==0?' hot':''}"><h3>${k[0]}</h3><div class="v">${k[1]}</div><div class="c">${k[2]}</div></div>`).join('');
- const perAll=[['2023-11',R.d[L],'Desde noviembre de 2023'],[R.d[P],R.d[L],'Último año'],['2023-08','2023-11','Agosto a noviembre de 2023'],['2019-08','2023-08','Pandemia y alta inflación'],['2017-08','2019-08','Crisis 2018-2019']];
- let showOld=false;
- const vr=(k,a,b)=>(R[k][R.d.indexOf(b)]/R[k][R.d.indexOf(a)]-1)*100;
- const drawPer=()=>{const per=showOld?perAll:perAll.slice(0,2);
- const rows=per.map(([a,b,t])=>({a,b,t,m:vr('med',a,b),p:vr('prom',a,b),s:br[R.d.indexOf(a)],e:br[R.d.indexOf(b)]}));
- const M=Math.max(...rows.flatMap(r=>[Math.abs(r.m),Math.abs(r.p)]))*1.45;
- const bLo=Math.floor(Math.min(...rows.flatMap(r=>[r.s,r.e]))-2),bHi=Math.ceil(Math.max(...rows.flatMap(r=>[r.s,r.e]))+2);
- const pct=v=>(v>0?'+':'')+nf(v,1)+'%';
+{const box=document.getElementById('figB');
+ const rows=ea;const mx=Math.max(...rows.map(r=>r.v))*1.1;
+ box.innerHTML=rows.map((r,k)=>`<div class="yc${k===rows.length-1?' last':''}" title="${r.y}: ${nf(r.v,1)}%"><div class="yv">${nf(r.v,1)}</div><div class="ybar" style="height:${r.v/mx*100}%"></div><div class="yy"><span class="pc">${r.y.slice(0,2)}</span>${r.y.slice(2)}</div></div>`).join('');}
+{const L=R.d.length-1,P=L-12;
+ const PER=[[N23,R.d[L],'Desde noviembre de 2023'],[R.d[P],R.d[L],'Último año'],['2023-08',N23,'Agosto a noviembre de 2023'],['2019-08','2023-08','Pandemia y alta inflación'],['2017-08','2019-08','Crisis de 2018 y 2019']];
+ let sel=0;const at=d=>R.d.indexOf(d),vr=(k,a,b)=>(R[k][at(b)]/R[k][at(a)]-1)*100,pct=v=>sig(v,1)+'%';
+ const F=PER.map(([a,b,t])=>({a,b,t,m:vr('med',a,b),p:vr('prom',a,b),s:br[at(a)],e:br[at(b)]}));
+ const M=Math.max(...F.flatMap(r=>[Math.abs(r.m),Math.abs(r.p)]))*2.4,lo=Math.min(...F.flatMap(r=>[r.s,r.e]))-1.5,hi=Math.max(...F.flatMap(r=>[r.s,r.e]))+1.5,X=v=>(v-lo)/(hi-lo)*100;
  const bar=(v,c)=>{const w=Math.abs(v)/M*50,l=v<0?50-w:50;return `<div class="bar ${c}" style="left:${l}%;width:${w}%"></div><div class="lb ${c}" style="${v<0?`right:${100-l}%;margin-right:5px`:`left:${l+w}%;margin-left:5px`}">${pct(v)}</div>`};
- const X=v=>(v-bLo)/(bHi-bLo)*100;
- document.getElementById('perB').innerHTML='<div class="hd h0"></div><div class="hd">Variación real del salario</div><div class="hd">Brecha promedio/mediana y su cambio</div>'+rows.map(r=>`<div class="t"><b>${r.t}</b><span>${lab(r.a)} a ${lab(r.b)}</span></div>
- <div><div class="dv"><div class="z"></div>${bar(r.m,'m')}${bar(r.p,'p')}</div></div>
- <div class="dbw"><div class="db"><div class="ln" style="left:${X(Math.min(r.s,r.e))}%;width:${Math.abs(X(r.e)-X(r.s))}%"></div><div class="dt s" style="left:${X(r.s)}%"></div><div class="dt e" style="left:${X(r.e)}%"></div>
- <div class="lb" style="left:${X(r.s)}%;top:0;color:var(--ink2)">${nf(r.s,1)}</div><div class="lb e" style="left:${X(r.e)}%;top:30px">${nf(r.e,1)}%</div></div><div class="dd">${r.e-r.s>0?'+':''}${nf(r.e-r.s,1)} pp</div></div>`).join('');};
- drawPer();
- const ob=document.getElementById('perOld');ob.onclick=()=>{showOld=!showOld;ob.setAttribute('aria-pressed',showOld);ob.textContent=showOld?'Ocultar períodos anteriores':'Ver períodos anteriores';drawPer()};
+ $('perSel').innerHTML=F.map((r,i)=>`<option value="${i}">${lab(r.a)} a ${lab(r.b)}</option>`).join('');
+ $('perB').innerHTML='<div class="hd"><span></span><span>Variación real</span><span>Brecha, en %</span><span style="text-align:right">Cambio</span></div>'+F.map((r,i)=>`<button type="button" class="r" data-i="${i}"><span class="t"><b>${r.t}</b><span>${lab(r.a)} a ${lab(r.b)}</span></span>
+ <span class="dv" style="display:block"><span class="z"></span>${bar(r.m,'m')}${bar(r.p,'p')}</span>
+ <span class="mz" style="display:block"><span class="ln" style="left:${X(Math.min(r.s,r.e))}%;width:${Math.abs(X(r.e)-X(r.s))}%"></span><span class="dt" style="left:${X(r.s)}%"></span><span class="dt e" style="left:${X(r.e)}%"></span><span class="lb" style="left:${X(r.s)}%;top:0;color:var(--ink2)">${nf(r.s,1)}</span><span class="lb e" style="left:${X(r.e)}%;top:30px">${nf(r.e,1)}</span></span>
+ <span class="dd">${sig(r.e-r.s,1)} pp</span></button>`).join('').replace(/<(\/?)div/g,'<$1span');
+ const pinta=()=>{const r=F[sel],t=`de ${lab(r.a)} a ${lab(r.b)}`;$('perSel').value=sel;$('perB').querySelectorAll('.r').forEach((x,i)=>x.setAttribute('aria-pressed',i===sel));
+  kpis('kB',[['Sueldo mediano real',pct(r.m),t],['Sueldo promedio real',pct(r.p),t],[`Brecha en ${lab(r.b)}`,nf(r.e,1)+'%',`${nf(r.s,1)}% en ${lab(r.a)}`],['La brecha se movió',sig(r.e-r.s,1)+'<span class="u"> puntos</span>',t]])};
+ $('perSel').onchange=ev=>{sel=+ev.target.value;pinta()};$('perB').onclick=ev=>{const x=ev.target.closest('.r');if(x){sel=+x.dataset.i;pinta()}};pinta();}
+iniciar();
+/* pestañas: un solo panel de controles que pasa de una a otra */
+const FUENTE={empleo:'Fuente: SIPA. Serie original, sin desestacionalizar.',contrata:'Fuente: Encuesta de Indicadores Laborales, septiembre de 2026. Empresas privadas de 10 o más trabajadores en 11 aglomerados.',
+ sueldos:'Fuente: SIPA e IPC-INDEC. Asalariados privados registrados.',canasta:'Fuente: SIPA y canastas del INDEC. Neto estimado, 83% del bruto.',brecha:'Fuente: SIPA e IPC-INDEC. Se comparan meses de agosto o noviembre para evitar el aguinaldo y los bonos.'};
+{const VS=Object.keys(FUENTE),ctl=$('ctl'),hh=()=>$('tablero').style.setProperty('--hh',$('dbtop').offsetHeight+'px');
+ const ver=h=>{VS.forEach(k=>{$('v-'+k).hidden=k!==h;document.querySelector(`.db .tl a[data-v="${k}"]`).setAttribute('aria-current',k===h?'page':'false')});
+  $('slot-'+h).appendChild(ctl);ctl.querySelectorAll('[data-solo]').forEach(x=>x.hidden=!x.dataset.solo.split(' ').includes(h));$('fuente').textContent=FUENTE[h];hh()};
+ addEventListener('resize',hh);
+ document.addEventListener('click',e=>{const a=e.target.closest('.db .tl a[data-v],a[data-ir]');if(!a)return;e.preventDefault();ver(a.dataset.v||a.dataset.ir);
+  $('tablero').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+ ver('empleo');}
 }
-}
+
 </script></body></html>

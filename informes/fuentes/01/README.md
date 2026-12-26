@@ -7,9 +7,10 @@ Todo lo necesario para volver a armar `informes/01.html` y para preparar el info
 | Archivo | Qué es |
 | --- | --- |
 | `armar.py` | Arma el informe. Lee los datos, calcula las series y une las piezas en un solo HTML. |
-| `piezas/cabeza.html` | Estilos de la página (identidad Posdata:). |
-| `piezas/cuerpo.html` | Textos: cabecera, preguntas, títulos, cifras destacadas, análisis y P.D. |
-| `piezas/graficos.js` | Código de los gráficos, segmentadores y botones. Incluye los datos de la EIL. |
+| `piezas/cabeza.html` | Estilos: identidad Posdata: y la estética del informe de Mercedes, como en el N° 03 (tablero claro sobre Abismo, KPI alternados, apartados sobre Abismo). |
+| `piezas/cuerpo.html` | Textos: cabecera, tablero de una pantalla (empleo, contrataciones, sueldos, canasta, brecha), tres apartados plegables, enlace a la metodología y P.D. |
+| `piezas/graficos.js` | Gráficos y tablero. El período elegido mueve los KPI y los gráficos de empleo, sueldos y canasta. Incluye los datos de la EIL. |
+| `../../metodologia-empleo-y-salario.md` | Fuentes, cálculos y límites. El informe lo enlaza. |
 | `datos/ipc.csv` | IPC nivel general (INDEC), dic-2016 a oct-2026. |
 | `datos/emp.csv` | Empleo registrado por modalidad (SIPA), en miles, 2012 a ago-2026. |
 | `datos/rem.csv` | Remuneración bruta mediana y promedio (SIPA), dic-2016 a ago-2026. |
@@ -40,20 +41,20 @@ Escribe `informes/01.html` (el nombre sale del nombre de la carpeta). Necesita `
 
 Estas cifras están escritas a mano en `piezas/cuerpo.html` y hay que revisarlas cada mes:
 
-- La cabecera: título, texto de introducción y las seis cifras de arriba.
-- Las tres cifras de los apartados de empleo, salario real y variación interanual.
-- Las tres cifras de la EIL y los títulos de cada apartado.
-- Todos los análisis desplegables.
+- La cabecera: título y texto de introducción.
+- Los títulos de las tarjetas del tablero y los textos de los tres apartados.
+- En contrataciones: las expectativas de las empresas (`cuerpo.html`) y la tasa de entrada y salida y los títulos por corte (`graficos.js`).
 - El P.D. del final.
+- `../../metodologia-empleo-y-salario.md`.
 
-Se calculan solas a partir de los datos: la ilustración de la cabecera, las cifras de canastas y de brecha, y todos los gráficos.
+Se calculan solos a partir de los datos: la ilustración de la cabecera, los demás KPI del tablero y todos los gráficos.
 
 Los datos de la EIL (tabla por rama, tamaño y aglomerado) están dentro de `piezas/graficos.js`, en la constante `EIL`.
 
 ## Decisiones de método
 
 - El período de comparación es desde noviembre de 2023. Se marca por la fecha, sin nombrar gestiones.
-- Los segmentadores arrancan en "3 años".
+- El tablero arranca en noviembre de 2023.
 - Los gráficos de salario excluyen junio y diciembre, que incluyen aguinaldo.
 - La serie de empleo es original, no desestacionalizada: comparar siempre contra el mismo mes de otro año.
 - Salario neto estimado = bruto × 0,83 (11% jubilación, 3% obra social, 3% PAMI). No descuenta Ganancias ni cuota sindical.

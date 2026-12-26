@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Todos los sueldos perdieron desde 2017, pero el del Estado perdió más — Posdata:</title>
+<meta name="description" content="Cuánto perdieron desde 2017 los sueldos del Estado, del sector privado registrado y del informal, con datos de la EPH a comienzos de 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: Posdata: — informe de sociología con datos, sobrio, el dato primero.
    IDEA: una carta que termina en posdata: el detalle que cambia la lectura.
-   PICTURE: tres sueldos a escala real; el público, protagonista, en rosa; formal e informal en azules y grises.
-   COLOUR and TYPE: Abismo, Petróleo, Pizarra, Papel; Rosa solo para el dato. Instrument Serif, IBM Plex Sans y Plex Mono.
-   LAYOUT: cabecera sobre Abismo con logo y cifras clave, seis apartados sobre blanco, bloque P.D. al cierre. */
+   PICTURE: tres sueldos a escala real; el público, protagonista, en rosa; el registrado en Abismo y el informal en gris.
+   COLOUR and TYPE: Abismo, Petróleo, Pizarra, Papel; Rosa para el dato. Instrument Serif, IBM Plex Sans y Plex Mono.
+   LAYOUT: cabecera sobre Abismo sin fila de cifras, tablero claro sobre Abismo, tres apartados y P.D., como en el informe de Mercedes. */
 :root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#013440);--card:light-dark(#F5F3F0,#0A3F4C);--ink:light-dark(#013440,#F5F3F0);--ink2:light-dark(#33444F,#D5DCE1);--mute:light-dark(#5E6266,#A9B2B8);--plane:light-dark(#E7E3DD,#1E4F5D);--rule:light-dark(#E9E6E1,#1E4F5D);--pk:#F66C89;--neg:light-dark(#C7375A,#F66C89);
 --abismo:#013440;--papel:#F5F3F0;--s1:#F66C89;--s2:light-dark(#013440,#F5F3F0);--s3:light-dark(#8C877F,#B5AEA4);--s4:light-dark(#566B81,#8FB3D1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -27,12 +28,11 @@ header.band::after{content:"";position:absolute;z-index:0;width:min(46vw,480px);
 @media(min-width:761px){.brandrow{flex-wrap:nowrap}.brandrow>div:first-child{flex:none}.brandrow .meta{text-align:right}}
 h1{font-family:"Instrument Serif",serif;font-weight:400;text-wrap:balance;text-align:center;margin:28px auto 0;max-width:30ch;font-size:clamp(34px,4.6vw,58px);line-height:1.04}
 .lead{font-size:17px;max-width:70ch;color:var(--ink2);margin:0}
-.herogrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:8px}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:28px}
 .hero{margin:0;min-height:280px;display:flex;flex-direction:column}.hero svg{width:100%;flex:1;min-height:250px;overflow:visible}
 .hcap{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#9FB0C0;margin-top:8px}
 @media(max-width:860px){.herogrid{grid-template-columns:minmax(0,1fr);margin-top:22px}.hero{min-height:220px}.hero svg{min-height:200px}}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--plane);border:2px solid var(--plane);margin:18px 0 22px}
-header .kpis{margin-top:32px}
 .kpi{background:var(--card);padding:18px 18px 16px}.kpi h3{font-size:14px;font-weight:500;color:var(--ink2);margin:0 0 6px;min-height:2.9em}
 .kpi .v{font-family:"IBM Plex Mono",monospace;font-size:clamp(26px,3vw,34px);font-weight:500;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
 .kpi .v .u{font-family:"IBM Plex Sans",sans-serif;font-size:.5em;letter-spacing:0}
@@ -40,189 +40,292 @@ header .kpis{margin-top:32px}
 @media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:440px){.kpis{grid-template-columns:minmax(0,1fr)}.kpi h3{min-height:0}}
 .fighead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end;margin-bottom:10px}
-.q{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(24px,2.6vw,32px);line-height:1.15;color:var(--ink2);margin:0 0 14px;max-width:34ch;padding-left:16px;border-left:3px solid var(--ink)}
+.q{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(24px,2.6vw,32px);line-height:1.15;color:var(--ink2);margin:0 0 14px;max-width:46ch;padding-left:16px;border-left:3px solid var(--ink)}
 h2{font-family:"Instrument Serif",serif;font-size:clamp(26px,2.8vw,34px);line-height:1.08;font-weight:400;margin:0;max-width:40ch;text-wrap:balance}
 .sub{color:var(--ink2);font-size:15px;margin:6px 0 0;max-width:70ch}
 .seg{display:flex;flex-wrap:wrap;border:1px solid var(--ink);flex:0 1 auto;max-width:100%}.seg button{font:inherit;font-size:14px;background:none;color:var(--ink);border:0;padding:0 14px;min-height:44px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}button:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
-.fig{position:relative;min-height:360px}.fig.sm{min-height:300px}.fig svg text{font-family:"IBM Plex Mono",monospace}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig{position:relative;min-height:360px}.fig.sm{min-height:250px}.fig svg text{font-family:"IBM Plex Mono",monospace}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink2);margin:4px 0 8px}.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
 .tip{position:absolute;pointer-events:none;background:var(--card);font-family:"IBM Plex Mono",monospace;border:1px solid var(--rule);box-shadow:0 2px 10px rgb(0 0 0/.12);padding:8px 10px;font-size:13px;line-height:1.45;white-space:nowrap;display:none;z-index:2}
 .tip b{display:block;margin-bottom:2px}.tip span{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
 section+section{border-top:1px solid var(--plane)}
-details.an{margin-top:22px;border-top:2px solid var(--ink);max-width:760px}
-details.an summary{list-style:none;cursor:pointer;font-family:"Instrument Serif",serif;font-size:21px;display:flex;align-items:center;gap:10px;min-height:48px}
-details.an summary::-webkit-details-marker{display:none}
-details.an summary::before{content:"";width:9px;height:9px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg);transition:transform .2s;margin:0 4px}
-details.an[open] summary::before{transform:rotate(45deg)}details.an summary:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
 .ant{padding:4px 0 8px;font-size:17px;line-height:1.6}.ant p{margin:0 0 14px;max-width:68ch}
 .note{font-size:13px;color:var(--mute);margin:10px 0 0;max-width:80ch}
 .ps{background:var(--abismo);color:var(--papel);position:relative;overflow:hidden;isolation:isolate}
-footer.ps::before{content:"";position:absolute;z-index:0;width:min(70vw,620px);aspect-ratio:1;border-radius:50%;border:1px solid #2A5A68;left:-26%;bottom:-70%;pointer-events:none}
 .ps .pd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
 .ps .pdl{font-family:"Instrument Serif",serif;font-size:clamp(28px,3vw,38px);color:#C9D3DC}.ps .fig2{font-family:"IBM Plex Mono",monospace;font-size:clamp(56px,7vw,96px);color:var(--pk);line-height:1;letter-spacing:-.03em}
 .ps .pdh{font-family:"Instrument Serif",serif;font-size:clamp(30px,3.6vw,46px);line-height:1.05;margin:0 0 14px;max-width:24ch}
 .ps .pdt{font-size:17px;line-height:1.55;color:#D5DCE1;max-width:62ch;margin:0}.ps small{display:block;margin-top:26px;font-size:13px;color:#9FB0C0;font-family:"IBM Plex Mono",monospace}
 @media(max-width:600px){.ps .pd{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.line{stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 1.1s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}}
-footer.ps::after{content:"";position:absolute;z-index:0;width:9px;height:9px;border-radius:50%;background:#F66C89;opacity:.55;right:5%;bottom:30px;pointer-events:none;box-shadow:0 -16px 0 -1px rgba(246,108,137,.9)}
-section.band{position:relative;isolation:isolate;background-repeat:no-repeat;background-image:var(--geoA);background-position:right top}
-section.band:nth-of-type(even){background-image:var(--geoB);background-position:left bottom}
-:root{--geoA:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%220%22%20r%3D%22150%22%20fill%3D%22none%22%20stroke%3D%22%23E2DDD5%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%220%22%20r%3D%22205%22%20fill%3D%22none%22%20stroke%3D%22%23ECE8E2%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22222%22%20cy%3D%2258%22%20r%3D%223.5%22%20fill%3D%22%23B9C2CA%22/%3E%3Ccircle%20cx%3D%22222%22%20cy%3D%2271%22%20r%3D%223.5%22%20fill%3D%22%23B9C2CA%22/%3E%3C/svg%3E");--geoB:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22300%22%20r%3D%22150%22%20fill%3D%22none%22%20stroke%3D%22%23E2DDD5%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22300%22%20r%3D%22205%22%20fill%3D%22none%22%20stroke%3D%22%23ECE8E2%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%22232%22%20r%3D%223.5%22%20fill%3D%22%23B9C2CA%22/%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%22245%22%20r%3D%223.5%22%20fill%3D%22%23B9C2CA%22/%3E%3C/svg%3E")}
-@media(prefers-color-scheme:dark){:root{--geoA:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%220%22%20r%3D%22150%22%20fill%3D%22none%22%20stroke%3D%22%231E4F5D%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%220%22%20r%3D%22205%22%20fill%3D%22none%22%20stroke%3D%22%23174452%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22222%22%20cy%3D%2258%22%20r%3D%223.5%22%20fill%3D%22%23566B81%22/%3E%3Ccircle%20cx%3D%22222%22%20cy%3D%2271%22%20r%3D%223.5%22%20fill%3D%22%23566B81%22/%3E%3C/svg%3E");--geoB:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22300%22%20r%3D%22150%22%20fill%3D%22none%22%20stroke%3D%22%231E4F5D%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22300%22%20r%3D%22205%22%20fill%3D%22none%22%20stroke%3D%22%23174452%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%22232%22%20r%3D%223.5%22%20fill%3D%22%23566B81%22/%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%22245%22%20r%3D%223.5%22%20fill%3D%22%23566B81%22/%3E%3C/svg%3E")}}
-.q::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:light-dark(#B9C2CA,#566B81);vertical-align:.55em;margin-right:12px;box-shadow:0 8px 0 light-dark(#B9C2CA,#566B81)}
-@media(max-width:700px){section.band,section.band:nth-of-type(even){background-size:190px 190px;background-position:right top;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%220%22%20r%3D%22150%22%20fill%3D%22none%22%20stroke%3D%22%23E2DDD5%22/%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%220%22%20r%3D%22205%22%20fill%3D%22none%22%20stroke%3D%22%23ECE8E2%22/%3E%3C/svg%3E")}}
-@media(max-width:700px) and (prefers-color-scheme:dark){section.band,section.band:nth-of-type(even){background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%220%22%20r%3D%22150%22%20fill%3D%22none%22%20stroke%3D%22%231E4F5D%22/%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%220%22%20r%3D%22205%22%20fill%3D%22none%22%20stroke%3D%22%23174452%22/%3E%3C/svg%3E")}}
-</style></head><body>
 
+/* tablero */
+/* el panel queda siempre claro por dentro, aunque el sistema esté en modo oscuro */
+.db{color-scheme:light;--dbg:light-dark(#ECE9E4,#012a33);--card:light-dark(#FFFFFF,#0A3F4C);--ink:light-dark(#013440,#F5F3F0);--ink2:light-dark(#33444F,#D5DCE1);--mute:light-dark(#5E6266,#A9B2B8);--plane:light-dark(#E9E5DF,#1E4F5D);--rule:light-dark(#E2DED8,#1E4F5D);--pk:#F66C89;--bar:light-dark(#566B81,#8FB3D1);--abismo:#013440;--papel:#F5F3F0;
+--sh:0 1px 2px rgb(1 52 64/.06),0 6px 18px rgb(1 52 64/.09),0 18px 40px -18px rgb(1 52 64/.18);--hh:0px}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+.db *{box-sizing:border-box;min-width:0}
+.db{margin:0;background:var(--abismo);color:var(--ink);font:15px/1.45 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.db a{color:inherit}
+.db .top{background:var(--abismo);color:var(--papel);padding:12px max(5vw,16px,(100% - 1240px)/2) 0;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px rgb(0 0 0/.18)}
+.db .row1{display:flex;justify-content:space-between;align-items:flex-end;gap:8px 16px;flex-wrap:wrap}
+.db .logo{font-family:"Instrument Serif",serif;font-size:32px;line-height:1;display:inline-flex;align-items:baseline;color:var(--papel);text-decoration:none}
+.db .logo .pk{color:var(--pk)}
+.db .colon{display:inline-block;position:relative;width:.2em;height:.44em;margin-left:.06em}
+.db .colon i{position:absolute;display:block;border-radius:50%;background:var(--pk)}
+.db .colon i:first-child{width:.12em;height:.12em;top:0;left:.02em}
+.db .colon i:last-child{width:.16em;height:.16em;bottom:0;left:0}
+.db .meta{font:12px "IBM Plex Mono",monospace;color:#9FB0C0}
+.db h1{font:400 clamp(20px,2.1vw,27px)/1.12 "Instrument Serif",serif;margin:8px 0 0;max-width:80ch;text-wrap:balance}
+.db .tl{display:flex;overflow-x:auto;scrollbar-width:none;margin-top:6px;gap:2px}
+.db .tl a{flex:none;color:#C9D3DC;text-decoration:none;font-size:14.5px;padding:0 14px;min-height:44px;display:flex;align-items:center;border-bottom:3px solid transparent}
+.db .tl a:first-child{padding-left:0}
+.db .tl a[aria-current=page]{color:#fff;border-bottom-color:var(--pk)}
+.db .tl a:hover{color:#fff}
+.db a:focus-visible,.db button:focus-visible,.db input:focus-visible,.db select:focus-visible{outline:3px solid var(--pk);outline-offset:2px}
+.db .vista{padding:14px max(5vw,16px,(100% - 1240px)/2) 18px;border-top:0}
+.db .grid{display:grid;gap:14px;background:var(--dbg);border-radius:16px;padding:14px}
+.db .card{background:var(--card);border-radius:12px;box-shadow:var(--sh);padding:14px 16px;display:flex;flex-direction:column;position:relative}
+.db .card h2{font:400 21px/1.1 "Instrument Serif",serif;margin:0 0 2px;text-wrap:balance}
+.db .card .cap{font-size:12.5px;color:var(--mute);margin:2px 0 8px}
+.db .card .fill{flex:1;min-height:0;display:flex;flex-direction:column}
+.db .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.db .kpi{background:var(--card);border-radius:12px;box-shadow:var(--sh);padding:12px 14px}
+.db .kpi h3{font-size:12.5px;font-weight:500;color:var(--ink2);margin:0 0 4px;line-height:1.3}
+.db .kpi .v{font:500 clamp(22px,2.1vw,28px)/1.1 "IBM Plex Mono",monospace;letter-spacing:-.02em;white-space:nowrap}
+.db .kpi .v .u{font:400 .5em "IBM Plex Sans",sans-serif;letter-spacing:0}
+.db .kpi .c{font-size:12.5px;color:var(--ink2);margin-top:3px}
+/* KPI alternados: rosa, Abismo, rosa, Abismo (en dos columnas, en damero) */
+.db .kpi{background:var(--pk);color:#013440}.db .kpi h3,.db .kpi .c{color:#013440}
+.db .kpi:nth-child(even){background:#013440;color:#F5F3F0}.db .kpi:nth-child(even) h3{color:#F5F3F0}.db .kpi:nth-child(even) .c{color:#C9D3DC}
+@media(max-width:700px){.db .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+.db .kpi:nth-child(4n+3){background:#013440;color:#F5F3F0}.db .kpi:nth-child(4n+3) h3{color:#F5F3F0}.db .kpi:nth-child(4n+3) .c{color:#C9D3DC}
+.db .kpi:nth-child(4n){background:var(--pk);color:#013440}.db .kpi:nth-child(4n) h3,.db .kpi:nth-child(4n) .c{color:#013440}}
+.db .ctl{background:var(--abismo);color:var(--papel);border-radius:12px;box-shadow:var(--sh);padding:14px 16px}
+.db .ctl h3{font:500 12px "IBM Plex Mono",monospace;color:#9FB0C0;margin:6px 0 6px;letter-spacing:.03em}
+.db .ctl label{display:block;font-size:13px;color:#D5DCE1;margin:0 0 4px}
+.db .ctl output{float:right;font:500 13px "IBM Plex Mono",monospace;color:#fff}
+.db .ctl input[type=range]{width:100%;height:24px;margin:0 0 4px;accent-color:#F66C89}
+.db .ctl select{width:100%;font:16px "IBM Plex Sans",sans-serif;padding:7px;margin:2px 0 6px;background:#0A3F4C;color:#fff;border:1px solid #2A5A68;border-radius:6px}
+.db .ctl button{font:13.5px "IBM Plex Sans",sans-serif;min-height:40px;padding:0 12px;background:none;color:#fff;border:1px solid #567;border-radius:6px;cursor:pointer;width:100%;margin-top:6px}
+.db .seg{display:flex;border:1px solid #2A5A68;border-radius:6px;overflow:hidden;margin-bottom:6px}
+.db .seg button{flex:1;font:13px "IBM Plex Sans",sans-serif;min-height:36px;border:0;background:none;color:#D5DCE1;cursor:pointer}
+.db .seg button[aria-pressed=true]{background:#F5F3F0;color:#013440}
+.db .lbl{font:500 12px "IBM Plex Mono",monospace;color:var(--ink2);margin:4px 0 0}
+.db .leg{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:4px}
+.db .leg i{display:inline-block;width:12px;height:8px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.db .foot{font:12px "IBM Plex Mono",monospace;color:var(--mute);padding:4px max(2.5vw,14px) 18px}
+@media(max-height:860px){.db .grid{gap:10px;padding:10px}.db .vista{padding-top:10px;padding-bottom:12px}
+.db .ctl input[type=range]{height:18px;margin:0 0 2px}
+.db .ctl label{font-size:12.5px;margin:0 0 2px}
+.db .ctl h3{margin:4px 0}
+.db .ctl select{padding:5px}
+.db .ctl button{min-height:36px}
+.db .kpi{padding:10px 12px}
+.db .kpi .v{font-size:24px}
+.db .card{padding:12px 14px}}
+/* negritas en rosa */
+b,strong{color:var(--neg);font-weight:600}header.band b,.ps b{color:var(--pk)}
+.db b{color:inherit}
+/* secciones desplegables */
+details.sec>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:end}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary .q{margin-bottom:8px}details.sec>summary h2{grid-column:1}
+details.sec>summary .abrir{grid-column:2;grid-row:1/3;align-self:center;font:500 14px "IBM Plex Sans",sans-serif;border:1px solid var(--ink);min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+details.sec>summary .abrir::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px;transition:transform .2s}
+details.sec[open]>summary .abrir::after{transform:rotate(-135deg);margin-top:4px}
+details.sec[open]>summary .abrir .a{display:none}details.sec:not([open])>summary .abrir .c{display:none}
+details.sec>summary:hover .abrir{background:var(--ink);color:var(--bg)}
+details.sec>summary:focus-visible{outline:3px solid var(--s1);outline-offset:4px}
+details.sec>.secb{margin-top:14px}
+section.band.plega{padding-top:28px;padding-bottom:28px}
+/* después del tablero sigue el Abismo: se usan los valores oscuros de la paleta */
+section.band.plega:nth-of-type(n),section.band.metodo:nth-of-type(n){color-scheme:dark;background:#013440;color:var(--ink)}
+.metodo{padding-top:24px;padding-bottom:24px}.metodo .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}.metodo p{margin:0;color:var(--ink2)}.metodo .irtab{margin-top:0}
+.twocol{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,4vw,56px);align-items:start}
+@media(max-width:860px){.twocol{grid-template-columns:minmax(0,1fr)}}
+.twocol .sub{margin:4px 0 10px}.twocol .fig+.sub{margin-top:30px}
+.bars .r{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.4em;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.bars .t{height:16px;background:var(--plane)}.bars .f{height:100%;background:var(--pk)}
+.bars .n{text-align:right;font:13px "IBM Plex Mono",monospace}
+.fig svg text.rl{font-family:"IBM Plex Sans",sans-serif}
+@media(max-width:600px){details.sec>summary{grid-template-columns:minmax(0,1fr)}details.sec>summary .abrir{grid-column:1;grid-row:auto;justify-self:start}}
+/* tablero de una pantalla */
+.db{scroll-margin-top:0}
+.db .bars .r{margin:0}.db .bars .n{font-size:12.5px}
+.db .kpis{background:none;border:0;margin:0}.db .kpi h3{min-height:0}
+.db .seg{max-width:none;flex:none}.db .seg button{padding:0}
+.db .card h2{max-width:none}
+.db .top{position:sticky;top:0;padding-top:10px}
+.db .dbt{font:400 26px/1 "Instrument Serif",serif;color:#fff}.db .dbt span{font:12px "IBM Plex Mono",monospace;color:#9FB0C0;margin-left:12px}
+.irtab{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font:500 14px "IBM Plex Sans",sans-serif;color:var(--ink);border:1px solid var(--ink);padding:0 16px;min-height:44px;text-decoration:none}
+.irtab:hover{background:var(--ink);color:var(--bg)}
+header .irtab{color:var(--papel);border-color:var(--papel)}
+html{scroll-snap-type:y proximity}.db{scroll-snap-align:start}
+/* panel de controles */
+.db .ctl{display:flex;flex-direction:column;height:100%}
+.db .ctl .fuente{margin-top:auto;padding-top:12px;border-top:1px solid #2A5A68}
+.db .ctl .pt{font-size:12px;color:#9FB0C0;margin:0 0 4px;line-height:1.4}
+.db .ctl .seg button{padding:0 4px;margin:0;width:auto;border:0;border-radius:0}
+.db .card h2{font-size:22px}
+.db .slot{grid-row:1/3}.db .kpis{grid-column:2/-1}
+.db .L-ma{grid-template-columns:250px minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.db .L-ca{grid-template-columns:250px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.db .L-pr{grid-template-columns:250px minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.db .fill>.fig{flex:1;min-height:300px}
+@media(min-width:1100px) and (min-height:700px){.db .vista{height:calc(100vh - var(--hh));overflow:auto}.db .vista>.grid{height:100%}}
+@media(max-width:1099px){.db .L-ma,.db .L-ca,.db .L-pr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:none}
+.db .slot,.db .kpis,.db .L-ca .card,.db .L-pr .card{grid-row:auto;grid-column:1/-1}
+.db .card{min-height:260px}}
+@media(max-width:700px){.db .L-ma,.db .L-ca,.db .L-pr{grid-template-columns:minmax(0,1fr)}.db .L-ma .card{grid-column:1/-1}
+.db .kpi .v{font-size:20px}}
+/* respuesta al tocar: los botones ceden apenas, el resto cambia rápido y sin rebotes */
+:root{--sale:cubic-bezier(.23,1,.32,1)}
+.irtab,.seg button,details.sec>summary .abrir,.db .tl a{transition:background-color .15s ease,color .15s ease,transform .16s var(--sale)}
+@media(prefers-reduced-motion:no-preference){.irtab:active,details.sec>summary:active .abrir{transform:scale(.97)}.seg button:active{transform:scale(.98)}
+details.sec[open]>.secb{transition:opacity .22s var(--sale),transform .22s var(--sale)}
+@starting-style{details.sec[open]>.secb{opacity:0;transform:translateY(-6px)}}}
+.ant p,.pdt,.sub,.lead{text-wrap:pretty}
+.bars .n,.kpi .v{font-variant-numeric:tabular-nums}
+@media(hover:none){.irtab:hover,details.sec>summary:hover .abrir{background:none;color:var(--ink)}header .irtab:hover{color:var(--papel)}}
+@media(max-width:700px){.db .kpi:nth-child(3){order:1}
+.db .kpi:nth-child(3){background:var(--pk);color:#013440}.db .kpi:nth-child(3) h3,.db .kpi:nth-child(3) .c{color:#013440}
+.db .kpi:nth-child(4){background:#013440;color:#F5F3F0}.db .kpi:nth-child(4) h3{color:#F5F3F0}.db .kpi:nth-child(4) .c{color:#C9D3DC}}
+/* controles dentro del panel oscuro */
+.db .ctl{--ink:#F5F3F0;--ink2:#D5DCE1;--bg:#013440;--plane:#2A5A68;--rule:#2A5A68;color-scheme:dark}
+.db .ctl>div[data-solo]+.fuente{margin-top:auto}.db .ctl .grupo{margin-bottom:16px}
+.db .ctl .seg button{white-space:nowrap}
+.db .ctl .hd2{display:flex;justify-content:space-between;align-items:baseline}
+.db .L-uno{grid-template-columns:250px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+@media(max-width:1099px){.db .L-uno{grid-template-columns:minmax(0,1fr);grid-template-rows:none}}
+.db .legend{font-size:13px;margin:0 0 8px}
+.db .kpi .v .n{font:400 20px/1.15 "Instrument Serif",serif;letter-spacing:0;white-space:normal;display:block}
+.db .kpi h3,.db .kpi .c{text-wrap:pretty}
+.vert{margin:4px 0 0}
+.twocol .ant h3{font:400 24px/1.12 "Instrument Serif",serif;margin:0 0 12px;text-wrap:balance}
+.db .ctl .anio{font:500 34px/1 "IBM Plex Mono",monospace;color:#fff;letter-spacing:-.03em;margin:2px 0 6px}
+.db .ctl .ext{display:flex;justify-content:space-between;font:12px "IBM Plex Mono",monospace;color:#9FB0C0}
+.db .ctl .seg.col{flex-direction:column;flex-wrap:nowrap}.db .ctl .seg.col button{min-height:40px;text-align:left;padding:0 12px;flex:none}
+.db .fig svg{cursor:pointer}
+</style></head>
+<body>
 <header class="band"><div class="wrap">
 <div class="brandrow"><div><a class="logo" href="../index.html" aria-label="Posdata: volver al inicio" style="text-decoration:none"><span class="pk">P</span>os<span class="pk">d</span>ata<span class="colon" aria-hidden="true"><i></i><i></i></span></a><div class="slogan">Ah, y una cosa más: ¿da lo mismo dónde laburás?</div></div><div class="meta"><a href="../index.html#informes" style="color:inherit">← Todos los informes</a> · Informe mensual N° 02 · Noviembre de 2026 · Por <a href="https://www.linkedin.com/in/araujo-poume-tomas/" target="_blank" rel="noopener" style="color:inherit">Diego Tomás Araujo Poumé</a></div></div>
 <h1>Todos los sueldos perdieron desde 2017, pero el del Estado perdió más: hoy paga menos que el privado registrado</h1>
 <div class="herogrid"><div>
-<p class="lead">A comienzos de 2026, el asalariado público mediano cobraba $1.000.000 por mes. En términos reales es 34% menos que en 2017. El privado registrado perdió 14% y el informal, 9%. En 2017 el Estado pagaba 10% más que el sector privado registrado. Hoy paga 17% menos. Y la diferencia no se explica por quiénes trabajan en cada lado: a igual educación, edad y región, el Estado paga 6% menos por hora.</p></div>
+<p class="lead"><b>A comienzos de 2026, el asalariado público mediano cobraba $1.000.000 por mes. En términos reales es 34% menos que en 2017.</b> El privado registrado perdió 14% y el informal, 9%. <b>En 2017 el Estado pagaba 10% más que el sector privado registrado y hoy paga 17% menos.</b></p>
+<p class="lead" style="margin-top:14px"><b>La diferencia no se explica por quiénes trabajan en cada lado.</b> A igual educación, edad, sexo y región, el Estado paga 6% menos por hora.</p><a class="irtab" href="#tablero">Ir al tablero ↓</a></div>
 <figure class="hero" aria-label="Sueldo mediano real por sector, 2017 = 100"><svg></svg><figcaption class="hcap">Ingreso mensual real mediano de la ocupación principal, 2017 = 100. En rosa, el sector público; las líneas claras son el privado registrado y el informal.</figcaption></figure></div>
-<div class="kpis">
-<div class="kpi hot"><h3>Sueldo mediano público<br>contra 2017, en términos reales</h3><div class="v">−34%</div><div class="c">$1.000.000 por mes a comienzos de 2026</div></div>
-<div class="kpi"><h3>Sueldo mediano privado registrado<br>contra 2017</h3><div class="v">−14%</div><div class="c">$1.200.000 por mes</div></div>
-<div class="kpi"><h3>Sueldo mediano privado informal<br>contra 2017</h3><div class="v">−9%</div><div class="c">$650.000 por mes</div></div>
-<div class="kpi"><h3>Cuánto cobra un registrado<br>por cada peso de un informal</h3><div class="v">1,85<span class="u"> veces</span></div><div class="c">la brecha más baja de la serie; 2,25 en 2021 y 2023</div></div>
-<div class="kpi"><h3>Cuánto cobra un estatal<br>por cada peso de un privado registrado</h3><div class="v">0,83<span class="u"> veces</span></div><div class="c">en 2017 eran 1,10</div></div>
-<div class="kpi"><h3>Sueldo público por hora, a iguales<br>características que un privado registrado</h3><div class="v">−6%</div><div class="c">en 2017 era +16%</div></div>
-</div></div></header>
+</div></header>
 
-<section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿Cuánto se perdió en cada sector?</p><h2>Desde 2017, el sueldo mediano público perdió un tercio de su poder de compra</h2>
-<p class="sub" id="subA"></p></div>
-<div class="seg" role="group" aria-label="Unidad del gráfico"><button data-m="idx" aria-pressed="true">Cambio desde 2017</button><button data-m="pesos" aria-pressed="false">En pesos</button></div></div>
-<div class="kpis">
-<div class="kpi hot"><h3>Sueldo mediano público<br>contra 2017</h3><div class="v">−34%</div><div class="c">$1.000.000 hoy&nbsp;· −6% en el último año</div></div>
-<div class="kpi"><h3>Sueldo mediano privado registrado<br>contra 2017</h3><div class="v">−14%</div><div class="c">$1.200.000 hoy&nbsp;· +1% en el último año</div></div>
-<div class="kpi"><h3>Sueldo mediano privado informal<br>contra 2017</h3><div class="v">−9%</div><div class="c">$650.000 hoy&nbsp;· +9% en el último año</div></div></div>
-<div class="legend" id="legA"></div>
-<div class="fig" id="figA"><svg role="img" aria-label="Sueldo mediano real por sector"></svg><div class="tip"></div></div>
-<p class="note">Fuente: elaboración propia en base a EPH-INDEC, primer trimestre de cada año. Asalariados de 3 sectores: privado registrado (con descuento jubilatorio), privado informal (sin descuento) y público (establecimiento estatal). Sin servicio doméstico ni planes de empleo.</p>
-<details class="an"><summary>Leer análisis</summary><div class="ant">
-<p>Entre 2017 y 2024 los tres sectores perdieron salario real. El piso llegó con el primer trimestre de 2024, que recoge los sueldos de diciembre de 2023 a febrero de 2024. Ese trimestre, el asalariado público mediano cobraba 43% menos que en 2017. El privado registrado, 29% menos. El informal, 34% menos.</p>
-<p>Después, los tres recuperaron algo. Pero no al mismo ritmo. En el último año el informal subió 9% y el privado registrado, 1%. El público volvió a caer: 6% menos que a comienzos de 2025. Por eso hoy queda en 66, contra 86 y 91 de los privados.</p>
+<section class="db" id="tablero" aria-label="Tablero">
+<div class="top" id="dbtop"><div class="row1"><div class="dbt">El tablero<span>Diez años de sueldos en una pantalla. Elegí un año.</span></div></div>
+<nav class="tl" aria-label="Pestañas del tablero"><a href="#tablero" data-v="sueldos">Sueldos</a><a href="#tablero" data-v="brechas">Brechas</a><a href="#tablero" data-v="canasta">Canasta</a><a href="#tablero" data-v="minimo">Salario mínimo</a></nav></div>
+
+<section class="vista" id="v-sueldos" aria-label="Sueldos"><div class="grid L-uno">
+ <div class="slot" id="slot-sueldos"><div class="ctl" id="ctl">
+  <div class="grupo"><h3><label for="anio" style="all:unset">Año</label></h3><div class="anio" id="anioT" aria-hidden="true"></div><input type="range" id="anio" min="0" max="9" step="1"><div class="ext"><span>2017</span><span>2026</span></div><p class="pt" style="margin-top:8px">También podés tocar un año en el gráfico.</p></div>
+  <div data-solo="sueldos"><h3>Medida</h3><div class="seg" id="sA" role="group" aria-label="Unidad del gráfico"></div></div>
+  <div data-solo="brechas"><h3>Comparar</h3><div class="seg col" id="sB" role="group" aria-label="Sectores que se comparan"></div></div>
+  <div data-solo="canasta"><h3>Medida</h3><div class="seg col" id="sD" role="group" aria-label="Medida"></div></div>
+  <p class="pt fuente" id="fuente"></p></div></div>
+ <div class="kpis" aria-live="polite" id="kA"></div>
+ <div class="card"><h2>El sueldo mediano público perdió un tercio de su poder de compra</h2><p class="cap" id="subA"></p><div class="legend" id="legA"></div><div class="fill"><div class="fig" id="figA"><svg role="img" aria-label="Sueldo mediano real por sector"></svg><div class="tip"></div></div></div></div>
+</div></section>
+
+<section class="vista" id="v-brechas" aria-label="Brechas" hidden><div class="grid L-pr">
+ <div class="slot" id="slot-brechas"></div>
+ <div class="kpis" aria-live="polite" id="kB"></div>
+ <div class="card"><h2 id="tB"></h2><p class="cap" id="subB"></p><div class="legend" id="legB"></div><div class="fill"><div class="fig" id="figB"><svg role="img" aria-label="Cociente entre los sueldos medianos de dos sectores"></svg><div class="tip"></div></div></div></div>
+ <div class="card"><h2 id="tF"></h2><p class="cap">Diferencia por hora con un privado registrado de la misma educación, edad, sexo y región.</p><div class="fill"><div class="fig" id="figF"><svg role="img" aria-label="Diferencia por hora frente al privado registrado, a iguales características"></svg><div class="tip"></div></div></div></div>
+</div></section>
+
+<section class="vista" id="v-canasta" aria-label="Canasta" hidden><div class="grid L-uno">
+ <div class="slot" id="slot-canasta"></div>
+ <div class="kpis" aria-live="polite" id="kD"></div>
+ <div class="card"><h2 id="tD"></h2><p class="cap" id="subD"></p><div class="legend" id="legD"></div><div class="fill"><div class="fig" id="figD"><svg role="img" aria-label="Cobertura de la canasta básica total por sector"></svg><div class="tip"></div></div></div></div>
+</div></section>
+
+<section class="vista" id="v-minimo" aria-label="Salario mínimo" hidden><div class="grid L-uno">
+ <div class="slot" id="slot-minimo"></div>
+ <div class="kpis" aria-live="polite" id="kE"></div>
+ <div class="card"><h2>El sueldo público perdió terreno a la par del salario mínimo</h2><p class="cap">2017 = 100. Las barras grises son la inflación interanual.</p><div class="legend" id="legE"></div><div class="fill"><div class="fig" id="figE"><svg role="img" aria-label="Brecha entre público y privado registrado, y salario mínimo frente a la canasta"></svg><div class="tip"></div></div></div></div>
+</div></section>
+</section>
+
+<section class="band plega"><div class="wrap"><details class="sec"><summary><p class="q">¿Cuánto se perdió y para qué alcanza?</p><h2>El sueldo público perdió un tercio desde 2017, y ninguno de los tres cubre la canasta de una familia de cuatro</h2><span class="abrir"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb">
+<div class="twocol"><div class="ant"><h3>Los tres sectores perdieron</h3>
+<p><b>El piso llegó con el primer trimestre de 2024, que recoge los sueldos de diciembre de 2023 a febrero de 2024.</b> El asalariado público mediano cobraba 43% menos que en 2017, el privado registrado 29% menos y el informal, 34% menos.</p>
+<p><b>Después, los tres recuperaron algo, pero no al mismo ritmo.</b> En el último año el informal subió 9% y el privado registrado, 1%. <b>El público volvió a caer</b> y cobra 6% menos que a comienzos de 2025.</p>
 <p>Que el informal sea el que menos perdió no quiere decir que esté bien. Su sueldo mediano es de $650.000, casi la mitad que el de un registrado. Perdió menos, pero sobre una base mucho más baja.</p>
-<p>Lo que este gráfico no muestra: es el ingreso que la gente declara en la encuesta, no el que figura en un recibo. Y las respuestas se amontonan en números redondos. La mediana pública de 2026, por ejemplo, es exactamente $1.000.000. Por eso conviene leer la tendencia, no el último peso.</p>
-</div></details>
-</div></section>
+<p>Es el ingreso que la gente declara en la encuesta, no el que figura en un recibo, y las respuestas se amontonan en números redondos. Conviene leer la tendencia, no el último peso.</p>
+<a class="irtab" href="#tablero" data-ir="sueldos">Ver los sueldos ↑</a></div>
+<div class="ant"><h3>Con un sueldo ya no alcanza</h3>
+<p><b>En 2017 y 2018, un sueldo mediano registrado o público alcanzaba, apenas, para la canasta de pobreza de una familia de cuatro. Desde 2019 no alcanza.</b> El peor momento fue 2024, cuando el público compraba 0,59 canastas y el registrado, 0,67. En 2026 se recuperaron a 0,74 y 0,89.</p>
+<p><b>En 2017, el 45% de los estatales cobraba menos que una canasta. En 2024 era el 79%, y hoy es el 71%.</b> Entre los informales, entre 87% y 96% no llega en todo el período.</p>
+<p>Esta cuenta supone que en el hogar trabaja una sola persona, y muchos tienen dos ingresos o más. <b>Con el ingreso de todo el hogar, el salto más fuerte es el de los hogares estatales,</b> de 9% bajo la canasta en 2017 a 39% en 2024 y 21% hoy. Igual es una aproximación, porque usa la canasta de una familia de cuatro y no la composición real de cada hogar.</p>
+<a class="irtab" href="#tablero" data-ir="canasta">Ver la canasta ↑</a></div></div>
+</div></details></div></section>
 
-<section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿Cuánto más cobra un registrado que un informal?</p><h2>Un asalariado registrado cobra casi el doble que uno sin registrar, y eso casi no cambió en diez años</h2>
-<p class="sub">Cociente entre los sueldos mensuales medianos. Un valor de 2 quiere decir que el primero cobra el doble que el segundo. La línea punteada es la brecha del público frente al informal.</p></div></div>
-<div class="kpis">
-<div class="kpi hot"><h3>Registrado / informal<br>en 2026</h3><div class="v">1,85<span class="u"> veces</span></div><div class="c">el valor más bajo de la serie</div></div>
-<div class="kpi"><h3>Registrado / informal<br>máximo</h3><div class="v">2,25<span class="u"> veces</span></div><div class="c">en 2021 y 2023</div></div>
-<div class="kpi"><h3>Informales en lugares<br>de hasta 5 personas</h3><div class="v">50%</div><div class="c">contra 12% de los registrados</div></div></div>
-<div class="legend" id="legB"></div>
-<div class="fig sm" id="figB"><svg role="img" aria-label="Brecha entre registrados e informales"></svg><div class="tip"></div></div>
-<details class="an"><summary>Leer análisis</summary><div class="ant">
-<p>Durante casi todo el período, el asalariado registrado mediano cobró el doble que el informal, o un poco más. La brecha subió en 2019, 2021 y 2023, y bajó en 2025 y 2026. En 2026 llegó a 1,85, el valor más bajo de la serie.</p>
-<p>¿Es mucho? La comparación tiene trampa: registrados e informales no son las mismas personas. La mitad de los informales trabaja en establecimientos de hasta 5 personas, y son más jóvenes y tienen menos estudios. Al comparar trabajadores parecidos, la distancia se achica, pero no desaparece. Por hora, a iguales características, un informal cobra 27% menos que un registrado (ver el último apartado).</p>
-<p>La brecha del público frente al informal (línea punteada) cuenta otra historia. Bajó de 2,13 a 1,54. No porque el informal haya mejorado, sino porque el sueldo público cayó.</p>
-<p>Se suele decir que con más inflación la brecha informal crece, porque el registrado tiene paritarias y el informal no. Estos datos lo apoyan sólo en parte: la brecha fue más alta en años de inflación fuerte, pero la relación es débil. Con diez años de datos no alcanza para afirmarlo.</p>
-</div></details>
-</div></section>
+<section class="band plega"><div class="wrap"><details class="sec"><summary><p class="q">¿El Estado paga mejor o peor que el privado?</p><h2>Pagaba 10% más que el privado registrado y hoy paga 17% menos, a la par de la caída del salario mínimo</h2><span class="abrir"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb">
+<div class="twocol"><div class="ant"><h3>De estar arriba a quedar abajo</h3>
+<p><b>En 2017, el asalariado público mediano cobraba 10% más que el privado registrado.</b> Entre 2018 y 2021 los dos cobraban lo mismo. <b>Desde 2022 el Estado queda abajo, y cada vez más lejos,</b> con 12% menos en 2024 y 17% menos en 2026.</p>
+<p>¿Quiere decir que el Estado paga mal? Hay que mirar también la jornada. El estatal mediano trabaja 30 horas por semana y el privado, 40. Por hora, en 2017 la ventaja pública era más grande, de 28%. <b>En 2026 desapareció, y por hora los dos cobran casi lo mismo.</b></p>
+<p>Las respuestas se concentran en números redondos, y a veces la mediana de los dos sectores cae en el mismo. Con promedios, que no tienen ese problema, el resultado es parecido. Hasta 2020 no hay diferencia, y después el público queda 6%, 15% y 20% abajo en cada etapa.</p>
+<p>Estos datos no dicen qué nivel del Estado paga peor. La EPH junta en una sola categoría a la Nación, las provincias y los municipios, a una docente, un médico de guardia y un administrativo.</p>
+<a class="irtab" href="#tablero" data-ir="brechas">Ver las brechas ↑</a></div>
+<div class="ant"><h3>El mismo camino que el salario mínimo</h3>
+<p><b>El salario mínimo perdió 58% de su valor real entre 2017 y 2026.</b> En 2017 compraba 0,59 canastas de pobreza de una familia de cuatro y hoy compra 0,25. Bajó en la crisis de 2018 y 2019, en la pandemia y, sobre todo, en 2024.</p>
+<p><b>La posición del sueldo público frente al privado siguió casi el mismo camino.</b> De todas las variables de contexto que se probaron, es la única con una asociación fuerte (una correlación de 0,88). Hay una lectura posible. <b>Los dos son sueldos que fija o negocia el Estado, y los dos se usaron para contener el gasto cuando hubo que ajustar.</b></p>
+<p>Son diez años, diez puntos. Una correlación así describe que dos cosas se movieron juntas, no prueba que una haya causado la otra. Y la inflación, que fue lo que más cambió en el período, no muestra una relación clara con ninguna de las brechas.</p>
+<p>Como el mínimo cayó tanto, hoy casi ningún asalariado registrado cobra menos que un salario mínimo (0,5%, contra 9,5% en 2017). No es que los sueldos mejoraron, es que el piso bajó.</p>
+<a class="irtab" href="#tablero" data-ir="minimo">Ver el salario mínimo ↑</a></div></div>
+</div></details></div></section>
 
-<section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿El Estado paga mejor o peor que el privado?</p><h2>El sueldo público pasó de estar 10% arriba del privado registrado a estar 17% abajo</h2>
-<p class="sub">Sueldo mensual mediano del sector público por cada peso del privado registrado. Arriba de 1, paga más el Estado; abajo, el privado.</p></div></div>
-<div class="kpis">
-<div class="kpi hot"><h3>Público / privado registrado<br>en 2026</h3><div class="v">0,83<span class="u"> veces</span></div><div class="c">17% menos por mes</div></div>
-<div class="kpi"><h3>Público / privado registrado<br>en 2017</h3><div class="v">1,10<span class="u"> veces</span></div><div class="c">10% más por mes</div></div>
-<div class="kpi"><h3>Jornada mediana<br>del sector público</h3><div class="v">30<span class="u"> horas</span></div><div class="c">por semana, contra 40 en el privado</div></div></div>
-<div class="fig sm" id="figC"><svg role="img" aria-label="Sueldo público por cada peso del privado registrado"></svg><div class="tip"></div></div>
-<details class="an"><summary>Leer análisis</summary><div class="ant">
-<p>En 2017, el asalariado público mediano cobraba 10% más que el privado registrado. Entre 2018 y 2021 los dos cobraban lo mismo. Desde 2022 el Estado queda abajo, y cada vez más lejos: 12% menos en 2024 y 17% menos en 2026.</p>
-<p>Un cuidado con los años en que el cociente da exactamente 1. Las respuestas de la encuesta se concentran en números redondos, y a veces la mediana de los dos sectores cae en el mismo. Comparando promedios, que no tienen ese problema, el resultado es el mismo: hasta 2020 no hay diferencia, y después el público queda 6%, 15% y 20% abajo en cada etapa.</p>
-<p>¿Quiere decir que el Estado paga mal? Hay que mirar dos cosas más. Una es la jornada: el estatal mediano trabaja 30 horas por semana y el privado, 40. Por hora, en 2017 la ventaja pública era más grande, de 28%. En 2026 desapareció: por hora, los dos cobran casi lo mismo. La otra es quiénes trabajan: en el Estado hay más mujeres, más edad y más títulos universitarios (48%, contra 26% en el privado registrado). El último apartado compara trabajadores parecidos.</p>
-<p>Lo que no se puede decir con estos datos: qué nivel del Estado paga peor. La EPH junta en una sola categoría a la Nación, las provincias y los municipios, a una docente, un médico de guardia y un administrativo.</p>
-</div></details>
-</div></section>
+<section class="band plega"><div class="wrap"><details class="sec"><summary><p class="q">¿Es por quiénes trabajan en cada sector, o por el sector?</p><h2>A igual educación, edad, sexo y región, el Estado paga 6% menos por hora y el sector informal, 27% menos</h2><span class="abrir"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb">
+<div class="twocol"><div class="ant"><h3>La ventaja pública desapareció</h3>
+<p>Comparar sueldos de sectores distintos tiene una trampa, porque no trabajan las mismas personas. En el Estado hay más mujeres, más edad y más títulos universitarios (48%, contra 26% en el privado registrado). Por eso el análisis compara trabajadores con la misma educación, edad, sexo y región, y mira el sueldo por hora.</p>
+<p><b>En 2017, un estatal cobraba 16% más por hora que un privado registrado con las mismas características.</b> Esa ventaja se mantuvo hasta 2021, se achicó a la mitad en 2022 y 2023 y desapareció en 2024. <b>En 2026 ya es una desventaja de 6%.</b> El rango de error va de −11% a −2%, así que no es un efecto del azar de la muestra.</p>
+<p>En 2017, la mitad de la ventaja por hora del Estado se explicaba por quiénes trabajaban ahí. Hoy esas características siguen jugando a favor, pero el sector paga menos por ellas.</p>
+<p>Esa diferencia no es el precio puro de trabajar en el Estado. También recoge lo que la encuesta no mide, como la estabilidad del puesto, y el hecho de que no cualquiera elige cada sector.</p>
+<a class="irtab" href="#tablero" data-ir="brechas">Ver las brechas ↑</a></div>
+<div class="ant"><h3>La penalidad informal persiste</h3>
+<p><b>Durante casi todo el período, el asalariado registrado mediano cobró el doble que el informal, o un poco más.</b> La brecha subió en 2019, 2021 y 2023, y bajó en 2025 y 2026. Hoy es de 1,85, el valor más bajo de la serie.</p>
+<p>La mitad de los informales trabaja en establecimientos de hasta 5 personas (contra 12% de los registrados), y son más jóvenes y tienen menos estudios. <b>Al comparar trabajadores parecidos, la distancia se achica pero no desaparece.</b> Un informal cobraba entre 32% y 39% menos por hora hasta 2025, y <b>27% menos en 2026.</b></p>
+<p>Alrededor de la mitad de esa brecha se explica por quiénes trabajan en cada lado. El tamaño del establecimiento es lo que más pesa, después la educación y la calificación.</p>
+<p>La brecha del público frente al informal bajó de 2,13 a 1,54. No porque el informal haya mejorado, sino porque el sueldo público cayó.</p>
+<p>Se suele decir que con más inflación la brecha informal crece, porque el registrado tiene paritarias y el informal no. Estos datos lo apoyan solo en parte, y con diez años no alcanza para afirmarlo.</p></div></div>
+</div></details></div></section>
 
-<section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿Alcanza un sueldo para que una familia no sea pobre?</p><h2>Desde 2019, ni el sueldo mediano registrado ni el público alcanzan la canasta de pobreza de una familia de cuatro</h2>
-<p class="sub" id="subD"></p></div>
-<div class="seg" id="segD" role="group" aria-label="Medida"><button data-m="raz" aria-pressed="true">Canastas que compra</button><button data-m="asal" aria-pressed="false">Asalariados que no llegan</button><button data-m="hog" aria-pressed="false">Hogares que no llegan</button></div></div>
-<div class="kpis">
-<div class="kpi hot"><h3>Sueldo mediano público:<br>canastas que compra</h3><div class="v">0,74<span class="u"> canastas</span></div><div class="c">1,11 en 2017&nbsp;· 0,59 en 2024</div></div>
-<div class="kpi"><h3>Sueldo mediano privado registrado:<br>canastas que compra</h3><div class="v">0,89<span class="u"> canastas</span></div><div class="c">1,02 en 2017&nbsp;· 0,67 en 2024</div></div>
-<div class="kpi"><h3>Sueldo mediano informal:<br>canastas que compra</h3><div class="v">0,48<span class="u"> canastas</span></div><div class="c">entre un tercio y media canasta en todo el período</div></div></div>
-<div class="legend" id="legD"></div>
-<div class="fig sm" id="figD"><svg role="img" aria-label="Cobertura de la canasta básica total por sector"></svg><div class="tip"></div></div>
-<p class="note">Canasta básica total (INDEC) de un hogar de 4 integrantes: 3,09 adultos equivalentes. Promedio de diciembre a febrero de cada año, el período al que refieren los ingresos.</p>
-<details class="an"><summary>Leer análisis</summary><div class="ant">
-<p>En 2017 y 2018, un sueldo mediano registrado o público alcanzaba para la canasta de pobreza de una familia de cuatro, apenas. Desde 2019 no alcanza. El peor momento fue 2024: el sueldo público mediano compraba 0,59 canastas y el registrado, 0,67. En 2026 se recuperaron a 0,74 y 0,89. El público es el que menos recuperó.</p>
-<p>Visto de otro modo: en 2017, el 45% de los estatales cobraba menos que una canasta. En 2024 era el 79%, y hoy es el 71%. Entre los informales, entre 87% y 96% no llega en todo el período.</p>
-<p>Esta cuenta supone que en el hogar trabaja una sola persona, y muchos tienen dos ingresos o más. Por eso la tercera vista usa el ingreso de todo el hogar, según el sector de quien lo encabeza. Ahí el salto más fuerte es el de los hogares estatales: de 9% bajo la canasta en 2017 a 39% en 2024, y 21% hoy. Igual es una aproximación: usa la canasta de una familia de cuatro, no la composición real de cada hogar.</p>
-<p>A diferencia del N° 01, acá no hace falta pasar de bruto a neto. La EPH pregunta lo que la persona cobra, que ya es de bolsillo.</p>
-</div></details>
-</div></section>
-
-<section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿Qué acompaña la caída del sueldo público?</p><h2>El sueldo público perdió terreno a la par del salario mínimo</h2>
-<p class="sub">Índice 2017 = 100. En rosa, el sueldo público por cada peso del privado registrado. En línea punteada, cuántas canastas de pobreza compra un salario mínimo. Las barras grises son la inflación interanual.</p></div></div>
-<div class="kpis">
-<div class="kpi hot"><h3>Salario mínimo real<br>contra 2017</h3><div class="v">−58%</div><div class="c">$340.867 por mes a comienzos de 2026</div></div>
-<div class="kpi"><h3>Un salario mínimo compra</h3><div class="v">0,25<span class="u"> canastas</span></div><div class="c">en 2017 compraba 0,59</div></div>
-<div class="kpi"><h3>Inflación interanual<br>(diciembre a febrero)</h3><div class="v">32%</div><div class="c">en 2026&nbsp;· 249% en 2024</div></div></div>
-<div class="legend" id="legE"></div>
-<div class="fig sm" id="figE"><svg role="img" aria-label="Brecha público / privado registrado y salario mínimo frente a la canasta"></svg><div class="tip"></div></div>
-<details class="an"><summary>Leer análisis</summary><div class="ant">
-<p>El salario mínimo perdió 58% de su valor real entre 2017 y 2026. En 2017 compraba 0,59 canastas de pobreza de una familia de cuatro. Hoy compra 0,25. Bajó en la crisis de 2018-2019, en la pandemia y, sobre todo, en 2024.</p>
-<p>La posición del sueldo público frente al privado siguió casi el mismo camino. De todas las variables de contexto que se probaron, es la única con una asociación fuerte (una correlación de 0,88 sobre una escala de −1 a 1). Hay una lectura posible: los dos son sueldos que fija o negocia el Estado, y los dos se usaron para contener el gasto cuando hubo que ajustar.</p>
-<p>Pero hay que decir qué no se puede afirmar. Son diez años, diez puntos. Una correlación así describe que dos cosas se movieron juntas, no prueba que una haya causado la otra. Y la inflación, que fue lo que más cambió en el período, no muestra una relación clara con ninguna de las brechas.</p>
-<p>Un efecto lateral: como el mínimo cayó tanto, hoy casi ningún asalariado registrado cobra menos que un SMVM (0,5%, contra 9,5% en 2017). No es que los sueldos mejoraron. Es que el piso bajó.</p>
-</div></details>
-</div></section>
-
-<section class="band"><div class="wrap">
-<div class="fighead"><div><p class="q">¿Es por quiénes trabajan en cada sector, o por el sector?</p><h2>A igual educación, edad y región, el Estado hoy paga 6% menos por hora que el privado registrado</h2>
-<p class="sub">Diferencia en el sueldo por hora respecto del privado registrado (la línea del 0), entre trabajadores con la misma educación, edad, sexo y región. Arriba de 0, el sector paga más que el privado registrado.</p></div></div>
-<div class="kpis">
-<div class="kpi hot"><h3>Público, a iguales<br>características (2026)</h3><div class="v">−6%</div><div class="c">por hora&nbsp;· entre −11% y −2%</div></div>
-<div class="kpi"><h3>Público, a iguales<br>características (2017)</h3><div class="v">+16%</div><div class="c">por hora</div></div>
-<div class="kpi"><h3>Informal, a iguales<br>características (2026)</h3><div class="v">−27%</div><div class="c">por hora&nbsp;· entre −32% y −39% hasta 2025</div></div></div>
-<div class="legend" id="legF"></div>
-<div class="fig sm" id="figF"><svg role="img" aria-label="Prima sectorial por hora frente al privado registrado"></svg><div class="tip"></div></div>
-<details class="an"><summary>Leer análisis</summary><div class="ant">
-<p>Comparar sueldos de sectores distintos tiene una trampa: no trabajan las mismas personas. En el Estado hay más universitarios; entre los informales, más jóvenes y más gente en lugares chicos. Para separar las dos cosas, el análisis compara trabajadores con la misma educación, edad, sexo y región, y mira el sueldo por hora para que no pese la jornada.</p>
-<p>En 2017, un estatal cobraba 16% más por hora que un privado registrado con las mismas características. Esa ventaja se mantuvo hasta 2021, se achicó a la mitad en 2022-2023 y desapareció en 2024. En 2026 ya es una desventaja: 6% menos por hora. El rango de error va de −11% a −2%, así que no es un efecto del azar de la muestra.</p>
-<p>Con los informales pasa lo contrario: la penalidad es grande y persiste. A iguales características, un informal cobra entre 32% y 39% menos por hora que un registrado. En 2026 la distancia se achicó a 27%.</p>
-<p>¿Cuánto de las brechas es composición? Entre registrados e informales, alrededor de la mitad. El tamaño del establecimiento es lo que más pesa, después la educación y la calificación. En el Estado, en 2017, la mitad de la ventaja por hora se explicaba por quiénes trabajaban ahí. Hoy esas características siguen jugando a favor, pero el sector paga menos por ellas.</p>
-<p>Lo que no se puede decir: que esa diferencia sea el precio puro de trabajar en el Estado. También recoge lo que la encuesta no mide, como la estabilidad del puesto, y el hecho de que no cualquiera elige cada sector.</p>
-</div></details>
-</div></section>
+<section class="band metodo"><div class="wrap"><p>¿Cómo se hizo? Fuentes, cálculos y límites.</p><a class="irtab" href="https://github.com/diego-t-araujo/posdata/blob/main/informes/metodologia-sueldos-por-sector.md">Ver la metodología en GitHub →</a></div></section>
 
 <footer class="band ps"><div class="wrap"><div class="pd"><div><div class="pdl">P.D.</div><div class="fig2">66</div></div>
 <div><p class="pdh">El sueldo que más perdió fue el del Estado.</p>
 <p class="pdt">De cada 100 pesos que compraba un sueldo público mediano en 2017, hoy compra 66. Pasó de pagar 10% más que el privado registrado a pagar 17% menos. Y comparando a trabajadores parecidos, el Estado paga hoy menos por hora.</p></div></div>
 <small>Posdata: · Ah, y una cosa más: el dato.</small></div></footer>
-
-<script>
+<script type="application/json" id="data">
+{"anios":[2017,2018,2019,2020,2021,2022,2023,2024,2025,2026],"med":{"f":[1392159,1473065,1259566,1150792,1168674,1201276,1165276,990420,1191139,1200000],"i":[716552,736533,575019,571800,519411,600638,517900,475402,595569,650000],"p":[1525233,1473065,1259566,1150792,1168674,1166954,1122117,866618,1058790,1000000]},"fi":[1.94,2,2.19,2.01,2.25,2,2.25,2.08,2,1.85],"pi":[2.13,2,2.19,2.01,2.25,1.94,2.17,1.82,1.78,1.54],"pf":[1.1,1,1,1,1,0.97,0.96,0.88,0.89,0.83],"raz":{"f":[1.02,1.05,0.87,0.8,0.8,0.88,0.82,0.67,0.87,0.89],"i":[0.52,0.53,0.4,0.4,0.36,0.44,0.37,0.32,0.43,0.48],"p":[1.11,1.05,0.87,0.8,0.8,0.86,0.79,0.59,0.77,0.74]},"asal":{"f":[49.1,49.2,65.5,71.7,70.9,59.9,67.7,76.3,66.7,60.1],"i":[89.6,89.2,93.4,96.5,93.8,92.3,94.8,95.9,94.3,87],"p":[45.1,45.1,62,69.4,70.2,60.6,66.8,79.3,73.3,71.3]},"hog":{"f":[13.1,12.2,20.7,20.5,26,18.3,25.1,34.4,19.2,17],"i":[43.5,41.9,53.1,54.9,62.2,49,57.8,69.8,51.7,47.1],"p":[9.1,11.1,16.5,19.7,23.2,18.1,22.2,38.9,23.3,20.9]},"smvm":[7893.3,9286.7,11300,16875,20587.5,32333.3,65041,164000,286291.7,340866.7],"cbt":[13384.3,17063.1,26502.4,40041,56221.3,79526,164372.3,594507.7,1038691.4,1355561.3],"infl":[null,25.1,49.4,52.3,38.5,51.3,98.8,248.6,87.1,32.4],"prima":{"i":[-33.5,-33.4,-31.9,-37.1,-38.7,-35.7,-35.1,-39.3,-35.8,-26.6],"p":[16.3,11.6,15.1,11.5,17.6,7.3,8.7,-1.1,-4,-6.5]}}</script><script>
 {
-const Y=[2017,2018,2019,2020,2021,2022,2023,2024,2025,2026];
-const D={
- med:{f:[1392159,1473065,1259566,1150792,1168674,1201276,1165276,990420,1191139,1200000],i:[716552,736533,575019,571800,519411,600638,517900,475402,595569,650000],p:[1525233,1473065,1259566,1150792,1168674,1166954,1122117,866618,1058790,1000000]},
- fi:[1.94,2.00,2.19,2.01,2.25,2.00,2.25,2.08,2.00,1.85],pi:[2.13,2.00,2.19,2.01,2.25,1.94,2.17,1.82,1.78,1.54],pf:[1.10,1.00,1.00,1.00,1.00,0.97,0.96,0.88,0.89,0.83],
- raz:{f:[1.02,1.05,.87,.80,.80,.88,.82,.67,.87,.89],i:[.52,.53,.40,.40,.36,.44,.37,.32,.43,.48],p:[1.11,1.05,.87,.80,.80,.86,.79,.59,.77,.74]},
- asal:{f:[49.1,49.2,65.5,71.7,70.9,59.9,67.7,76.3,66.7,60.1],i:[89.6,89.2,93.4,96.5,93.8,92.3,94.8,95.9,94.3,87.0],p:[45.1,45.1,62.0,69.4,70.2,60.6,66.8,79.3,73.3,71.3]},
- hog:{f:[13.1,12.2,20.7,20.5,26.0,18.3,25.1,34.4,19.2,17.0],i:[43.5,41.9,53.1,54.9,62.2,49.0,57.8,69.8,51.7,47.1],p:[9.1,11.1,16.5,19.7,23.2,18.1,22.2,38.9,23.3,20.9]},
- smvm:[7893.3,9286.7,11300,16875,20587.5,32333.3,65041,164000,286291.7,340866.7],cbt:[13384.3,17063.1,26502.4,40041,56221.3,79526,164372.3,594507.7,1038691.4,1355561.3],
- infl:[null,25.1,49.4,52.3,38.5,51.3,98.8,248.6,87.1,32.4],
- prima:{i:[-33.5,-33.4,-31.9,-37.1,-38.7,-35.7,-35.1,-39.3,-35.8,-26.6],p:[16.3,11.6,15.1,11.5,17.6,7.3,8.7,-1.1,-4.0,-6.5]}};
+const D=JSON.parse(document.getElementById('data').textContent),Y=D.anios;
+const $=id=>document.getElementById(id);
+/* año elegido: mueve los KPI de las cuatro pestañas y se marca en los gráficos */
+let k0=Y.length-1;const oyentes=[];
+/* tarjetas de cifras: [título, valor, aclaración]; rosa y Abismo se alternan por CSS */
+const kpis=(id,f)=>{$(id).innerHTML=f.map(k=>`<div class="kpi"><h3>${k[0]}</h3><div class="v">${k[1]}</div><div class="c">${k[2]}</div></div>`).join('')};
+const segs=(id,opts,def,fn)=>{const el=$(id);el.innerHTML=opts.map((o,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===def}">${o[0]}</button>`).join('');
+ el.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;[...el.children].forEach(x=>x.setAttribute('aria-pressed',x===b));fn(opts[+b.dataset.i][1])}};
 const nf=(v,d=0)=>v==null?'–':v.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const sg=v=>(v>0?'+':v<0?'−':'')+nf(Math.abs(v),0)+'%';
-const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const css=v=>getComputedStyle($('tablero')).getPropertyValue(v).trim();
 const idx=a=>a.map(v=>v/a[0]*100);
 function nice(lo,hi,n){const st=(hi-lo)/n,p=10**Math.floor(Math.log10(st)),m=[1,2,2.5,5,10].find(k=>k*p>=st)*p,o=[];for(let v=Math.ceil(lo/m)*m;v<=hi+1e-9;v+=m)o.push(+v.toFixed(6));return o}
 const sw=se=>se.dash?`background:repeating-linear-gradient(90deg,var(${se.c}) 0 4px,transparent 0 7px)`:`background:var(${se.c})`;
 const legend=(id,ser)=>{document.getElementById(id).innerHTML=ser.map(se=>`<span><i style="${sw(se)}"></i>${se.n}</span>`).join('')};
 function chart(id,get){
- const box=document.getElementById(id),s=box.querySelector('svg'),tip=box.querySelector('.tip');let st=null;
- const draw=()=>{const o=get(),W=s.clientWidth,H=s.clientHeight;if(!W)return;const narrow=W<520,ends=!narrow;
+ const box=document.getElementById(id),s=box.querySelector('svg'),tip=box.querySelector('.tip');let st=null,t0;
+ const draw=()=>{const o=get(),W=s.clientWidth,H=s.clientHeight;if(!W)return;t0??=performance.now();/* el trazo se anima solo la primera vez */const narrow=W<520,ends=!narrow;
   const m={l:narrow?44:58,r:ends?(o.endW||150):14,t:14,b:28};
   const vals=o.series.flatMap(se=>se.v.filter(v=>v!=null));if(o.ref!=null)vals.push(o.ref);
   let lo=Math.min(...vals),hi=Math.max(...vals);const pad=(hi-lo)*.1||1;lo-=pad;hi+=pad;if(o.zero)lo=Math.min(lo,0);
@@ -236,10 +339,11 @@ function chart(id,get){
   Y.forEach((y,k)=>{if(narrow&&k%3&&k!==Y.length-1)return;g+=`<text x="${X(k)}" y="${H-8}" text-anchor="middle" font-size="12" fill="${css('--mute')}">${narrow?"'"+String(y).slice(2):y}</text>`});
   const e=[];
   o.series.forEach(se=>{const pts=se.v.map((v,k)=>v==null?null:[X(k),Yp(v)]).filter(Boolean);
-   g+=`<path ${se.dash?'stroke-dasharray="6 4"':'class="line" pathLength="1000"'} d="M${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L')}" fill="none" stroke="${css(se.c)}" stroke-width="${se.w||2.25}" stroke-linejoin="round" stroke-linecap="round"/>`;
+   g+=`<path ${se.dash?'stroke-dasharray="6 4"':(performance.now()-t0<300?'class="line" pathLength="1000"':'')} d="M${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L')}" fill="none" stroke="${css(se.c)}" stroke-width="${se.w||2.25}" stroke-linejoin="round" stroke-linecap="round"/>`;
    const L=se.v.length-1;e.push({y:Yp(se.v[L]),x:X(L),y0:Yp(se.v[L]),se,v:se.v[L]})});
   if(ends){e.sort((a,b)=>a.y-b.y);for(let k=1;k<e.length;k++)if(e[k].y-e[k-1].y<17)e[k].y=e[k-1].y+17;
    e.forEach(t=>{g+=`<circle cx="${t.x}" cy="${t.y0}" r="4" fill="${css(t.se.c)}" stroke="${css('--bg')}" stroke-width="2"/><text x="${t.x+10}" y="${t.y+4}" font-size="13" fill="${css('--ink')}"><tspan font-weight="600">${o.fv(t.v)}</tspan> <tspan fill="${css('--ink2')}">${t.se.s||t.se.n}</tspan></text>`})}
+  if(k0<Y.length-1)g+=`<line x1="${X(k0)}" x2="${X(k0)}" y1="${m.t}" y2="${H-m.b}" stroke="${css('--ink')}" stroke-width="1" stroke-opacity=".45"/>`+o.series.filter(se=>se.v[k0]!=null).map(se=>`<circle cx="${X(k0)}" cy="${Yp(se.v[k0])}" r="4.5" fill="${css(se.c)}" stroke="${css('--bg')}" stroke-width="2"/>`).join('');
   g+=`<g class="hl"></g>`;s.innerHTML=g;st={X,Yp,m,W,H,o}};
  s.addEventListener('pointermove',ev=>{if(!st)return;const {X,Yp,m,W,H,o}=st,x=ev.clientX-s.getBoundingClientRect().left;
   let k=0;Y.forEach((y,j)=>{if(Math.abs(X(j)-x)<Math.abs(X(k)-x))k=j});
@@ -248,6 +352,7 @@ function chart(id,get){
   s.querySelector('.hl').innerHTML=h;
   tip.innerHTML=`<b>${Y[k]}</b>`+o.series.map(se=>`<div><span style="background:${css(se.c)}"></span>${se.n}: ${o.fv(se.v[k])}</div>`).join('')+(o.extra?o.extra(k):'');
   tip.style.display='block';const tw=tip.offsetWidth;let l=X(k)+14;if(l+tw>W)l=X(k)-tw-14;tip.style.left=Math.max(0,l)+'px';tip.style.top=m.t+'px'});
+ s.addEventListener('click',ev=>{if(!st)return;const x=ev.clientX-s.getBoundingClientRect().left;let k=0;Y.forEach((y,j)=>{if(Math.abs(st.X(j)-x)<Math.abs(st.X(k)-x))k=j});ponerAnio(k)});
  s.addEventListener('pointerleave',()=>{tip.style.display='none';const h=s.querySelector('.hl');if(h)h.innerHTML=''});
  const ro=new ResizeObserver(draw);ro.observe(s);
  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
@@ -256,7 +361,6 @@ function chart(id,get){
 }
 const SEC=[['p','Público','Público','--s1'],['f','Privado registrado','Registrado','--s2'],['i','Privado informal','Informal','--s3',1]];
 const ser=src=>SEC.map(([k,n,s,c,d])=>({n,s,c,v:src[k],dash:!!d}));
-const segBind=(el,fn)=>{el.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;[...el.children].forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.m)}};
 /* cabecera */
 {const sv=document.querySelector('.hero svg');const I={p:idx(D.med.p),f:idx(D.med.f),i:idx(D.med.i)};
  const draw=()=>{const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;const narrow=W<420,m={l:4,r:narrow?110:150,t:24,b:22};
@@ -272,35 +376,54 @@ const segBind=(el,fn)=>{el.onclick=ev=>{const b=ev.target.closest('button');if(!
   g+=`<text x="${m.l}" y="${H-4}" font-family="IBM Plex Mono,monospace" font-size="11" fill="#9FB0C0">2017</text><text x="${X(9)}" y="${H-4}" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="11" fill="#9FB0C0">2026</text>`;
   sv.innerHTML=g};
  const ro=new ResizeObserver(draw);ro.observe(sv);}
-/* 1. salario real */
-{let modo='idx';const sub=document.getElementById('subA');
- const get=()=>{const src=modo==='idx'?{p:idx(D.med.p),f:idx(D.med.f),i:idx(D.med.i)}:D.med;
-  sub.textContent=modo==='idx'?'Cuánto ganó o perdió el ingreso mensual real mediano de la ocupación principal respecto de 2017. Cada año es el primer trimestre de la EPH: los ingresos son de diciembre, enero y febrero.':'Ingreso mensual mediano de la ocupación principal, en pesos de comienzos de 2026 (deflactado por IPC-INDEC). Cada año es el primer trimestre de la EPH: los ingresos son de diciembre, enero y febrero.';
-  return modo==='idx'?{series:ser(src),ref:100,fy:v=>sg(v-100),fv:v=>sg(v-100),endW:130}:{series:ser(src),fy:v=>'$'+nf(v/1e6,1)+'M',fv:v=>'$'+nf(v/1000,0)+' mil',endW:170}};
- const draw=chart('figA',get);legend('legA',ser(D.med));
- segBind(document.querySelector('#figA').closest('.wrap').querySelector('.seg'),m=>{modo=m;draw()});}
-/* 2. registrado / informal */
-{const s=[{n:'Registrado / informal',s:'reg. / inf.',c:'--s1',v:D.fi},{n:'Público / informal',s:'púb. / inf.',c:'--s4',v:D.pi,dash:true}];
- legend('legB',s);chart('figB',()=>({series:s,ref:1,refL:'1 = cobran lo mismo',fy:v=>nf(v,1),fv:v=>nf(v,2),endW:120}));}
-/* 3. público / registrado */
-{const s=[{n:'Público / privado registrado',s:'público / reg.',c:'--s1',v:D.pf,w:3}];
- chart('figC',()=>({series:s,ref:1,refL:'1 = cobran lo mismo',refBelow:true,fy:v=>nf(v,2),fv:v=>nf(v,2),endW:140,
-  extra:k=>`<div style="color:var(--ink2);margin-top:4px">Público $${nf(D.med.p[k])} · Registrado $${nf(D.med.f[k])}</div>`}));}
-/* 4. canastas */
-{let modo='raz';const sub=document.getElementById('subD');
- const TX={raz:'Cuántas canastas básicas totales de una familia de 4 compra el sueldo mensual mediano de cada sector. Debajo de 1, un solo sueldo no alcanza para que el hogar no sea pobre.',
-  asal:'Porcentaje de asalariados de cada sector cuyo sueldo no alcanza una canasta básica total de una familia de 4.',
-  hog:'Porcentaje de hogares cuyo ingreso total (todos los ingresos del hogar) no alcanza una canasta básica total de una familia de 4, según el sector de quien encabeza el hogar.'};
- const get=()=>{sub.textContent=TX[modo];const r=modo==='raz';
-  return {series:ser(D[modo]),ref:r?1:null,refL:r?'1 = la canasta completa':'',refBelow:true,zero:!r,fy:v=>r?nf(v,1):nf(v,0)+'%',fv:v=>r?nf(v,2):nf(v,1)+'%',endW:r?140:150}};
- const draw=chart('figD',get);legend('legD',ser(D.raz));segBind(document.getElementById('segD'),m=>{modo=m;draw()});}
-/* 5. contexto */
-{const sc=D.smvm.map((v,k)=>v/D.cbt[k]);const s=[{n:'Público / privado registrado',s:'público / reg.',c:'--s1',v:idx(D.pf),w:3},{n:'Canastas que compra un salario mínimo',s:'SMVM / canasta',c:'--s2',v:idx(sc),dash:true}];
+const pesos=v=>'$'+nf(v),veces=v=>nf(v,2)+'<span class="u"> veces</span>',ult=()=>k0===Y.length-1,es0=()=>k0===0;
+const dif=v=>{const d=Math.round((v-1)*100);return d?`${Math.abs(d)}% ${d<0?'menos':'más'} por mes`:'cobran lo mismo por mes'};
+/* sueldos */
+{let modo='idx';const I={p:idx(D.med.p),f:idx(D.med.f),i:idx(D.med.i)};
+ const draw=chart('figA',()=>modo==='idx'?{series:ser(I),ref:100,fy:v=>sg(v-100),fv:v=>sg(v-100),endW:130}:{series:ser(D.med),fy:v=>'$'+nf(v/1e6,1)+'M',fv:v=>'$'+nf(v/1000,0)+' mil',endW:170});
+ const tx=()=>$('subA').textContent=modo==='idx'?'Cambio del ingreso mensual real mediano respecto de 2017.':'Ingreso mensual mediano, en pesos de comienzos de 2026.';
+ legend('legA',ser(D.med));tx();segs('sA',[['Desde 2017','idx'],['En pesos','pesos']],0,v=>{modo=v;tx();draw()});
+ oyentes.push(()=>{const f=(t,s)=>[t,es0()?pesos(D.med[s][0]):sg(I[s][k0]-100),es0()?'por mes, el punto de partida':`contra 2017, ${pesos(D.med[s][k0])} por mes`];
+  kpis('kA',[f('Sueldo mediano público','p'),f('Privado registrado','f'),f('Privado informal','i'),['Público por cada peso de un registrado',nf(D.pf[k0],2),es0()?dif(D.pf[0]):`en 2017 eran ${nf(D.pf[0],2)}`]]);draw()});}
+/* brechas */
+{let par='pf';const T={pf:['El sueldo público pasó de estar 10% arriba del privado registrado a 17% abajo','Sueldo público mediano por cada peso del privado registrado.','A trabajadores parecidos, el Estado hoy paga menos por hora'],
+   fi:['Un registrado cobra casi el doble que un informal, y cambió poco en diez años','Sueldo registrado mediano por cada peso de uno informal.','A trabajadores parecidos, el informal cobra bastante menos por hora']};
+ const S={pf:[{n:'Público / privado registrado',s:'público / reg.',c:'--s1',v:D.pf,w:3}],fi:[{n:'Registrado / informal',s:'reg. / inf.',c:'--s1',v:D.fi,w:3},{n:'Público / informal',s:'púb. / inf.',c:'--s4',v:D.pi,dash:true}]};
+ const dB=chart('figB',()=>({series:S[par],ref:1,refL:'1 = cobran lo mismo',refBelow:par==='pf',fy:v=>nf(v,par==='pf'?2:1),fv:v=>nf(v,2),endW:138,
+  extra:k=>par==='pf'?`<div style="color:var(--ink2);margin-top:4px">Público ${pesos(D.med.p[k])} · Registrado ${pesos(D.med.f[k])}</div>`:''}));
+ const dF=chart('figF',()=>({series:par==='pf'?[{n:'Público',s:'Público',c:'--s1',v:D.prima.p,w:3}]:[{n:'Privado informal',s:'Informal',c:'--s1',v:D.prima.i,w:3}],ref:0,refL:'0 = igual que un registrado',refBelow:true,shade:true,fy:v=>sg(v),fv:v=>sg(Math.round(v)),endW:112}));
+ const upd=()=>{const pr=D.prima[par==='pf'?'p':'i'],q=par==='pf'?'Un estatal':'Un informal',y=Y[k0];
+  $('tB').textContent=T[par][0];$('subB').textContent=T[par][1];$('tF').textContent=T[par][2];legend('legB',S[par]);
+  kpis('kB',[[`${par==='pf'?'Público / registrado':'Registrado / informal'} en ${y}`,veces(D[par][k0]),par==='pf'?dif(D.pf[k0]):`por mes, ${pesos(D.med.f[k0])} contra ${pesos(D.med.i[k0])}`],
+   ['El mismo cociente en 2017',veces(D[par][0]),dif(D[par][0])],
+   [`${q} por hora, a iguales características, en ${y}`,sg(Math.round(pr[k0])),'frente a un privado registrado'],['La misma diferencia en 2017',sg(Math.round(pr[0])),'por hora, a iguales características']]);dB();dF()};
+ segs('sB',[['Público y registrado','pf'],['Registrado e informal','fi']],0,v=>{par=v;upd()});oyentes.push(upd);}
+/* canasta */
+const sc=D.smvm.map((v,k)=>v/D.cbt[k]);
+{let modo='raz';const TX={raz:['Ni el sueldo mediano registrado ni el público alcanzan la canasta de una familia de cuatro','Canastas básicas totales que compra un sueldo mediano. Debajo de 1, un solo sueldo no alcanza para que el hogar no sea pobre.'],
+   asal:['Siete de cada diez estatales cobran menos que una canasta','Asalariados cuyo sueldo no alcanza una canasta básica total de una familia de cuatro.'],
+   hog:['Con todos los ingresos del hogar, uno de cada cinco hogares estatales no llega','Hogares cuyo ingreso total no alcanza una canasta de una familia de cuatro, según el sector de quien lo encabeza.']};
+ const draw=chart('figD',()=>{const r=modo==='raz';return {series:ser(D[modo]),ref:r?1:null,refL:r?'1 = la canasta completa':'',refBelow:true,zero:!r,fy:v=>r?nf(v,Math.round(v*100)%10?2:1):nf(v,0)+'%',fv:v=>r?nf(v,2):nf(v,1)+'%',endW:140}});
+ const upd=()=>{const r=modo==='raz',y=Y[k0],f=(t,s)=>[t,r?nf(D.raz[s][k0],2)+'<span class="u"> canastas</span>':nf(D[modo][s][k0],0)+'%',es0()?(r?'compra en 2017':'no llega en 2017'):`${r?'compra':'no llega'} en ${y}, ${r?nf(D.raz[s][0],2):nf(D[modo][s][0],0)+'%'} en 2017`];
+  $('tD').textContent=TX[modo][0];$('subD').textContent=TX[modo][1];const h=modo==='hog',a=modo==='asal';
+  kpis('kD',[f(h?'Hogares de estatales':a?'Asalariados públicos':'Sueldo mediano público','p'),f(h?'Hogares de registrados':a?'Asalariados registrados':'Privado registrado','f'),f(h?'Hogares de informales':a?'Asalariados informales':'Privado informal','i'),['Un salario mínimo',nf(sc[k0],2)+'<span class="u"> canastas</span>',es0()?'compra en 2017':`compra en ${y}, ${nf(sc[0],2)} en 2017`]]);draw()};
+ legend('legD',ser(D.raz));segs('sD',[['Canastas que compra','raz'],['Asalariados que no llegan','asal'],['Hogares que no llegan','hog']],0,v=>{modo=v;upd()});oyentes.push(upd);}
+/* salario mínimo e inflación */
+{const s=[{n:'Público / privado registrado',s:'público / reg.',c:'--s1',v:idx(D.pf),w:3},{n:'Canastas que compra un salario mínimo',s:'mínimo / canasta',c:'--s2',v:idx(sc),dash:true}];
  legend('legE',[...s,{n:'Inflación interanual',c:'--plane'}]);
- chart('figE',()=>({series:s,ref:100,bars:{v:D.infl},fy:v=>nf(v,0),fv:v=>nf(v,0),endW:170,
-  extra:k=>`<div style="color:var(--ink2);margin-top:4px">Cociente ${nf(D.pf[k],2)} · SMVM compra ${nf(sc[k],2)} canastas${D.infl[k]!=null?` · inflación ${nf(D.infl[k],0)}%`:''}</div>`}));}
-/* 6. prima */
-{const s=[{n:'Público',s:'Público',c:'--s1',v:D.prima.p,w:3},{n:'Privado informal',s:'Informal',c:'--s3',v:D.prima.i,dash:true}];
- legend('legF',s);chart('figF',()=>({series:s,ref:0,refL:'0 = paga lo mismo que el privado registrado',shade:true,fy:v=>sg(v),fv:v=>sg(Math.round(v)),endW:120}));}
+ const draw=chart('figE',()=>({series:s,ref:100,bars:{v:D.infl},fy:v=>nf(v,0),fv:v=>nf(v,0),endW:170,
+  extra:k=>`<div style="color:var(--ink2);margin-top:4px">Cociente ${nf(D.pf[k],2)} · El mínimo compra ${nf(sc[k],2)} canastas${D.infl[k]!=null?` · inflación ${nf(D.infl[k],0)}%`:''}</div>`}));
+ oyentes.push(()=>{const y=Y[k0];kpis('kE',[['Un salario mínimo compra',nf(sc[k0],2)+'<span class="u"> canastas</span>',es0()?'en 2017':`en ${y}, ${nf(sc[0],2)} en 2017`],['Salario mínimo',pesos(D.smvm[k0]),`por mes a comienzos de ${y}, en pesos de entonces`],['Público por cada peso de un registrado',nf(D.pf[k0],2),es0()?'en 2017':`en ${y}, ${nf(D.pf[0],2)} en 2017`],['Inflación interanual',D.infl[k0]==null?'–':nf(D.infl[k0],0)+'%',D.infl[k0]==null?'sin dato para 2017':`de diciembre a febrero, ${y}`]]);draw()});}
+/* año y pestañas: un solo panel de controles que pasa de una a otra */
+function ponerAnio(k){k0=k;$('anio').value=k;$('anio').setAttribute('aria-valuetext',Y[k]);$('anioT').textContent=Y[k];oyentes.forEach(f=>f())}
+$('anio').max=Y.length-1;$('anio').oninput=ev=>ponerAnio(+ev.target.value);ponerAnio(k0);
+const FU='Fuente: elaboración propia en base a EPH-INDEC, primer trimestre de cada año.',FUENTE={sueldos:FU+' Asalariados, sin servicio doméstico ni planes de empleo.',brechas:FU+' A iguales características quiere decir misma educación, edad, sexo y región.',canasta:FU+' Canasta del INDEC para 3,09 adultos equivalentes.',minimo:FU+' Salario mínimo, IPC y canastas, promedio de diciembre a febrero.'};
+{const VS=Object.keys(FUENTE),ctl=$('ctl'),hh=()=>$('tablero').style.setProperty('--hh',$('dbtop').offsetHeight+'px');
+ const ver=h=>{VS.forEach(k=>{$('v-'+k).hidden=k!==h;document.querySelector(`.db .tl a[data-v="${k}"]`).setAttribute('aria-current',k===h?'page':'false')});
+  $('slot-'+h).appendChild(ctl);ctl.querySelectorAll('[data-solo]').forEach(x=>x.hidden=x.dataset.solo!==h);$('fuente').textContent=FUENTE[h];hh()};
+ addEventListener('resize',hh);
+ document.addEventListener('click',e=>{const a=e.target.closest('.db .tl a[data-v],a[data-ir]');if(!a)return;e.preventDefault();ver(a.dataset.v||a.dataset.ir);
+  $('tablero').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+ ver('sueldos');}
 }
 </script></body></html>
