@@ -6,11 +6,12 @@ Todo lo necesario para volver a armar `informes/03.html`.
 
 | Archivo | Qué es |
 | --- | --- |
-| `armar.py` | Arma el informe. Lee los datos, calcula totales por provincia y los flujos del gráfico 2023 → 2027, y une las piezas en un solo HTML. |
+| `armar.py` | Arma el informe. Lee los datos, calcula los totales por provincia y une las piezas en un solo HTML. |
 | `votos_portada.py` | Dibuja el semicírculo de 100 votos de la portada y de la cabecera del informe (`informes/img/portada-03-votos.svg`). Si cambia la proyección, correrlo y actualizar a mano las cifras de `index.html` y `cuerpo.html`. |
-| `piezas/cabeza.html` | Estilos (identidad Posdata:) más los del mapa, el semicírculo de votos y el gráfico de flujos, y los del tablero y las secciones plegables tomados del N° 04. |
-| `piezas/cuerpo.html` | Textos: cabecera, tablero de una pantalla (pestañas mapa, quiénes cambian de lado, provincias, ingreso y voto, confianza en el modelo), apartados con pregunta, análisis y P.D. `armar.py` pliega cada apartado: se ve la pregunta y el título, el análisis se abre. |
-| `piezas/graficos.js` | Gráficos: mapa por departamento (con detalle del AMBA), flujos 2023 → 2027, provincias, ingreso contra voto, predicción contra resultado 2023 y escenarios; y las pestañas del tablero. |
+| `piezas/cabeza.html` | Estilos: identidad Posdata: y la estética del informe de Mercedes (`../04/v3/cabeza.html`): tablero claro sobre Abismo, KPI alternados y apartados sobre Abismo. Coral para Milei, violeta para Kicillof. |
+| `piezas/cuerpo.html` | Textos: cabecera, tablero de una pantalla (pestañas mapa, quiénes cambian de lado, provincias), tres apartados plegables, enlace a la metodología y P.D. |
+| `piezas/graficos.js` | Gráficos y tablero. El lugar elegido (país o provincia) mueve los KPI, el mapa, los flujos 2023 → 2027 y las provincias; todo se calcula desde los datos por departamento. |
+| `../../metodologia-balotaje-2027.md` | El método completo (modelo, validación, escenarios, falacia ecológica, límites y fuentes). El informe lo enlaza. |
 | `datos/proyeccion_2027_departamento.csv` | Por departamento: electores, % Milei 2023 (real) y 2027 (proyectado), % Unión por la Patria 2023 real y predicho por el modelo entrenado con 2015 y 2019. |
 | `datos/escenarios.csv` | % Milei 2027 según método (regresión, random forest, regla simple) y supuesto de ingreso. |
 | `datos/geo_departamentos.json` | Contornos de los departamentos como trazos SVG ya proyectados (mapa del país y detalle del AMBA). |
@@ -34,4 +35,4 @@ Escribe `informes/03.html`. Necesita `pandas`.
 
 ## Para actualizar
 
-Cuando haya EPH nueva o candidatos confirmados, volver a correr la proyección en el repositorio del trabajo y reemplazar los dos CSV de `datos/`. Los textos de `cuerpo.html` tienen cifras escritas a mano: revisarlos.
+Cuando haya EPH nueva o candidatos confirmados, volver a correr la proyección en el repositorio del trabajo y reemplazar los dos CSV de `datos/`. Los textos de `cuerpo.html`, algunos títulos de `graficos.js` y `metodologia-balotaje-2027.md` tienen cifras escritas a mano: revisarlos.
