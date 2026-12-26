@@ -8,7 +8,7 @@
    IDEA: una carta que termina en posdata: el detalle que cambia la lectura.
    PICTURE: el país por departamento, de Milei (ocres) a Kicillof (azules); los departamentos que cambian de lado, en rosa.
    COLOUR and TYPE: Abismo, Petróleo, Pizarra, Papel; Rosa solo para el dato. Instrument Serif, IBM Plex Sans y Plex Mono.
-   LAYOUT: cabecera sobre Abismo con la barra del balotaje y cifras clave, cinco apartados sobre blanco, bloque P.D. al cierre. */
+   LAYOUT: cabecera sobre Abismo con el semicírculo de 100 votos y cifras clave, cinco apartados sobre blanco, bloque P.D. al cierre. */
 :root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#013440);--card:light-dark(#F5F3F0,#0A3F4C);--ink:light-dark(#013440,#F5F3F0);--ink2:light-dark(#33444F,#D5DCE1);--mute:light-dark(#5E6266,#A9B2B8);--plane:light-dark(#E7E3DD,#1E4F5D);--rule:light-dark(#E9E6E1,#1E4F5D);--pk:#F66C89;--neg:light-dark(#C7375A,#F66C89);
 --abismo:#013440;--papel:#F5F3F0;--s1:#F66C89;--s2:light-dark(#013440,#F5F3F0);--s3:light-dark(#8C877F,#B5AEA4);--s4:light-dark(#566B81,#8FB3D1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -84,12 +84,16 @@ section.band:nth-of-type(even){background-image:var(--geoB);background-position:
 .scale .bar{display:flex;height:12px;width:min(320px,70vw)}.scale .bar i{flex:1}
 .scale .flipkey{display:inline-flex;align-items:center;gap:6px;margin-left:12px}.scale .flipkey b{width:14px;height:12px;border:2px solid var(--pk);display:inline-block}
 .fig.sk{min-height:380px}.fig.tall{min-height:640px}
-.barra{margin-top:30px}.barra .lab{display:flex;justify-content:space-between;font:500 14px "IBM Plex Mono",monospace;color:#C9D3DC;margin-bottom:8px}
-.barra svg{width:100%;height:96px;display:block;overflow:visible}
 @media(max-width:860px){.mapwrap{grid-template-columns:minmax(0,1fr)}}
 .mapwrap .fig>svg{position:static;height:auto;inset:auto}
-.hero.barra{min-height:0;justify-content:center}
-.hero.barra svg{flex:none;min-height:0}
+/* cien votos en semicírculo, igual que en la portada */
+.hero.votos-fig{min-height:0;justify-content:center}
+.votos,.votos-rot{width:100%;max-width:444px;margin:0 auto}
+.votos{position:relative}.votos img{display:block;width:100%;height:auto}
+.votos .cifra{position:absolute;left:0;right:0;bottom:2px;text-align:center;font:500 clamp(34px,10vw,52px)/1 "IBM Plex Mono",monospace;letter-spacing:-.04em;color:#F66C89}.votos .cifra small{font-size:.5em}
+.votos-rot{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font:400 clamp(12px,3.8vw,15px) "IBM Plex Mono",monospace;white-space:nowrap;color:#F5F3F0}.votos-rot b{font-weight:500;color:inherit!important}
+.votos-rot span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;background:#F66C89}.votos-rot span+span::before{background:#8F7BEA}
+.votos-fig .hcap{text-align:center;margin-top:14px}
 #mapa{max-width:470px;margin:0 auto;width:100%}
 #mapa path[data-c="94999"]{fill:light-dark(#B9BEC2,#7D8F97);stroke:light-dark(#B9BEC2,#7D8F97);stroke-width:.8}
 #amba{max-width:400px}
@@ -266,7 +270,7 @@ html{scroll-snap-type:y proximity}.db{scroll-snap-align:start}
 <div class="herogrid"><div>
 <p class="lead">En el balotaje de 2023, Milei sacó 55,7%. Un modelo que aprendió cómo votaron los departamentos del país en 2015, 2019 y 2023 lo deja en 50,1% frente a Kicillof. Con otros métodos da entre 48,6% y 50,1%. Puesto a predecir 2023, el mismo modelo erró por 1,2 puntos en el total del país, menos que la regla más simple (4,6) y que la última encuesta de Zuban Córdoba (5,6). Con ese margen, es un empate técnico.</p>
 <p class="lead" style="margin-top:14px">No es una encuesta ni un pronóstico. Es lo que pasaría si cada departamento repitiera el comportamiento de las últimas tres elecciones presidenciales.</p><a class="irtab" href="#tablero">Ir al tablero ↓</a></div>
-<figure class="hero barra" aria-label="Balotaje 2027 proyectado: Milei 50,1%, Kicillof 49,9%"><div class="lab"><span>Milei</span><span>Kicillof</span></div><svg id="barra"></svg><figcaption class="hcap">Balotaje 2027 proyectado, % de votos afirmativos. La franja marca el rango entre métodos (48,6% a 50,1%); la línea, el 50%.</figcaption></figure></div>
+<figure class="hero votos-fig"><div class="votos"><img src="img/portada-03-votos.svg" width="444" height="232" alt="Balotaje 2027 proyectado. Cien puntos en semicírculo: 50 de Milei y 50 de Kicillof."><span class="cifra">50,1<small>%</small></span></div><div class="votos-rot"><span><b>Milei</b> 50,1</span><span><b>Kicillof</b> 49,9</span></div><figcaption class="hcap">Balotaje 2027 proyectado, de cada 100 votos afirmativos.</figcaption></figure></div>
 <div class="kpis">
 <div class="kpi hot"><h3>Milei en el balotaje 2027,<br>según el modelo</h3><div class="v">50,1%</div><div class="c">Kicillof, 49,9%</div></div>
 <div class="kpi hot"><h3>Milei en el balotaje 2023<br>(resultado real)</h3><div class="v">55,7%</div><div class="c">5,6 puntos más que la proyección</div></div>
@@ -415,20 +419,6 @@ function vivo(el,draw){new ResizeObserver(draw).observe(el);matchMedia('(prefers
 function tipAt(box,tip,html,x,y){tip.innerHTML=html;tip.style.display='block';const W=box.clientWidth,tw=tip.offsetWidth;
   let l=x+14;if(l+tw>W)l=x-tw-14;tip.style.left=Math.max(0,l)+'px';tip.style.top=Math.max(0,y-10)+'px'}
 const P=D.deptos,G=D.geo;
-
-/* 1. barra del balotaje (cabecera, fondo oscuro fijo) */
-{const sv=document.getElementById('barra');const m27=D.pais.m27;
- const ES=D.esc.filter(r=>r[1]===D.esc[0][1]).map(r=>r[2]),lo=Math.min(...ES),hi=Math.max(...ES);
- const draw=()=>{const W=sv.clientWidth;if(!W)return;const H=96,y0=34,h=30,X=v=>v/100*W;let g='';
-   g+=`<rect x="0" y="${y0}" width="${X(m27)-1}" height="${h}" fill="#D9B47E"/><rect x="${X(m27)+1}" y="${y0}" width="${W-X(m27)-1}" height="${h}" fill="#A9C8E2"/>`;
-   g+=`<rect x="${X(lo)}" y="${y0-12}" width="${X(hi)-X(lo)}" height="6" fill="#F66C89"/>`;
-   g+=`<text x="${X(lo)-6}" y="${y0-6}" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="11" fill="#C9D3DC">rango ${nf(lo,1)}–${nf(hi,1)}</text>`;
-   g+=`<line x1="${X(50)}" x2="${X(50)}" y1="${y0-20}" y2="${y0+h+8}" stroke="#F5F3F0" stroke-width="1.5" stroke-dasharray="3 3"/>`;
-   g+=`<text x="${X(50)}" y="${y0+h+22}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#C9D3DC">50%</text>`;
-   g+=`<text x="8" y="${y0+21}" font-family="IBM Plex Mono,monospace" font-size="17" font-weight="500" fill="#013440">${nf(m27,1)}%</text>`;
-   g+=`<text x="${W-8}" y="${y0+21}" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="17" font-weight="500" fill="#013440">${nf(100-m27,1)}%</text>`;
-   sv.innerHTML=g};
- vivo(sv,draw);}
 
 /* 2. mapa */
 const BINS={m:[[40,'--ki3'],[45,'--ki2'],[50,'--ki1'],[55,'--mi1'],[60,'--mi2'],[Infinity,'--mi3']],

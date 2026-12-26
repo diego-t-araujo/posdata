@@ -11,20 +11,6 @@ function tipAt(box,tip,html,x,y){tip.innerHTML=html;tip.style.display='block';co
   let l=x+14;if(l+tw>W)l=x-tw-14;tip.style.left=Math.max(0,l)+'px';tip.style.top=Math.max(0,y-10)+'px'}
 const P=D.deptos,G=D.geo;
 
-/* 1. barra del balotaje (cabecera, fondo oscuro fijo) */
-{const sv=document.getElementById('barra');const m27=D.pais.m27;
- const ES=D.esc.filter(r=>r[1]===D.esc[0][1]).map(r=>r[2]),lo=Math.min(...ES),hi=Math.max(...ES);
- const draw=()=>{const W=sv.clientWidth;if(!W)return;const H=96,y0=34,h=30,X=v=>v/100*W;let g='';
-   g+=`<rect x="0" y="${y0}" width="${X(m27)-1}" height="${h}" fill="#D9B47E"/><rect x="${X(m27)+1}" y="${y0}" width="${W-X(m27)-1}" height="${h}" fill="#A9C8E2"/>`;
-   g+=`<rect x="${X(lo)}" y="${y0-12}" width="${X(hi)-X(lo)}" height="6" fill="#F66C89"/>`;
-   g+=`<text x="${X(lo)-6}" y="${y0-6}" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="11" fill="#C9D3DC">rango ${nf(lo,1)}–${nf(hi,1)}</text>`;
-   g+=`<line x1="${X(50)}" x2="${X(50)}" y1="${y0-20}" y2="${y0+h+8}" stroke="#F5F3F0" stroke-width="1.5" stroke-dasharray="3 3"/>`;
-   g+=`<text x="${X(50)}" y="${y0+h+22}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#C9D3DC">50%</text>`;
-   g+=`<text x="8" y="${y0+21}" font-family="IBM Plex Mono,monospace" font-size="17" font-weight="500" fill="#013440">${nf(m27,1)}%</text>`;
-   g+=`<text x="${W-8}" y="${y0+21}" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="17" font-weight="500" fill="#013440">${nf(100-m27,1)}%</text>`;
-   sv.innerHTML=g};
- vivo(sv,draw);}
-
 /* 2. mapa */
 const BINS={m:[[40,'--ki3'],[45,'--ki2'],[50,'--ki1'],[55,'--mi1'],[60,'--mi2'],[Infinity,'--mi3']],
   d:[[-9,'--ki3'],[-6,'--ki2'],[-3,'--ki1'],[0,'--mid'],[Infinity,'--mi1']]};

@@ -1,10 +1,10 @@
-"""Dibuja el semicírculo de la portada: de cada 100 votos, cuántos irían a cada candidato en 2027.
+"""Dibuja el semicírculo de la portada y de la cabecera del informe: de cada 100 votos, cuántos irían a cada candidato en 2027.
 
 Uso (desde esta carpeta):
     python votos_portada.py     # escribe ../../img/portada-03-votos.svg
 
 Lee la proyección por departamento, la pondera por electores y redondea a 100 puntos.
-Las cifras con decimales van escritas a mano en el bloque P.D. de index.html.
+Las cifras con decimales van escritas a mano en index.html y en piezas/cuerpo.html.
 """
 import csv
 import math
