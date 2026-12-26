@@ -5,7 +5,7 @@ Uso (desde esta carpeta):
     python armar.py salida.html
 
 Orden: cabecera · tablero (v3/tablero.html: pestañas oferta, demanda, oferta y
-demanda) · lectura (dos desplegables, precio y demanda) · método (un desplegable) · P.D. Las cifras {{clave}} se completan con
+demanda) · lectura (dos desplegables, precio y demanda) · enlace al documento metodológico · P.D. Las cifras {{clave}} se completan con
 oferta/valores_tablero.py desde oferta/datos_tablero.json.
 """
 import json, re, sys
@@ -43,7 +43,7 @@ def armar(salida):
     T = json.loads(leer(OF / "datos_tablero.json"))
     v = valores(T)
     cuerpo = (leer(V / "cabecera.html") + leer(V / "tablero.html")
-              + plegar(leer(V / "lectura.html") + leer(V / "metodo.html")) + leer(V / "cierre.html"))
+              + plegar(leer(V / "lectura.html")) + leer(V / "metodo.html") + leer(V / "cierre.html"))
     cuerpo = re.sub(r"\{\{(\w+)\}\}", lambda m: str(v[m.group(1)]), cuerpo)
     D = {"hogares": json.loads(leer(AQUI / "datos/hogares.json")), "cuadros": json.loads(leer(AQUI / "datos/cuadros.json")),
          "puente": json.loads(leer(AQUI / "datos/puente.json"))}

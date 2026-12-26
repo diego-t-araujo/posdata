@@ -10,7 +10,7 @@ y, en el medio, un tablero que ocupa una pantalla (pestañas oferta, demanda, of
 | `v3/cabecera.html` | Cabecera con la curva, cifras clave y botón al tablero. |
 | `oferta/graficos.js` | Gráfico de servicios y precio por zona. |
 | `v3/tablero.html` | El tablero de una pantalla. |
-| `v3/lectura.html`, `v3/metodo.html`, `v3/cierre.html` | Los tres desplegables (precio, demanda y método) y la P.D. Cifras escritas a mano: revisarlas si cambian los datos. |
+| `v3/lectura.html`, `v3/metodo.html`, `v3/cierre.html` | Los dos desplegables (precio y demanda), el enlace a `tecnica/metodologia-estudio-mercado-vivienda.md` y la P.D. Cifras escritas a mano: revisarlas si cambian los datos. |
 | `v3/app.js` | Tablero (selector de zona, simulador, cruce), gráficos del relato y curva de la cabecera. |
 | `oferta/datos_tablero.json`, `oferta/valores_tablero.py` | Agregados del tablero de precios del estudio (por tramo y zona) y la función que arma las cifras del texto. |
 | `datos/hogares.json` | Población sintética de Mercedes agrupada: `[zona, tenencia (0 propietario, 1 inquilino, 2 otro), ingreso familiar medio en $ de oct-2026, adultos equivalentes, hogares, de ellos con jefe asalariado registrado, con 2+ perceptores, con jefe < 45 años]`. |

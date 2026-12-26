@@ -107,12 +107,12 @@ header .rowlab{fill:#D5DCE1}header .axis text{fill:#9FB0C0}header .axis line{str
 @media(max-width:760px){.facts{grid-template-columns:minmax(0,1fr)}}
 
 /* tablero */
-.db{color-scheme:light dark;--dbg:#013440;--card:light-dark(#FFFFFF,#0A3F4C);--ink:light-dark(#013440,#F5F3F0);--ink2:light-dark(#33444F,#D5DCE1);--mute:light-dark(#5E6266,#A9B2B8);--plane:light-dark(#E9E5DF,#1E4F5D);--rule:light-dark(#E2DED8,#1E4F5D);--pk:#F66C89;--bar:light-dark(#566B81,#8FB3D1);--abismo:#013440;--papel:#F5F3F0;
+.db{color-scheme:light dark;--dbg:light-dark(#ECE9E4,#012a33);--card:light-dark(#FFFFFF,#0A3F4C);--ink:light-dark(#013440,#F5F3F0);--ink2:light-dark(#33444F,#D5DCE1);--mute:light-dark(#5E6266,#A9B2B8);--plane:light-dark(#E9E5DF,#1E4F5D);--rule:light-dark(#E2DED8,#1E4F5D);--pk:#F66C89;--bar:light-dark(#566B81,#8FB3D1);--abismo:#013440;--papel:#F5F3F0;
 --sh:0 1px 2px rgb(1 52 64/.06),0 6px 18px rgb(1 52 64/.09),0 18px 40px -18px rgb(1 52 64/.18);--hh:0px}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 .db *{box-sizing:border-box;min-width:0}
-.db{margin:0;background:var(--dbg);color:var(--ink);font:15px/1.45 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.db{margin:0;background:var(--abismo);color:var(--ink);font:15px/1.45 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
 .db a{color:inherit}
 .db .top{background:var(--abismo);color:var(--papel);padding:12px max(5vw,16px,(100% - 1240px)/2) 0;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px rgb(0 0 0/.18)}
 .db .row1{display:flex;justify-content:space-between;align-items:flex-end;gap:8px 16px;flex-wrap:wrap}
@@ -131,7 +131,8 @@ header .rowlab{fill:#D5DCE1}header .axis text{fill:#9FB0C0}header .axis line{str
 .db .tl a:hover{color:#fff}
 .db a:focus-visible,.db button:focus-visible,.db input:focus-visible,.db select:focus-visible{outline:3px solid var(--pk);outline-offset:2px}
 .db .vista{padding:14px max(5vw,16px,(100% - 1240px)/2) 18px;border-top:0}
-.db .grid{display:grid;gap:14px}
+/* azul por fuera, alineado con la cabecera; adentro, el panel claro */
+.db .grid{display:grid;gap:14px;background:var(--dbg);border-radius:16px;padding:14px;box-sizing:border-box}
 .db .card{background:var(--card);border-radius:12px;box-shadow:var(--sh);padding:14px 16px;display:flex;flex-direction:column;position:relative}
 .db .card h2{font:400 21px/1.1 "Instrument Serif",serif;margin:0 0 2px;text-wrap:balance}
 .db .card .cap{font-size:12.5px;color:var(--mute);margin:2px 0 8px}
@@ -144,12 +145,12 @@ header .rowlab{fill:#D5DCE1}header .axis text{fill:#9FB0C0}header .axis line{str
 .db .kpi .c{font-size:12.5px;color:var(--ink2);margin-top:3px}
 .db .kpi.hot{background:var(--pk);color:#013440;box-shadow:0 10px 28px -8px rgb(246 108 137/.55),var(--sh)}
 .db .kpi.hot h3,.db .kpi.hot .c{color:#013440}
-.db .ctl{background:#0A3F4C;border:1px solid #2A5A68;color:var(--papel);border-radius:12px;box-shadow:var(--sh);padding:14px 16px}
+.db .ctl{background:var(--abismo);color:var(--papel);border-radius:12px;box-shadow:var(--sh);padding:14px 16px}
 .db .ctl h3{font:500 12px "IBM Plex Mono",monospace;color:#9FB0C0;margin:6px 0 6px;letter-spacing:.03em}
 .db .ctl label{display:block;font-size:13px;color:#D5DCE1;margin:0 0 4px}
 .db .ctl output{float:right;font:500 13px "IBM Plex Mono",monospace;color:#fff}
 .db .ctl input[type=range]{width:100%;height:24px;margin:0 0 4px;accent-color:#F66C89}
-.db .ctl select{width:100%;font:16px "IBM Plex Sans",sans-serif;padding:7px;margin:2px 0 6px;background:#013440;color:#fff;border:1px solid #2A5A68;border-radius:6px}
+.db .ctl select{width:100%;font:16px "IBM Plex Sans",sans-serif;padding:7px;margin:2px 0 6px;background:#0A3F4C;color:#fff;border:1px solid #2A5A68;border-radius:6px}
 .db .ctl button{font:13.5px "IBM Plex Sans",sans-serif;min-height:40px;padding:0 12px;background:none;color:#fff;border:1px solid #567;border-radius:6px;cursor:pointer;width:100%;margin-top:6px}
 .db .plan{display:flex;height:24px;margin:2px 0 4px;font:11px "IBM Plex Mono",monospace;border-radius:4px;overflow:hidden}
 .db .plan div{display:flex;align-items:center;justify-content:center;color:#F5F3F0;white-space:nowrap;overflow:hidden}
@@ -187,7 +188,7 @@ header .rowlab{fill:#D5DCE1}header .axis text{fill:#9FB0C0}header .axis line{str
 .db .zk b{display:block;font:500 17px "IBM Plex Mono",monospace;color:var(--ink)}
 .db #curva{width:100%;flex:1;min-height:150px;display:block;overflow:visible}
 .db #curva text{font-family:"IBM Plex Mono",monospace}
-.db .pd{background:#0A3F4C;border:1px solid #2A5A68;color:var(--papel)}
+.db .pd{background:var(--abismo);color:var(--papel)}
 .db .pd .big{font-size:clamp(40px,4vw,56px)}
 .db .pd p{color:#D5DCE1;font-size:14px;margin:6px 0 0}
 .db .pd h2{color:#fff}
@@ -210,7 +211,8 @@ header .rowlab{fill:#D5DCE1}header .axis text{fill:#9FB0C0}header .axis line{str
 .db .L-cr .kpis{grid-column:2/4}
 @media(max-height:860px) and (min-width:1100px){.db .xs-hide{display:none!important}
 .db #v-oferta .card .cap{display:none}}
-@media(max-height:860px){.db .ctl input[type=range]{height:18px;margin:0 0 2px}
+@media(max-height:860px){.db .grid{gap:10px;padding:10px}.db .vista{padding-top:10px;padding-bottom:12px}
+.db .ctl input[type=range]{height:18px;margin:0 0 2px}
 .db .ctl label{font-size:12.5px;margin:0 0 2px}
 .db .ctl .pt{display:none}
 .db .ctl h3{margin:4px 0}
@@ -249,7 +251,8 @@ details.sec>summary:focus-visible{outline:3px solid var(--s1);outline-offset:4px
 details.sec>.secb{margin-top:14px}
 section.band.plega{padding-top:28px;padding-bottom:28px}
 /* después del tablero vuelve el Abismo: se usan los valores oscuros de la paleta */
-section.band.plega:nth-of-type(n){color-scheme:dark;background:#013440;color:var(--ink)}
+section.band.plega:nth-of-type(n),section.band.metodo:nth-of-type(n){color-scheme:dark;background:#013440;color:var(--ink)}
+.metodo{padding-top:24px;padding-bottom:24px}.metodo .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}.metodo p{margin:0;color:var(--ink2)}.metodo .irtab{margin-top:0}
 .pares .par{padding:10px 0;border-top:1px solid var(--rule)}.pares .par:first-child{border-top:0}
 .bars.pares .r{grid-template-columns:minmax(0,14em) minmax(0,1fr) 4em}
 @media(max-width:600px){details.sec>summary{grid-template-columns:minmax(0,1fr)}details.sec>summary .abrir{grid-column:1;grid-row:auto;justify-self:start}}
