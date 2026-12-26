@@ -81,7 +81,7 @@ function run(){
  $('pk0').textContent=fmt(ok);$('pk0c').textContent=`lote a ${usd(v.precio)}`;
  {const cuenta=(X,a)=>H.reduce((s,r,i)=>s+(inU(r[1],v.universo)&&X[i]<=a?r[4]:0),0),n0=cuenta(S,0),pz=plan(v.precio,0),n1=cuenta(H.map(r=>needed(r[2],r[3],pz,v)),0),hog=n=>Math.round(n)<1?'no llega ningún hogar':`llegan ${fmt(n)} hogares`;
  $('pdN').textContent=usd(pl.a*v.precio);
- $('pdH').textContent=pl.a?(n1>n0*1.1+1?'El anticipo deja más hogares afuera que la cuota':'Con estos valores, lo que frena es la cuota'):'Sin anticipo, lo que decide es la cuota';
+ $('pdH').textContent=pl.a?(n1>n0*1.1+1?'El anticipo frena, y el plazo también':'Con estos valores, lo que frena es la cuota'):'Sin anticipo, lo que decide es la cuota';
  $('pdT').textContent=pl.a?`Es lo que hay que tener al firmar. Sin ahorro previo ${hog(n0)}. Si todo el anticipo pasara a las cuotas, ${n1<1?'tampoco llegaría ninguno':`podrían entrar ${fmt(n1)} hogares sin ahorros`}.`:`No hay que juntar nada antes de firmar. Sin ahorro previo ${hog(n0)}.`;}
  {const PU=D.puente,hs=PU.map(x=>{const pz=plan(x.z==='Lote del informe'?v.precio:x.p,v.anticipo);let s=0;H.forEach(r=>{if(inU(r[1],v.universo)&&needed(r[2],r[3],pz,v)<=v.ahorro)s+=r[4]});return s}),pm=Math.max(...hs,1);
  $('puente').innerHTML=PU.map((x,i)=>`<div class="r"><span>${x.z==='Lote del informe'?'Precio del simulador':x.z}<small>${usd(x.z==='Lote del informe'?v.precio:x.p)}</small></span><div class="t"><div class="f${x.z==='Lote del informe'?' a':''}" style="width:${hs[i]/pm*100}%"></div></div><span class="n">${fmt(hs[i])}</span></div>`).join('');
@@ -92,7 +92,7 @@ function run(){
  $('puenteS').textContent=`${{noprop:'Hogares sin vivienda propia',inq:'Hogares inquilinos',todos:'Hogares'}[v.universo]} que pueden pagar un lote de 300 m² al precio que estima el modelo de oferta para cada zona, con ${usd(v.ahorro)} ahorrados y hasta ${v.alfa}% del ingreso.`;
  }
  const xs=curva(S,v);last=[xs,v.ahorro,ok];draw($('curva'),xs,v.ahorro,ok,false);
- $('cT').textContent=xs[0][1]<1?'Sin ahorro previo no llega nadie: el anticipo filtra más que la cuota':`Sin ahorro previo ya pueden pagar ${fmt(xs[0][1])} hogares`;
+ $('cT').textContent=xs[0][1]<1?'Sin ahorro previo no llega nadie':`Sin ahorro previo ya pueden pagar ${fmt(xs[0][1])} hogares`;
  const mx=Math.max(...z,1);
  $('zonasDem').innerHTML=C.zonas.map((n,i)=>[n,z[i]]).filter(x=>x[1]>=1).sort((a,b)=>b[1]-a[1]).map(([n,x])=>`<div class="r"><span>${n}</span><div class="t"><div class="f a" style="width:${x/mx*100}%"></div></div><span class="n">${fmt(x)}</span></div>`).join('')||'<p class="note">Con estos valores, ningún hogar puede pagar.</p>';
  $('perfil').innerHTML=['Jefe asalariado registrado','Dos o más con ingresos','Jefe menor de 45 años'].map((n,k)=>{const a=q[0]?q[k+1]/q[0]*100:0,b=u[0]?u[k+1]/u[0]*100:0;

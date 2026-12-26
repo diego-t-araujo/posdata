@@ -332,7 +332,7 @@ html{scroll-snap-type:y proximity}.db{scroll-snap-align:start}
   <div class="kpi"><h3>Meses para vender 84 lotes</h3><div class="v" id="k4">–</div><div class="c" id="k4c"></div></div>
   <div class="kpi"><h3>Ingreso mediano de los que pueden pagar</h3><div class="v" id="k5">–</div><div class="c" id="k5c"></div></div>
  </div>
- <div class="card c-curva"><h2 id="cT">Sin ahorro previo no llega nadie: el anticipo filtra más que la cuota</h2><p class="cap">Hogares que pueden pagar según cuánto tengan ahorrado al firmar. El punto rosa es el ahorro elegido; la línea punteada, 84 lotes.</p><svg id="curva" role="img" aria-label="Hogares que pueden pagar según ahorro previo"></svg></div>
+ <div class="card c-curva"><h2 id="cT">Sin ahorro previo no llega nadie</h2><p class="cap">Hogares que pueden pagar según cuánto tengan ahorrado al firmar. El punto rosa es el ahorro elegido; la línea punteada, 84 lotes.</p><svg id="curva" role="img" aria-label="Hogares que pueden pagar según ahorro previo"></svg></div>
  <div class="card"><h2>Dónde viven</h2><p class="cap">Hogares que pueden pagar, por zona. Las rurales son las peor estimadas.</p><div class="bars" id="zonasDem"></div></div>
  <div class="card"><h2>Cómo son</h2><p class="cap">Barra rosa: los que pueden pagar. Marca oscura: todo el universo elegido.</p><div class="bars" id="perfil"></div></div>
 </div></section>
@@ -365,7 +365,7 @@ html{scroll-snap-type:y proximity}.db{scroll-snap-align:start}
 <section class="band plega"><div class="wrap">
 <details class="sec"><summary><p class="q">¿Quiénes pueden pagar el lote?</p><h2>Unos 1.200 hogares con USD 10.000 ahorrados; sin ahorros, ninguno</h2><span class="abrir" aria-hidden="true"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb">
 <div class="twocol"><div class="ant">
-<p><b>El ahorro previo filtra más que la cuota.</b> El anticipo de USD 8.400 no sale del ingreso de un mes. Con USD 15.000 ahorrados, los hogares que pueden pagar suben a unos 2.270.</p>
+<p><b>Frenan el anticipo y el plazo.</b> Un hogar típico tardaría tres años en juntar los USD 8.400, y después el plan pide unos USD 726 por mes. Con USD 15.000 ahorrados, los hogares que pueden pagar suben a unos 2.270.</p>
 <p><b>Dos ingresos en el hogar casi cuadruplican la chance</b>, y un título universitario la sextuplica. El empleo registrado la duplica y además se comprueba con un recibo de sueldo. Personas solas y hogares monoparentales casi no llegan, aunque son 4.700 de los 9.600 hogares sin vivienda propia.</p>
 <p><b>Uno de cada trece</b> hogares que pueden pagar pierde un ingreso y queda sin margen para la cuota en tres meses. Con jefe registrado es el 5,6%; sin registrar, el 10,3%. Es un techo de la mora, no la mora.</p>
 <p><b>Un lote más barato amplía mucho la demanda</b>, pero si es más barato porque no tiene servicios, no es el mismo producto.</p>
@@ -499,7 +499,7 @@ function run(){
  $('pk0').textContent=fmt(ok);$('pk0c').textContent=`lote a ${usd(v.precio)}`;
  {const cuenta=(X,a)=>H.reduce((s,r,i)=>s+(inU(r[1],v.universo)&&X[i]<=a?r[4]:0),0),n0=cuenta(S,0),pz=plan(v.precio,0),n1=cuenta(H.map(r=>needed(r[2],r[3],pz,v)),0),hog=n=>Math.round(n)<1?'no llega ningún hogar':`llegan ${fmt(n)} hogares`;
  $('pdN').textContent=usd(pl.a*v.precio);
- $('pdH').textContent=pl.a?(n1>n0*1.1+1?'El anticipo deja más hogares afuera que la cuota':'Con estos valores, lo que frena es la cuota'):'Sin anticipo, lo que decide es la cuota';
+ $('pdH').textContent=pl.a?(n1>n0*1.1+1?'El anticipo frena, y el plazo también':'Con estos valores, lo que frena es la cuota'):'Sin anticipo, lo que decide es la cuota';
  $('pdT').textContent=pl.a?`Es lo que hay que tener al firmar. Sin ahorro previo ${hog(n0)}. Si todo el anticipo pasara a las cuotas, ${n1<1?'tampoco llegaría ninguno':`podrían entrar ${fmt(n1)} hogares sin ahorros`}.`:`No hay que juntar nada antes de firmar. Sin ahorro previo ${hog(n0)}.`;}
  {const PU=D.puente,hs=PU.map(x=>{const pz=plan(x.z==='Lote del informe'?v.precio:x.p,v.anticipo);let s=0;H.forEach(r=>{if(inU(r[1],v.universo)&&needed(r[2],r[3],pz,v)<=v.ahorro)s+=r[4]});return s}),pm=Math.max(...hs,1);
  $('puente').innerHTML=PU.map((x,i)=>`<div class="r"><span>${x.z==='Lote del informe'?'Precio del simulador':x.z}<small>${usd(x.z==='Lote del informe'?v.precio:x.p)}</small></span><div class="t"><div class="f${x.z==='Lote del informe'?' a':''}" style="width:${hs[i]/pm*100}%"></div></div><span class="n">${fmt(hs[i])}</span></div>`).join('');
@@ -510,7 +510,7 @@ function run(){
  $('puenteS').textContent=`${{noprop:'Hogares sin vivienda propia',inq:'Hogares inquilinos',todos:'Hogares'}[v.universo]} que pueden pagar un lote de 300 m² al precio que estima el modelo de oferta para cada zona, con ${usd(v.ahorro)} ahorrados y hasta ${v.alfa}% del ingreso.`;
  }
  const xs=curva(S,v);last=[xs,v.ahorro,ok];draw($('curva'),xs,v.ahorro,ok,false);
- $('cT').textContent=xs[0][1]<1?'Sin ahorro previo no llega nadie: el anticipo filtra más que la cuota':`Sin ahorro previo ya pueden pagar ${fmt(xs[0][1])} hogares`;
+ $('cT').textContent=xs[0][1]<1?'Sin ahorro previo no llega nadie':`Sin ahorro previo ya pueden pagar ${fmt(xs[0][1])} hogares`;
  const mx=Math.max(...z,1);
  $('zonasDem').innerHTML=C.zonas.map((n,i)=>[n,z[i]]).filter(x=>x[1]>=1).sort((a,b)=>b[1]-a[1]).map(([n,x])=>`<div class="r"><span>${n}</span><div class="t"><div class="f a" style="width:${x/mx*100}%"></div></div><span class="n">${fmt(x)}</span></div>`).join('')||'<p class="note">Con estos valores, ningún hogar puede pagar.</p>';
  $('perfil').innerHTML=['Jefe asalariado registrado','Dos o más con ingresos','Jefe menor de 45 años'].map((n,k)=>{const a=q[0]?q[k+1]/q[0]*100:0,b=u[0]?u[k+1]/u[0]*100:0;

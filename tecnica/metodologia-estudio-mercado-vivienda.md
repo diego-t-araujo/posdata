@@ -44,6 +44,8 @@ El acceso explica 49% de lo que agrega saber en qué zona está el lote.
 
 **Quién puede pagar.** Cada hogar destina al lote lo menor entre una parte de su ingreso (30% en el caso base) y lo que le sobra después de cubrir la canasta básica total ($ 546.926 por adulto equivalente en octubre de 2026). Con eso se calcula cuánto necesita tener ahorrado al firmar para cumplir todos los pagos. Las cuotas se ajustan por salarios, así que se toman constantes en términos reales, al dólar de $ 1.645.
 
+**Cuánto puede ahorrar un hogar.** Con esa misma regla, el hogar mediano sin vivienda propia puede destinar hasta USD 235 por mes, y al 26% no le sobra nada. A ese ritmo, juntar el anticipo de USD 8.400 lleva unos 36 meses. Es un techo, no el ahorro observado, porque no descuenta el alquiler que paga cada hogar. Los USD 726 por mes son el promedio del 70% restante del lote (USD 19.600) repartido en los 27 meses del plan. El caso de 48 cuotas mantiene el 30% de anticipo y reparte el saldo en 48 pagos mensuales de USD 408, sin interés. Con USD 10.000 ahorrados pueden pagarlo 3.129 hogares, contra 1.206 con el plan municipal.
+
 **Atrasos.** Se siguieron 687 hogares de la EPH que pueden pagar el lote y que la encuesta volvió a ver al trimestre siguiente. El 7,8% perdió un ocupado y quedó sin margen para la cuota media (5,6% con jefe asalariado registrado y 10,3% sin registrar). Es un techo de la mora por trimestre, no la mora, porque muchos recuperan el ingreso o se atrasan sin dejar de pagar.
 
 ## 3. Límites
