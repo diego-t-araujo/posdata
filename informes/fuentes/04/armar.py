@@ -1,7 +1,7 @@
-"""Arma el informe N° 04 de Posdata: (oferta y demanda de lotes en Mercedes): informe largo con un tablero de una pantalla en el medio.
+"""Arma el informe técnico de Posdata "Estudio de mercado de vivienda" (oferta y demanda de lotes en Mercedes): informe largo con un tablero de una pantalla en el medio.
 
 Uso (desde esta carpeta):
-    python armar.py            # escribe ../../04.html
+    python armar.py            # escribe ../../../tecnica/estudio-mercado-vivienda.html
     python armar.py salida.html
 
 Orden: cabecera · secciones de oferta (oferta/cuerpo.html, del tablero de precios) · tablero
@@ -61,5 +61,5 @@ def armar(salida):
 
 
 if __name__ == "__main__":
-    destino = sys.argv[1] if len(sys.argv) > 1 else str(AQUI.parent.parent / f"{AQUI.name}.html")
+    destino = sys.argv[1] if len(sys.argv) > 1 else str(AQUI.parent.parent.parent / "tecnica" / "estudio-mercado-vivienda.html")
     print("Escrito:", armar(destino))

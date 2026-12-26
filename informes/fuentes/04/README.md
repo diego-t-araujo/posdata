@@ -1,6 +1,6 @@
-# Fuentes del informe N° 04: oferta y demanda de lotes en Mercedes (diciembre 2026)
+# Fuentes del informe técnico "Estudio de mercado de vivienda: modelo hedónico y SAE" (Mercedes, diciembre 2026)
 
-Todo lo necesario para volver a armar `informes/04.html`: un informe largo con la estética de Posdata:
+Todo lo necesario para volver a armar `tecnica/estudio-mercado-vivienda.html` (antes `informes/04.html`, que ahora redirige): un informe largo con la estética de Posdata:
 y, en el medio, un tablero que ocupa una pantalla (pestañas oferta, demanda, requisitos y atrasos, oferta y demanda).
 
 | Archivo | Qué es |
