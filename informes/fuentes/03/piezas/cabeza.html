@@ -171,9 +171,6 @@ section.band:nth-of-type(even){background-image:var(--geoB);background-position:
 .db .kpi{padding:10px 12px}
 .db .kpi .v{font-size:24px}
 .db .card{padding:12px 14px}}
-@media(prefers-reduced-motion:no-preference){.db .bars .f{transition:width .25s}
-.db .card,.db .kpi{transition:transform .15s,box-shadow .15s}
-.db .card:hover{transform:translateY(-1px)}}
 /* negritas en rosa */
 b,strong{color:var(--neg);font-weight:600}header.band b,.ps b{color:var(--pk)}
 .db b{color:inherit}.db .zk b{color:var(--ink)}
@@ -257,4 +254,14 @@ html{scroll-snap-type:y proximity}.db{scroll-snap-align:start}
 .db .card{min-height:260px}.db .fig.mapc{min-height:520px}.db .fig.tall{min-height:560px}}
 @media(max-width:700px){.db .L-ma,.db .L-ca,.db .L-pr{grid-template-columns:minmax(0,1fr)}.db .L-ma .card{grid-column:1/-1}
 .db .fig.mapc{min-height:440px}.db .kpi .v{font-size:20px}}
+/* respuesta al tocar: los botones ceden apenas, el resto cambia rápido y sin rebotes */
+:root{--sale:cubic-bezier(.23,1,.32,1)}
+.irtab,.seg button,details.sec>summary .abrir,.db .tl a{transition:background-color .15s ease,color .15s ease,transform .16s var(--sale)}
+.mapc path.d{transition:opacity .2s ease}
+@media(prefers-reduced-motion:no-preference){.irtab:active,details.sec>summary:active .abrir{transform:scale(.97)}.seg button:active{transform:scale(.98)}
+details.sec[open]>.secb{transition:opacity .22s var(--sale),transform .22s var(--sale)}
+@starting-style{details.sec[open]>.secb{opacity:0;transform:translateY(-6px)}}}
+.ant p,.pdt,.sub,.lead{text-wrap:pretty}
+.db .filo .n,.bars .n,.kpi .v{font-variant-numeric:tabular-nums}
+@media(hover:none){.irtab:hover,details.sec>summary:hover .abrir{background:none;color:var(--ink)}header .irtab:hover{color:var(--papel)}}
 </style></head>

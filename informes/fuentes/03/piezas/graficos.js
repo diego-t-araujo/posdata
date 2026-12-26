@@ -35,11 +35,18 @@ const LAB={m:['menos de 40','40 a 45','45 a 50','50 a 55','55 a 60','60 o más']
 let modo='m27';
 const valor=r=>modo==='m27'?r[4]:modo==='m23'?r[3]:r[4]-r[3];
 const color=v=>{const b=BINS[modo==='dif'?'d':'m'];return css(b.find(x=>v<x[0])[1])};
+/* el mapa viaja del país a la provincia: 280 ms, se puede interrumpir y no se mueve con movimiento reducido */
+function encuadre(sv){let hoy=null,meta='',id=0;return caja=>{const clave=caja.map(v=>v.toFixed(1)).join(' ');if(clave===meta)return;meta=clave;cancelAnimationFrame(id);
+  const pone=c=>{hoy=c;sv.setAttribute('viewBox',c.join(' '))};
+  if(!hoy||matchMedia('(prefers-reduced-motion: reduce)').matches)return pone(caja);
+  const de=hoy,t0=performance.now(),paso=t=>{const x=Math.min(1,Math.max(0,(t-t0)/280)),e=x<.5?4*x**3:1-(2-2*x)**3/2;
+    pone(caja.map((v,i)=>x===1?v:de[i]+(v-de[i])*e));if(x<1)id=requestAnimationFrame(paso)};
+  id=requestAnimationFrame(paso)}}
 function mapa(id,paths,H,W,acerca){
   const box=$(id),sv=box.querySelector('svg'),tip=box.querySelector('.tip');
   sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
   sv.innerHTML=Object.entries(paths).map(([c,d])=>`<path class="d" data-c="${c}" d="${d}"/>`).join('');
-  const ps=[...sv.querySelectorAll('path')];
+  const ps=[...sv.querySelectorAll('path')],encuadrar=encuadre(sv);
   const paint=()=>{const na=css('--na');ps.forEach(p=>{const r=P[p.dataset.c],f=!!r&&modo!=='m23'&&flip(r);
     p.setAttribute('fill',r?color(valor(r)):na);p.classList.toggle('flip',f);
     p.classList.toggle('fuera',acerca&&!!lugar&&(!r||r[1]!==lugar));
@@ -49,7 +56,7 @@ function mapa(id,paths,H,W,acerca){
     const bs=ps.filter(p=>!lugar||P[p.dataset.c]?.[1]===lugar).map(p=>p.getBBox());
     let x0=Math.min(...bs.map(b=>b.x)),y0=Math.min(...bs.map(b=>b.y)),w=Math.max(...bs.map(b=>b.x+b.width))-x0,h=Math.max(...bs.map(b=>b.y+b.height))-y0;
     const pad=lugar?Math.max(6,(45-Math.max(w,h))/2,Math.max(w,h)*.06):2;
-    sv.setAttribute('viewBox',`${x0-pad} ${y0-pad} ${w+2*pad} ${h+2*pad}`)};
+    encuadrar([x0-pad,y0-pad,w+2*pad,h+2*pad])};
   sv.addEventListener('pointermove',ev=>{const p=ev.target.closest('path');if(!p){tip.style.display='none';return}
     const r=P[p.dataset.c],b=box.getBoundingClientRect();
     const html=r?`<b>${r[0]} · ${r[1]}</b><div>Milei 2023: ${nf(r[3],1)}%</div><div>Milei 2027: ${nf(r[4],1)}% (${sg(r[4]-r[3])})</div><div style="color:var(--ink2)">${nf(r[2])} electores</div>${flip(r)?'<div><b style="display:inline">Pasaría a Kicillof</b></div>':''}`
