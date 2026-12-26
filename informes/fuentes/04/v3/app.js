@@ -57,7 +57,7 @@ function draw(svg,xs,sel,okSel,dark){
  const ymax=Math.max(...xs.map(x=>x[1]),100)*1.1,X=a=>L+a/30000*(W-L-R),Y=y=>T+(1-y/ymax)*(Hh-T-B);
  const step=ymax>4000?1000:ymax>1500?500:ymax>600?200:100,ax=dark?'#9FB0C0':'currentColor',ln=dark?'#F5F3F0':'#234D68';let g='';
  for(let y=0;y<=ymax;y+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="${ax}" stroke-opacity=".18"/><text x="${L-8}" y="${Y(y)+4}" text-anchor="end" font-size="11" fill="${ax}">${fmt(y)}</text>`;
- for(let a=0;a<=30000;a+=5000)g+=`<text x="${X(a)}" y="${Hh-8}" text-anchor="middle" font-size="11" fill="${ax}">${a?a/1000+' mil':'0'}</text>`;
+ for(let a=0;a<=30000;a+=W<420?10000:5000)g+=`<text x="${X(a)}" y="${Hh-8}" text-anchor="middle" font-size="11" fill="${ax}">${a?a/1000+' mil':'0'}</text>`;
  g+=`<line x1="${L}" x2="${W-R}" y1="${Y(84)}" y2="${Y(84)}" stroke="${ax}" stroke-dasharray="3 4"/><text x="${W-R}" y="${Y(84)-6}" text-anchor="end" font-size="11" fill="${ax}">84</text>`;
  g+=`<path d="${xs.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('')}" fill="none" stroke="${ln}" stroke-width="2.5"/>`;
  const r=X(sel)-L>110; // a la izquierda del punto, donde la curva no lo tapa
@@ -76,8 +76,8 @@ function run(){
  $('k1').textContent=fmt(ok);$('k1c').textContent=`con ${usd(v.ahorro)} ahorrados`;
  $('k3').textContent=ok>=84?fmt(ok/84):'–';
  const mes=ok*v.compra/100/12;$('k4').textContent=mes>0?fmt(84/mes):'–';$('k4c').textContent=`si compra el ${v.compra}% por año`;
- const mill=x=>x==null?'–':'$'+nf(x/1e6,1),PQ={noprop:'hogares sin vivienda propia',inq:'inquilinos',todos:'hogares'}[v.universo];
- $('k5').innerHTML=(x=>x==null?'–':mill(x)+'<span class="u"> millones</span>')(mediana(i=>S[i]<=v.ahorro,v));$('k5c').textContent=`por mes, contra ${mill(mediana(()=>1,v))} de todos los ${PQ}`;
+ const mill=x=>x==null?'–':'$'+nf(x/1e6,1);
+ $('k5').innerHTML=(x=>x==null?'–':mill(x)+'<span class="u"> millones</span>')(mediana(i=>S[i]<=v.ahorro,v));$('k5c').textContent=`por mes, contra ${mill(mediana(()=>1,v))} del total`;
  $('pk0').textContent=fmt(ok);$('pk0c').textContent=`lote a ${usd(v.precio)}`;
  {const cuenta=(X,a)=>H.reduce((s,r,i)=>s+(inU(r[1],v.universo)&&X[i]<=a?r[4]:0),0),n0=cuenta(S,0),pz=plan(v.precio,0),n1=cuenta(H.map(r=>needed(r[2],r[3],pz,v)),0),hog=n=>Math.round(n)<1?'no llega ningún hogar':`llegan ${fmt(n)} hogares`;
  $('pdN').textContent=usd(pl.a*v.precio);

@@ -108,7 +108,7 @@ header .rowlab{fill:#D5DCE1}header .axis text{fill:#9FB0C0}header .axis line{str
 @media(max-width:760px){.facts{grid-template-columns:minmax(0,1fr)}}
 
 /* tablero */
-.db{color-scheme:light dark;--dbg:light-dark(#ECE9E4,#012a33);--card:light-dark(#FFFFFF,#0A3F4C);--ink:light-dark(#013440,#F5F3F0);--ink2:light-dark(#33444F,#D5DCE1);--mute:light-dark(#5E6266,#A9B2B8);--plane:light-dark(#E9E5DF,#1E4F5D);--rule:light-dark(#E2DED8,#1E4F5D);--pk:#F66C89;--bar:light-dark(#566B81,#8FB3D1);--abismo:#013440;--papel:#F5F3F0;
+.db{color-scheme:light dark;--fk:auto;--dbg:light-dark(#ECE9E4,#012a33);--card:light-dark(#FFFFFF,#0A3F4C);--ink:light-dark(#013440,#F5F3F0);--ink2:light-dark(#33444F,#D5DCE1);--mute:light-dark(#5E6266,#A9B2B8);--plane:light-dark(#E9E5DF,#1E4F5D);--rule:light-dark(#E2DED8,#1E4F5D);--pk:#F66C89;--bar:light-dark(#566B81,#8FB3D1);--abismo:#013440;--papel:#F5F3F0;
 --sh:0 1px 2px rgb(1 52 64/.06),0 6px 18px rgb(1 52 64/.09),0 18px 40px -18px rgb(1 52 64/.18);--hh:0px}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -204,17 +204,17 @@ header .rowlab{fill:#D5DCE1}header .axis text{fill:#9FB0C0}header .axis line{str
 .db .txt h2{font:400 26px/1.1 "Instrument Serif",serif;margin:18px 0 6px}
 .db .txt h3{font:500 13px "IBM Plex Mono",monospace;margin:14px 0 4px;color:var(--ink2)}
 .db .foot{font:12px "IBM Plex Mono",monospace;color:var(--mute);padding:4px max(2.5vw,14px) 18px}
-.db .L-of{grid-template-columns:260px minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) minmax(0,1fr)}
+.db .L-of{grid-template-columns:260px minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:var(--fk) minmax(0,1fr) minmax(0,1fr)}
 .db .L-of .ctl{grid-row:1/4}
 .db .L-of .kpis{grid-column:2/4}
-.db .L-de{grid-template-columns:290px minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1.1fr) minmax(0,1fr)}
+.db .L-de{grid-template-columns:290px minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:var(--fk) minmax(0,1.1fr) minmax(0,1fr)}
 .db .L-de .slot{grid-row:1/4}
 .db .L-de .kpis{grid-column:2/4}
 .db .L-de .c-curva{grid-row:2/4}
-.db .L-cr{grid-template-columns:290px minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.db .L-cr{grid-template-columns:290px minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:var(--fk) minmax(0,1fr)}
 .db .L-cr .slot{grid-row:1/3}
 .db .L-cr .kpis{grid-column:2/4}
-@media(max-height:860px) and (min-width:1100px){.db .xs-hide{display:none!important}
+@media(max-height:860px) and (min-width:1000px){.db .xs-hide{display:none!important}
 .db #v-oferta .card .cap{display:none}}
 @media(max-height:860px){.db .grid{gap:10px;padding:10px}.db .vista{padding-top:10px;padding-bottom:12px}
 .db .ctl input[type=range]{height:18px;margin:0 0 2px}
@@ -226,9 +226,9 @@ header .rowlab{fill:#D5DCE1}header .axis text{fill:#9FB0C0}header .axis line{str
 .db .kpi{padding:10px 12px}
 .db .kpi .v{font-size:24px}
 .db .card{padding:12px 14px}}
-@media(min-width:1100px) and (min-height:700px){.db .vista:not(#v-metodo){height:calc(100vh - var(--hh));overflow:auto}
+@media(min-width:1000px) and (min-height:700px){.db .vista:not(#v-metodo){height:calc(100vh - var(--hh));overflow:auto}
 .db .vista>.grid{height:100%}}
-@media(max-width:1099px){.db .L-of,.db .L-de,.db .L-cr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:none}
+@media(max-width:999px){.db .L-of,.db .L-de,.db .L-cr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:none}
 .db .L-of .ctl,.db .L-de .slot,.db .L-cr .slot,.db .L-de .c-curva{grid-row:auto}
 .db .L-of .kpis,.db .L-de .kpis,.db .L-cr .kpis{grid-column:1/-1}
 .db .L-of .ctl,.db .L-de .slot,.db .L-cr .slot{grid-column:1/-1}
@@ -275,6 +275,22 @@ header .irtab{color:var(--papel);border-color:var(--papel)}
 #curvaH{width:100%;flex:1;min-height:250px;overflow:visible}#curvaH text{font-family:"IBM Plex Mono",monospace}
 html{scroll-snap-type:y proximity}.db{scroll-snap-align:start}
 
+/* el tablero mide lo mismo en todas las pestañas y entra entero en la pantalla (en el celular sigue el scroll normal) */
+@media(min-width:1000px){.db{--fk:116px}
+.db .top{display:flex;align-items:flex-end;gap:12px 34px;padding-top:8px}.db .top .row1{display:contents}.db .tl{order:1;margin:0;flex:none}.db .dbt{padding-bottom:11px;white-space:nowrap}
+.db .vista{height:max(100vh - var(--hh),500px);overflow:auto}.db .vista>.grid{height:100%}
+.db .card,.db .ctl,.db .fill,.db .fill>.fig,.db .fig.tall,.db .fig.sk,.db .fig.mapc,.db .yb{min-height:0}
+.db .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.db .kpi{overflow:hidden}
+.db .ctl .pt.fuente{padding-top:8px}.db .slot{display:flex;flex-direction:column}.db .slot>.ctl{flex:1}}
+@media(min-width:1000px) and (max-height:800px){.db{--fk:86px}.db .vista{padding-top:6px;padding-bottom:8px}.db .grid{gap:8px;padding:8px;border-radius:14px}.db .kpis{gap:8px}
+.db .kpi{padding:7px 11px}.db .kpi h3{font-size:12px;margin:0 0 2px;line-height:1.25}.db .kpi .v{font-size:22px}.db .kpi .c{font-size:12px;line-height:1.25;margin-top:2px}
+.db .card{padding:10px 13px}.db .card h2{font-size:20px}.db .card .cap{font-size:12px;line-height:1.35;margin:1px 0 5px}.db .legend{margin:0 0 4px;font-size:12.5px}
+.db .ctl{padding:9px 13px}.db .ctl .pt{font-size:11.5px;line-height:1.35}}
+@media(min-width:1000px) and (max-width:1199px){.db{--fk:102px}}
+@media(min-width:1000px) and (max-height:800px){.per .r{padding-top:2px;padding-bottom:2px}.per .r .t b{font-size:13px}.db .bars.few{gap:8px}
+.db .plan{height:20px}.db .zl button{min-height:32px}.db .seg button{min-height:32px}}
+@media(min-width:1000px) and (max-height:660px){.db .filo{gap:1px;margin:3px 0}.db .filo .r{padding:1px 4px}.hb{gap:0 12px;font-size:12.5px;line-height:1.15}.hb .tr{height:20px}.hb .br{top:3px}.hb .vl{top:2px}.db .bars .r{min-height:16px;padding-top:0;padding-bottom:0}}
+.db .seg button{margin-top:0}
 </style></head><body>
 <header class="band"><div class="wrap">
 <div class="brandrow"><div><a class="logo" href="../index.html" aria-label="Posdata: volver al inicio" style="text-decoration:none"><span class="pk">P</span>os<span class="pk">d</span>ata<span class="colon" aria-hidden="true"><i></i><i></i></span></a><div class="slogan">Ah, y una cosa más: ¿cómo se estudia un mercado de vivienda?</div></div><div class="meta"><a href="../index.html#informes" style="color:inherit">← Todos los informes</a> · Informe técnico · Diciembre de 2026 · Por <a href="https://www.linkedin.com/in/araujo-poume-tomas/" target="_blank" rel="noopener" style="color:inherit">Diego Tomás Araujo Poumé</a></div></div>
@@ -328,7 +344,7 @@ html{scroll-snap-type:y proximity}.db{scroll-snap-align:start}
  </form></div>
  <div class="kpis">
   <div class="kpi"><h3>Hogares que pueden pagar el lote</h3><div class="v" id="k1">–</div><div class="c" id="k1c"></div></div>
-  <div class="kpi"><h3>De cada cuántos tiene que comprar uno para vender 84 lotes</h3><div class="v" id="k3">–</div><div class="c">hogares que pueden pagar</div></div>
+  <div class="kpi"><h3>Tendría que comprar uno de cada</h3><div class="v" id="k3">–</div><div class="c">hogares, para vender los 84 lotes</div></div>
   <div class="kpi"><h3>Meses para vender 84 lotes</h3><div class="v" id="k4">–</div><div class="c" id="k4c"></div></div>
   <div class="kpi"><h3>Ingreso mediano de los que pueden pagar</h3><div class="v" id="k5">–</div><div class="c" id="k5c"></div></div>
  </div>
@@ -343,7 +359,7 @@ html{scroll-snap-type:y proximity}.db{scroll-snap-align:start}
   <div class="kpi"><h3>Pueden pagar al precio elegido</h3><div class="v" id="pk0">–</div><div class="c" id="pk0c"></div></div>
   <div class="kpi"><h3>Al precio de la expansión Oeste</h3><div class="v" id="pk1">–</div><div class="c" id="pk1c"></div></div>
   <div class="kpi"><h3>Al precio del primer anillo</h3><div class="v" id="pk2">–</div><div class="c" id="pk2c"></div></div>
-  <div class="kpi"><h3>Cuántas veces más demanda en el Oeste</h3><div class="v" id="pk3">–</div><div class="c">frente al primer anillo</div></div>
+  <div class="kpi"><h3>Veces más demanda en el Oeste</h3><div class="v" id="pk3">–</div><div class="c">frente al primer anillo</div></div>
  </div>
  <div class="card"><h2 id="puenteH"></h2><p class="cap" id="puenteS"></p><div class="bars" id="puente"></div></div>
  <div class="card pd"><span class="lbl" style="color:#9FB0C0">Anticipo al firmar</span><div class="big" id="pdN"></div><h2 style="margin-top:10px" id="pdH"></h2>
@@ -475,7 +491,7 @@ function draw(svg,xs,sel,okSel,dark){
  const ymax=Math.max(...xs.map(x=>x[1]),100)*1.1,X=a=>L+a/30000*(W-L-R),Y=y=>T+(1-y/ymax)*(Hh-T-B);
  const step=ymax>4000?1000:ymax>1500?500:ymax>600?200:100,ax=dark?'#9FB0C0':'currentColor',ln=dark?'#F5F3F0':'#234D68';let g='';
  for(let y=0;y<=ymax;y+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="${ax}" stroke-opacity=".18"/><text x="${L-8}" y="${Y(y)+4}" text-anchor="end" font-size="11" fill="${ax}">${fmt(y)}</text>`;
- for(let a=0;a<=30000;a+=5000)g+=`<text x="${X(a)}" y="${Hh-8}" text-anchor="middle" font-size="11" fill="${ax}">${a?a/1000+' mil':'0'}</text>`;
+ for(let a=0;a<=30000;a+=W<420?10000:5000)g+=`<text x="${X(a)}" y="${Hh-8}" text-anchor="middle" font-size="11" fill="${ax}">${a?a/1000+' mil':'0'}</text>`;
  g+=`<line x1="${L}" x2="${W-R}" y1="${Y(84)}" y2="${Y(84)}" stroke="${ax}" stroke-dasharray="3 4"/><text x="${W-R}" y="${Y(84)-6}" text-anchor="end" font-size="11" fill="${ax}">84</text>`;
  g+=`<path d="${xs.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('')}" fill="none" stroke="${ln}" stroke-width="2.5"/>`;
  const r=X(sel)-L>110; // a la izquierda del punto, donde la curva no lo tapa
@@ -494,8 +510,8 @@ function run(){
  $('k1').textContent=fmt(ok);$('k1c').textContent=`con ${usd(v.ahorro)} ahorrados`;
  $('k3').textContent=ok>=84?fmt(ok/84):'–';
  const mes=ok*v.compra/100/12;$('k4').textContent=mes>0?fmt(84/mes):'–';$('k4c').textContent=`si compra el ${v.compra}% por año`;
- const mill=x=>x==null?'–':'$'+nf(x/1e6,1),PQ={noprop:'hogares sin vivienda propia',inq:'inquilinos',todos:'hogares'}[v.universo];
- $('k5').innerHTML=(x=>x==null?'–':mill(x)+'<span class="u"> millones</span>')(mediana(i=>S[i]<=v.ahorro,v));$('k5c').textContent=`por mes, contra ${mill(mediana(()=>1,v))} de todos los ${PQ}`;
+ const mill=x=>x==null?'–':'$'+nf(x/1e6,1);
+ $('k5').innerHTML=(x=>x==null?'–':mill(x)+'<span class="u"> millones</span>')(mediana(i=>S[i]<=v.ahorro,v));$('k5c').textContent=`por mes, contra ${mill(mediana(()=>1,v))} del total`;
  $('pk0').textContent=fmt(ok);$('pk0c').textContent=`lote a ${usd(v.precio)}`;
  {const cuenta=(X,a)=>H.reduce((s,r,i)=>s+(inU(r[1],v.universo)&&X[i]<=a?r[4]:0),0),n0=cuenta(S,0),pz=plan(v.precio,0),n1=cuenta(H.map(r=>needed(r[2],r[3],pz,v)),0),hog=n=>Math.round(n)<1?'no llega ningún hogar':`llegan ${fmt(n)} hogares`;
  $('pdN').textContent=usd(pl.a*v.precio);

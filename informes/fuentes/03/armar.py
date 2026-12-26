@@ -39,6 +39,14 @@ PROVINCIAS = {
 }
 # Los nombres de departamento vienen en mayúsculas y sin tildes: se recuperan las más comunes.
 TILDES = {
+    "Lanus": "Lanús",
+    "Chascomus": "Chascomús",
+    "Suarez": "Suárez",
+    "Exaltacion": "Exaltación",
+    "Guamini": "Guaminí",
+    "Hipolito": "Hipólito",
+    "Loberia": "Lobería",
+    "Pueyrredon": "Pueyrredón",
     "Rio": "Río",
     "Jose": "José",
     "Martin": "Martín",
@@ -152,6 +160,34 @@ def malvinas(trazo):
     return "".join(i for i in islas if float(re.match(r"M([\d.]+)", i).group(1)) < 200)
 
 
+def cajas(trazo):
+    xy = [(float(x), float(y)) for x, y in re.findall(r"(-?[\d.]+) (-?[\d.]+)", trazo)]
+    xs, ys = zip(*xy)
+    return (min(xs), max(xs)), (min(ys), max(ys))
+
+
+def detallar(main, amba):
+    """Pone los contornos finos de la Ciudad y el conurbano en el mapa del país.
+
+    Los dos mapas tienen la misma proyección y cambian de escala y origen: se ajustan con los
+    departamentos que están en ambos. Así la Ciudad se lee al acercarse y no le faltan comunas.
+    """
+    comunes = [c for c in amba if main.get(c)]
+    ejes = []
+    for eje in (0, 1):
+        p = pd.DataFrame([(a, m) for c in comunes for a, m in zip(cajas(amba[c])[eje], cajas(main[c])[eje])],
+                         columns=["a", "m"])
+        for _ in range(4):  # se descartan los contornos que la simplificación deformó
+            k = p.a.cov(p.m) / p.a.var()
+            b = p.m.mean() - k * p.a.mean()
+            p = p[(p.m - k * p.a - b).abs() < 0.15]
+        ejes.append((k, b))
+    (kx, bx), (ky, by) = ejes
+    fino = lambda t: re.sub(r"(-?[\d.]+) (-?[\d.]+)",
+                            lambda m: f"{float(m[1]) * kx + bx:.3f} {float(m[2]) * ky + by:.3f}", t)
+    return {**main, **{c: fino(t) for c, t in amba.items()}}
+
+
 def preparar():
     d = pd.read_csv(DATOS / "proyeccion_2027_departamento.csv", dtype={"cod_depto": str})
     esc = pd.read_csv(DATOS / "escenarios.csv")
@@ -161,6 +197,7 @@ def preparar():
     geo["main"] = {c: malvinas(t) if c == "94999" else t for c, t in geo["main"].items() if t}
     geo["H"] = round(max(float(y) for t in geo["main"].values()
                          for y in re.findall(r"[ML]?[\d.]+ ([\d.]+)", t)) + 8, 1)
+    geo = {"main": detallar(geo["main"], geo["amba"]), "H": geo["H"]}
     d["prov"] = d.provincia.map(PROVINCIAS)
     assert d.prov.notna().all(), d.provincia[d.prov.isna()].unique()
     d["nom"] = d.departamento.map(nombre)
