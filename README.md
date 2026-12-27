@@ -28,3 +28,14 @@ Los informes interactivos (desde el N° 01) se arman con `informes/fuentes/NN/ar
 Abismo #013440 · Petróleo #234D68 · Pizarra #566B81 · Rosa #F66C89 · Rosa texto #C7375A · Papel #F5F3F0.
 
 Regla: una sola cosa en rosa por pieza, el dato.
+
+## Estética de los informes
+
+- Cabecera sobre Abismo, sin fila de cifras. Los círculos y las líneas decorativas van solo ahí.
+- Tablero claro sobre Abismo, con los mismos márgenes que la cabecera. Las cifras destacadas van solo en el tablero, alternan rosa y Abismo y cambian con los controles.
+- En la computadora el tablero entra entero en la pantalla y mide lo mismo en todas las pestañas (probar desde 1024 × 640 y 1280 × 600). Si algo no entra, se acorta el texto o se saca contenido antes de achicar la letra. En el celular sigue el scroll normal.
+- Después del tablero, pocos apartados plegables sobre Abismo, sin anidar, y el P.D. El método va en un documento aparte.
+- Pocas etiquetas sobre los títulos, solo las que informan.
+- Las negritas, leídas solas, forman un texto que se entiende de corrido.
+- En temas electorales, violeta para La Libertad Avanza.
+- Las skills de diseño que usa Claude están en `.claude/skills/`.

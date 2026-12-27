@@ -26,10 +26,10 @@ function chart(id,o){
     const X=i=>m.l+(i-i0)/(i1-i0)*(W-m.l-m.r),Y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);
     let g='';
     ty.forEach(v=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css('--rule')}"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="${css('--mute')}">${o.fy(v)}</text>`});
-    if(o.shade&&lo<o.shade.at){const t=Math.min(o.shade.at,hi);g+=`<rect x="${m.l}" y="${Y(t)}" width="${W-m.l-m.r}" height="${Y(lo)-Y(t)}" fill="${css('--neg')}" fill-opacity=".1"/><text x="${W-m.r-8}" y="${Y(lo)-8}" text-anchor="end" font-size="12" fill="${css('--neg')}">${o.shade.label}</text>`}
+    if(o.shade&&lo<o.shade.at){const t=Math.min(o.shade.at,hi);g+=`<rect x="${m.l}" y="${Y(t)}" width="${W-m.l-m.r}" height="${Y(lo)-Y(t)}" fill="${css('--neg')}" fill-opacity=".1"/><text x="${W-m.r-8}" y="${Y(lo)-8}" text-anchor="end" font-size="12" fill="${css('--neg')}">${W-m.l-m.r>250?o.shade.label:'Pierde'}</text>`}
     if(o.ref!=null)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(o.ref)}" y2="${Y(o.ref)}" stroke="${css('--ink2')}" stroke-dasharray="3 3"/>`;
     const span=(i1-i0)/12,stepY=span>6?(narrow?3:2):1;
-    const short=span<=2.5,mstep=span<=1.2?(narrow?3:2):(narrow?6:3);
+    const short=span<=2.5,mstep=[2,3,6].find(k=>(W-m.l-m.r)*k/12/span>=56)||6;
     o.dates.forEach((d,i)=>{if(i<i0||i>i1)return;const mo=+d.slice(5),y=+d.slice(0,4);let t;
       if(short){if((mo-1)%mstep)return;t=mo==1?String(y):lab(d)}else{if(mo!==1||y%stepY)return;t=String(y)}
       g+=`<line x1="${X(i)}" x2="${X(i)}" y1="${H-m.b}" y2="${H-m.b+4}" stroke="${css('--mute')}"/><text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="${css('--mute')}">${t}</text>`});
@@ -119,7 +119,7 @@ const drawE=chart('figE',{dates:E.d,series:serE,from:()=>per.a,to:()=>per.b,keep
   agl:[['Total aglomerados',0.0,-0.8],['Gran Buenos Aires',-0.1,-0.9],['Aglomerados del interior',0.4,-0.5],['Gran La Plata',1.7,2.5],['Gran Mendoza',0.4,0.5],['Gran Rosario',0.3,0.1],['Gran Mar del Plata',0.4,0.0],['Gran Córdoba',0.2,-1.4],['Gran Santa Fe',-0.3,-1.4],['Gran Jujuy',0.1,-1.8],['Gran Tucumán',0.1,-1.9],['Gran Bahía Blanca',0.2,-2.5],['Gran Paraná',0.3,-3.6]]};
  let corte='rama',col=2;const box=$('figF'),sub=$('subF');
  const draw=()=>{let rows=EIL[corte].slice();const nfix=corte==='agl'?3:1;const head=rows.splice(0,nfix);rows.sort((a,b)=>b[col]-a[col]);rows=[...head,...rows];
-   const M=Math.max(...rows.map(r=>Math.abs(r[col])),0.5)*1.35;
+   const M=Math.max(...rows.map(r=>Math.abs(r[col])),0.5)*1.75;
    sub.textContent=(col===2?'Septiembre de 2026 contra septiembre de 2025':'Septiembre de 2026 contra agosto de 2026')+(corte==='rama'?', por rama de actividad.':corte==='tam'?', por tamaño de empresa.':', por aglomerado.');
    box.innerHTML=rows.map((r,k)=>{const v=r[col],w=Math.abs(v)/M*50,l=v<0?50-w:50,c=v<0?'--pk':'--s2';
      const lbl=(v>0?'+':v<0?'−':'')+nf(Math.abs(v),1)+'%';
@@ -127,7 +127,7 @@ const drawE=chart('figE',{dates:E.d,series:serE,from:()=>per.a,to:()=>per.b,keep
  const G={rama:'rama',tam:'tamaño',agl:'aglomerado'};
  const todo=()=>{draw();const T=EIL[corte][0],F=EIL[corte].slice(corte==='agl'?3:1).sort((a,b)=>a[col]-b[col]),mn=F[0],mx=F[F.length-1],v=r=>sig(r[col],1)+'%',cmp=col===2?'contra sep-25':'contra ago-26';
   $('tF').textContent={rama:['En un mes, el empleo quedó igual','En un año, solo crecieron Comercio y los Servicios comunales'],tam:['En un mes, solo cayeron las empresas grandes','En un año, cayeron las empresas chicas y las grandes'],agl:['En un mes, el interior creció y el Gran Buenos Aires cayó','En un año, cayeron el Gran Buenos Aires y buena parte del interior']}[corte][col-1];
-  kpis('kF',[['Empleo privado en empresas',v(T),`en sep-26, ${cmp}`],['Entradas y salidas en el mes','1,9<span class="u"> cada 100</span>','entra la misma cantidad que sale'],[col===2||mn[col]<0?`Donde más cae, por ${G[corte]}`:`Donde menos crece, por ${G[corte]}`,v(mn),mn[0]],[`Donde ${mx[col]>0?'más crece':'no cayó'}, por ${G[corte]}`,v(mx),mx[0]]])};
+  kpis('kF',[['Empleo privado en empresas',v(T),`en sep-26, ${cmp}`],['Entradas y salidas en el mes','1,9<span class="u"> cada 100</span>','entran tantos como salen'],[col===2||mn[col]<0?`Donde más cae, por ${G[corte]}`:`Donde menos crece, por ${G[corte]}`,v(mn),mn[0].split(',')[0]],[`Donde ${mx[col]>0?'más crece':'no cayó'}, por ${G[corte]}`,v(mx),mx[0].split(',')[0]]])};
  $('fCorte').onchange=ev=>{corte=ev.target.value;todo()};
  segs('fPer',[['Un año atrás',2],['Un mes atrás',1]],0,v=>{col=v;todo()});
  todo();}
@@ -190,7 +190,7 @@ segs('rSM',[['Sin mínimo',false],['Con mínimo',true]],0,v=>{conSM=v;setR();dra
    const nb=neto?'neto':'bruto',nc=v=>nf(v/100,2)+'<span class="u"> canastas</span>',ant=v=>`en ${lab(R.d[L])}${P>=0&&v[P]!=null?`, ${nf(v[P]/100,2)} un año antes`:''}`,qs=sal==='med'?'mediano':'promedio';
    let n=0,ok=0;for(let i=a0;i<=b0;i++)if(!isSac(i)&&vs[i]!=null){n++;if(vs[i]>=100)ok++}
    $('tC').textContent=`Un sueldo ${qs} ${nb} ${vs[L]<200?`cubre el ${pc(vs[L])} de la canasta`:`compra ${nf(vs[L]/100,1)} canastas`} de ${can==='cbt'?'pobreza':'indigencia'} de ${hog.ae===1?'un adulto':'una familia de '+{3:'tres',4:'cuatro',5:'cinco'}[hog.n[0]]}`;
-   kpis('kC',[[`Compra un sueldo mediano ${nb}`,nc(vm[L]),ant(vm)],[`Compra un sueldo promedio ${nb}`,nc(vp[L]),ant(vp)],[`Meses en que alcanzó un sueldo ${qs}`,`${ok}<span class="u"> de ${n}</span>`,`entre ${lab(R.d[a0])} y ${lab(R.d[b0])}, sin aguinaldos`],[`${can==='cbt'?'Canasta total':'Canasta alimentaria'} del hogar`,'$'+nf(R[can][L]*hog.ae),`por mes, en ${lab(R.d[L])}`]]);
+   kpis('kC',[[`Compra un sueldo mediano ${nb}`,nc(vm[L]),ant(vm)],[`Compra un sueldo promedio ${nb}`,nc(vp[L]),ant(vp)],[`Meses en que alcanzó un sueldo ${qs}`,`${ok}<span class="u"> de ${n}</span>`,`de ${lab(R.d[a0])} a ${lab(R.d[b0])}`],[`${can==='cbt'?'Canasta total':'Canasta alimentaria'} del hogar`,'$'+nf(R[can][L]*hog.ae),`por mes, en ${lab(R.d[L])}`]]);
    draw()};
  segs('cSal',[['Mediano','med'],['Promedio','prom']],0,v=>{sal=v;upd()});
  segs('cNet',[['Neto',true],['Bruto',false]],0,v=>{neto=v;upd()});

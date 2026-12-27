@@ -62,7 +62,7 @@ section+section{border-top:1px solid var(--plane)}
 
 /* tablero */
 /* el panel queda siempre claro por dentro, aunque el sistema esté en modo oscuro */
-.db{color-scheme:light;--dbg:light-dark(#ECE9E4,#012a33);--card:light-dark(#FFFFFF,#0A3F4C);--ink:light-dark(#013440,#F5F3F0);--ink2:light-dark(#33444F,#D5DCE1);--mute:light-dark(#5E6266,#A9B2B8);--plane:light-dark(#E9E5DF,#1E4F5D);--rule:light-dark(#E2DED8,#1E4F5D);--pk:#F66C89;--bar:light-dark(#566B81,#8FB3D1);--abismo:#013440;--papel:#F5F3F0;
+.db{color-scheme:light;--fk:auto;--dbg:light-dark(#ECE9E4,#012a33);--card:light-dark(#FFFFFF,#0A3F4C);--ink:light-dark(#013440,#F5F3F0);--ink2:light-dark(#33444F,#D5DCE1);--mute:light-dark(#5E6266,#A9B2B8);--plane:light-dark(#E9E5DF,#1E4F5D);--rule:light-dark(#E2DED8,#1E4F5D);--pk:#F66C89;--bar:light-dark(#566B81,#8FB3D1);--abismo:#013440;--papel:#F5F3F0;
 --sh:0 1px 2px rgb(1 52 64/.06),0 6px 18px rgb(1 52 64/.09),0 18px 40px -18px rgb(1 52 64/.18);--hh:0px}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -171,12 +171,12 @@ html{scroll-snap-type:y proximity}.db{scroll-snap-align:start}
 .db .ctl .seg button{padding:0 4px;margin:0;width:auto;border:0;border-radius:0}
 .db .card h2{font-size:22px}
 .db .slot{grid-row:1/3}.db .kpis{grid-column:2/-1}
-.db .L-ma{grid-template-columns:250px minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
-.db .L-ca{grid-template-columns:250px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
-.db .L-pr{grid-template-columns:250px minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.db .L-ma{grid-template-columns:250px minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:var(--fk) minmax(0,1fr)}
+.db .L-ca{grid-template-columns:250px minmax(0,1fr);grid-template-rows:var(--fk) minmax(0,1fr)}
+.db .L-pr{grid-template-columns:250px minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:var(--fk) minmax(0,1fr)}
 .db .fill>.fig{flex:1;min-height:300px}
-@media(min-width:1100px) and (min-height:700px){.db .vista{height:calc(100vh - var(--hh));overflow:auto}.db .vista>.grid{height:100%}}
-@media(max-width:1099px){.db .L-ma,.db .L-ca,.db .L-pr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:none}
+@media(min-width:1000px) and (min-height:700px){.db .vista{height:calc(100vh - var(--hh));overflow:auto}.db .vista>.grid{height:100%}}
+@media(max-width:999px){.db .L-ma,.db .L-ca,.db .L-pr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:none}
 .db .slot,.db .kpis,.db .L-ca .card,.db .L-pr .card{grid-row:auto;grid-column:1/-1}
 .db .card{min-height:260px}}
 @media(max-width:700px){.db .L-ma,.db .L-ca,.db .L-pr{grid-template-columns:minmax(0,1fr)}.db .L-ma .card{grid-column:1/-1}
@@ -198,8 +198,8 @@ details.sec[open]>.secb{transition:opacity .22s var(--sale),transform .22s var(-
 .db .ctl>div[data-solo]+.fuente{margin-top:auto}.db .ctl .grupo{margin-bottom:16px}
 .db .ctl .seg button{white-space:nowrap}
 .db .ctl .hd2{display:flex;justify-content:space-between;align-items:baseline}
-.db .L-uno{grid-template-columns:250px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
-@media(max-width:1099px){.db .L-uno{grid-template-columns:minmax(0,1fr);grid-template-rows:none}}
+.db .L-uno{grid-template-columns:250px minmax(0,1fr);grid-template-rows:var(--fk) minmax(0,1fr)}
+@media(max-width:999px){.db .L-uno{grid-template-columns:minmax(0,1fr);grid-template-rows:none}}
 .db .legend{font-size:13px;margin:0 0 8px}
 .db .kpi .v .n{font:400 20px/1.15 "Instrument Serif",serif;letter-spacing:0;white-space:normal;display:block}
 .db .kpi h3,.db .kpi .c{text-wrap:pretty}
@@ -241,6 +241,22 @@ details.sec[open]>.secb{transition:opacity .22s var(--sale),transform .22s var(-
 .mz .lb{position:absolute;font:11.5px "IBM Plex Mono",monospace;white-space:nowrap;transform:translateX(-50%)}.mz .lb.e{font-weight:500}
 .per .dd{font:500 13px "IBM Plex Mono",monospace;text-align:right;white-space:nowrap}
 @media(max-width:600px){.per .hd{display:none}.per .r{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 62px}.per .t{grid-column:1/-1;margin-bottom:6px}.hb{grid-template-columns:minmax(0,1fr)}.hb .nm{text-align:left;margin-top:4px}.yb{min-height:240px}.yv{font-size:10px}.yv .pc,.yy .pc{display:none}}
+/* el tablero mide lo mismo en todas las pestañas y entra entero en la pantalla (en el celular sigue el scroll normal) */
+@media(min-width:1000px){.db{--fk:116px}
+.db .top{display:flex;align-items:flex-end;gap:12px 34px;padding-top:8px}.db .top .row1{display:contents}.db .tl{order:1;margin:0;flex:none}.db .dbt{padding-bottom:11px;white-space:nowrap}
+.db .vista{height:max(100vh - var(--hh),500px);overflow:auto}.db .vista>.grid{height:100%}
+.db .card,.db .ctl,.db .fill,.db .fill>.fig,.db .fig.tall,.db .fig.sk,.db .fig.mapc,.db .yb{min-height:0}
+.db .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.db .kpi{overflow:hidden}
+.db .ctl .pt.fuente{padding-top:8px}.db .slot{display:flex;flex-direction:column}.db .slot>.ctl{flex:1}}
+@media(min-width:1000px) and (max-height:800px){.db{--fk:86px}.db .vista{padding-top:6px;padding-bottom:8px}.db .grid{gap:8px;padding:8px;border-radius:14px}.db .kpis{gap:8px}
+.db .kpi{padding:7px 11px}.db .kpi h3{font-size:12px;margin:0 0 2px;line-height:1.25}.db .kpi .v{font-size:22px}.db .kpi .c{font-size:12px;line-height:1.25;margin-top:2px}
+.db .card{padding:10px 13px}.db .card h2{font-size:20px}.db .card .cap{font-size:12px;line-height:1.35;margin:1px 0 5px}.db .legend{margin:0 0 4px;font-size:12.5px}
+.db .ctl{padding:9px 13px}.db .ctl .pt{font-size:11.5px;line-height:1.35}}
+@media(min-width:1000px) and (max-width:1199px){.db{--fk:102px}}
+@media(min-width:1000px) and (max-height:800px){.per .r{padding-top:2px;padding-bottom:2px}.per .r .t b{font-size:13px}.db .bars.few{gap:8px}
+.db .plan{height:20px}.db .zl button{min-height:32px}.db .seg button{min-height:32px}}
+@media(min-width:1000px) and (max-height:660px){.db .filo{gap:1px;margin:3px 0}.db .filo .r{padding:1px 4px}.hb{gap:0 12px;font-size:12.5px;line-height:1.15}.hb .tr{height:20px}.hb .br{top:3px}.hb .vl{top:2px}.db .bars .r{min-height:16px;padding-top:0;padding-bottom:0}}
+.db .seg button{margin-top:0}
 </style></head>
 <body>
 <header class="band"><div class="wrap">
@@ -380,10 +396,10 @@ function chart(id,o){
     const X=i=>m.l+(i-i0)/(i1-i0)*(W-m.l-m.r),Y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);
     let g='';
     ty.forEach(v=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css('--rule')}"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="${css('--mute')}">${o.fy(v)}</text>`});
-    if(o.shade&&lo<o.shade.at){const t=Math.min(o.shade.at,hi);g+=`<rect x="${m.l}" y="${Y(t)}" width="${W-m.l-m.r}" height="${Y(lo)-Y(t)}" fill="${css('--neg')}" fill-opacity=".1"/><text x="${W-m.r-8}" y="${Y(lo)-8}" text-anchor="end" font-size="12" fill="${css('--neg')}">${o.shade.label}</text>`}
+    if(o.shade&&lo<o.shade.at){const t=Math.min(o.shade.at,hi);g+=`<rect x="${m.l}" y="${Y(t)}" width="${W-m.l-m.r}" height="${Y(lo)-Y(t)}" fill="${css('--neg')}" fill-opacity=".1"/><text x="${W-m.r-8}" y="${Y(lo)-8}" text-anchor="end" font-size="12" fill="${css('--neg')}">${W-m.l-m.r>250?o.shade.label:'Pierde'}</text>`}
     if(o.ref!=null)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(o.ref)}" y2="${Y(o.ref)}" stroke="${css('--ink2')}" stroke-dasharray="3 3"/>`;
     const span=(i1-i0)/12,stepY=span>6?(narrow?3:2):1;
-    const short=span<=2.5,mstep=span<=1.2?(narrow?3:2):(narrow?6:3);
+    const short=span<=2.5,mstep=[2,3,6].find(k=>(W-m.l-m.r)*k/12/span>=56)||6;
     o.dates.forEach((d,i)=>{if(i<i0||i>i1)return;const mo=+d.slice(5),y=+d.slice(0,4);let t;
       if(short){if((mo-1)%mstep)return;t=mo==1?String(y):lab(d)}else{if(mo!==1||y%stepY)return;t=String(y)}
       g+=`<line x1="${X(i)}" x2="${X(i)}" y1="${H-m.b}" y2="${H-m.b+4}" stroke="${css('--mute')}"/><text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="${css('--mute')}">${t}</text>`});
@@ -473,7 +489,7 @@ const drawE=chart('figE',{dates:E.d,series:serE,from:()=>per.a,to:()=>per.b,keep
   agl:[['Total aglomerados',0.0,-0.8],['Gran Buenos Aires',-0.1,-0.9],['Aglomerados del interior',0.4,-0.5],['Gran La Plata',1.7,2.5],['Gran Mendoza',0.4,0.5],['Gran Rosario',0.3,0.1],['Gran Mar del Plata',0.4,0.0],['Gran Córdoba',0.2,-1.4],['Gran Santa Fe',-0.3,-1.4],['Gran Jujuy',0.1,-1.8],['Gran Tucumán',0.1,-1.9],['Gran Bahía Blanca',0.2,-2.5],['Gran Paraná',0.3,-3.6]]};
  let corte='rama',col=2;const box=$('figF'),sub=$('subF');
  const draw=()=>{let rows=EIL[corte].slice();const nfix=corte==='agl'?3:1;const head=rows.splice(0,nfix);rows.sort((a,b)=>b[col]-a[col]);rows=[...head,...rows];
-   const M=Math.max(...rows.map(r=>Math.abs(r[col])),0.5)*1.35;
+   const M=Math.max(...rows.map(r=>Math.abs(r[col])),0.5)*1.75;
    sub.textContent=(col===2?'Septiembre de 2026 contra septiembre de 2025':'Septiembre de 2026 contra agosto de 2026')+(corte==='rama'?', por rama de actividad.':corte==='tam'?', por tamaño de empresa.':', por aglomerado.');
    box.innerHTML=rows.map((r,k)=>{const v=r[col],w=Math.abs(v)/M*50,l=v<0?50-w:50,c=v<0?'--pk':'--s2';
      const lbl=(v>0?'+':v<0?'−':'')+nf(Math.abs(v),1)+'%';
@@ -481,7 +497,7 @@ const drawE=chart('figE',{dates:E.d,series:serE,from:()=>per.a,to:()=>per.b,keep
  const G={rama:'rama',tam:'tamaño',agl:'aglomerado'};
  const todo=()=>{draw();const T=EIL[corte][0],F=EIL[corte].slice(corte==='agl'?3:1).sort((a,b)=>a[col]-b[col]),mn=F[0],mx=F[F.length-1],v=r=>sig(r[col],1)+'%',cmp=col===2?'contra sep-25':'contra ago-26';
   $('tF').textContent={rama:['En un mes, el empleo quedó igual','En un año, solo crecieron Comercio y los Servicios comunales'],tam:['En un mes, solo cayeron las empresas grandes','En un año, cayeron las empresas chicas y las grandes'],agl:['En un mes, el interior creció y el Gran Buenos Aires cayó','En un año, cayeron el Gran Buenos Aires y buena parte del interior']}[corte][col-1];
-  kpis('kF',[['Empleo privado en empresas',v(T),`en sep-26, ${cmp}`],['Entradas y salidas en el mes','1,9<span class="u"> cada 100</span>','entra la misma cantidad que sale'],[col===2||mn[col]<0?`Donde más cae, por ${G[corte]}`:`Donde menos crece, por ${G[corte]}`,v(mn),mn[0]],[`Donde ${mx[col]>0?'más crece':'no cayó'}, por ${G[corte]}`,v(mx),mx[0]]])};
+  kpis('kF',[['Empleo privado en empresas',v(T),`en sep-26, ${cmp}`],['Entradas y salidas en el mes','1,9<span class="u"> cada 100</span>','entran tantos como salen'],[col===2||mn[col]<0?`Donde más cae, por ${G[corte]}`:`Donde menos crece, por ${G[corte]}`,v(mn),mn[0].split(',')[0]],[`Donde ${mx[col]>0?'más crece':'no cayó'}, por ${G[corte]}`,v(mx),mx[0].split(',')[0]]])};
  $('fCorte').onchange=ev=>{corte=ev.target.value;todo()};
  segs('fPer',[['Un año atrás',2],['Un mes atrás',1]],0,v=>{col=v;todo()});
  todo();}
@@ -544,7 +560,7 @@ segs('rSM',[['Sin mínimo',false],['Con mínimo',true]],0,v=>{conSM=v;setR();dra
    const nb=neto?'neto':'bruto',nc=v=>nf(v/100,2)+'<span class="u"> canastas</span>',ant=v=>`en ${lab(R.d[L])}${P>=0&&v[P]!=null?`, ${nf(v[P]/100,2)} un año antes`:''}`,qs=sal==='med'?'mediano':'promedio';
    let n=0,ok=0;for(let i=a0;i<=b0;i++)if(!isSac(i)&&vs[i]!=null){n++;if(vs[i]>=100)ok++}
    $('tC').textContent=`Un sueldo ${qs} ${nb} ${vs[L]<200?`cubre el ${pc(vs[L])} de la canasta`:`compra ${nf(vs[L]/100,1)} canastas`} de ${can==='cbt'?'pobreza':'indigencia'} de ${hog.ae===1?'un adulto':'una familia de '+{3:'tres',4:'cuatro',5:'cinco'}[hog.n[0]]}`;
-   kpis('kC',[[`Compra un sueldo mediano ${nb}`,nc(vm[L]),ant(vm)],[`Compra un sueldo promedio ${nb}`,nc(vp[L]),ant(vp)],[`Meses en que alcanzó un sueldo ${qs}`,`${ok}<span class="u"> de ${n}</span>`,`entre ${lab(R.d[a0])} y ${lab(R.d[b0])}, sin aguinaldos`],[`${can==='cbt'?'Canasta total':'Canasta alimentaria'} del hogar`,'$'+nf(R[can][L]*hog.ae),`por mes, en ${lab(R.d[L])}`]]);
+   kpis('kC',[[`Compra un sueldo mediano ${nb}`,nc(vm[L]),ant(vm)],[`Compra un sueldo promedio ${nb}`,nc(vp[L]),ant(vp)],[`Meses en que alcanzó un sueldo ${qs}`,`${ok}<span class="u"> de ${n}</span>`,`de ${lab(R.d[a0])} a ${lab(R.d[b0])}`],[`${can==='cbt'?'Canasta total':'Canasta alimentaria'} del hogar`,'$'+nf(R[can][L]*hog.ae),`por mes, en ${lab(R.d[L])}`]]);
    draw()};
  segs('cSal',[['Mediano','med'],['Promedio','prom']],0,v=>{sal=v;upd()});
  segs('cNet',[['Neto',true],['Bruto',false]],0,v=>{neto=v;upd()});

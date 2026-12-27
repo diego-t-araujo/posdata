@@ -80,14 +80,14 @@ const dif=v=>{const d=Math.round((v-1)*100);return d?`${Math.abs(d)}% ${d<0?'men
 {let par='pf';const T={pf:['El sueldo público pasó de estar 10% arriba del privado registrado a 17% abajo','Sueldo público mediano por cada peso del privado registrado.','A trabajadores parecidos, el Estado hoy paga menos por hora'],
    fi:['Un registrado cobra casi el doble que un informal, y cambió poco en diez años','Sueldo registrado mediano por cada peso de uno informal.','A trabajadores parecidos, el informal cobra bastante menos por hora']};
  const S={pf:[{n:'Público / privado registrado',s:'público / reg.',c:'--s1',v:D.pf,w:3}],fi:[{n:'Registrado / informal',s:'reg. / inf.',c:'--s1',v:D.fi,w:3},{n:'Público / informal',s:'púb. / inf.',c:'--s4',v:D.pi,dash:true}]};
- const dB=chart('figB',()=>({series:S[par],ref:1,refL:'1 = cobran lo mismo',refBelow:par==='pf',fy:v=>nf(v,par==='pf'?2:1),fv:v=>nf(v,2),endW:138,
+ const dB=chart('figB',()=>({series:S[par],ref:1,refL:'1 = cobran lo mismo',refBelow:par==='pf',fy:v=>nf(v,par==='pf'?2:1),fv:v=>nf(v,2),endW:152,
   extra:k=>par==='pf'?`<div style="color:var(--ink2);margin-top:4px">Público ${pesos(D.med.p[k])} · Registrado ${pesos(D.med.f[k])}</div>`:''}));
  const dF=chart('figF',()=>({series:par==='pf'?[{n:'Público',s:'Público',c:'--s1',v:D.prima.p,w:3}]:[{n:'Privado informal',s:'Informal',c:'--s1',v:D.prima.i,w:3}],ref:0,refL:'0 = igual que un registrado',refBelow:true,shade:true,fy:v=>sg(v),fv:v=>sg(Math.round(v)),endW:112}));
  const upd=()=>{const pr=D.prima[par==='pf'?'p':'i'],q=par==='pf'?'Un estatal':'Un informal',y=Y[k0];
   $('tB').textContent=T[par][0];$('subB').textContent=T[par][1];$('tF').textContent=T[par][2];legend('legB',S[par]);
-  kpis('kB',[[`${par==='pf'?'Público / registrado':'Registrado / informal'} en ${y}`,veces(D[par][k0]),par==='pf'?dif(D.pf[k0]):`por mes, ${pesos(D.med.f[k0])} contra ${pesos(D.med.i[k0])}`],
+  kpis('kB',[[`${par==='pf'?'Público / registrado':'Registrado / informal'} en ${y}`,veces(D[par][k0]),par==='pf'?dif(D.pf[k0]):dif(D.fi[k0])],
    ['El mismo cociente en 2017',veces(D[par][0]),dif(D[par][0])],
-   [`${q} por hora, a iguales características, en ${y}`,sg(Math.round(pr[k0])),'frente a un privado registrado'],['La misma diferencia en 2017',sg(Math.round(pr[0])),'por hora, a iguales características']]);dB();dF()};
+   [`${q}, por hora y a igual perfil, en ${y}`,sg(Math.round(pr[k0])),'frente a un registrado'],['La misma diferencia en 2017',sg(Math.round(pr[0])),'por hora y a igual perfil']]);dB();dF()};
  segs('sB',[['Público y registrado','pf'],['Registrado e informal','fi']],0,v=>{par=v;upd()});oyentes.push(upd);}
 /* canasta */
 const sc=D.smvm.map((v,k)=>v/D.cbt[k]);
@@ -104,11 +104,11 @@ const sc=D.smvm.map((v,k)=>v/D.cbt[k]);
  legend('legE',[...s,{n:'Inflación interanual',c:'--plane'}]);
  const draw=chart('figE',()=>({series:s,ref:100,bars:{v:D.infl},fy:v=>nf(v,0),fv:v=>nf(v,0),endW:170,
   extra:k=>`<div style="color:var(--ink2);margin-top:4px">Cociente ${nf(D.pf[k],2)} · El mínimo compra ${nf(sc[k],2)} canastas${D.infl[k]!=null?` · inflación ${nf(D.infl[k],0)}%`:''}</div>`}));
- oyentes.push(()=>{const y=Y[k0];kpis('kE',[['Un salario mínimo compra',nf(sc[k0],2)+'<span class="u"> canastas</span>',es0()?'en 2017':`en ${y}, ${nf(sc[0],2)} en 2017`],['Salario mínimo',pesos(D.smvm[k0]),`por mes a comienzos de ${y}, en pesos de entonces`],['Público por cada peso de un registrado',nf(D.pf[k0],2),es0()?'en 2017':`en ${y}, ${nf(D.pf[0],2)} en 2017`],['Inflación interanual',D.infl[k0]==null?'–':nf(D.infl[k0],0)+'%',D.infl[k0]==null?'sin dato para 2017':`de diciembre a febrero, ${y}`]]);draw()});}
+ oyentes.push(()=>{const y=Y[k0];kpis('kE',[['Un salario mínimo compra',nf(sc[k0],2)+'<span class="u"> canastas</span>',es0()?'en 2017':`en ${y}, ${nf(sc[0],2)} en 2017`],['Salario mínimo',pesos(D.smvm[k0]),`por mes, en pesos de ${y}`],['Público por cada peso de un registrado',nf(D.pf[k0],2),es0()?'en 2017':`en ${y}, ${nf(D.pf[0],2)} en 2017`],['Inflación interanual',D.infl[k0]==null?'–':nf(D.infl[k0],0)+'%',D.infl[k0]==null?'sin dato para 2017':`de diciembre a febrero, ${y}`]]);draw()});}
 /* año y pestañas: un solo panel de controles que pasa de una a otra */
 function ponerAnio(k){k0=k;$('anio').value=k;$('anio').setAttribute('aria-valuetext',Y[k]);$('anioT').textContent=Y[k];oyentes.forEach(f=>f())}
 $('anio').max=Y.length-1;$('anio').oninput=ev=>ponerAnio(+ev.target.value);ponerAnio(k0);
-const FU='Fuente: elaboración propia en base a EPH-INDEC, primer trimestre de cada año.',FUENTE={sueldos:FU+' Asalariados, sin servicio doméstico ni planes de empleo.',brechas:FU+' A iguales características quiere decir misma educación, edad, sexo y región.',canasta:FU+' Canasta del INDEC para 3,09 adultos equivalentes.',minimo:FU+' Salario mínimo, IPC y canastas, promedio de diciembre a febrero.'};
+const FU='Fuente: elaboración propia en base a EPH-INDEC, primer trimestre de cada año.',FUENTE={sueldos:FU+' Asalariados, sin servicio doméstico ni planes de empleo.',brechas:FU+' Igual perfil quiere decir misma educación, edad, sexo y región.',canasta:FU+' Canasta del INDEC para 3,09 adultos equivalentes.',minimo:FU+' Salario mínimo, IPC y canastas, promedio de diciembre a febrero.'};
 {const VS=Object.keys(FUENTE),ctl=$('ctl'),hh=()=>$('tablero').style.setProperty('--hh',$('dbtop').offsetHeight+'px');
  const ver=h=>{VS.forEach(k=>{$('v-'+k).hidden=k!==h;document.querySelector(`.db .tl a[data-v="${k}"]`).setAttribute('aria-current',k===h?'page':'false')});
   $('slot-'+h).appendChild(ctl);ctl.querySelectorAll('[data-solo]').forEach(x=>x.hidden=x.dataset.solo!==h);$('fuente').textContent=FUENTE[h];hh()};
