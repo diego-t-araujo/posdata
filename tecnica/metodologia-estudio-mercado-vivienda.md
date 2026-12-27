@@ -52,6 +52,7 @@ El acceso explica 49% de lo que agrega saber en qué zona está el lote.
 
 - Los precios son pedidos, no pagados.
 - Una parte de los avisos de la ciudad no se pudo ubicar en una zona.
+- En el mapa del tablero, cada calle toma la zona del radio censal con el centroide más cercano. Los límites entre zonas son aproximados. Periurbano y Otras localidades no se dibujan, porque se asignan por el nombre del lugar y no por un límite.
 - El acceso se mide por zona, y son pocas zonas. Los coeficientes dicen cómo se ordenan, no cuánto subiría un lote puntual si le llegara la cloaca.
 - La estimación de ingresos no corrige el nivel salarial propio de cada ciudad. En Mercedes eso equivale a unos 250 hogares para arriba o para abajo.
 - La EPH no pregunta por ahorros ni patrimonio, así que el ahorro previo es un supuesto. Es lo que más falta saber.

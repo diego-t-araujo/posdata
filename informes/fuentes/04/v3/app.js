@@ -14,10 +14,11 @@ function rngRow(lab,sub,r,a,b,sel,val,click){return `<div class="r${sel?' sel':'
 function ofertaPinta(){
  $('zl').innerHTML=ZL.slice().sort((a,b)=>b.p300-a.p300).map(z=>`<button type="button" data-z="${z.z}" aria-pressed="${z.z===zsel}">${z.z}<span>${z.n} avisos</span></button>`).join('');
  const zs=ZL.slice().sort((a,b)=>modo==='m2'?b.med-a.med:b.p300-a.p300);
- if(modo==='m2'){$('zC').textContent='Precio pedido por m² en lotes de menos de 5.000 m². Tocá una zona.';
+ if(modo==='m2'){$('zC').textContent='Precio pedido por m² en lotes de menos de 5.000 m².';
   $('zb').innerHTML=zs.map(z=>rngRow(z.z,'',z,10,300,z.z===zsel,'USD '+nf(z.med),z.z)).join('');$('zax').innerHTML=['10','30','100','300'].map(x=>`<span>${x}</span>`).join('');$('zax').style.display='flex';}
- else{$('zC').textContent='En USD, estimado por el modelo. Tocá una zona.';
+ else{$('zC').textContent='En USD, estimado por el modelo.';
   const mx=Math.max(...zs.map(z=>z.p300));$('zb').innerHTML=zs.map(z=>`<div class="r${z.z===zsel?' sel':''}" role="button" tabindex="0" data-z="${z.z}" style="cursor:pointer"><span>${z.z}</span><div class="t"><div class="f${z.z===zsel?' a':''}" style="width:${z.p300/mx*100}%"></div></div><span class="n">${nf(z.p300/1000,1)} mil</span></div>`).join('');$('zax').style.display='none';}
+ mapaPinta();
  $('zT').textContent=modo==='m2'?'El casco cuesta el doble que el primer anillo':'A igual tamaño, el casco vale 2,5 veces el primer anillo';
  $('tb').innerHTML=T.tramos.map((t,i)=>rngRow(t.t,'',t,1,300,i===0,'USD '+nf(t.med,t.med<10?1:0))).join('');$('tax').innerHTML=['1','3','10','30','100','300'].map(x=>`<span>${x}</span>`).join('');
  const sm=Math.max(...T.shap.map(x=>x.v));$('sb').innerHTML=T.shap.map(x=>`<div class="r"><span>${x.g}</span><div class="t"><div class="f${x.g==='Ubicación (zona)'?' a':''}" style="width:${x.v/sm*100}%"></div></div><span class="n">${nf(x.v,2)}</span></div>`).join('');
@@ -27,9 +28,33 @@ function ofertaPinta(){
  $('z2').textContent='USD '+nf(z.med);$('z2c').textContent=`la mitad pide entre ${nf(z.p25)} y ${nf(z.p75)} · ${z.n} avisos`;
  {const d=Math.round((z.p300/DEF.precio-1)*100);$('z3').textContent=(d>0?'+':d<0?'−':'')+Math.abs(d)+'%';}
  $('z4').textContent=fmt(hp);
- $('zd').innerHTML=`<h2>Cómo es la zona: ${z.z}</h2><p class="cap">Hogares con cada servicio (censo 2022) y colectivos (SUBE).</p>
+ $('zd').innerHTML=`<h2>Cómo es la zona: ${z.z}</h2>${sv?'<p class="cap">Hogares con cada servicio (censo 2022) y colectivos (SUBE).</p>':''}
  ${sv?`<div class="bars" style="flex:none">${[['Cloaca',z.cloaca],['Agua de red',z.agua],['Gas de red',z.gas]].map(([n,x])=>`<div class="r"><span>${n}</span><div class="t"><div class="f" style="width:${x}%"></div></div><span class="n">${nf(x)}%</span></div>`).join('')}</div>
- <div class="zk" style="margin-top:auto!important"><div><b>${nf(z.hog)}</b>hogares</div><div><b>${z.paradas==null?'—':nf(z.paradas,1)}</b>paradas cada 1.000 hogares</div><div><b>${nf(z.inq)}%</b>alquila</div><div><b>${z.efecto>0?'+':z.efecto<0?'−':''}${Math.abs(z.efecto)}%</b>${z.efecto===0?'es la zona de referencia':'de precio frente al primer anillo'}</div></div>`:'<p class="cap">Sin datos de acceso para este grupo.</p>'}`;
+ <div class="zk" style="margin-top:auto!important"><div><b>${nf(z.hog)}</b>hogares</div><div><b>${z.paradas==null?'—':nf(z.paradas,1)}</b>paradas cada 1.000 hogares</div><div><b>${nf(z.inq)}%</b>alquila</div><div><b>${z.efecto>0?'+':z.efecto<0?'−':''}${Math.abs(z.efecto)}%</b>${z.efecto===0?'es la zona de referencia':'de precio frente al primer anillo'}</div></div>`:`<p style="margin:4px 0 0">No hay datos de servicios, porque estos avisos se agrupan por el nombre del lugar y no por radio censal.</p><div class="zk" style="margin-top:auto!important"><div><b>${nf(z.n)}</b>avisos</div><div><b>${z.efecto>0?'+':z.efecto<0?'−':''}${Math.abs(z.efecto)}%</b>de precio frente al primer anillo</div></div>`}`;
+}
+// mapa: las calles de cada zona, pintadas por precio
+const KM={'Casco central':[0,.05],'Primer anillo':[1.25,1.35],'Expansión Este':[3.45,.45],'Expansión Sur':[-.3,-2.95],'Expansión Oeste':[-3.55,-1.1]};
+const RAMPA=['#A9C4D4','#6D9CB8','#2F6687','#013440'],CORTES={m2:[25,50,100],l300:[20000,30000,50000]};
+const mpS=document.querySelector('#mapaz svg'),mpTip=document.querySelector('#mapaz .tip'),conMapa=z=>KM[z.z];
+{const C=T.calles,ruta=(k,c)=>`<path class="${c}" d="${C[k]||''}"${c==='gris'?'':` data-z="${k}"`}/>`;
+ mpS.setAttribute('viewBox','-490 -330 960 720');
+ mpS.innerHTML=ruta('','gris')+ruta('Expansión Norte','gris')+Object.keys(KM).map(k=>`<g data-g="${k}">${ruta(k,'calle')}${ruta(k,'toque')}</g>`).join('')
+  +Object.entries(KM).map(([k,[x,y]])=>`<g class="rot" data-r="${k}" data-z="${k}" role="button" tabindex="0" transform="translate(${x*100} ${-y*100})"><rect rx="6" y="-22" height="54"/><text class="nom">${k.replace('Expansión ','').replace(' central','')}</text><text class="val" y="25"></text></g>`).join('');
+ mpS.addEventListener('mousemove',e=>{const h=e.target.closest('[data-z]');if(!h){mpTip.style.display='none';return}
+  const z=T.zonas.find(x=>x.z===h.dataset.z),r=mpS.parentNode.getBoundingClientRect();mpTip.innerHTML=`<b>${z.z}</b>USD ${nf(z.med)} por m²<br>Lote de 300 m², USD ${nf(z.p300)}<br>${z.n} avisos`;mpTip.style.display='block';
+  let x=e.clientX-r.left+14;if(x+mpTip.offsetWidth>r.width)x-=mpTip.offsetWidth+28;mpTip.style.left=Math.max(0,x)+'px';mpTip.style.top=Math.min(e.clientY-r.top+12,r.height-mpTip.offsetHeight)+'px'});
+ mpS.addEventListener('mouseleave',()=>mpTip.style.display='none');
+ mpS.addEventListener('keydown',e=>{const b=e.target.closest('.rot');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();zsel=b.dataset.z;ofertaPinta()}});}
+function mapaPinta(){
+ const v=z=>modo==='m2'?z.med:z.p300,ct=CORTES[modo],f=x=>modo==='m2'?nf(x):nf(x/1000)+' mil';
+ T.zonas.filter(conMapa).forEach(z=>{const g=mpS.querySelector(`[data-g="${z.z}"]`),r=mpS.querySelector(`[data-r="${z.z}"]`),s=z.z===zsel;
+  g.style.setProperty('--c',s?'#F66C89':RAMPA[ct.filter(c=>v(z)>=c).length]);r.classList.toggle('sel',s);r.setAttribute('aria-pressed',s);
+  r.querySelector('.val').textContent='USD '+(modo==='m2'?nf(z.med):nf(z.p300/1000,1)+' mil')});
+ const esc=Math.min(mpS.clientWidth/960,mpS.clientHeight/720)||.56,am=Math.max(1,.56/esc); // en pantallas chicas los nombres no bajan de 12 px
+ mpS.querySelectorAll('.rot').forEach(r=>{const[kx,ky]=KM[r.dataset.r];r.setAttribute('transform',`translate(${kx*100} ${-ky*100}) scale(${am})`);const w=Math.max(...[...r.querySelectorAll('text')].map(t=>t.getComputedTextLength()))+16,q=r.querySelector('rect');q.setAttribute('width',w);q.setAttribute('x',-w/2)});
+ $('mpT').textContent=modo==='m2'?'El metro se abarata al alejarse del centro, salvo hacia el Este':'El mismo lote cuesta en el casco casi cuatro veces lo que en el Oeste';
+ $('mpC').textContent=(modo==='m2'?'Precio mediano por m² de los lotes de menos de 5.000 m².':'Lote de 300 m², estimado por el modelo.')+' Tocá una zona.';
+ $('mpL').innerHTML=`<span class="esc">${RAMPA.map((c,i)=>`<span><i style="background:${c}"></i>${i===0?'Menos de '+f(ct[0]):i===3?'Más de '+f(ct[2]):f(ct[i-1])+' a '+f(ct[i])}</span>`).join('')}</span>${conMapa({z:zsel})?'':`<span>${zsel} no tiene un límite para dibujar.</span>`}`;
 }
 const nf=(v,d=0)=>v==null?'—':v.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b){zsel=b.dataset.z;ofertaPinta()}const m=e.target.closest('#segM button');if(m){modo=m.dataset.m;document.querySelectorAll('#segM button').forEach(x=>x.setAttribute('aria-pressed',x===m));ofertaPinta()}});
@@ -98,6 +123,7 @@ function run(){
  $('perfil').innerHTML=['Jefe asalariado registrado','Dos o más con ingresos','Jefe menor de 45 años'].map((n,k)=>{const a=q[0]?q[k+1]/q[0]*100:0,b=u[0]?u[k+1]/u[0]*100:0;
   return `<div class="r"><span>${n}</span><div class="t"><div class="f a" style="width:${a}%"></div><i class="tick" style="left:${b}%"></i></div><span class="n">${Math.round(a)}% <small>vs ${Math.round(b)}%</small></span></div>`}).join('');
 }
+new ResizeObserver(()=>mapaPinta()).observe($('mapaz'));
 const ro=new ResizeObserver(()=>last&&draw($('curva'),...last,false));ro.observe($('curva'));
 IDS.forEach(i=>$(i).addEventListener('input',run));
 $('reset').addEventListener('click',()=>{for(const[k,x]of Object.entries(DEF))$(k).value=x;run()});
@@ -115,7 +141,7 @@ run();ofertaPinta();
 // pestañas del tablero
 const VS=['oferta','demanda','cruce'],form=$('f');
 function ver(h){VS.forEach(k=>{$('v-'+k).hidden=k!==h;document.querySelector(`.db .tl a[data-v="${k}"]`).setAttribute('aria-current',k===h?'page':'false')});
- (h==='cruce'?$('slotCruce'):$('slotD')).appendChild(form);hh();requestAnimationFrame(()=>last&&draw($('curva'),...last,false));}
+ if(h==='oferta')ofertaPinta();(h==='cruce'?$('slotCruce'):$('slotD')).appendChild(form);hh();requestAnimationFrame(()=>last&&draw($('curva'),...last,false));}
 function hh(){$('tablero').style.setProperty('--hh',$('dbtop').offsetHeight+'px')}
 addEventListener('resize',hh);
 document.addEventListener('click',e=>{const a=e.target.closest('.db .tl a[data-v],a[data-ir]');if(!a)return;e.preventDefault();ver(a.dataset.v||a.dataset.ir);$('tablero').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});

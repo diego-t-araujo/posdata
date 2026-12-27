@@ -47,6 +47,7 @@ def armar(salida):
     cuerpo = re.sub(r"\{\{(\w+)\}\}", lambda m: str(v[m.group(1)]), cuerpo)
     D = {"hogares": json.loads(leer(AQUI / "datos/hogares.json")), "cuadros": json.loads(leer(AQUI / "datos/cuadros.json")),
          "puente": json.loads(leer(AQUI / "datos/puente.json"))}
+    T["calles"] = json.loads(leer(AQUI / "mapa/calles.json"))
     html = (leer(V / "cabeza.html") + cuerpo
             + "<script>window.DATOS=" + json.dumps(T, ensure_ascii=False) + ";</script>\n<script>" + leer(OF / "graficos.js") + "</script>\n"
             + '<script type="application/json" id="data">\n' + json.dumps(D, separators=(",", ":"), ensure_ascii=True)

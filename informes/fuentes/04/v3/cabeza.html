@@ -264,6 +264,22 @@ section.band.plega:nth-of-type(n),section.band.metodo:nth-of-type(n){color-schem
 .db .clave{display:grid;gap:7px;font-size:13px;color:#D5DCE1}.db .clave span{display:flex;align-items:center;gap:8px}
 .db .clave i{flex:none;width:22px;height:10px;position:relative}.db .clave .med::before{content:"";position:absolute;left:6px;top:0;width:10px;height:10px;border-radius:50%;background:#F5F3F0}.db .clave .ric{height:2px;background:#8FB3D1}
 .db .zl{margin-bottom:0}.db .ctl .grupo:has(+.fuente){margin-bottom:14px}
+/* mapa de la pestaña Oferta: calles pintadas por zona */
+.db .L-of .c-mapa{grid-row:2/4}.db .mapaz{flex:1;min-height:0;position:relative;overflow:hidden;margin:0 -13px}
+.db .mapaz svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.db .mapaz path{fill:none;stroke-linecap:round;stroke-linejoin:round}.db .mapaz .gris{stroke:#DCD8D1;stroke-width:1.6}
+.db .mapaz .calle{stroke:var(--c);stroke-width:3.4;transition:stroke .2s}.db .mapaz .toque{stroke:transparent;stroke-width:26;cursor:pointer}
+.db .mapaz .rot{cursor:pointer;outline:none}.db .mapaz .rot text{text-anchor:middle;fill:#013440}.db .mapaz .rot rect{fill:#fff;fill-opacity:.9}.db .mapaz .rot.sel rect{fill:#F66C89;fill-opacity:1}
+.db .mapaz .nom{font:600 22px "IBM Plex Sans",sans-serif}.db .mapaz .val{font:500 20px "IBM Plex Mono",monospace}
+.db .mapaz .rot:focus-visible .nom{text-decoration:underline}
+.db .mapaz .tip{position:absolute;display:none;pointer-events:none;background:#013440;color:#F5F3F0;border-radius:6px;padding:7px 10px;font-size:12.5px;line-height:1.4;z-index:3}.db .mapaz .tip b{display:block;color:#fff}
+.db .mley{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mute);padding-top:6px}.db .mley .esc{display:contents}
+.db .mley i{display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:5px}
+.twocol.dos{margin-top:30px}.twocol.dos .bars{display:block}
+.rng{position:relative;height:14px}.rng i{position:absolute;top:6px;height:2px;background:var(--s4)}.rng b{position:absolute;top:2px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--ink)}
+.r.sel .rng i,.r.sel .rng b{background:var(--pk)}
+.twocol .axis{display:flex;justify-content:space-between;font:11px "IBM Plex Mono",monospace;color:var(--mute);margin:2px calc(4.5em + 10px) 0 calc(11em + 10px)}
+@media(max-width:999px){.db .L-of .c-mapa{grid-row:auto;grid-column:1/-1}.db .mapaz{min-height:0;flex:none;aspect-ratio:4/3}}
 /* tablero de una pantalla */
 .db{scroll-margin-top:0}
 .db .bars .r{margin:0}.db .bars .n{font-size:12.5px}
@@ -296,5 +312,5 @@ html{scroll-snap-type:y proximity}.db{scroll-snap-align:start}
 .db .seg button{margin-top:0}
 @media(min-width:1000px) and (max-height:800px){.db .ctl .grupo{margin-top:8px;padding-top:4px}.db .ctl .grupo:has(+.fuente){margin-bottom:6px}.db .clave{gap:4px;font-size:12.5px}}
 @media(min-width:1000px) and (max-height:660px){.db .zl{gap:3px}.db .zl button{min-height:26px;font-size:13px}.db .zk{gap:3px 12px}}
-@media(min-width:1000px) and (max-width:1199px) and (max-height:660px){.db #zd .cap{display:none}}
+@media(min-width:1000px) and (max-width:1199px) and (max-height:660px){.db #zd .cap,.db .L-of #zC{display:none}}
 </style></head><body>
