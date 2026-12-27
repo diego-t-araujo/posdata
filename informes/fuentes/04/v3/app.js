@@ -14,11 +14,11 @@ function rngRow(lab,sub,r,a,b,sel,val,click){return `<div class="r${sel?' sel':'
 function ofertaPinta(){
  $('zl').innerHTML=ZL.slice().sort((a,b)=>b.p300-a.p300).map(z=>`<button type="button" data-z="${z.z}" aria-pressed="${z.z===zsel}">${z.z}<span>${z.n} avisos</span></button>`).join('');
  const zs=ZL.slice().sort((a,b)=>modo==='m2'?b.med-a.med:b.p300-a.p300);
- if(modo==='m2'){$('zC').textContent='USD por m² (mediana y rango intercuartil), lotes de menos de 5.000 m², escala logarítmica. Tocá una zona.';
+ if(modo==='m2'){$('zC').textContent='Precio pedido por m² en lotes de menos de 5.000 m². Tocá una zona.';
   $('zb').innerHTML=zs.map(z=>rngRow(z.z,'',z,10,300,z.z===zsel,'USD '+nf(z.med),z.z)).join('');$('zax').innerHTML=['10','30','100','300'].map(x=>`<span>${x}</span>`).join('');$('zax').style.display='flex';}
- else{$('zC').textContent='Lote de 300 m² estimado por el modelo, sin vivienda ni financiación. Tocá una zona.';
+ else{$('zC').textContent='En USD, estimado por el modelo. Tocá una zona.';
   const mx=Math.max(...zs.map(z=>z.p300));$('zb').innerHTML=zs.map(z=>`<div class="r${z.z===zsel?' sel':''}" role="button" tabindex="0" data-z="${z.z}" style="cursor:pointer"><span>${z.z}</span><div class="t"><div class="f${z.z===zsel?' a':''}" style="width:${z.p300/mx*100}%"></div></div><span class="n">${nf(z.p300/1000,1)} mil</span></div>`).join('');$('zax').style.display='none';}
- $('zT').textContent=modo==='m2'?'El casco cuesta el doble que el primer anillo; Sur y Oeste, entre un cuarto y la mitad':'A igual tamaño, el casco vale 2,5 veces el primer anillo y el Oeste, un tercio menos';
+ $('zT').textContent=modo==='m2'?'El casco cuesta el doble que el primer anillo':'A igual tamaño, el casco vale 2,5 veces el primer anillo';
  $('tb').innerHTML=T.tramos.map((t,i)=>rngRow(t.t,'',t,1,300,i===0,'USD '+nf(t.med,t.med<10?1:0))).join('');$('tax').innerHTML=['1','3','10','30','100','300'].map(x=>`<span>${x}</span>`).join('');
  const sm=Math.max(...T.shap.map(x=>x.v));$('sb').innerHTML=T.shap.map(x=>`<div class="r"><span>${x.g}</span><div class="t"><div class="f${x.g==='Ubicación (zona)'?' a':''}" style="width:${x.v/sm*100}%"></div></div><span class="n">${nf(x.v,2)}</span></div>`).join('');
  const z=T.zonas.find(x=>x.z===zsel),pl=plan(z.p300,DEF.anticipo);let hp=0;H.forEach(r=>{if(r[1]!==0&&needed(r[2],r[3],pl,DEF)<=DEF.ahorro)hp+=r[4]});
@@ -27,7 +27,7 @@ function ofertaPinta(){
  $('z2').textContent='USD '+nf(z.med);$('z2c').textContent=`la mitad pide entre ${nf(z.p25)} y ${nf(z.p75)} · ${z.n} avisos`;
  {const d=Math.round((z.p300/DEF.precio-1)*100);$('z3').textContent=(d>0?'+':d<0?'−':'')+Math.abs(d)+'%';}
  $('z4').textContent=fmt(hp);
- $('zd').innerHTML=`<h2>Cómo es la zona: ${z.z}</h2><p class="cap">Hogares con cada servicio, censo 2022. Colectivos, SUBE.</p>
+ $('zd').innerHTML=`<h2>Cómo es la zona: ${z.z}</h2><p class="cap">Hogares con cada servicio (censo 2022) y colectivos (SUBE).</p>
  ${sv?`<div class="bars" style="flex:none">${[['Cloaca',z.cloaca],['Agua de red',z.agua],['Gas de red',z.gas]].map(([n,x])=>`<div class="r"><span>${n}</span><div class="t"><div class="f" style="width:${x}%"></div></div><span class="n">${nf(x)}%</span></div>`).join('')}</div>
  <div class="zk" style="margin-top:auto!important"><div><b>${nf(z.hog)}</b>hogares</div><div><b>${z.paradas==null?'—':nf(z.paradas,1)}</b>paradas cada 1.000 hogares</div><div><b>${nf(z.inq)}%</b>alquila</div><div><b>${z.efecto>0?'+':z.efecto<0?'−':''}${Math.abs(z.efecto)}%</b>${z.efecto===0?'es la zona de referencia':'de precio frente al primer anillo'}</div></div>`:'<p class="cap">Sin datos de acceso para este grupo.</p>'}`;
 }

@@ -108,7 +108,7 @@ header .rowlab{fill:#D5DCE1}header .axis text{fill:#9FB0C0}header .axis line{str
 @media(max-width:760px){.facts{grid-template-columns:minmax(0,1fr)}}
 
 /* tablero */
-.db{color-scheme:light dark;--fk:auto;--dbg:light-dark(#ECE9E4,#012a33);--card:light-dark(#FFFFFF,#0A3F4C);--ink:light-dark(#013440,#F5F3F0);--ink2:light-dark(#33444F,#D5DCE1);--mute:light-dark(#5E6266,#A9B2B8);--plane:light-dark(#E9E5DF,#1E4F5D);--rule:light-dark(#E2DED8,#1E4F5D);--pk:#F66C89;--bar:light-dark(#566B81,#8FB3D1);--abismo:#013440;--papel:#F5F3F0;
+.db{color-scheme:light;--fk:auto;--dbg:light-dark(#ECE9E4,#012a33);--card:light-dark(#FFFFFF,#0A3F4C);--ink:light-dark(#013440,#F5F3F0);--ink2:light-dark(#33444F,#D5DCE1);--mute:light-dark(#5E6266,#A9B2B8);--plane:light-dark(#E9E5DF,#1E4F5D);--rule:light-dark(#E2DED8,#1E4F5D);--pk:#F66C89;--bar:light-dark(#566B81,#8FB3D1);--abismo:#013440;--papel:#F5F3F0;
 --sh:0 1px 2px rgb(1 52 64/.06),0 6px 18px rgb(1 52 64/.09),0 18px 40px -18px rgb(1 52 64/.18);--hh:0px}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -193,10 +193,8 @@ header .rowlab{fill:#D5DCE1}header .axis text{fill:#9FB0C0}header .axis line{str
 .db .zk b{display:block;font:500 17px "IBM Plex Mono",monospace;color:var(--ink)}
 .db #curva{width:100%;flex:1;min-height:150px;display:block;overflow:visible}
 .db #curva text{font-family:"IBM Plex Mono",monospace}
-.db .pd{background:var(--abismo);color:var(--papel)}
-.db .pd .big{font-size:clamp(40px,4vw,56px)}
-.db .pd p{color:#D5DCE1;font-size:14px;margin:6px 0 0}
-.db .pd h2{color:#fff}
+.db .pd .big{color:var(--ink);font-size:clamp(40px,4vw,56px)}
+.db .pd p{color:var(--ink2);font-size:14px;margin:6px 0 0}
 .db .lbl{font:500 12px "IBM Plex Mono",monospace;color:var(--ink2);margin:4px 0 0}
 .db .leg{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:4px}
 .db .leg i{display:inline-block;width:12px;height:8px;border-radius:2px;margin-right:5px;vertical-align:middle}
@@ -214,8 +212,7 @@ header .rowlab{fill:#D5DCE1}header .axis text{fill:#9FB0C0}header .axis line{str
 .db .L-cr{grid-template-columns:290px minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:var(--fk) minmax(0,1fr)}
 .db .L-cr .slot{grid-row:1/3}
 .db .L-cr .kpis{grid-column:2/4}
-@media(max-height:860px) and (min-width:1000px){.db .xs-hide{display:none!important}
-.db #v-oferta .card .cap{display:none}}
+@media(max-height:860px) and (min-width:1000px){.db .xs-hide{display:none!important}}
 @media(max-height:860px){.db .grid{gap:10px;padding:10px}.db .vista{padding-top:10px;padding-bottom:12px}
 .db .ctl input[type=range]{height:18px;margin:0 0 2px}
 .db .ctl label{font-size:12.5px;margin:0 0 2px}
@@ -261,6 +258,12 @@ section.band.plega:nth-of-type(n),section.band.metodo:nth-of-type(n){color-schem
 .pares .par{padding:10px 0;border-top:1px solid var(--rule)}.pares .par:first-child{border-top:0}
 .bars.pares .r{grid-template-columns:minmax(0,14em) minmax(0,1fr) 4em}
 @media(max-width:600px){details.sec>summary{grid-template-columns:minmax(0,1fr)}details.sec>summary .abrir{grid-column:1;grid-row:auto;justify-self:start}}
+/* panel de controles como el del N° 03: grupos separados por una línea, referencias y fuente al pie */
+.db .ctl{display:flex;flex-direction:column}.db .ctl .grupo{margin-top:12px;padding-top:8px;border-top:1px solid #2A5A68}
+.db .ctl .fuente{display:block;margin-top:auto;padding-top:12px;border-top:1px solid #2A5A68}
+.db .clave{display:grid;gap:7px;font-size:13px;color:#D5DCE1}.db .clave span{display:flex;align-items:center;gap:8px}
+.db .clave i{flex:none;width:22px;height:10px;position:relative}.db .clave .med::before{content:"";position:absolute;left:6px;top:0;width:10px;height:10px;border-radius:50%;background:#F5F3F0}.db .clave .ric{height:2px;background:#8FB3D1}
+.db .zl{margin-bottom:0}.db .ctl .grupo:has(+.fuente){margin-bottom:14px}
 /* tablero de una pantalla */
 .db{scroll-margin-top:0}
 .db .bars .r{margin:0}.db .bars .n{font-size:12.5px}
@@ -291,6 +294,9 @@ html{scroll-snap-type:y proximity}.db{scroll-snap-align:start}
 .db .plan{height:20px}.db .zl button{min-height:32px}.db .seg button{min-height:32px}}
 @media(min-width:1000px) and (max-height:660px){.db .filo{gap:1px;margin:3px 0}.db .filo .r{padding:1px 4px}.hb{gap:0 12px;font-size:12.5px;line-height:1.15}.hb .tr{height:20px}.hb .br{top:3px}.hb .vl{top:2px}.db .bars .r{min-height:16px;padding-top:0;padding-bottom:0}}
 .db .seg button{margin-top:0}
+@media(min-width:1000px) and (max-height:800px){.db .ctl .grupo{margin-top:8px;padding-top:4px}.db .ctl .grupo:has(+.fuente){margin-bottom:6px}.db .clave{gap:4px;font-size:12.5px}}
+@media(min-width:1000px) and (max-height:660px){.db .zl{gap:3px}.db .zl button{min-height:26px;font-size:13px}.db .zk{gap:3px 12px}}
+@media(min-width:1000px) and (max-width:1199px) and (max-height:660px){.db #zd .cap{display:none}}
 </style></head><body>
 <header class="band"><div class="wrap">
 <div class="brandrow"><div><a class="logo" href="../index.html" aria-label="Posdata: volver al inicio" style="text-decoration:none"><span class="pk">P</span>os<span class="pk">d</span>ata<span class="colon" aria-hidden="true"><i></i><i></i></span></a><div class="slogan">Ah, y una cosa más: ¿cómo se estudia un mercado de vivienda?</div></div><div class="meta"><a href="../index.html#informes" style="color:inherit">← Todos los informes</a> · Informe técnico · Diciembre de 2026 · Por <a href="https://www.linkedin.com/in/araujo-poume-tomas/" target="_blank" rel="noopener" style="color:inherit">Diego Tomás Araujo Poumé</a></div></div>
@@ -311,17 +317,18 @@ html{scroll-snap-type:y proximity}.db{scroll-snap-align:start}
 
 <section class="vista" id="v-oferta" aria-label="Oferta"><div class="grid L-of">
  <div class="ctl"><h3>Zona</h3><div class="zl" id="zl"></div>
-  <h3 style="margin-top:14px">Comparar por</h3><div class="seg" id="segM"><button type="button" data-m="m2" aria-pressed="true">USD por m²</button><button type="button" data-m="l300" aria-pressed="false">Lote de 300 m²</button></div>
-  <p class="pt">Son 283 avisos (217 terrenos y 66 campos) de Zonaprop, Argenprop y Mercado Libre, con precios pedidos. El lote de 300 m² lo estima el modelo, sin vivienda ni financiación.</p></div>
+  <div class="grupo"><h3>Comparar por</h3><div class="seg" id="segM"><button type="button" data-m="m2" aria-pressed="true">USD por m²</button><button type="button" data-m="l300" aria-pressed="false">Lote de 300 m²</button></div></div>
+  <div class="grupo"><h3>Escala logarítmica</h3><div class="clave"><span><i class="med"></i>Precio mediano</span><span><i class="ric"></i>La mitad central de los avisos</span></div></div>
+  <p class="pt fuente">Fuente: 283 avisos (217 terrenos y 66 campos) de Zonaprop, Argenprop y Mercado Libre, con precios pedidos.</p></div>
  <div class="kpis" aria-live="polite">
   <div class="kpi"><h3 id="z1h"></h3><div class="v" id="z1">–</div><div class="c">estimado por el modelo</div></div>
   <div class="kpi"><h3>Precio mediano del m²</h3><div class="v" id="z2">–</div><div class="c" id="z2c"></div></div>
   <div class="kpi"><h3>Frente al lote municipal</h3><div class="v" id="z3">–</div><div class="c">que se vende a USD 28.000</div></div>
   <div class="kpi"><h3>Hogares que pueden pagarlo</h3><div class="v" id="z4">–</div><div class="c">plan municipal y USD 10.000 ahorrados</div></div>
  </div>
- <div class="card"><h2 id="zT">El casco cuesta el doble que el primer anillo; Sur y Oeste, entre un cuarto y la mitad</h2><p class="cap" id="zC"></p><div class="fill"><div class="bars" id="zb"></div><div class="axis" id="zax"></div></div></div>
+ <div class="card"><h2 id="zT">El casco cuesta el doble que el primer anillo</h2><p class="cap" id="zC"></p><div class="fill"><div class="bars" id="zb"></div><div class="axis" id="zax"></div></div></div>
  <div class="card" id="zd"></div>
- <div class="card"><h2>Cuanto más grande el terreno, más barato el metro</h2><p class="cap">USD por m², mediana y rango intercuartil, por tamaño. Escala logarítmica.</p><div class="fill"><div class="bars" id="tb"></div><div class="axis" id="tax"></div></div></div>
+ <div class="card"><h2>Cuanto más grande el terreno, más barato el metro</h2><p class="cap">Precio pedido por m², en USD.</p><div class="fill"><div class="bars" id="tb"></div><div class="axis" id="tax"></div></div></div>
  <div class="card"><h2>El tamaño explica más que la ubicación</h2><p class="cap">Aporte al R² del modelo (0,86), por grupo de variables.</p><div class="fill"><div class="bars" id="sb"></div>
   <div class="zk xs-hide" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px"><div><b class="pkt">+13%</b>por 10 pts más de servicios</div><div><b>+7%</b>por parada de colectivo cada 1.000 hogares</div><div><b>−33%</b>si el aviso ofrece financiación</div></div></div></div>
 </div></section>
@@ -334,7 +341,7 @@ html{scroll-snap-type:y proximity}.db{scroll-snap-align:start}
   <label for="tc">Dólar ($ por USD) <output id="o_tc"></output></label><input type="range" id="tc" min="1300" max="2200" step="5" value="1645">
   <label for="anticipo">Anticipo (el resto va a las cuotas) <output id="o_anticipo"></output></label><input type="range" id="anticipo" min="0" max="30" step="5" value="30">
   <div class="plan" id="plan" aria-label="Plan de pagos"></div><p class="pt" id="plantxt"></p>
-  <h3>Hogares</h3>
+  <h3 class="grupo">Hogares</h3>
   <label for="ahorro">Ahorro previo <output id="o_ahorro"></output></label><input type="range" id="ahorro" min="0" max="30000" step="1000" value="10000">
   <label for="alfa">Parte del ingreso para el lote <output id="o_alfa"></output></label><input type="range" id="alfa" min="15" max="45" step="1" value="30">
   <label for="beta">Consumo mínimo (canastas básicas) <output id="o_beta"></output></label><input type="range" id="beta" min="0.5" max="2" step="0.1" value="1">
@@ -362,7 +369,7 @@ html{scroll-snap-type:y proximity}.db{scroll-snap-align:start}
   <div class="kpi"><h3>Veces más demanda en el Oeste</h3><div class="v" id="pk3">–</div><div class="c">frente al primer anillo</div></div>
  </div>
  <div class="card"><h2 id="puenteH"></h2><p class="cap" id="puenteS"></p><div class="bars" id="puente"></div></div>
- <div class="card pd"><span class="lbl" style="color:#9FB0C0">Anticipo al firmar</span><div class="big" id="pdN"></div><h2 style="margin-top:10px" id="pdH"></h2>
+ <div class="card pd"><span class="lbl">Anticipo al firmar</span><div class="big" id="pdN"></div><h2 style="margin-top:10px" id="pdH"></h2>
   <p id="pdT"></p>
   <p>El precio también pesa, pero en la expansión Oeste la mitad de la diferencia es falta de servicios.</p></div>
 </div></section>
@@ -448,11 +455,11 @@ function rngRow(lab,sub,r,a,b,sel,val,click){return `<div class="r${sel?' sel':'
 function ofertaPinta(){
  $('zl').innerHTML=ZL.slice().sort((a,b)=>b.p300-a.p300).map(z=>`<button type="button" data-z="${z.z}" aria-pressed="${z.z===zsel}">${z.z}<span>${z.n} avisos</span></button>`).join('');
  const zs=ZL.slice().sort((a,b)=>modo==='m2'?b.med-a.med:b.p300-a.p300);
- if(modo==='m2'){$('zC').textContent='USD por m² (mediana y rango intercuartil), lotes de menos de 5.000 m², escala logarítmica. Tocá una zona.';
+ if(modo==='m2'){$('zC').textContent='Precio pedido por m² en lotes de menos de 5.000 m². Tocá una zona.';
   $('zb').innerHTML=zs.map(z=>rngRow(z.z,'',z,10,300,z.z===zsel,'USD '+nf(z.med),z.z)).join('');$('zax').innerHTML=['10','30','100','300'].map(x=>`<span>${x}</span>`).join('');$('zax').style.display='flex';}
- else{$('zC').textContent='Lote de 300 m² estimado por el modelo, sin vivienda ni financiación. Tocá una zona.';
+ else{$('zC').textContent='En USD, estimado por el modelo. Tocá una zona.';
   const mx=Math.max(...zs.map(z=>z.p300));$('zb').innerHTML=zs.map(z=>`<div class="r${z.z===zsel?' sel':''}" role="button" tabindex="0" data-z="${z.z}" style="cursor:pointer"><span>${z.z}</span><div class="t"><div class="f${z.z===zsel?' a':''}" style="width:${z.p300/mx*100}%"></div></div><span class="n">${nf(z.p300/1000,1)} mil</span></div>`).join('');$('zax').style.display='none';}
- $('zT').textContent=modo==='m2'?'El casco cuesta el doble que el primer anillo; Sur y Oeste, entre un cuarto y la mitad':'A igual tamaño, el casco vale 2,5 veces el primer anillo y el Oeste, un tercio menos';
+ $('zT').textContent=modo==='m2'?'El casco cuesta el doble que el primer anillo':'A igual tamaño, el casco vale 2,5 veces el primer anillo';
  $('tb').innerHTML=T.tramos.map((t,i)=>rngRow(t.t,'',t,1,300,i===0,'USD '+nf(t.med,t.med<10?1:0))).join('');$('tax').innerHTML=['1','3','10','30','100','300'].map(x=>`<span>${x}</span>`).join('');
  const sm=Math.max(...T.shap.map(x=>x.v));$('sb').innerHTML=T.shap.map(x=>`<div class="r"><span>${x.g}</span><div class="t"><div class="f${x.g==='Ubicación (zona)'?' a':''}" style="width:${x.v/sm*100}%"></div></div><span class="n">${nf(x.v,2)}</span></div>`).join('');
  const z=T.zonas.find(x=>x.z===zsel),pl=plan(z.p300,DEF.anticipo);let hp=0;H.forEach(r=>{if(r[1]!==0&&needed(r[2],r[3],pl,DEF)<=DEF.ahorro)hp+=r[4]});
@@ -461,7 +468,7 @@ function ofertaPinta(){
  $('z2').textContent='USD '+nf(z.med);$('z2c').textContent=`la mitad pide entre ${nf(z.p25)} y ${nf(z.p75)} · ${z.n} avisos`;
  {const d=Math.round((z.p300/DEF.precio-1)*100);$('z3').textContent=(d>0?'+':d<0?'−':'')+Math.abs(d)+'%';}
  $('z4').textContent=fmt(hp);
- $('zd').innerHTML=`<h2>Cómo es la zona: ${z.z}</h2><p class="cap">Hogares con cada servicio, censo 2022. Colectivos, SUBE.</p>
+ $('zd').innerHTML=`<h2>Cómo es la zona: ${z.z}</h2><p class="cap">Hogares con cada servicio (censo 2022) y colectivos (SUBE).</p>
  ${sv?`<div class="bars" style="flex:none">${[['Cloaca',z.cloaca],['Agua de red',z.agua],['Gas de red',z.gas]].map(([n,x])=>`<div class="r"><span>${n}</span><div class="t"><div class="f" style="width:${x}%"></div></div><span class="n">${nf(x)}%</span></div>`).join('')}</div>
  <div class="zk" style="margin-top:auto!important"><div><b>${nf(z.hog)}</b>hogares</div><div><b>${z.paradas==null?'—':nf(z.paradas,1)}</b>paradas cada 1.000 hogares</div><div><b>${nf(z.inq)}%</b>alquila</div><div><b>${z.efecto>0?'+':z.efecto<0?'−':''}${Math.abs(z.efecto)}%</b>${z.efecto===0?'es la zona de referencia':'de precio frente al primer anillo'}</div></div>`:'<p class="cap">Sin datos de acceso para este grupo.</p>'}`;
 }
