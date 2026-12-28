@@ -1,8 +1,10 @@
 # Metodología de la proyección del balotaje 2027
 
-Documento metodológico del informe N° 03 de Posdata, [Un modelo que predijo 2023 con un punto de error ve el balotaje de 2027 empatado](https://diego-t-araujo.github.io/posdata/informes/03.html), diciembre de 2026.
+Documento metodológico del informe N° 03 de Posdata, [El modelo de Posdata, que le erró a 2023 por un punto, ve el balotaje de 2027 empatado](https://diego-t-araujo.github.io/posdata/informes/03.html), diciembre de 2026.
 
 ## 1. El modelo
+
+**De quién es.** Es un modelo propio, construido por Diego Tomás Araujo Poumé para Posdata. No es de una consultora ni una encuesta.
 
 **Qué se predice.** El porcentaje de votos afirmativos del oficialismo nacional en cada departamento, en la vuelta que definió cada elección. Son el balotaje de 2015 (Scioli), la primera vuelta de 2019 (Macri) y el balotaje de 2023 (Massa). Para 2027, el oficialismo es Milei.
 
