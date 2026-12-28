@@ -44,6 +44,29 @@ El modelo explica el 81% de las diferencias entre departamentos. La regla simple
 
 La regla simple resta 7,1 puntos, lo que perdieron en promedio los oficialismos en 2015, 2019 y 2023, y no usa el ingreso. El escenario principal usa la mediana del ingreso de la EPH del primer semestre de 2026, que cayó 2% frente a 2023. El ingreso promedio subió 13,5%, empujado por los ingresos más altos. El N° 01 y el N° 02 de Posdata muestran que el sueldo típico no se recuperó así, y por eso ese escenario no es el principal.
 
+### El intervalo del 95%
+
+| Milei 2027 | Proyección | Intervalo del 95% |
+| --- | ---: | ---: |
+| Total del país | 50,1 | 46,6 a 54,0 |
+| Una provincia (promedio) | | ±9,2 puntos |
+| Un departamento (promedio) | | ±11,5 puntos |
+
+**Qué es.** Es un intervalo de predicción, es decir, el rango donde se espera el resultado y no solo el promedio del modelo. En el informe se lo llama intervalo de confianza porque es el nombre más conocido. Corresponde a la regresión con el escenario principal de ingreso.
+
+**Cómo se calcula.** Con 10.000 simulaciones que suman tres errores. El de los coeficientes sale de reestimar el modelo sorteando provincias enteras con reposición (bootstrap por provincia). El de cada provincia es un desvío común a todos sus departamentos, sorteado entre los que el modelo tuvo en 2015, 2019 y 2023. El de cada departamento es lo que queda. El intervalo va del percentil 2,5 al 97,5.
+
+**Cómo se controló.** Se escondió cada balotaje, se estimó con las otras dos elecciones y se comparó con el resultado real.
+
+| Balotaje escondido | Departamentos dentro del intervalo | Total del país: intervalo | Resultado real |
+| --- | ---: | ---: | ---: |
+| 2015 | 89% | 41,4 a 49,0 | 48,6 |
+| 2023 | 96% | 38,8 a 47,3 | 44,3 |
+
+Lo esperable es 95%. En 2015 el intervalo por departamento quedó algo corto. 2019 no se puede controlar así, porque es la única primera vuelta y al esconderla el modelo no puede separar el efecto del balotaje.
+
+**Qué no incluye.** Un vuelco parejo en todo el país, el error del dato de ingreso y la elección del método. El vuelco nacional es el más importante y con tres elecciones casi no se puede medir. Con los errores nacionales de los dos balotajes escondidos (2,9 y 1,2 puntos) y una t de Student, el margen sería de ±9,5 puntos, de 41% a 60%. Con dos datos, esa cuenta es solo orientativa. Por eso el intervalo publicado debe leerse como un piso.
+
 ## 4. Voto egotrópico y voto sociotrópico
 
 **De dónde viene la distinción.** Kinder y Kiewiet (1979 y 1981) encontraron en Estados Unidos que la evaluación de la economía nacional anticipaba el voto mucho mejor que la situación económica de cada votante. Buena parte de la literatura posterior encuentra lo mismo. Para la Argentina, es lo que explica que los fundamentos económicos nacionales pronostiquen bien las elecciones (Ratto y Lewis-Beck).
