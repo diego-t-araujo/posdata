@@ -59,7 +59,7 @@ function mapa(id,paths,H,W,acerca){
     encuadrar([x0-pad,y0-pad,w+2*pad,h+2*pad])};
   sv.addEventListener('pointermove',ev=>{const p=ev.target.closest('path');if(!p){tip.style.display='none';return}
     const r=P[p.dataset.c],b=box.getBoundingClientRect();
-    const html=r?`<b>${r[0]} · ${r[1]}</b><div>Milei 2023: ${nf(r[3],1)}%</div><div>Milei 2027: ${nf(r[4],1)}% (${sg(r[4]-r[3])})</div><div style="color:var(--ink2)">${nf(r[2])} electores</div>${flip(r)?'<div><b style="display:inline">Pasaría a Kicillof</b></div>':''}`
+    const html=r?`<b>${r[0]} · ${r[1]}</b><div>Milei 2023: ${nf(r[3],1)}%</div><div>Milei 2027: ${nf(r[4],1)}% (${sg(r[4]-r[3])})</div><div>Intervalo del 95%: ${nf(r[9],0)}% a ${nf(r[10],0)}%</div><div style="color:var(--ink2)">${nf(r[2])} electores</div>${flip(r)?'<div><b style="display:inline">Pasaría a Kicillof</b></div>':''}`
       :p.dataset.c==='94999'?'<b>Islas Malvinas</b><div style="color:var(--ink2)">sin dato electoral</div>'
       :'<b>Sin dato</b><div style="color:var(--ink2)">datos incompletos en alguna elección</div>';
     tipAt(box,tip,html,ev.clientX-b.left,ev.clientY-b.top)});
@@ -187,7 +187,7 @@ redibujar.push(pintar);vivo($('mapa'),pintar);
      const izq=r[2]<r[1]&&X(r[2])-48>m.l;g+=`<text x="${izq?X(r[2])-12:X(Math.max(r[1],r[2]))+12}" y="${y+4}" text-anchor="${izq?'end':'start'}" font-size="12" fill="${css('--ink2')}" stroke="${r[0]===lugar?css('--sel'):css('--bg')}" stroke-width="4" paint-order="stroke">${nf(r[2],1)}</text></g>`});
    sv.innerHTML=g;
    sv.onpointermove=ev=>{const gg=ev.target.closest('g[data-i]');if(!gg){tip.style.display='none';return}const r=rows[+gg.dataset.i],b=box.getBoundingClientRect();
-     tipAt(box,tip,`<b>${r[0]}</b><div>Milei 2023: ${nf(r[1],1)}%</div><div>Milei 2027: ${nf(r[2],1)}% (${sg(r[2]-r[1])})</div><div style="color:var(--ink2)">${r[4]} deptos. · ${nf(r[3])} electores</div>`,ev.clientX-b.left,ev.clientY-b.top)};
+     tipAt(box,tip,`<b>${r[0]}</b><div>Milei 2023: ${nf(r[1],1)}%</div><div>Milei 2027: ${nf(r[2],1)}% (${sg(r[2]-r[1])})</div><div>Intervalo del 95%: ${nf(r[5],0)}% a ${nf(r[6],0)}%</div><div style="color:var(--ink2)">${r[4]} deptos. · ${nf(r[3])} electores</div>`,ev.clientX-b.left,ev.clientY-b.top)};
    sv.onpointerleave=()=>tip.style.display='none'};
  sv.style.cursor='pointer';sv.onclick=ev=>{const x=ev.target.closest('g[data-i]');if(x){const n=rows[+x.dataset.i][0];elegir(n===lugar?'':n)}};
  redibujar.push(draw);vivo(sv,draw);}
@@ -256,6 +256,23 @@ redibujar.push(pintar);vivo($('mapa'),pintar);
    sv.onpointermove=ev=>{const b=box.getBoundingClientRect(),x=ev.clientX-b.left,y=ev.clientY-b.top;const near=pts.filter(p=>Math.abs(p.y-y)<rh/2&&Math.abs(p.x-x)<12);
      if(!near.length){tip.style.display='none';return}
      tipAt(box,tip,`<b>${corto[near[0].r[0]]||near[0].r[0]}</b>`+near.map(p=>`<div>${p.r[1]}: ${nf(p.r[2],1)}%</div>`).join(''),x,y)};
+   sv.onpointerleave=()=>tip.style.display='none'};
+ vivo(sv,draw);}
+
+/* 7. intervalos del 95%: el país y cada provincia. Con color, solo donde el rango entero queda de un lado del 50% */
+{const box=document.getElementById('ic'),sv=box.querySelector('svg'),tip=box.querySelector('.tip');
+ const rows=[['Todo el país',D.pais.m27,D.pais.lo,D.pais.hi],...[...D.prov].reverse().map(r=>[r[0],r[2],r[5],r[6]])];
+ const draw=()=>{const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;const narrow=W<560;
+   const m={l:narrow?118:140,r:14,t:26,b:26},lo=20,hi=80,X=v=>m.l+(v-lo)/(hi-lo)*(W-m.l-m.r),rh=(H-m.t-m.b)/(rows.length+.6);let g='';
+   [20,30,40,50,60,70,80].forEach(v=>{g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}" stroke="${css(v===50?'--ink2':'--rule')}" ${v===50?'stroke-dasharray="3 3"':''}/><text x="${X(v)}" y="${H-8}" text-anchor="middle" font-size="12" fill="${css('--mute')}">${v}%</text>`});
+   g+=`<text x="${X(50)-6}" y="16" text-anchor="end" font-size="12" fill="${css('--mute')}">← gana Kicillof</text><text x="${X(50)+6}" y="16" font-size="12" fill="${css('--mute')}">gana Milei →</text>`;
+   rows.forEach((r,i)=>{const y=m.t+rh*(i+.5+(i?.6:0)),c=r[2]>50?MILEI:r[3]<50?KICILLOF:css('--mute');
+     g+=`<g data-i="${i}"><rect x="0" y="${y-rh/2}" width="${W}" height="${rh}" fill="transparent"/>`;
+     g+=`<text class="rl" x="${m.l-12}" y="${y+4}" text-anchor="end" font-size="13" font-weight="${i?400:600}" fill="${css('--ink')}">${narrow?r[0].replace('Santiago del Estero','Sgo. del Estero').replace('Tierra del Fuego','T. del Fuego'):r[0]}</text>`;
+     g+=`<line x1="${X(r[2])}" x2="${X(r[3])}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="${i?4:7}" stroke-linecap="round"/><circle cx="${X(r[1])}" cy="${y}" r="${i?5:6}" fill="${css('--ink')}" stroke="${css('--bg')}" stroke-width="2"/></g>`});
+   sv.innerHTML=g;
+   sv.onpointermove=ev=>{const gg=ev.target.closest('g[data-i]');if(!gg){tip.style.display='none';return}const r=rows[+gg.dataset.i],b=box.getBoundingClientRect();
+     tipAt(box,tip,`<b>${r[0]}</b><div>Milei 2027: ${nf(r[1],1)}%</div><div>Intervalo del 95%: ${nf(r[2],1)}% a ${nf(r[3],1)}%</div>`,ev.clientX-b.left,ev.clientY-b.top)};
    sv.onpointerleave=()=>tip.style.display='none'};
  vivo(sv,draw);}
 

@@ -6,7 +6,8 @@ Uso (desde esta carpeta):
 
 Qué hace:
 1. Lee la proyección por departamento (datos/proyeccion_2027_departamento.csv),
-   los escenarios por método (datos/escenarios.csv) y los contornos de los
+   los intervalos del 95% (datos/intervalo_2027_*.csv), los escenarios por
+   método (datos/escenarios.csv) y los contornos de los
    departamentos ya proyectados como trazos SVG (datos/geo_departamentos.json).
 2. Calcula los totales del país y de cada provincia (ponderados por electores).
    Los KPI del tablero y los flujos 2023 → 2027 se calculan en graficos.js, para
@@ -191,6 +192,10 @@ def detallar(main, amba):
 def preparar():
     d = pd.read_csv(DATOS / "proyeccion_2027_departamento.csv", dtype={"cod_depto": str})
     esc = pd.read_csv(DATOS / "escenarios.csv")
+    ic = pd.read_csv(DATOS / "intervalo_2027_departamento.csv")[["id", "bajo", "alto"]]
+    ic_lugar = pd.read_csv(DATOS / "intervalo_2027_provincia.csv").set_index("lugar")
+    d = d.merge(ic, on="id", how="left", validate="one_to_one")
+    assert d.bajo.notna().all(), "hay departamentos sin intervalo"
     geo = json.loads((DATOS / "geo_departamentos.json").read_text(encoding="utf-8"))
 
     # De 94999 (islas del Atlántico Sur) quedan las Malvinas, sin dato; el resto estira el mapa.
@@ -206,7 +211,8 @@ def preparar():
     deptos = {
         r.cod_depto: [r.nom, r.prov, int(r.electores), round(r.milei_2023, 2), round(r.milei_2027, 2),
                       round(r.uxp_2023_real, 1), round(r.uxp_2023_pred, 1),
-                      round(r.ing_desvio_2023, 1), round(r.cambio_desvio_2023, 1)]
+                      round(r.ing_desvio_2023, 1), round(r.cambio_desvio_2023, 1),
+                      round(r.bajo, 1), round(r.alto, 1)]
         for r in d.itertuples()
     }
     prov = (
@@ -217,12 +223,14 @@ def preparar():
     )
     pais = {"m23": round(w(d, "milei_2023"), 2), "m27": round(w(d, "milei_2027"), 2),
             "uxp_real": round(w(d, "uxp_2023_real"), 2), "uxp_pred": round(w(d, "uxp_2023_pred"), 2),
-            "n": len(d), "el": int(d.electores.sum())}
+            "n": len(d), "el": int(d.electores.sum()),
+            "lo": round(ic_lugar.bajo["PAIS"], 1), "hi": round(ic_lugar.alto["PAIS"], 1)}
+    rango = {PROVINCIAS[k]: (round(r.bajo, 1), round(r.alto, 1)) for k, r in ic_lugar.iterrows() if k != "PAIS"}
     return {
         "pais": pais,
         "deptos": deptos,
         "geo": geo,
-        "prov": [[k, round(r.m23, 1), round(r.m27, 1), int(r.el), int(r.n)] for k, r in prov.iterrows()],
+        "prov": [[k, round(r.m23, 1), round(r.m27, 1), int(r.el), int(r.n), *rango[k]] for k, r in prov.iterrows()],
         "esc": esc.values.tolist(),
     }
 

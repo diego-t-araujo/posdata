@@ -14,6 +14,8 @@ Todo lo necesario para volver a armar `informes/03.html`.
 | `../../metodologia-balotaje-2027.md` | El método completo (modelo, validación, escenarios, falacia ecológica, límites y fuentes). El informe lo enlaza. |
 | `datos/proyeccion_2027_departamento.csv` | Por departamento: electores, % Milei 2023 (real) y 2027 (proyectado), % Unión por la Patria 2023 real y predicho por el modelo entrenado con 2015 y 2019. |
 | `datos/escenarios.csv` | % Milei 2027 según método (regresión, random forest, regla simple) y supuesto de ingreso. |
+| `datos/intervalo_2027_departamento.csv`, `datos/intervalo_2027_provincia.csv` | Intervalo del 95% de Milei 2027 por departamento, por provincia y del país (`PAIS`). Salen de `src/extra/intervalo_2027.py`, en el repositorio del trabajo. |
+| `datos/intervalo_validacion.csv` | Control del intervalo con los balotajes de 2015 y 2023 escondidos. No lo usa `armar.py`; respalda las cifras del texto. |
 | `datos/geo_departamentos.json` | Contornos de los departamentos como trazos SVG ya proyectados (mapa del país y detalle del AMBA). `armar.py` pone los contornos finos del AMBA en el mapa del país, para que la Ciudad se lea al acercarse. |
 
 ## Cómo se arma
@@ -36,4 +38,4 @@ Escribe `informes/03.html`. Necesita `pandas`.
 
 ## Para actualizar
 
-Cuando haya EPH nueva o candidatos confirmados, volver a correr la proyección en el repositorio del trabajo y reemplazar los dos CSV de `datos/`. Los textos de `cuerpo.html`, algunos títulos de `graficos.js` y `metodologia-balotaje-2027.md` tienen cifras escritas a mano: revisarlos.
+Cuando haya EPH nueva o candidatos confirmados, volver a correr la proyección en el repositorio del trabajo y también los intervalos, y reemplazar los CSV de `datos/`. Los textos de `cuerpo.html`, algunos títulos de `graficos.js` y `metodologia-balotaje-2027.md` tienen cifras escritas a mano: revisarlos.
