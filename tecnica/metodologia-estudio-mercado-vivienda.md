@@ -6,9 +6,9 @@ El estudio junta dos estimaciones. La oferta sale de los avisos de terrenos y un
 
 ## 1. La oferta
 
-**Avisos.** Son los terrenos y campos en venta en el partido de Mercedes publicados en Zonaprop, Argenprop y Mercado Libre desde el 30/11/2026, actualizados cada semana. El informe usa 283 avisos (217 terrenos y 66 campos), con datos al 14/12/2026. Un mismo terreno publicado en varios portales cuenta una vez. Se excluyen superficies inválidas, avisos repetidos y precios simbólicos o en pesos.
+**Avisos.** Son los terrenos y campos en venta en el partido de Mercedes publicados en Zonaprop, Argenprop y Mercado Libre desde el 30/11/2026, actualizados cada semana. El informe usa 285 avisos (219 terrenos y 66 campos), con datos al 28/12/2026. Un mismo terreno publicado en varios portales cuenta una vez. Se excluyen superficies inválidas, avisos repetidos y precios simbólicos o en pesos.
 
-**Zonas.** Cada aviso se asignó a una zona a partir de sus calles. El casco central está a menos de 1 km de la plaza, el primer anillo entre 1 y 2,5 km, y la expansión se divide por sector. El análisis es por zona, no por lote.
+**Zonas.** Cada aviso se asignó a una zona por la ubicación que marca el portal y, si no la trae, por sus calles o por el nombre del lugar. Quedaron 8 terrenos de la ciudad sin ubicar. El casco central está a menos de 1 km de la plaza, el primer anillo entre 1 y 2,5 km, y la expansión se divide por sector. El análisis es por zona, no por lote.
 
 **Acceso.** Para cada zona se calculó el porcentaje de hogares con cloaca, agua de red y gas (censo 2022) y las paradas de colectivo cada 1.000 hogares (SUBE).
 
@@ -19,22 +19,22 @@ El aporte de cada grupo de variables se mide con la descomposición de Shapley d
 | Grupo de variables | Aporte al R² |
 | --- | ---: |
 | Superficie | 0,37 |
-| Ubicación (zona) | 0,27 |
+| Ubicación (zona) | 0,28 |
 | Lote o campo | 0,17 |
 | Vivienda o mejoras | 0,03 |
 | Ruta o barrio cerrado | 0,01 |
 | Financiación | 0,01 |
 
-**Cuánto pesa el acceso.** Se compararon cuatro modelos sobre los 69 lotes de la ciudad ubicados en una zona. El último usa la zona como categoría y marca el techo.
+**Cuánto pesa el acceso.** Se compararon cuatro modelos sobre los 111 lotes de la ciudad ubicados en una zona. El último usa la zona como categoría y marca el techo.
 
 | Modelo | R² |
 | --- | ---: |
-| Tamaño y financiación | 0,64 |
-| Más servicios del barrio | 0,69 |
+| Tamaño y financiación | 0,66 |
+| Más servicios del barrio | 0,71 |
 | Más transporte público | 0,75 |
-| Zona como categoría | 0,86 |
+| Zona como categoría | 0,84 |
 
-El acceso explica 49% de lo que agrega saber en qué zona está el lote.
+El acceso explica 52% de lo que agrega saber en qué zona está el lote. El efecto de las paradas de colectivo depende de los 9 avisos de la expansión Este, y sin ellos es casi nulo. El de los servicios se mantiene.
 
 ## 2. La demanda
 
@@ -51,7 +51,8 @@ El acceso explica 49% de lo que agrega saber en qué zona está el lote.
 ## 3. Límites
 
 - Los precios son pedidos, no pagados.
-- Una parte de los avisos de la ciudad no se pudo ubicar en una zona.
+- Unos pocos avisos de la ciudad no se pudieron ubicar en una zona.
+- En las expansiones Este y Sur y en el periurbano casi no se venden lotes chicos. Ahí el precio de un lote de 300 m² es una extrapolación del modelo a partir de terrenos más grandes.
 - En el mapa del tablero, cada calle toma la zona del radio censal con el centroide más cercano. Los límites entre zonas son aproximados. Periurbano y Otras localidades no se dibujan, porque se asignan por el nombre del lugar y no por un límite.
 - El acceso se mide por zona, y son pocas zonas. Los coeficientes dicen cómo se ordenan, no cuánto subiría un lote puntual si le llegara la cloaca.
 - La estimación de ingresos no corrige el nivel salarial propio de cada ciudad. En Mercedes eso equivale a unos 250 hogares para arriba o para abajo.
