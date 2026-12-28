@@ -11,7 +11,8 @@ y, en el medio, un tablero que ocupa una pantalla (pestañas oferta, demanda, of
 | `oferta/graficos.js` | Gráfico de servicios y precio por zona. |
 | `v3/tablero.html` | El tablero de una pantalla. |
 | `v3/lectura.html`, `v3/metodo.html`, `v3/cierre.html` | Los dos desplegables (precio y demanda), el enlace a `tecnica/metodologia-estudio-mercado-vivienda.md` y la P.D. Cifras escritas a mano: revisarlas si cambian los datos. |
-| `mapa/armar_mapa.py`, `mapa/radios.csv`, `mapa/calles.json` | Calles de la ciudad pintadas por zona para el mapa de la pestaña Oferta. Solo zonas, ningún aviso. |
+| `mapa/armar_zonas.py`, `mapa/zonas.json` | Zonas según la zonificación municipal y calles, para el mapa de la pestaña Oferta. Solo zonas, ningún aviso. El precio de cada rótulo sale de `oferta/datos_tablero.json`, que tiene que estar calculado con esta misma división. |
+| `mapa/armar_mapa.py`, `mapa/radios.csv`, `mapa/calles.json` | Calles de la ciudad pintadas por zona del mapa anterior, ya no se usan. Solo zonas, ningún aviso. |
 | `v3/app.js` | Tablero (selector de zona, simulador, cruce), gráficos del relato y curva de la cabecera. |
 | `oferta/datos_tablero.json`, `oferta/valores_tablero.py` | Agregados del tablero de precios del estudio (por tramo y zona) y la función que arma las cifras del texto. |
 | `datos/hogares.json` | Población sintética de Mercedes agrupada: `[zona, tenencia (0 propietario, 1 inquilino, 2 otro), ingreso familiar medio en $ de oct-2026, adultos equivalentes, hogares, de ellos con jefe asalariado registrado, con 2+ perceptores, con jefe < 45 años]`. |

@@ -32,29 +32,34 @@ function ofertaPinta(){
  ${sv?`<div class="bars" style="flex:none">${[['Cloaca',z.cloaca],['Agua de red',z.agua],['Gas de red',z.gas]].map(([n,x])=>`<div class="r"><span>${n}</span><div class="t"><div class="f" style="width:${x}%"></div></div><span class="n">${nf(x)}%</span></div>`).join('')}</div>
  <div class="zk" style="margin-top:auto!important"><div><b>${nf(z.hog)}</b>hogares</div><div><b>${z.paradas==null?'—':nf(z.paradas,1)}</b>paradas cada 1.000 hogares</div><div><b>${nf(z.inq)}%</b>alquila</div><div><b>${z.efecto>0?'+':z.efecto<0?'−':''}${Math.abs(z.efecto)}%</b>${z.efecto===0?'es la zona de referencia':'de precio frente al primer anillo'}</div></div>`:`<p style="margin:4px 0 0">No hay datos de servicios, porque estos avisos se agrupan por el nombre del lugar y no por radio censal.</p><div class="zk" style="margin-top:auto!important"><div><b>${nf(z.n)}</b>avisos</div><div><b>${z.efecto>0?'+':z.efecto<0?'−':''}${Math.abs(z.efecto)}%</b>de precio frente al primer anillo</div></div>`}`;
 }
-// mapa: las calles de cada zona, pintadas por precio
-const KM={'Casco central':[0,.05],'Primer anillo':[1.25,1.35],'Expansión Este':[3.45,.45],'Expansión Sur':[-.3,-2.95],'Expansión Oeste':[-3.55,-1.1]};
-const RAMPA=['#A9C4D4','#6D9CB8','#2F6687','#013440'],CORTES={m2:[25,50,100],l300:[20000,30000,50000]};
-const mpS=document.querySelector('#mapaz svg'),mpTip=document.querySelector('#mapaz .tip'),conMapa=z=>KM[z.z];
-{const C=T.calles,ruta=(k,c)=>`<path class="${c}" d="${C[k]||''}"${c==='gris'?'':` data-z="${k}"`}/>`;
- mpS.setAttribute('viewBox','-490 -330 960 720');
- mpS.innerHTML=ruta('','gris')+ruta('Expansión Norte','gris')+Object.keys(KM).map(k=>`<g data-g="${k}">${ruta(k,'calle')}${ruta(k,'toque')}</g>`).join('')
-  +Object.entries(KM).map(([k,[x,y]])=>`<g class="rot" data-r="${k}" data-z="${k}" role="button" tabindex="0" transform="translate(${x*100} ${-y*100})"><rect rx="6" y="-22" height="54"/><text class="nom">${k.replace('Expansión ','').replace(' central','')}</text><text class="val" y="25"></text></g>`).join('');
+// mapa: las zonas según la zonificación municipal, un color por zona. El precio va en el rótulo.
+const KM={'Casco central':[5,-38],'Primer anillo':[92,-172],'Expansión Este':[372,-150],'Expansión Sur':[-90,290],'Expansión Oeste':[-352,150]};
+const ZC={'Casco central':'#6F9DB6','Primer anillo':'#A9C7D7','Expansión Este':'#E4EEF3','Expansión Sur':'#E4EEF3','Expansión Oeste':'#E4EEF3'};
+const REGLA=[['#6F9DB6','Casco, dentro de las cuatro avenidas'],['#A9C7D7','Primer anillo, lote mínimo menor a 1.000 m²'],['#E4EEF3','Expansión, de 1.000 a 2.000 m²'],['#FFFFFF','Rural, de ahí hacia afuera']];
+const mpS=document.querySelector('#mapaz svg'),mpTip=document.querySelector('#mapaz .tip'),conMapa=z=>KM[z.z],zona=k=>T.zonas.find(x=>x.z===k)||{z:k};
+{const Z=T.mapa;
+ mpS.setAttribute('viewBox','-480 -280 960 760');
+ mpS.innerHTML=Object.keys(KM).map(k=>`<path class="zona" data-g="${k}" data-z="${k}" fill-rule="evenodd" d="${Z.zonas[k]}" style="--c:${ZC[k]}"/>`).join('')
+  +`<path class="calle" d="${Z.calles}"/><path class="borde" d="${Z.borde}"/><path class="borde casco" d="${Z.zonas['Casco central']}"/><path class="elegida" d=""/>`
+  +'<g class="loteo"><path d="M-46-139l9 9-9 9-9-9z"/><path class="guia" d="M-55-139L-190-222"/></g><g class="fijo" data-x="-196" data-y="-232"><text>Loteo municipal</text></g><g class="fijo rural" data-x="340" data-y="350"><text>Rural</text></g>'
+  +Object.keys(KM).map(k=>`<g class="rot" data-r="${k}" data-z="${k}" role="button" tabindex="0"><rect rx="6" y="-22"/><text class="nom">${k.replace(' central','')}</text><text class="val" y="25"></text></g>`).join('');
  mpS.addEventListener('mousemove',e=>{const h=e.target.closest('[data-z]');if(!h){mpTip.style.display='none';return}
-  const z=T.zonas.find(x=>x.z===h.dataset.z),r=mpS.parentNode.getBoundingClientRect();mpTip.innerHTML=`<b>${z.z}</b>USD ${nf(z.med)} por m²<br>Lote de 300 m², USD ${nf(z.p300)}<br>${z.n} avisos`;mpTip.style.display='block';
+  const z=zona(h.dataset.z),r=mpS.parentNode.getBoundingClientRect();mpTip.innerHTML=`<b>${z.z}</b>`+(z.med==null?'':`USD ${nf(z.med)} por m²<br>Lote de 300 m², USD ${nf(z.p300)}<br>${z.n} avisos`);mpTip.style.display='block';
   let x=e.clientX-r.left+14;if(x+mpTip.offsetWidth>r.width)x-=mpTip.offsetWidth+28;mpTip.style.left=Math.max(0,x)+'px';mpTip.style.top=Math.min(e.clientY-r.top+12,r.height-mpTip.offsetHeight)+'px'});
  mpS.addEventListener('mouseleave',()=>mpTip.style.display='none');
  mpS.addEventListener('keydown',e=>{const b=e.target.closest('.rot');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();zsel=b.dataset.z;ofertaPinta()}});}
 function mapaPinta(){
- const v=z=>modo==='m2'?z.med:z.p300,ct=CORTES[modo],f=x=>modo==='m2'?nf(x):nf(x/1000)+' mil';
- T.zonas.filter(conMapa).forEach(z=>{const g=mpS.querySelector(`[data-g="${z.z}"]`),r=mpS.querySelector(`[data-r="${z.z}"]`),s=z.z===zsel;
-  g.style.setProperty('--c',s?'#F66C89':RAMPA[ct.filter(c=>v(z)>=c).length]);r.classList.toggle('sel',s);r.setAttribute('aria-pressed',s);
-  r.querySelector('.val').textContent='USD '+(modo==='m2'?nf(z.med):nf(z.p300/1000,1)+' mil')});
- const esc=Math.min(mpS.clientWidth/960,mpS.clientHeight/720)||.56,am=Math.max(1,.56/esc); // en pantallas chicas los nombres no bajan de 12 px
- mpS.querySelectorAll('.rot').forEach(r=>{const[kx,ky]=KM[r.dataset.r];r.setAttribute('transform',`translate(${kx*100} ${-ky*100}) scale(${am})`);const w=Math.max(...[...r.querySelectorAll('text')].map(t=>t.getComputedTextLength()))+16,q=r.querySelector('rect');q.setAttribute('width',w);q.setAttribute('x',-w/2)});
- $('mpT').textContent=modo==='m2'?'El metro se abarata al alejarse del centro, y mucho menos hacia el Este':'El mismo lote cuesta en el casco más de tres veces lo que en el Oeste';
- $('mpC').textContent=(modo==='m2'?'Precio mediano por m² de los lotes de menos de 5.000 m².':'Lote de 300 m², estimado por el modelo.')+' Tocá una zona.';
- $('mpL').innerHTML=`<span class="esc">${RAMPA.map((c,i)=>`<span><i style="background:${c}"></i>${i===0?'Menos de '+f(ct[0]):i===3?'Más de '+f(ct[2]):f(ct[i-1])+' a '+f(ct[i])}</span>`).join('')}</span>${conMapa({z:zsel})?'':`<span>${zsel} no tiene un límite para dibujar.</span>`}`;
+ const hay=Object.keys(KM).some(k=>zona(k).med!=null);
+ mpS.querySelector('.elegida').setAttribute('d',KM[zsel]?T.mapa.zonas[zsel]:'');
+ const esc=Math.min(mpS.clientWidth/960,mpS.clientHeight/760)||.56,am=Math.max(1,.56/esc); // en pantallas chicas los nombres no bajan de 12 px
+ mpS.querySelectorAll('.fijo').forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${am})`));
+ mpS.querySelectorAll('.rot').forEach(r=>{const k=r.dataset.r,z=zona(k),s=k===zsel,[x,y]=KM[k],con=z.med!=null;
+  r.classList.toggle('sel',s);r.setAttribute('aria-pressed',s);r.querySelector('.val').textContent=con?'USD '+(modo==='m2'?nf(z.med):nf(z.p300/1000,1)+' mil'):'';
+  r.setAttribute('transform',`translate(${x} ${y}) scale(${am})`);
+  const w=Math.max(...[...r.querySelectorAll('text')].map(t=>t.getComputedTextLength()))+16,q=r.querySelector('rect');q.setAttribute('width',w);q.setAttribute('x',-w/2);q.setAttribute('height',con?54:32)});
+ $('mpT').textContent=!hay?'Las zonas siguen el lote mínimo que permite la norma':modo==='m2'?'El metro se abarata al alejarse del centro':'El mismo lote cuesta mucho más en el casco que en la expansión';
+ $('mpC').textContent=(!hay?'División según la zonificación municipal.':modo==='m2'?'Precio mediano por m² de los lotes de menos de 5.000 m².':'Lote de 300 m², estimado por el modelo.')+' Tocá una zona.';
+ $('mpL').innerHTML=`<span class="esc">${REGLA.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}</span>${KM[zsel]?'':`<span>${zsel} no está en el mapa.</span>`}`;
 }
 const nf=(v,d=0)=>v==null?'—':v.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b){zsel=b.dataset.z;ofertaPinta()}const m=e.target.closest('#segM button');if(m){modo=m.dataset.m;document.querySelectorAll('#segM button').forEach(x=>x.setAttribute('aria-pressed',x===m));ofertaPinta()}});
