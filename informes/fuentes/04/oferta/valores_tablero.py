@@ -13,7 +13,7 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 P = AQUI / "piezas"
-FECHA = "14/12/2026"
+FECHA = "28/12/2026"
 
 
 def miles(v):

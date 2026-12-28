@@ -7,7 +7,7 @@ const pct=n=>n.toLocaleString('es-AR',{maximumFractionDigits:1})+'%';
 const DEF={precio:28000,tc:1645,anticipo:30,ahorro:10000,alfa:30,beta:1,universo:'noprop',compra:5};
 const IDS=Object.keys(DEF);
 const T=window.DATOS;
-const OFM=`<p><b>Avisos.</b> Todos los terrenos y campos en venta en el partido de Mercedes en Zonaprop, Argenprop y Mercado Libre desde el 30/11/2026, actualizados cada semana. Un mismo terreno publicado en varios portales cuenta una vez. Se excluyen superficies inválidas, repetidos y precios simbólicos o en pesos.</p><p><b>Ubicación y acceso.</b> Cada aviso se asignó a una zona a partir de sus calles. Para cada zona, el porcentaje de hogares con cloaca, agua de red y gas (censo 2022) y las paradas de colectivo cada 1.000 hogares (SUBE).</p><p><b>Modelo.</b> Regresión lineal del logaritmo del precio por m², con errores robustos; el aporte de cada grupo de variables se mide con la descomposición de Shapley del R². Son precios pedidos, no pagados.</p>`;
+const OFM=`<p><b>Avisos.</b> Todos los terrenos y campos en venta en el partido de Mercedes en Zonaprop, Argenprop y Mercado Libre desde el 30/11/2026, actualizados cada semana. Un mismo terreno publicado en varios portales cuenta una vez. Se excluyen superficies inválidas, repetidos y precios simbólicos o en pesos.</p><p><b>Ubicación y acceso.</b> Cada aviso se asignó a una zona por la ubicación que marca el portal o por sus calles. Para cada zona, el porcentaje de hogares con cloaca, agua de red y gas (censo 2022) y las paradas de colectivo cada 1.000 hogares (SUBE).</p><p><b>Modelo.</b> Regresión lineal del logaritmo del precio por m², con errores robustos; el aporte de cada grupo de variables se mide con la descomposición de Shapley del R². Son precios pedidos, no pagados.</p>`;
 const ZL=T.zonas.filter(z=>z.n>=3&&z.z!=='Ciudad sin ubicar');let zsel='Primer anillo',modo='m2';
 const lg=(x,a,b)=>(Math.log(x)-Math.log(a))/(Math.log(b)-Math.log(a))*100;
 function rngRow(lab,sub,r,a,b,sel,val,click){return `<div class="r${sel?' sel':''}"${click?` role="button" tabindex="0" data-z="${click}" style="cursor:pointer"`:''}><span>${lab}${sub?`<small>${sub}</small>`:''}</span><div class="rng"><i style="left:${lg(r.p25,a,b)}%;width:${lg(r.p75,a,b)-lg(r.p25,a,b)}%"></i><b style="left:${lg(r.med,a,b)}%"></b></div><span class="n">${val}</span></div>`}
@@ -19,12 +19,12 @@ function ofertaPinta(){
  else{$('zC').textContent='En USD, estimado por el modelo.';
   const mx=Math.max(...zs.map(z=>z.p300));$('zb').innerHTML=zs.map(z=>`<div class="r${z.z===zsel?' sel':''}" role="button" tabindex="0" data-z="${z.z}" style="cursor:pointer"><span>${z.z}</span><div class="t"><div class="f${z.z===zsel?' a':''}" style="width:${z.p300/mx*100}%"></div></div><span class="n">${nf(z.p300/1000,1)} mil</span></div>`).join('');$('zax').style.display='none';}
  mapaPinta();
- $('zT').textContent=modo==='m2'?'El casco cuesta el doble que el primer anillo':'A igual tamaño, el casco vale 2,5 veces el primer anillo';
+ $('zT').textContent=modo==='m2'?'El casco cuesta el doble que el primer anillo':'A igual tamaño, el casco vale más del doble que el primer anillo';
  $('tb').innerHTML=T.tramos.map((t,i)=>rngRow(t.t,'',t,1,300,i===0,'USD '+nf(t.med,t.med<10?1:0))).join('');$('tax').innerHTML=['1','3','10','30','100','300'].map(x=>`<span>${x}</span>`).join('');
  const sm=Math.max(...T.shap.map(x=>x.v));$('sb').innerHTML=T.shap.map(x=>`<div class="r"><span>${x.g}</span><div class="t"><div class="f${x.g==='Ubicación (zona)'?' a':''}" style="width:${x.v/sm*100}%"></div></div><span class="n">${nf(x.v,2)}</span></div>`).join('');
  const z=T.zonas.find(x=>x.z===zsel),pl=plan(z.p300,DEF.anticipo);let hp=0;H.forEach(r=>{if(r[1]!==0&&needed(r[2],r[3],pl,DEF)<=DEF.ahorro)hp+=r[4]});
  const sv=z.serv!=null;
- $('z1h').textContent=`Lote de 300 m² en ${z.z}`;$('z1').textContent=usd(z.p300);
+ $('z1h').textContent=`Lote de 300 m² en ${z.z}`;$('z1').textContent=usd(z.p300);$('z1c').textContent=z.chicos<2?'estimado, casi no hay lotes chicos':'estimado por el modelo';
  $('z2').textContent='USD '+nf(z.med);$('z2c').textContent=`la mitad pide entre ${nf(z.p25)} y ${nf(z.p75)} · ${z.n} avisos`;
  {const d=Math.round((z.p300/DEF.precio-1)*100);$('z3').textContent=(d>0?'+':d<0?'−':'')+Math.abs(d)+'%';}
  $('z4').textContent=fmt(hp);
@@ -52,7 +52,7 @@ function mapaPinta(){
   r.querySelector('.val').textContent='USD '+(modo==='m2'?nf(z.med):nf(z.p300/1000,1)+' mil')});
  const esc=Math.min(mpS.clientWidth/960,mpS.clientHeight/720)||.56,am=Math.max(1,.56/esc); // en pantallas chicas los nombres no bajan de 12 px
  mpS.querySelectorAll('.rot').forEach(r=>{const[kx,ky]=KM[r.dataset.r];r.setAttribute('transform',`translate(${kx*100} ${-ky*100}) scale(${am})`);const w=Math.max(...[...r.querySelectorAll('text')].map(t=>t.getComputedTextLength()))+16,q=r.querySelector('rect');q.setAttribute('width',w);q.setAttribute('x',-w/2)});
- $('mpT').textContent=modo==='m2'?'El metro se abarata al alejarse del centro, salvo hacia el Este':'El mismo lote cuesta en el casco casi cuatro veces lo que en el Oeste';
+ $('mpT').textContent=modo==='m2'?'El metro se abarata al alejarse del centro, y mucho menos hacia el Este':'El mismo lote cuesta en el casco más de tres veces lo que en el Oeste';
  $('mpC').textContent=(modo==='m2'?'Precio mediano por m² de los lotes de menos de 5.000 m².':'Lote de 300 m², estimado por el modelo.')+' Tocá una zona.';
  $('mpL').innerHTML=`<span class="esc">${RAMPA.map((c,i)=>`<span><i style="background:${c}"></i>${i===0?'Menos de '+f(ct[0]):i===3?'Más de '+f(ct[2]):f(ct[i-1])+' a '+f(ct[i])}</span>`).join('')}</span>${conMapa({z:zsel})?'':`<span>${zsel} no tiene un límite para dibujar.</span>`}`;
 }
