@@ -13,7 +13,7 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 P = AQUI / "piezas"
-FECHA = "28/12/2026"
+FECHA = "29/12/2026"
 
 
 def miles(v):
@@ -36,7 +36,7 @@ def valores(D):
     v["ef_cc"], v["ef_ee"] = z["Casco central"]["efecto"], z["Expansión Este"]["efecto"]
     v["otros_fin"] = sig(D["otros"]["fin"])
     for clave, nombre in [("es", "Expansión Sur"),
-("eo", "Expansión Oeste"), ("pe", "Periurbano"), ("ol", "Otras localidades")]:
+("eo", "Expansión Oeste"), ("ru", "Rural"), ("ol", "Otras localidades")]:
         v["ef_" + clave] = sig(z[nombre]["efecto"])
     return v
 
