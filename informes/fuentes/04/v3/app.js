@@ -7,8 +7,8 @@ const pct=n=>n.toLocaleString('es-AR',{maximumFractionDigits:1})+'%';
 const DEF={precio:28000,tc:1645,anticipo:30,ahorro:10000,alfa:30,beta:1,universo:'noprop',compra:5};
 const IDS=Object.keys(DEF);
 const T=window.DATOS;
-// nombres que se muestran; los datos conservan la clave corta
-const NOM={'Casco central':'Casco urbano','Primer anillo':'Primer anillo de consolidación urbana'},nom=k=>NOM[k]||k;
+// nombres que se muestran; los datos conservan la clave. En gráficos va "Primer anillo" y en los textos "primer anillo de consolidación urbana"
+const NOM={'Casco central':'Casco urbano'},nom=k=>NOM[k]||k;
 const ZL=T.zonas.filter(z=>z.n>=3&&z.z!=='Ciudad sin ubicar');let zsel='Primer anillo',modo='m2';
 const lg=(x,a,b)=>(Math.log(x)-Math.log(a))/(Math.log(b)-Math.log(a))*100;
 function rngRow(lab,sub,r,a,b,sel,val,click){return `<div class="r${sel?' sel':''}"${click?` role="button" tabindex="0" data-z="${click}" style="cursor:pointer"`:''}><span>${lab}${sub?`<small>${sub}</small>`:''}</span><div class="rng"><i style="left:${lg(r.p25,a,b)}%;width:${lg(r.p75,a,b)-lg(r.p25,a,b)}%"></i><b style="left:${lg(r.med,a,b)}%"></b></div><span class="n">${val}</span></div>`}
@@ -35,16 +35,16 @@ function ofertaPinta(){
 }
 // mapa: las zonas según la zonificación municipal, un color por zona. El precio va en el rótulo.
 const KM={'Casco central':[5,-38],'Primer anillo':[92,-172],'Expansión Este':[372,-150],'Expansión Sur':[-90,290],'Expansión Oeste':[-352,150],'Rural':[352,350]};
-const ZC={'Casco central':'#6F9DB6','Primer anillo':'#A9C7D7','Expansión Este':'#E4EEF3','Expansión Sur':'#E4EEF3','Expansión Oeste':'#E4EEF3'};
+const ZC={'Casco central':'#6F9DB6','Primer anillo':'#A9C7D7','Expansión Este':'#D2E1E9','Expansión Sur':'#D2E1E9','Expansión Oeste':'#D2E1E9'};
 const CALLE={'Casco central':'#1F5674','Primer anillo':'#4C81A0','Expansión Este':'#7FA6BC','Expansión Sur':'#7FA6BC','Expansión Oeste':'#7FA6BC','Rural':'#C3CDD4'};
-const REGLA=[['#6F9DB6','Casco urbano, dentro de las cuatro avenidas'],['#A9C7D7','Primer anillo de consolidación urbana, lote mínimo menor a 1.000 m²'],['#E4EEF3','Expansión, de 1.000 a 2.000 m²'],['#FFFFFF','Rural, de ahí hacia afuera']];
+const REGLA=[['#6F9DB6','Casco urbano, dentro de las cuatro avenidas'],['#A9C7D7','Primer anillo, lote mínimo menor a 1.000 m²'],['#D2E1E9','Expansión, de 1.000 a 2.000 m²'],['#FFFFFF','Rural, de ahí hacia afuera']];
 const mpS=document.querySelector('#mapaz svg'),mpTip=document.querySelector('#mapaz .tip'),conMapa=z=>KM[z.z],zona=k=>T.zonas.find(x=>x.z===k)||{z:k};
 {const Z=T.mapa;
  mpS.setAttribute('viewBox','-480 -280 960 760');
  mpS.innerHTML=Object.keys(KM).map(k=>`<path class="zona" data-g="${k}" data-z="${k}" fill-rule="evenodd" d="${Z.zonas[k]||''}" style="--c:${ZC[k]}"/>`).join('')
-  +Object.keys(KM).map(k=>`<path class="calle" data-c="${k}" d="${Z.calles[k]}" style="--l:${CALLE[k]}"/>`).join('')+`<path class="borde" d="${Z.borde}"/><path class="borde casco" d="${Z.zonas['Casco central']}"/><path class="elegida" d=""/>`
+  +Object.keys(KM).map(k=>`<path class="calle" data-c="${k}" d="${Z.calles[k]}" style="--l:${CALLE[k]}"/>`).join('')+`<path class="elegida" d=""/><path class="borde" d="${Z.zonas['Primer anillo']}"/><path class="borde casco" d="${Z.zonas['Casco central']}"/>`
   +'<g class="loteo"><path d="M-46-139l9 9-9 9-9-9z"/><path class="guia" d="M-55-139L-190-222"/></g><g class="fijo" data-x="-196" data-y="-232"><text>Predio Dupont</text></g>'
-  +Object.keys(KM).map(k=>`<g class="rot" data-r="${k}" data-z="${k}" role="button" tabindex="0"><rect rx="6" y="-22"/><text class="nom">${k==='Primer anillo'?'Primer anillo<tspan x="0" dy="21" class="nom2">de consolidación urbana</tspan>':nom(k)}</text><text class="val" y="25"></text></g>`).join('');
+  +Object.keys(KM).map(k=>`<g class="rot" data-r="${k}" data-z="${k}" role="button" tabindex="0"><rect rx="6" y="-22"/><text class="nom">${nom(k)}</text><text class="val" y="25"></text></g>`).join('');
  mpS.addEventListener('mousemove',e=>{const h=e.target.closest('[data-z]');if(!h){mpTip.style.display='none';return}
   const z=zona(h.dataset.z),r=mpS.parentNode.getBoundingClientRect();mpTip.innerHTML=`<b>${nom(z.z)}</b>`+(z.med==null?'':`USD ${nf(z.med)} por m²<br>Lote de 300 m², USD ${nf(z.p300)}<br>${z.n} avisos`);mpTip.style.display='block';
   let x=e.clientX-r.left+14;if(x+mpTip.offsetWidth>r.width)x-=mpTip.offsetWidth+28;mpTip.style.left=Math.max(0,x)+'px';mpTip.style.top=Math.min(e.clientY-r.top+12,r.height-mpTip.offsetHeight)+'px'});
@@ -53,14 +53,13 @@ const mpS=document.querySelector('#mapaz svg'),mpTip=document.querySelector('#ma
 function mapaPinta(){
  const hay=Object.keys(KM).some(k=>zona(k).med!=null);
  mpS.querySelectorAll('.calle').forEach(c=>c.classList.toggle('sel',c.dataset.c===zsel));
- mpS.querySelector('.elegida').setAttribute('d',T.mapa.zonas[zsel]||'');
+ {const e=mpS.querySelector('.elegida');e.setAttribute('d',T.mapa.zonas[zsel]||'');e.classList.toggle('halo',zsel==='Primer anillo'||zsel==='Casco central')}
  const esc=Math.min(mpS.clientWidth/960,mpS.clientHeight/760)||.56,am=Math.max(1,.56/esc); // en pantallas chicas los nombres no bajan de 12 px
  mpS.querySelectorAll('.fijo').forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${am})`));
  mpS.querySelectorAll('.rot').forEach(r=>{const k=r.dataset.r,z=zona(k),s=k===zsel,[x,y]=KM[k],con=z.med!=null;
-  r.classList.toggle('sel',s);r.setAttribute('aria-pressed',s);const n2=r.querySelector('.nom2'),l=n2&&am<1.2?20:0;if(n2)n2.style.display=l?'':'none'; // en el celular el nombre completo queda en la leyenda
-  r.querySelector('.val').setAttribute('y',25+l);r.querySelector('.val').textContent=con?'USD '+(modo==='m2'?nf(z.med):nf(z.p300/1000,1)+' mil'):'';
+  r.classList.toggle('sel',s);r.setAttribute('aria-pressed',s);r.querySelector('.val').textContent=con?'USD '+(modo==='m2'?nf(z.med):nf(z.p300/1000,1)+' mil'):'';
   r.setAttribute('transform',`translate(${x} ${y}) scale(${am})`);
-  const w=Math.max(...[...r.querySelectorAll('text')].map(t=>t.getBBox().width))+16,q=r.querySelector('rect');q.setAttribute('width',w);q.setAttribute('x',-w/2);q.setAttribute('height',(con?54:32)+l)});
+  const w=Math.max(...[...r.querySelectorAll('text')].map(t=>t.getBBox().width))+16,q=r.querySelector('rect');q.setAttribute('width',w);q.setAttribute('x',-w/2);q.setAttribute('height',con?54:32)});
  $('mpT').textContent=!hay?'Las zonas siguen el lote mínimo que permite la norma':modo==='m2'?'El metro se abarata al alejarse del centro':'El mismo lote cuesta mucho más en el casco urbano que en la expansión';
  $('mpC').textContent=(!hay?'División según la zonificación municipal.':modo==='m2'?'Precio mediano por m² de los lotes de menos de 5.000 m².':'Lote de 300 m², estimado por el modelo.')+' Tocá una zona.';
  $('mpL').innerHTML=`<span class="esc">${REGLA.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}</span>${KM[zsel]?'':`<span>${zsel} no está en el mapa.</span>`}`;
