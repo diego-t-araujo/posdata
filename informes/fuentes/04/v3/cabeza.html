@@ -10,7 +10,7 @@
    COLOUR and TYPE: Abismo, Petróleo, Pizarra, Papel; Rosa solo para el dato. Instrument Serif, IBM Plex Sans y Plex Mono.
    LAYOUT: cabecera sobre Abismo con la curva y cifras clave, simulador, cuatro apartados sobre blanco, bloque P.D. al cierre. */
 :root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#013440);--card:light-dark(#F5F3F0,#0A3F4C);--ink:light-dark(#013440,#F5F3F0);--ink2:light-dark(#33444F,#D5DCE1);--mute:light-dark(#5E6266,#A9B2B8);--plane:light-dark(#E7E3DD,#1E4F5D);--rule:light-dark(#E9E6E1,#1E4F5D);--pk:#F66C89;--neg:light-dark(#C7375A,#F66C89);
---abismo:#013440;--papel:#F5F3F0;--s1:#F66C89;--s2:light-dark(#013440,#F5F3F0);--s3:light-dark(#8C877F,#B5AEA4);--s4:light-dark(#566B81,#8FB3D1)}
+--abismo:#013440;--papel:#F5F3F0;--s1:#F66C89;--s2:light-dark(#013440,#F5F3F0);--s3:light-dark(#8C877F,#B5AEA4);--s4:light-dark(#566B81,#D5CEC3)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
@@ -108,7 +108,7 @@ header .rowlab{fill:#D5DCE1}header .axis text{fill:#9FB0C0}header .axis line{str
 @media(max-width:760px){.facts{grid-template-columns:minmax(0,1fr)}}
 
 /* tablero */
-.db{color-scheme:light;--fk:auto;--dbg:light-dark(#ECE9E4,#012a33);--card:light-dark(#FFFFFF,#0A3F4C);--ink:light-dark(#013440,#F5F3F0);--ink2:light-dark(#33444F,#D5DCE1);--mute:light-dark(#5E6266,#A9B2B8);--plane:light-dark(#E9E5DF,#1E4F5D);--rule:light-dark(#E2DED8,#1E4F5D);--pk:#F66C89;--bar:light-dark(#566B81,#8FB3D1);--abismo:#013440;--papel:#F5F3F0;
+.db{color-scheme:light;--fk:auto;--dbg:light-dark(#ECE9E4,#012a33);--card:light-dark(#FFFFFF,#0A3F4C);--ink:light-dark(#013440,#F5F3F0);--ink2:light-dark(#33444F,#D5DCE1);--mute:light-dark(#5E6266,#A9B2B8);--plane:light-dark(#E9E5DF,#1E4F5D);--rule:light-dark(#E2DED8,#1E4F5D);--pk:#F66C89;--bar:light-dark(#013440,#D5CEC3);--abismo:#013440;--papel:#F5F3F0;
 --sh:0 1px 2px rgb(1 52 64/.06),0 6px 18px rgb(1 52 64/.09),0 18px 40px -18px rgb(1 52 64/.18);--hh:0px}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -262,7 +262,7 @@ section.band.plega:nth-of-type(n),section.band.metodo:nth-of-type(n){color-schem
 .db .ctl{display:flex;flex-direction:column}.db .ctl .grupo{margin-top:12px;padding-top:8px;border-top:1px solid #2A5A68}
 .db .ctl .fuente{display:block;margin-top:auto;padding-top:12px;border-top:1px solid #2A5A68}
 .db .clave{display:grid;gap:7px;font-size:13px;color:#D5DCE1}.db .clave span{display:flex;align-items:center;gap:8px}
-.db .clave i{flex:none;width:22px;height:10px;position:relative}.db .clave .med::before{content:"";position:absolute;left:6px;top:0;width:10px;height:10px;border-radius:50%;background:#F5F3F0}.db .clave .ric{height:2px;background:#8FB3D1}
+.db .clave i{flex:none;width:22px;height:10px;position:relative}.db .clave .med::before{content:"";position:absolute;left:6px;top:0;width:10px;height:10px;border-radius:50%;background:#F5F3F0}.db .clave .ric{height:2px;background:#D5CEC3}
 .db .zl{margin-bottom:0}.db .ctl .grupo:has(+.fuente){margin-bottom:14px}
 /* mapa de la pestaña Oferta: zonas pintadas */
 .db .L-of .c-mapa{grid-row:2/4}.db .mapaz{flex:1;min-height:0;position:relative;overflow:hidden;margin:0 -13px}
@@ -270,15 +270,15 @@ section.band.plega:nth-of-type(n),section.band.metodo:nth-of-type(n){color-schem
 .db .mapaz path{stroke-linecap:round;stroke-linejoin:round}
 .db .mapaz .zona{fill:var(--c);cursor:pointer}.db .mapaz .zona:hover{filter:brightness(.96)}
 .db .mapaz .calle,.db .mapaz .borde,.db .mapaz .elegida{fill:none;pointer-events:none}
-.db .mapaz .calle{stroke:var(--l);stroke-width:1.7;transition:stroke .2s}.db .mapaz .calle.sel{stroke:#E0486A}.db .mapaz .borde{stroke:#013440;stroke-width:2.6}.db .mapaz .borde.casco{stroke-width:5}
-.db .mapaz .elegida{stroke:#F66C89;stroke-width:6}.db .mapaz .elegida.halo{stroke-width:10}
-.db .mapaz .loteo{pointer-events:none}.db .mapaz .loteo path{fill:#F66C89;stroke:#013440;stroke-width:1.6}.db .mapaz .loteo .guia{stroke-width:1.4}.db .mapaz .fijo{pointer-events:none}.db .mapaz .fijo text{font:600 20px "IBM Plex Sans",sans-serif;fill:#013440;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:5px}
-.db .mapaz .rot{cursor:pointer;outline:none}.db .mapaz .rot text{text-anchor:middle;fill:#013440}.db .mapaz .rot rect{fill:#fff;fill-opacity:.9}.db .mapaz .rot.sel rect{fill:#F66C89;fill-opacity:1}
+.db .mapaz .calle{stroke:var(--l);stroke-width:1.7;transition:stroke .2s}.db .mapaz .borde{stroke:#013440;stroke-width:2.6}.db .mapaz .borde.casco{stroke-width:5}
+.db .mapaz .elegida{stroke:#F66C89;stroke-width:4}.db .mapaz .elegida.halo{stroke-width:0}
+.db .mapaz .loteo{pointer-events:none}.db .mapaz .loteo path{fill:#013440;stroke:#fff;stroke-width:2}.db .mapaz .loteo .guia{stroke:#013440;stroke-width:1.4}.db .mapaz .fijo{pointer-events:none}.db .mapaz .fijo text{font:600 20px "IBM Plex Sans",sans-serif;fill:#013440;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:5px}
+.db .mapaz .rot{cursor:pointer;outline:none}.db .mapaz .rot text{text-anchor:middle;fill:#013440}.db .mapaz .rot rect{fill:#fff;fill-opacity:.9}.db .mapaz .rot.sel rect{fill:#013440;fill-opacity:1}.db .mapaz .rot.sel text{fill:#F5F3F0}
 .db .mapaz .nom{font:600 22px "IBM Plex Sans",sans-serif}.db .mapaz .val{font:500 20px "IBM Plex Mono",monospace}
 .db .mapaz .rot:focus-visible .nom{text-decoration:underline}
 .db .mapaz .tip{position:absolute;display:none;pointer-events:none;background:#013440;color:#F5F3F0;border-radius:6px;padding:7px 10px;font-size:12.5px;line-height:1.4;z-index:3}.db .mapaz .tip b{display:block;color:#fff}
 .db .mley{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mute);padding-top:6px}.db .mley .esc{display:contents}
-.db .mley i{display:inline-block;box-sizing:border-box;border:1px solid #8FAEBF;width:16px;height:10px;border-radius:2px;margin-right:5px}
+.db .mley i{display:inline-block;box-sizing:border-box;border:1px solid #B5AEA4;width:16px;height:10px;border-radius:2px;margin-right:5px}
 .twocol.dos{margin-top:30px}.twocol.dos .bars{display:block}
 .rng{position:relative;height:14px}.rng i{position:absolute;top:6px;height:2px;background:var(--s4)}.rng b{position:absolute;top:2px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--ink)}
 .r.sel .rng i,.r.sel .rng b{background:var(--pk)}
