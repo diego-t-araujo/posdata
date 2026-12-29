@@ -7,7 +7,6 @@ const pct=n=>n.toLocaleString('es-AR',{maximumFractionDigits:1})+'%';
 const DEF={precio:28000,tc:1645,anticipo:30,ahorro:10000,alfa:30,beta:1,universo:'noprop',compra:5};
 const IDS=Object.keys(DEF);
 const T=window.DATOS;
-const OFM=`<p><b>Avisos.</b> Todos los terrenos y campos en venta en el partido de Mercedes en Zonaprop, Argenprop y Mercado Libre desde el 30/11/2026, actualizados cada semana. Un mismo terreno publicado en varios portales cuenta una vez. Se excluyen superficies inválidas, repetidos y precios simbólicos o en pesos.</p><p><b>Ubicación y acceso.</b> Cada aviso se asignó a una zona por la ubicación que marca el portal o por sus calles. Para cada zona, el porcentaje de hogares con cloaca, agua de red y gas (censo 2022) y las paradas de colectivo cada 1.000 hogares (SUBE).</p><p><b>Modelo.</b> Regresión lineal del logaritmo del precio por m², con errores robustos; el aporte de cada grupo de variables se mide con la descomposición de Shapley del R². Son precios pedidos, no pagados.</p>`;
 const ZL=T.zonas.filter(z=>z.n>=3&&z.z!=='Ciudad sin ubicar');let zsel='Primer anillo',modo='m2';
 const lg=(x,a,b)=>(Math.log(x)-Math.log(a))/(Math.log(b)-Math.log(a))*100;
 function rngRow(lab,sub,r,a,b,sel,val,click){return `<div class="r${sel?' sel':''}"${click?` role="button" tabindex="0" data-z="${click}" style="cursor:pointer"`:''}><span>${lab}${sub?`<small>${sub}</small>`:''}</span><div class="rng"><i style="left:${lg(r.p25,a,b)}%;width:${lg(r.p75,a,b)-lg(r.p25,a,b)}%"></i><b style="left:${lg(r.med,a,b)}%"></b></div><span class="n">${val}</span></div>`}
@@ -30,18 +29,18 @@ function ofertaPinta(){
  $('z4').textContent=fmt(hp);
  $('zd').innerHTML=`<h2>Cómo es la zona: ${z.z}</h2>${sv?'<p class="cap">Hogares con cada servicio (censo 2022) y colectivos (SUBE).</p>':''}
  ${sv?`<div class="bars" style="flex:none">${[['Cloaca',z.cloaca],['Agua de red',z.agua],['Gas de red',z.gas]].map(([n,x])=>`<div class="r"><span>${n}</span><div class="t"><div class="f" style="width:${x}%"></div></div><span class="n">${nf(x)}%</span></div>`).join('')}</div>
- <div class="zk" style="margin-top:auto!important"><div><b>${nf(z.hog)}</b>hogares</div><div><b>${z.paradas==null?'—':nf(z.paradas,1)}</b>paradas cada 1.000 hogares</div><div><b>${nf(z.inq)}%</b>alquila</div><div><b>${z.efecto>0?'+':z.efecto<0?'−':''}${Math.abs(z.efecto)}%</b>${z.efecto===0?'es la zona de referencia':'de precio frente al primer anillo'}</div></div>`:`<p style="margin:4px 0 0">No hay datos de servicios, porque estos avisos se agrupan por el nombre del lugar y no por radio censal.</p><div class="zk" style="margin-top:auto!important"><div><b>${nf(z.n)}</b>avisos</div><div><b>${z.efecto>0?'+':z.efecto<0?'−':''}${Math.abs(z.efecto)}%</b>de precio frente al primer anillo</div></div>`}`;
+ <div class="zk" style="margin-top:auto!important"><div><b>${nf(z.hog)}</b>hogares</div><div><b>${z.paradas==null||z.z==='Rural'||z.z==='Otras localidades'?'—':nf(z.paradas,1)}</b>paradas cada 1.000 hogares</div><div><b>${nf(z.inq)}%</b>alquila</div><div><b>${z.efecto>0?'+':z.efecto<0?'−':''}${Math.abs(z.efecto)}%</b>${z.efecto===0?'es la zona de referencia':'de precio frente al primer anillo'}</div></div>`:`<p style="margin:4px 0 0">No hay datos de servicios, porque estos avisos se agrupan por el nombre del lugar y no por radio censal.</p><div class="zk" style="margin-top:auto!important"><div><b>${nf(z.n)}</b>avisos</div><div><b>${z.efecto>0?'+':z.efecto<0?'−':''}${Math.abs(z.efecto)}%</b>de precio frente al primer anillo</div></div>`}`;
 }
 // mapa: las zonas según la zonificación municipal, un color por zona. El precio va en el rótulo.
-const KM={'Casco central':[5,-38],'Primer anillo':[92,-172],'Expansión Este':[372,-150],'Expansión Sur':[-90,290],'Expansión Oeste':[-352,150]};
+const KM={'Casco central':[5,-38],'Primer anillo':[92,-172],'Expansión Este':[372,-150],'Expansión Sur':[-90,290],'Expansión Oeste':[-352,150],'Rural':[352,350]};
 const ZC={'Casco central':'#6F9DB6','Primer anillo':'#A9C7D7','Expansión Este':'#E4EEF3','Expansión Sur':'#E4EEF3','Expansión Oeste':'#E4EEF3'};
 const REGLA=[['#6F9DB6','Casco, dentro de las cuatro avenidas'],['#A9C7D7','Primer anillo, lote mínimo menor a 1.000 m²'],['#E4EEF3','Expansión, de 1.000 a 2.000 m²'],['#FFFFFF','Rural, de ahí hacia afuera']];
 const mpS=document.querySelector('#mapaz svg'),mpTip=document.querySelector('#mapaz .tip'),conMapa=z=>KM[z.z],zona=k=>T.zonas.find(x=>x.z===k)||{z:k};
 {const Z=T.mapa;
  mpS.setAttribute('viewBox','-480 -280 960 760');
- mpS.innerHTML=Object.keys(KM).map(k=>`<path class="zona" data-g="${k}" data-z="${k}" fill-rule="evenodd" d="${Z.zonas[k]}" style="--c:${ZC[k]}"/>`).join('')
+ mpS.innerHTML=Object.keys(KM).map(k=>`<path class="zona" data-g="${k}" data-z="${k}" fill-rule="evenodd" d="${Z.zonas[k]||''}" style="--c:${ZC[k]}"/>`).join('')
   +`<path class="calle" d="${Z.calles}"/><path class="borde" d="${Z.borde}"/><path class="borde casco" d="${Z.zonas['Casco central']}"/><path class="elegida" d=""/>`
-  +'<g class="loteo"><path d="M-46-139l9 9-9 9-9-9z"/><path class="guia" d="M-55-139L-190-222"/></g><g class="fijo" data-x="-196" data-y="-232"><text>Loteo municipal</text></g><g class="fijo rural" data-x="340" data-y="350"><text>Rural</text></g>'
+  +'<g class="loteo"><path d="M-46-139l9 9-9 9-9-9z"/><path class="guia" d="M-55-139L-190-222"/></g><g class="fijo" data-x="-196" data-y="-232"><text>Loteo municipal</text></g>'
   +Object.keys(KM).map(k=>`<g class="rot" data-r="${k}" data-z="${k}" role="button" tabindex="0"><rect rx="6" y="-22"/><text class="nom">${k.replace(' central','')}</text><text class="val" y="25"></text></g>`).join('');
  mpS.addEventListener('mousemove',e=>{const h=e.target.closest('[data-z]');if(!h){mpTip.style.display='none';return}
   const z=zona(h.dataset.z),r=mpS.parentNode.getBoundingClientRect();mpTip.innerHTML=`<b>${z.z}</b>`+(z.med==null?'':`USD ${nf(z.med)} por m²<br>Lote de 300 m², USD ${nf(z.p300)}<br>${z.n} avisos`);mpTip.style.display='block';
@@ -50,7 +49,7 @@ const mpS=document.querySelector('#mapaz svg'),mpTip=document.querySelector('#ma
  mpS.addEventListener('keydown',e=>{const b=e.target.closest('.rot');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();zsel=b.dataset.z;ofertaPinta()}});}
 function mapaPinta(){
  const hay=Object.keys(KM).some(k=>zona(k).med!=null);
- mpS.querySelector('.elegida').setAttribute('d',KM[zsel]?T.mapa.zonas[zsel]:'');
+ mpS.querySelector('.elegida').setAttribute('d',T.mapa.zonas[zsel]||'');
  const esc=Math.min(mpS.clientWidth/960,mpS.clientHeight/760)||.56,am=Math.max(1,.56/esc); // en pantallas chicas los nombres no bajan de 12 px
  mpS.querySelectorAll('.fijo').forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${am})`));
  mpS.querySelectorAll('.rot').forEach(r=>{const k=r.dataset.r,z=zona(k),s=k===zsel,[x,y]=KM[k],con=z.med!=null;
@@ -119,7 +118,7 @@ function run(){
  $('pk1').textContent=fmt(hs[io]);$('pk1c').textContent=`lote a ${usd(PU[io].p)}`;$('pk2').textContent=fmt(hs[ia]);$('pk2c').textContent=`lote a ${usd(PU[ia].p)}`;
  $('pk3').textContent=hs[ia]>0?(hs[io]/hs[ia]).toLocaleString('es-AR',{maximumFractionDigits:1}):'–';
  $('puenteH').textContent=hs[io]<1?'Con estos valores, ni al precio más bajo de la ciudad alcanza para pagar el lote':(hs[ia]>0?`Al precio de un lote en la expansión Oeste podrían pagarlo ${fmt(hs[io])} hogares; al del primer anillo, ${fmt(hs[ia])}`:`Al precio de un lote en la expansión Oeste podrían pagarlo ${fmt(hs[io])} hogares; al del primer anillo, ninguno`);
- $('puenteS').textContent=`${{noprop:'Hogares sin vivienda propia',inq:'Hogares inquilinos',todos:'Hogares'}[v.universo]} que pueden pagar un lote de 300 m² al precio que estima el modelo de oferta para cada zona, con ${usd(v.ahorro)} ahorrados y hasta ${v.alfa}% del ingreso.`;
+ $('puenteS').textContent=`${{noprop:'Hogares sin vivienda propia',inq:'Hogares inquilinos',todos:'Hogares'}[v.universo]} que pueden pagar un lote de 300 m² al precio que estima el modelo de oferta para cada zona, con ${usd(v.ahorro)} ahorrados y hasta ${v.alfa}% del ingreso. En Este, Sur y rural casi no hay lotes de ese tamaño y el precio es una extrapolación.`;
  }
  const xs=curva(S,v);last=[xs,v.ahorro,ok];draw($('curva'),xs,v.ahorro,ok,false);
  $('cT').textContent=xs[0][1]<1?'Sin ahorro previo no llega nadie':`Sin ahorro previo ya pueden pagar ${fmt(xs[0][1])} hogares`;
