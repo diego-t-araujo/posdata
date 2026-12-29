@@ -7,27 +7,29 @@ const pct=n=>n.toLocaleString('es-AR',{maximumFractionDigits:1})+'%';
 const DEF={precio:28000,tc:1645,anticipo:30,ahorro:10000,alfa:30,beta:1,universo:'noprop',compra:5};
 const IDS=Object.keys(DEF);
 const T=window.DATOS;
+// nombres que se muestran; los datos conservan la clave corta
+const NOM={'Casco central':'Casco urbano','Primer anillo':'Primer anillo de consolidación urbana'},nom=k=>NOM[k]||k;
 const ZL=T.zonas.filter(z=>z.n>=3&&z.z!=='Ciudad sin ubicar');let zsel='Primer anillo',modo='m2';
 const lg=(x,a,b)=>(Math.log(x)-Math.log(a))/(Math.log(b)-Math.log(a))*100;
 function rngRow(lab,sub,r,a,b,sel,val,click){return `<div class="r${sel?' sel':''}"${click?` role="button" tabindex="0" data-z="${click}" style="cursor:pointer"`:''}><span>${lab}${sub?`<small>${sub}</small>`:''}</span><div class="rng"><i style="left:${lg(r.p25,a,b)}%;width:${lg(r.p75,a,b)-lg(r.p25,a,b)}%"></i><b style="left:${lg(r.med,a,b)}%"></b></div><span class="n">${val}</span></div>`}
 function ofertaPinta(){
- $('zl').innerHTML=ZL.slice().sort((a,b)=>b.p300-a.p300).map(z=>`<button type="button" data-z="${z.z}" aria-pressed="${z.z===zsel}">${z.z}<span>${z.n} avisos</span></button>`).join('');
+ $('zl').innerHTML=ZL.slice().sort((a,b)=>b.p300-a.p300).map(z=>`<button type="button" data-z="${z.z}" aria-pressed="${z.z===zsel}">${nom(z.z)}<span>${z.n} avisos</span></button>`).join('');
  const zs=ZL.slice().sort((a,b)=>modo==='m2'?b.med-a.med:b.p300-a.p300);
  if(modo==='m2'){$('zC').textContent='Precio pedido por m² en lotes de menos de 5.000 m².';
-  $('zb').innerHTML=zs.map(z=>rngRow(z.z,'',z,10,300,z.z===zsel,'USD '+nf(z.med),z.z)).join('');$('zax').innerHTML=['10','30','100','300'].map(x=>`<span>${x}</span>`).join('');$('zax').style.display='flex';}
+  $('zb').innerHTML=zs.map(z=>rngRow(nom(z.z),'',z,10,300,z.z===zsel,'USD '+nf(z.med),z.z)).join('');$('zax').innerHTML=['10','30','100','300'].map(x=>`<span>${x}</span>`).join('');$('zax').style.display='flex';}
  else{$('zC').textContent='En USD, estimado por el modelo.';
-  const mx=Math.max(...zs.map(z=>z.p300));$('zb').innerHTML=zs.map(z=>`<div class="r${z.z===zsel?' sel':''}" role="button" tabindex="0" data-z="${z.z}" style="cursor:pointer"><span>${z.z}</span><div class="t"><div class="f${z.z===zsel?' a':''}" style="width:${z.p300/mx*100}%"></div></div><span class="n">${nf(z.p300/1000,1)} mil</span></div>`).join('');$('zax').style.display='none';}
+  const mx=Math.max(...zs.map(z=>z.p300));$('zb').innerHTML=zs.map(z=>`<div class="r${z.z===zsel?' sel':''}" role="button" tabindex="0" data-z="${z.z}" style="cursor:pointer"><span>${nom(z.z)}</span><div class="t"><div class="f${z.z===zsel?' a':''}" style="width:${z.p300/mx*100}%"></div></div><span class="n">${nf(z.p300/1000,1)} mil</span></div>`).join('');$('zax').style.display='none';}
  mapaPinta();
- $('zT').textContent=modo==='m2'?'El casco cuesta el doble que el primer anillo':'A igual tamaño, el casco vale más del doble que el primer anillo';
+ $('zT').textContent=modo==='m2'?'El casco urbano cuesta el doble que el primer anillo':'A igual tamaño, el casco urbano vale más del doble que el primer anillo';
  $('tb').innerHTML=T.tramos.map((t,i)=>rngRow(t.t,'',t,1,300,i===0,'USD '+nf(t.med,t.med<10?1:0))).join('');$('tax').innerHTML=['1','3','10','30','100','300'].map(x=>`<span>${x}</span>`).join('');
  const sm=Math.max(...T.shap.map(x=>x.v));$('sb').innerHTML=T.shap.map(x=>`<div class="r"><span>${x.g}</span><div class="t"><div class="f${x.g==='Ubicación (zona)'?' a':''}" style="width:${x.v/sm*100}%"></div></div><span class="n">${nf(x.v,2)}</span></div>`).join('');
  const z=T.zonas.find(x=>x.z===zsel),pl=plan(z.p300,DEF.anticipo);let hp=0;H.forEach(r=>{if(r[1]!==0&&needed(r[2],r[3],pl,DEF)<=DEF.ahorro)hp+=r[4]});
  const sv=z.serv!=null;
- $('z1h').textContent=`Lote de 300 m² en ${z.z}`;$('z1').textContent=usd(z.p300);$('z1c').textContent=z.chicos<2?'estimado, casi no hay lotes chicos':'estimado por el modelo';
+ $('z1h').textContent=`Lote de 300 m² en ${nom(z.z)}`;$('z1').textContent=usd(z.p300);$('z1c').textContent=z.chicos<2?'estimado, casi no hay lotes chicos':'estimado por el modelo';
  $('z2').textContent='USD '+nf(z.med);$('z2c').textContent=`la mitad pide entre ${nf(z.p25)} y ${nf(z.p75)} · ${z.n} avisos`;
  {const d=Math.round((z.p300/DEF.precio-1)*100);$('z3').textContent=(d>0?'+':d<0?'−':'')+Math.abs(d)+'%';}
  $('z4').textContent=fmt(hp);
- $('zd').innerHTML=`<h2>Cómo es la zona: ${z.z}</h2>${sv?'<p class="cap">Hogares con cada servicio (censo 2022) y colectivos (SUBE).</p>':''}
+ $('zd').innerHTML=`<h2>Cómo es la zona: ${nom(z.z)}</h2>${sv?'<p class="cap">Hogares con cada servicio (censo 2022) y colectivos (SUBE).</p>':''}
  ${sv?`<div class="bars" style="flex:none">${[['Cloaca',z.cloaca],['Agua de red',z.agua],['Gas de red',z.gas]].map(([n,x])=>`<div class="r"><span>${n}</span><div class="t"><div class="f" style="width:${x}%"></div></div><span class="n">${nf(x)}%</span></div>`).join('')}</div>
  <div class="zk" style="margin-top:auto!important"><div><b>${nf(z.hog)}</b>hogares</div><div><b>${z.paradas==null||z.z==='Rural'||z.z==='Otras localidades'?'—':nf(z.paradas,1)}</b>paradas cada 1.000 hogares</div><div><b>${nf(z.inq)}%</b>alquila</div><div><b>${z.efecto>0?'+':z.efecto<0?'−':''}${Math.abs(z.efecto)}%</b>${z.efecto===0?'es la zona de referencia':'de precio frente al primer anillo'}</div></div>`:`<p style="margin:4px 0 0">No hay datos de servicios, porque estos avisos se agrupan por el nombre del lugar y no por radio censal.</p><div class="zk" style="margin-top:auto!important"><div><b>${nf(z.n)}</b>avisos</div><div><b>${z.efecto>0?'+':z.efecto<0?'−':''}${Math.abs(z.efecto)}%</b>de precio frente al primer anillo</div></div>`}`;
 }
@@ -35,16 +37,16 @@ function ofertaPinta(){
 const KM={'Casco central':[5,-38],'Primer anillo':[92,-172],'Expansión Este':[372,-150],'Expansión Sur':[-90,290],'Expansión Oeste':[-352,150],'Rural':[352,350]};
 const ZC={'Casco central':'#6F9DB6','Primer anillo':'#A9C7D7','Expansión Este':'#E4EEF3','Expansión Sur':'#E4EEF3','Expansión Oeste':'#E4EEF3'};
 const CALLE={'Casco central':'#1F5674','Primer anillo':'#4C81A0','Expansión Este':'#7FA6BC','Expansión Sur':'#7FA6BC','Expansión Oeste':'#7FA6BC','Rural':'#C3CDD4'};
-const REGLA=[['#6F9DB6','Casco, dentro de las cuatro avenidas'],['#A9C7D7','Primer anillo, lote mínimo menor a 1.000 m²'],['#E4EEF3','Expansión, de 1.000 a 2.000 m²'],['#FFFFFF','Rural, de ahí hacia afuera']];
+const REGLA=[['#6F9DB6','Casco urbano, dentro de las cuatro avenidas'],['#A9C7D7','Primer anillo de consolidación urbana, lote mínimo menor a 1.000 m²'],['#E4EEF3','Expansión, de 1.000 a 2.000 m²'],['#FFFFFF','Rural, de ahí hacia afuera']];
 const mpS=document.querySelector('#mapaz svg'),mpTip=document.querySelector('#mapaz .tip'),conMapa=z=>KM[z.z],zona=k=>T.zonas.find(x=>x.z===k)||{z:k};
 {const Z=T.mapa;
  mpS.setAttribute('viewBox','-480 -280 960 760');
  mpS.innerHTML=Object.keys(KM).map(k=>`<path class="zona" data-g="${k}" data-z="${k}" fill-rule="evenodd" d="${Z.zonas[k]||''}" style="--c:${ZC[k]}"/>`).join('')
   +Object.keys(KM).map(k=>`<path class="calle" data-c="${k}" d="${Z.calles[k]}" style="--l:${CALLE[k]}"/>`).join('')+`<path class="borde" d="${Z.borde}"/><path class="borde casco" d="${Z.zonas['Casco central']}"/><path class="elegida" d=""/>`
-  +'<g class="loteo"><path d="M-46-139l9 9-9 9-9-9z"/><path class="guia" d="M-55-139L-190-222"/></g><g class="fijo" data-x="-196" data-y="-232"><text>Loteo municipal</text></g>'
-  +Object.keys(KM).map(k=>`<g class="rot" data-r="${k}" data-z="${k}" role="button" tabindex="0"><rect rx="6" y="-22"/><text class="nom">${k.replace(' central','')}</text><text class="val" y="25"></text></g>`).join('');
+  +'<g class="loteo"><path d="M-46-139l9 9-9 9-9-9z"/><path class="guia" d="M-55-139L-190-222"/></g><g class="fijo" data-x="-196" data-y="-232"><text>Predio Dupont</text></g>'
+  +Object.keys(KM).map(k=>`<g class="rot" data-r="${k}" data-z="${k}" role="button" tabindex="0"><rect rx="6" y="-22"/><text class="nom">${k==='Primer anillo'?'Primer anillo<tspan x="0" dy="21" class="nom2">de consolidación urbana</tspan>':nom(k)}</text><text class="val" y="25"></text></g>`).join('');
  mpS.addEventListener('mousemove',e=>{const h=e.target.closest('[data-z]');if(!h){mpTip.style.display='none';return}
-  const z=zona(h.dataset.z),r=mpS.parentNode.getBoundingClientRect();mpTip.innerHTML=`<b>${z.z}</b>`+(z.med==null?'':`USD ${nf(z.med)} por m²<br>Lote de 300 m², USD ${nf(z.p300)}<br>${z.n} avisos`);mpTip.style.display='block';
+  const z=zona(h.dataset.z),r=mpS.parentNode.getBoundingClientRect();mpTip.innerHTML=`<b>${nom(z.z)}</b>`+(z.med==null?'':`USD ${nf(z.med)} por m²<br>Lote de 300 m², USD ${nf(z.p300)}<br>${z.n} avisos`);mpTip.style.display='block';
   let x=e.clientX-r.left+14;if(x+mpTip.offsetWidth>r.width)x-=mpTip.offsetWidth+28;mpTip.style.left=Math.max(0,x)+'px';mpTip.style.top=Math.min(e.clientY-r.top+12,r.height-mpTip.offsetHeight)+'px'});
  mpS.addEventListener('mouseleave',()=>mpTip.style.display='none');
  mpS.addEventListener('keydown',e=>{const b=e.target.closest('.rot');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();zsel=b.dataset.z;ofertaPinta()}});}
@@ -55,10 +57,11 @@ function mapaPinta(){
  const esc=Math.min(mpS.clientWidth/960,mpS.clientHeight/760)||.56,am=Math.max(1,.56/esc); // en pantallas chicas los nombres no bajan de 12 px
  mpS.querySelectorAll('.fijo').forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${am})`));
  mpS.querySelectorAll('.rot').forEach(r=>{const k=r.dataset.r,z=zona(k),s=k===zsel,[x,y]=KM[k],con=z.med!=null;
-  r.classList.toggle('sel',s);r.setAttribute('aria-pressed',s);r.querySelector('.val').textContent=con?'USD '+(modo==='m2'?nf(z.med):nf(z.p300/1000,1)+' mil'):'';
+  r.classList.toggle('sel',s);r.setAttribute('aria-pressed',s);const n2=r.querySelector('.nom2'),l=n2&&am<1.2?20:0;if(n2)n2.style.display=l?'':'none'; // en el celular el nombre completo queda en la leyenda
+  r.querySelector('.val').setAttribute('y',25+l);r.querySelector('.val').textContent=con?'USD '+(modo==='m2'?nf(z.med):nf(z.p300/1000,1)+' mil'):'';
   r.setAttribute('transform',`translate(${x} ${y}) scale(${am})`);
-  const w=Math.max(...[...r.querySelectorAll('text')].map(t=>t.getComputedTextLength()))+16,q=r.querySelector('rect');q.setAttribute('width',w);q.setAttribute('x',-w/2);q.setAttribute('height',con?54:32)});
- $('mpT').textContent=!hay?'Las zonas siguen el lote mínimo que permite la norma':modo==='m2'?'El metro se abarata al alejarse del centro':'El mismo lote cuesta mucho más en el casco que en la expansión';
+  const w=Math.max(...[...r.querySelectorAll('text')].map(t=>t.getBBox().width))+16,q=r.querySelector('rect');q.setAttribute('width',w);q.setAttribute('x',-w/2);q.setAttribute('height',(con?54:32)+l)});
+ $('mpT').textContent=!hay?'Las zonas siguen el lote mínimo que permite la norma':modo==='m2'?'El metro se abarata al alejarse del centro':'El mismo lote cuesta mucho más en el casco urbano que en la expansión';
  $('mpC').textContent=(!hay?'División según la zonificación municipal.':modo==='m2'?'Precio mediano por m² de los lotes de menos de 5.000 m².':'Lote de 300 m², estimado por el modelo.')+' Tocá una zona.';
  $('mpL').innerHTML=`<span class="esc">${REGLA.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}</span>${KM[zsel]?'':`<span>${zsel} no está en el mapa.</span>`}`;
 }
@@ -115,7 +118,7 @@ function run(){
  $('pdH').textContent=pl.a?(n1>n0*1.1+1?'El anticipo frena, y el plazo también':'Con estos valores, lo que frena es la cuota'):'Sin anticipo, lo que decide es la cuota';
  $('pdT').textContent=pl.a?`Es lo que hay que tener al firmar. Sin ahorro previo ${hog(n0)}. Si todo el anticipo pasara a las cuotas, ${n1<1?'tampoco llegaría ninguno':`podrían entrar ${fmt(n1)} hogares sin ahorros`}.`:`No hay que juntar nada antes de firmar. Sin ahorro previo ${hog(n0)}.`;}
  {const PU=D.puente,hs=PU.map(x=>{const pz=plan(x.z==='Lote del informe'?v.precio:x.p,v.anticipo);let s=0;H.forEach(r=>{if(inU(r[1],v.universo)&&needed(r[2],r[3],pz,v)<=v.ahorro)s+=r[4]});return s}),pm=Math.max(...hs,1);
- $('puente').innerHTML=PU.map((x,i)=>`<div class="r"><span>${x.z==='Lote del informe'?'Precio del simulador':x.z}<small>${usd(x.z==='Lote del informe'?v.precio:x.p)}</small></span><div class="t"><div class="f${x.z==='Lote del informe'?' a':''}" style="width:${hs[i]/pm*100}%"></div></div><span class="n">${fmt(hs[i])}</span></div>`).join('');
+ $('puente').innerHTML=PU.map((x,i)=>`<div class="r"><span>${x.z==='Lote del informe'?'Precio del simulador':nom(x.z)}<small>${usd(x.z==='Lote del informe'?v.precio:x.p)}</small></span><div class="t"><div class="f${x.z==='Lote del informe'?' a':''}" style="width:${hs[i]/pm*100}%"></div></div><span class="n">${fmt(hs[i])}</span></div>`).join('');
  const io=PU.findIndex(x=>x.z==='Expansión Oeste'),ia=PU.findIndex(x=>x.z==='Primer anillo');
  $('pk1').textContent=fmt(hs[io]);$('pk1c').textContent=`lote a ${usd(PU[io].p)}`;$('pk2').textContent=fmt(hs[ia]);$('pk2c').textContent=`lote a ${usd(PU[ia].p)}`;
  $('pk3').textContent=hs[ia]>0?(hs[io]/hs[ia]).toLocaleString('es-AR',{maximumFractionDigits:1}):'–';
@@ -125,7 +128,7 @@ function run(){
  const xs=curva(S,v);last=[xs,v.ahorro,ok];draw($('curva'),xs,v.ahorro,ok,false);
  $('cT').textContent=xs[0][1]<1?'Sin ahorro previo no llega nadie':`Sin ahorro previo ya pueden pagar ${fmt(xs[0][1])} hogares`;
  const mx=Math.max(...z,1);
- $('zonasDem').innerHTML=C.zonas.map((n,i)=>[n,z[i]]).filter(x=>x[1]>=1).sort((a,b)=>b[1]-a[1]).map(([n,x])=>`<div class="r"><span>${n}</span><div class="t"><div class="f a" style="width:${x/mx*100}%"></div></div><span class="n">${fmt(x)}</span></div>`).join('')||'<p class="note">Con estos valores, ningún hogar puede pagar.</p>';
+ $('zonasDem').innerHTML=C.zonas.map((n,i)=>[nom(n),z[i]]).filter(x=>x[1]>=1).sort((a,b)=>b[1]-a[1]).map(([n,x])=>`<div class="r"><span>${n}</span><div class="t"><div class="f a" style="width:${x/mx*100}%"></div></div><span class="n">${fmt(x)}</span></div>`).join('')||'<p class="note">Con estos valores, ningún hogar puede pagar.</p>';
  $('perfil').innerHTML=['Jefe asalariado registrado','Dos o más con ingresos','Jefe menor de 45 años'].map((n,k)=>{const a=q[0]?q[k+1]/q[0]*100:0,b=u[0]?u[k+1]/u[0]*100:0;
   return `<div class="r"><span>${n}</span><div class="t"><div class="f a" style="width:${a}%"></div><i class="tick" style="left:${b}%"></i></div><span class="n">${Math.round(a)}% <small>vs ${Math.round(b)}%</small></span></div>`}).join('');
 }

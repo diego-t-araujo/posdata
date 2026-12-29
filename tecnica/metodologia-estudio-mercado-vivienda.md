@@ -10,8 +10,8 @@ El estudio junta dos estimaciones. La oferta sale de los avisos de terrenos y un
 
 **Zonas.** Cada aviso se asignó a una zona por la ubicación que marca el portal y, si no la trae, por sus calles o por el nombre del lugar. Quedaron 4 terrenos de la ciudad sin ubicar. La división sigue la zonificación municipal.
 
-- **Casco central.** Dentro de las avenidas 1, 2, 40 y 47.
-- **Primer anillo.** Desde esas avenidas hasta donde el lote mínimo es menor a 1.000 m².
+- **Casco urbano.** Dentro de las avenidas 1, 2, 40 y 47.
+- **Primer anillo de consolidación urbana.** Desde esas avenidas hasta donde el lote mínimo es menor a 1.000 m².
 - **Expansión.** Donde el lote mínimo es de 1.000 a 2.000 m². Se divide en Este, Sur y Oeste según el rumbo desde la plaza.
 - **Rural.** De ahí hacia afuera.
 - **Otras localidades.** Los pueblos del partido, aparte.
@@ -42,7 +42,7 @@ El aporte de cada grupo de variables se mide con la descomposición de Shapley d
 | Más transporte público | 0,72 |
 | Zona como categoría | 0,81 |
 
-El acceso explica 41% de lo que agrega saber en qué zona está el lote, y casi todo viene de los servicios. Cada 10 puntos más de hogares con servicios, el precio sube 15% (entre 5% y 25%). Ese efecto deja de ser concluyente si se saca el casco o la expansión Oeste, porque son solo cinco zonas. Las paradas de colectivo no muestran un efecto claro (−2% por parada, p = 0,19).
+El acceso explica 41% de lo que agrega saber en qué zona está el lote, y casi todo viene de los servicios. Cada 10 puntos más de hogares con servicios, el precio sube 15% (entre 5% y 25%). Ese efecto deja de ser concluyente si se saca el casco urbano o la expansión Oeste, porque son solo cinco zonas. Las paradas de colectivo no muestran un efecto claro (−2% por parada, p = 0,19).
 
 ## 2. La demanda
 

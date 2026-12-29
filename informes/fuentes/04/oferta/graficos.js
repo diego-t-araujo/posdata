@@ -22,9 +22,9 @@ function scatter(){
   pts.forEach(z=>{const x=sx(z.serv),y=sy(z.efecto),r=4+Math.sqrt(z.n)*2.2,g=el("g",{class:"grp"},svg);
     const hot=z.z==="Expansión Oeste";
     el("circle",{cx:x,cy:y,r,class:"mk",fill:hot?"var(--pk)":"var(--ink)","fill-opacity":hot?1:.8,stroke:"var(--bg)","stroke-width":2},g);
-    const right=x<W*.62,up=Math.abs(z.efecto)<12;el("text",{x:up?x:(right?x+r+6:x-r-6),y:up?y-r-8:y+4,"text-anchor":up?"middle":(right?"start":"end"),class:"rowlab"},g,z.z.replace("Expansión ","Exp. "));
+    const right=x<W*.62,up=Math.abs(z.efecto)<12;el("text",{x:up?x:(right?x+r+6:x-r-6),y:up?y-r-8:y+4,"text-anchor":up?"middle":(right?"start":"end"),class:"rowlab"},g,z.z.replace("Expansión ","Exp. ").replace("Casco central","Casco urbano"));
     const hit=el("circle",{cx:x,cy:y,r:r+8,class:"hit"},g);
-    const h=`<b>${z.z}</b>Servicios de red: ${nf(z.serv,1)}%<br>Diferencia de precio: ${z.efecto>0?"+":""}${z.efecto}%<br>Avisos: ${z.n}`;
+    const h=`<b>${z.z.replace("Casco central","Casco urbano").replace("Primer anillo","Primer anillo de consolidación urbana")}</b>Servicios de red: ${nf(z.serv,1)}%<br>Diferencia de precio: ${z.efecto>0?"+":""}${z.efecto}%<br>Avisos: ${z.n}`;
     hit.addEventListener("mousemove",e=>tip(fig,h,e));hit.addEventListener("mouseleave",()=>tip(fig,null));
   });
 }
