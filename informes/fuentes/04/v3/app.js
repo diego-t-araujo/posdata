@@ -34,12 +34,13 @@ function ofertaPinta(){
 // mapa: las zonas según la zonificación municipal, un color por zona. El precio va en el rótulo.
 const KM={'Casco central':[5,-38],'Primer anillo':[92,-172],'Expansión Este':[372,-150],'Expansión Sur':[-90,290],'Expansión Oeste':[-352,150],'Rural':[352,350]};
 const ZC={'Casco central':'#6F9DB6','Primer anillo':'#A9C7D7','Expansión Este':'#E4EEF3','Expansión Sur':'#E4EEF3','Expansión Oeste':'#E4EEF3'};
+const CALLE={'Casco central':'#1F5674','Primer anillo':'#4C81A0','Expansión Este':'#7FA6BC','Expansión Sur':'#7FA6BC','Expansión Oeste':'#7FA6BC','Rural':'#C3CDD4'};
 const REGLA=[['#6F9DB6','Casco, dentro de las cuatro avenidas'],['#A9C7D7','Primer anillo, lote mínimo menor a 1.000 m²'],['#E4EEF3','Expansión, de 1.000 a 2.000 m²'],['#FFFFFF','Rural, de ahí hacia afuera']];
 const mpS=document.querySelector('#mapaz svg'),mpTip=document.querySelector('#mapaz .tip'),conMapa=z=>KM[z.z],zona=k=>T.zonas.find(x=>x.z===k)||{z:k};
 {const Z=T.mapa;
  mpS.setAttribute('viewBox','-480 -280 960 760');
  mpS.innerHTML=Object.keys(KM).map(k=>`<path class="zona" data-g="${k}" data-z="${k}" fill-rule="evenodd" d="${Z.zonas[k]||''}" style="--c:${ZC[k]}"/>`).join('')
-  +`<path class="calle" d="${Z.calles}"/><path class="borde" d="${Z.borde}"/><path class="borde casco" d="${Z.zonas['Casco central']}"/><path class="elegida" d=""/>`
+  +Object.keys(KM).map(k=>`<path class="calle" data-c="${k}" d="${Z.calles[k]}" style="--l:${CALLE[k]}"/>`).join('')+`<path class="borde" d="${Z.borde}"/><path class="borde casco" d="${Z.zonas['Casco central']}"/><path class="elegida" d=""/>`
   +'<g class="loteo"><path d="M-46-139l9 9-9 9-9-9z"/><path class="guia" d="M-55-139L-190-222"/></g><g class="fijo" data-x="-196" data-y="-232"><text>Loteo municipal</text></g>'
   +Object.keys(KM).map(k=>`<g class="rot" data-r="${k}" data-z="${k}" role="button" tabindex="0"><rect rx="6" y="-22"/><text class="nom">${k.replace(' central','')}</text><text class="val" y="25"></text></g>`).join('');
  mpS.addEventListener('mousemove',e=>{const h=e.target.closest('[data-z]');if(!h){mpTip.style.display='none';return}
@@ -49,6 +50,7 @@ const mpS=document.querySelector('#mapaz svg'),mpTip=document.querySelector('#ma
  mpS.addEventListener('keydown',e=>{const b=e.target.closest('.rot');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();zsel=b.dataset.z;ofertaPinta()}});}
 function mapaPinta(){
  const hay=Object.keys(KM).some(k=>zona(k).med!=null);
+ mpS.querySelectorAll('.calle').forEach(c=>c.classList.toggle('sel',c.dataset.c===zsel));
  mpS.querySelector('.elegida').setAttribute('d',T.mapa.zonas[zsel]||'');
  const esc=Math.min(mpS.clientWidth/960,mpS.clientHeight/760)||.56,am=Math.max(1,.56/esc); // en pantallas chicas los nombres no bajan de 12 px
  mpS.querySelectorAll('.fijo').forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${am})`));

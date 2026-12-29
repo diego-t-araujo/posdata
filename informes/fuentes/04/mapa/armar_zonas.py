@@ -59,16 +59,25 @@ def main(poligonos, ejes):
     zonas = {"Casco central": casco, "Primer anillo": anillo}
     for n, v in sector.items():
         zonas["Expansión " + n] = exp.intersection(Polygon([(0, 0), *v]))
+    # Un recorte de menos de 20 ha que el corte por rumbo separa de su barrio pasa a la expansión vecina
+    for n in [k for k in zonas if k.startswith("Exp")]:
+        for q in [q for q in getattr(zonas[n], "geoms", [zonas[n]]) if .5 < q.area < 2000]:
+            v = max((k for k in zonas if k.startswith("Exp") and k != n), key=lambda k: q.buffer(.5).intersection(zonas[k]).area)
+            if q.buffer(.5).intersection(zonas[v]).area > .5:
+                zonas[v], zonas[n] = zonas[v].union(q.buffer(.05)), zonas[n].difference(q.buffer(.05))
     calles = []
     for f in json.load(open(ejes, encoding="utf-8"))["features"]:
         c = plano(shape(f["geometry"])).intersection(MARCO)
         calles += [q for q in getattr(c, "geoms", [c]) if isinstance(q, LineString) and q.length]
     calles = linemerge(calles).simplify(.6)
+    lineas = lambda g: [q.coords for q in getattr(g, "geoms", [g]) if q.geom_type == "LineString" and q.length > 1]
+    por_zona = {k: ruta(lineas(calles.intersection(g))) for k, g in zonas.items()}
+    por_zona["Rural"] = ruta(lineas(calles.difference(dentro.union(exp))))
     # Sin contar los cortes entre expansiones, el borde de afuera de la ciudad
     ciudad = dentro.union(exp).buffer(1.5).buffer(-1.5)
-    sal = {"zonas": {k: poligono(g) for k, g in zonas.items()}, "borde": poligono(ciudad), "calles": ruta([c.coords for c in calles.geoms])}
+    sal = {"zonas": {k: poligono(g) for k, g in zonas.items()}, "borde": poligono(ciudad), "calles": por_zona}
     (AQUI / "zonas.json").write_text(json.dumps(sal, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print({k: (len(poligono(g)), round(g.area / 100), [round(b) for b in g.bounds]) for k, g in zonas.items()}, "calles", len(sal["calles"]))
+    print({k: (len(poligono(g)), round(g.area / 100), [round(b) for b in g.bounds]) for k, g in zonas.items()}, "calles", {k: len(v) for k, v in por_zona.items()})
 
 
 if __name__ == "__main__":
