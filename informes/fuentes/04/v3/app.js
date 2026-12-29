@@ -35,14 +35,15 @@ function ofertaPinta(){
 }
 // mapa: las zonas según la zonificación municipal, un color por zona. El precio va en el rótulo.
 const KM={'Casco central':[5,-38],'Primer anillo':[92,-172],'Expansión Este':[372,-150],'Expansión Sur':[-90,290],'Expansión Oeste':[-352,150],'Rural':[352,350]};
-const ZC={'Casco central':'#6F9DB6','Primer anillo':'#A9C7D7','Expansión Este':'#D2E1E9','Expansión Sur':'#D2E1E9','Expansión Oeste':'#D2E1E9'};
-const CALLE={'Casco central':'#1F5674','Primer anillo':'#4C81A0','Expansión Este':'#7FA6BC','Expansión Sur':'#7FA6BC','Expansión Oeste':'#7FA6BC','Rural':'#C3CDD4'};
-const REGLA=[['#6F9DB6','Casco urbano, dentro de las cuatro avenidas'],['#A9C7D7','Primer anillo, lote mínimo menor a 1.000 m²'],['#D2E1E9','Expansión, de 1.000 a 2.000 m²'],['#FFFFFF','Rural, de ahí hacia afuera']];
+// paleta de Posdata: la zona elegida va en rosa (el dato) y el resto en Abismo y tonos de Papel
+const ROSA=['#F66C89','#FBC4CF'],EXP=['#EAE5DC','#B7AFA3'];
+const ZC={'Casco central':['#013440','#5E7F88'],'Primer anillo':['#CDC5B9','#8C8478'],'Expansión Este':EXP,'Expansión Sur':EXP,'Expansión Oeste':EXP,'Rural':['#FFFFFF','#D5D0C8']},tono=k=>k===zsel?(k==='Rural'?['#FFFFFF','#E0486A']:ROSA):ZC[k];
+const REGLA=[[['Casco central'],'Casco urbano, dentro de las cuatro avenidas'],[['Primer anillo'],'Primer anillo, lote mínimo menor a 1.000 m²'],[['Expansión Este','Expansión Sur','Expansión Oeste'],'Expansión, de 1.000 a 2.000 m²'],[['Rural'],'Rural, de ahí hacia afuera']];
 const mpS=document.querySelector('#mapaz svg'),mpTip=document.querySelector('#mapaz .tip'),conMapa=z=>KM[z.z],zona=k=>T.zonas.find(x=>x.z===k)||{z:k};
 {const Z=T.mapa;
  mpS.setAttribute('viewBox','-480 -280 960 760');
- mpS.innerHTML=Object.keys(KM).map(k=>`<path class="zona" data-g="${k}" data-z="${k}" fill-rule="evenodd" d="${Z.zonas[k]||''}" style="--c:${ZC[k]}"/>`).join('')
-  +Object.keys(KM).map(k=>`<path class="calle" data-c="${k}" d="${Z.calles[k]}" style="--l:${CALLE[k]}"/>`).join('')+`<path class="elegida" d=""/><path class="borde" d="${Z.zonas['Primer anillo']}"/><path class="borde casco" d="${Z.zonas['Casco central']}"/>`
+ mpS.innerHTML=Object.keys(KM).map(k=>`<path class="zona" data-g="${k}" data-z="${k}" fill-rule="evenodd" d="${Z.zonas[k]||''}"/>`).join('')
+  +Object.keys(KM).map(k=>`<path class="calle" data-c="${k}" d="${Z.calles[k]}"/>`).join('')+`<path class="elegida" d=""/><path class="borde" d="${Z.zonas['Primer anillo']}"/><path class="borde casco" d="${Z.zonas['Casco central']}"/>`
   +'<g class="loteo"><path d="M-46-139l9 9-9 9-9-9z"/><path class="guia" d="M-55-139L-190-222"/></g><g class="fijo" data-x="-196" data-y="-232"><text>Predio Dupont</text></g>'
   +Object.keys(KM).map(k=>`<g class="rot" data-r="${k}" data-z="${k}" role="button" tabindex="0"><rect rx="6" y="-22"/><text class="nom">${nom(k)}</text><text class="val" y="25"></text></g>`).join('');
  mpS.addEventListener('mousemove',e=>{const h=e.target.closest('[data-z]');if(!h){mpTip.style.display='none';return}
@@ -52,7 +53,7 @@ const mpS=document.querySelector('#mapaz svg'),mpTip=document.querySelector('#ma
  mpS.addEventListener('keydown',e=>{const b=e.target.closest('.rot');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();zsel=b.dataset.z;ofertaPinta()}});}
 function mapaPinta(){
  const hay=Object.keys(KM).some(k=>zona(k).med!=null);
- mpS.querySelectorAll('.calle').forEach(c=>c.classList.toggle('sel',c.dataset.c===zsel));
+ mpS.querySelectorAll('.zona').forEach(c=>c.style.setProperty('--c',tono(c.dataset.g)[0]));mpS.querySelectorAll('.calle').forEach(c=>c.style.setProperty('--l',tono(c.dataset.c)[1]));
  {const e=mpS.querySelector('.elegida');e.setAttribute('d',T.mapa.zonas[zsel]||'');e.classList.toggle('halo',zsel==='Primer anillo'||zsel==='Casco central')}
  const esc=Math.min(mpS.clientWidth/960,mpS.clientHeight/760)||.56,am=Math.max(1,.56/esc); // en pantallas chicas los nombres no bajan de 12 px
  mpS.querySelectorAll('.fijo').forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${am})`));
@@ -62,7 +63,7 @@ function mapaPinta(){
   const w=Math.max(...[...r.querySelectorAll('text')].map(t=>t.getBBox().width))+16,q=r.querySelector('rect');q.setAttribute('width',w);q.setAttribute('x',-w/2);q.setAttribute('height',con?54:32)});
  $('mpT').textContent=!hay?'Las zonas siguen el lote mínimo que permite la norma':modo==='m2'?'El metro se abarata al alejarse del centro':'El mismo lote cuesta mucho más en el casco urbano que en la expansión';
  $('mpC').textContent=(!hay?'División según la zonificación municipal.':modo==='m2'?'Precio mediano por m² de los lotes de menos de 5.000 m².':'Lote de 300 m², estimado por el modelo.')+' Tocá una zona.';
- $('mpL').innerHTML=`<span class="esc">${REGLA.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}</span>${KM[zsel]?'':`<span>${zsel} no está en el mapa.</span>`}`;
+ $('mpL').innerHTML=`<span class="esc">${REGLA.map(([z,t])=>`<span>${[...new Set(z.map(k=>tono(k)[0]))].map(c=>`<i style="background:${c}"></i>`).join('')}${t}</span>`).join('')}</span>${KM[zsel]?'':`<span>${zsel} no está en el mapa.</span>`}`;
 }
 const nf=(v,d=0)=>v==null?'—':v.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b){zsel=b.dataset.z;ofertaPinta()}const m=e.target.closest('#segM button');if(m){modo=m.dataset.m;document.querySelectorAll('#segM button').forEach(x=>x.setAttribute('aria-pressed',x===m));ofertaPinta()}});
@@ -88,7 +89,7 @@ let last=null;
 function draw(svg,xs,sel,okSel,dark){
  const W=svg.clientWidth||600,Hh=svg.clientHeight||280,L=54,R=34,T=16,B=30;
  const ymax=Math.max(...xs.map(x=>x[1]),100)*1.1,X=a=>L+a/30000*(W-L-R),Y=y=>T+(1-y/ymax)*(Hh-T-B);
- const step=ymax>4000?1000:ymax>1500?500:ymax>600?200:100,ax=dark?'#9FB0C0':'currentColor',ln=dark?'#F5F3F0':'#234D68';let g='';
+ const step=ymax>4000?1000:ymax>1500?500:ymax>600?200:100,ax=dark?'#9FB0C0':'currentColor',ln=dark?'#F5F3F0':'#013440';let g='';
  for(let y=0;y<=ymax;y+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="${ax}" stroke-opacity=".18"/><text x="${L-8}" y="${Y(y)+4}" text-anchor="end" font-size="11" fill="${ax}">${fmt(y)}</text>`;
  for(let a=0;a<=30000;a+=W<420?10000:5000)g+=`<text x="${X(a)}" y="${Hh-8}" text-anchor="middle" font-size="11" fill="${ax}">${a?a/1000+' mil':'0'}</text>`;
  g+=`<line x1="${L}" x2="${W-R}" y1="${Y(84)}" y2="${Y(84)}" stroke="${ax}" stroke-dasharray="3 4"/><text x="${W-R}" y="${Y(84)-6}" text-anchor="end" font-size="11" fill="${ax}">84</text>`;
@@ -101,7 +102,7 @@ function run(){
  const v=vals(),pl=plan(v.precio,v.anticipo);
  $('o_precio').textContent=usd(v.precio);$('o_tc').textContent='$ '+fmt(v.tc);$('o_anticipo').textContent=v.anticipo+'%';
  $('o_ahorro').textContent=usd(v.ahorro);$('o_alfa').textContent=v.alfa+'%';$('o_beta').textContent=v.beta.toLocaleString('es-AR',{minimumFractionDigits:1});$('o_compra').textContent=v.compra+'%';
- $('plan').innerHTML=[['A',pl.a,'#F66C89'],['C',pl.cu,'#8FB3D1'],['R',.2,'#566B81'],['E',.2,'#B5AEA4']].filter(x=>x[1]>0).map(([n,s,c])=>`<div style="width:${s*100}%;background:${c};color:#013440" title="${{A:'Anticipo',C:'Cuotas',R:'Refuerzo',E:'Entrega'}[n]}">${Math.round(s*100)}%</div>`).join('');
+ $('plan').innerHTML=[['A',pl.a,'#F66C89'],['C',pl.cu,'#F5F3F0'],['R',.2,'#D5CEC3'],['E',.2,'#B5AEA4']].filter(x=>x[1]>0).map(([n,s,c])=>`<div style="width:${s*100}%;background:${c};color:#013440" title="${{A:'Anticipo',C:'Cuotas',R:'Refuerzo',E:'Entrega'}[n]}">${Math.round(s*100)}%</div>`).join('');
  $('plantxt').textContent=(pl.a?`Anticipo (rosa) al firmar: ${usd(pl.a*v.precio)}. `:'')+`Siete cuotas trimestrales de ${usd(pl.cu*v.precio/7)} desde el mes 3, refuerzo de ${usd(.2*v.precio)} en el mes 15 y ${usd(.2*v.precio)} contra entrega en el mes 27.`;
  const S=H.map(r=>needed(r[2],r[3],pl,v));
  let ok=0;const z=C.zonas.map(()=>0),u=[0,0,0,0],q=[0,0,0,0];
