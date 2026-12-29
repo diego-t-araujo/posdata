@@ -35,9 +35,9 @@ function ofertaPinta(){
 }
 // mapa: las zonas según la zonificación municipal, un color por zona. El precio va en el rótulo.
 const KM={'Casco central':[5,-38],'Primer anillo':[92,-172],'Expansión Este':[372,-150],'Expansión Sur':[-90,290],'Expansión Oeste':[-352,150],'Rural':[352,350]};
-const ZC={'Casco central':'#6F9DB6','Primer anillo':'#A9C7D7','Expansión Este':'#E4EEF3','Expansión Sur':'#E4EEF3','Expansión Oeste':'#E4EEF3'};
+const ZC={'Casco central':'#6F9DB6','Primer anillo':'#A9C7D7','Expansión Este':'#D2E1E9','Expansión Sur':'#D2E1E9','Expansión Oeste':'#D2E1E9'};
 const CALLE={'Casco central':'#1F5674','Primer anillo':'#4C81A0','Expansión Este':'#7FA6BC','Expansión Sur':'#7FA6BC','Expansión Oeste':'#7FA6BC','Rural':'#C3CDD4'};
-const REGLA=[['#6F9DB6','Casco urbano, dentro de las cuatro avenidas'],['#A9C7D7','Primer anillo, lote mínimo menor a 1.000 m²'],['#E4EEF3','Expansión, de 1.000 a 2.000 m²'],['#FFFFFF','Rural, de ahí hacia afuera']];
+const REGLA=[['#6F9DB6','Casco urbano, dentro de las cuatro avenidas'],['#A9C7D7','Primer anillo, lote mínimo menor a 1.000 m²'],['#D2E1E9','Expansión, de 1.000 a 2.000 m²'],['#FFFFFF','Rural, de ahí hacia afuera']];
 const mpS=document.querySelector('#mapaz svg'),mpTip=document.querySelector('#mapaz .tip'),conMapa=z=>KM[z.z],zona=k=>T.zonas.find(x=>x.z===k)||{z:k};
 {const Z=T.mapa;
  mpS.setAttribute('viewBox','-480 -280 960 760');
@@ -57,8 +57,7 @@ function mapaPinta(){
  const esc=Math.min(mpS.clientWidth/960,mpS.clientHeight/760)||.56,am=Math.max(1,.56/esc); // en pantallas chicas los nombres no bajan de 12 px
  mpS.querySelectorAll('.fijo').forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${am})`));
  mpS.querySelectorAll('.rot').forEach(r=>{const k=r.dataset.r,z=zona(k),s=k===zsel,[x,y]=KM[k],con=z.med!=null;
-  r.classList.toggle('sel',s);r.setAttribute('aria-pressed',s);const n2=r.querySelector('.nom2'),l=n2&&am<1.2?20:0;if(n2)n2.style.display=l?'':'none'; // en el celular el nombre completo queda en la leyenda
-  r.querySelector('.val').setAttribute('y',25+l);r.querySelector('.val').textContent=con?'USD '+(modo==='m2'?nf(z.med):nf(z.p300/1000,1)+' mil'):'';
+  r.classList.toggle('sel',s);r.setAttribute('aria-pressed',s);r.querySelector('.val').textContent=con?'USD '+(modo==='m2'?nf(z.med):nf(z.p300/1000,1)+' mil'):'';
   r.setAttribute('transform',`translate(${x} ${y}) scale(${am})`);
   const w=Math.max(...[...r.querySelectorAll('text')].map(t=>t.getBBox().width))+16,q=r.querySelector('rect');q.setAttribute('width',w);q.setAttribute('x',-w/2);q.setAttribute('height',con?54:32)});
  $('mpT').textContent=!hay?'Las zonas siguen el lote mínimo que permite la norma':modo==='m2'?'El metro se abarata al alejarse del centro':'El mismo lote cuesta mucho más en el casco urbano que en la expansión';
