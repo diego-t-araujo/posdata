@@ -57,7 +57,8 @@ function mapaPinta(){
  const esc=Math.min(mpS.clientWidth/960,mpS.clientHeight/760)||.56,am=Math.max(1,.56/esc); // en pantallas chicas los nombres no bajan de 12 px
  mpS.querySelectorAll('.fijo').forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${am})`));
  mpS.querySelectorAll('.rot').forEach(r=>{const k=r.dataset.r,z=zona(k),s=k===zsel,[x,y]=KM[k],con=z.med!=null;
-  r.classList.toggle('sel',s);r.setAttribute('aria-pressed',s);r.querySelector('.val').textContent=con?'USD '+(modo==='m2'?nf(z.med):nf(z.p300/1000,1)+' mil'):'';
+  r.classList.toggle('sel',s);r.setAttribute('aria-pressed',s);const n2=r.querySelector('.nom2'),l=n2&&am<1.2?20:0;if(n2)n2.style.display=l?'':'none'; // en el celular el nombre completo queda en la leyenda
+  r.querySelector('.val').setAttribute('y',25+l);r.querySelector('.val').textContent=con?'USD '+(modo==='m2'?nf(z.med):nf(z.p300/1000,1)+' mil'):'';
   r.setAttribute('transform',`translate(${x} ${y}) scale(${am})`);
   const w=Math.max(...[...r.querySelectorAll('text')].map(t=>t.getBBox().width))+16,q=r.querySelector('rect');q.setAttribute('width',w);q.setAttribute('x',-w/2);q.setAttribute('height',con?54:32)});
  $('mpT').textContent=!hay?'Las zonas siguen el lote mínimo que permite la norma':modo==='m2'?'El metro se abarata al alejarse del centro':'El mismo lote cuesta mucho más en el casco urbano que en la expansión';
