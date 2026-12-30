@@ -4,7 +4,7 @@ const $=i=>document.getElementById(i);
 const fmt=n=>Math.round(n).toLocaleString('es-AR');
 const usd=n=>'USD '+fmt(n);
 const pct=n=>n.toLocaleString('es-AR',{maximumFractionDigits:1})+'%';
-const DEF={precio:28000,tc:1645,anticipo:30,ahorro:10000,alfa:30,beta:1,universo:'noprop',compra:5};
+const DEF={precio:28000,tc:1645,anticipo:30,ahorro:10000,alfa:30,beta:1,universo:'noprop',compra:3};
 const IDS=Object.keys(DEF);
 const T=window.DATOS;
 // nombres que se muestran; los datos conservan la clave. En gráficos va "Primer anillo" y en los textos "primer anillo de consolidación urbana"

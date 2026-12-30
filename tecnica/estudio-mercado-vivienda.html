@@ -364,7 +364,7 @@ html{scroll-snap-type:y proximity}.db{scroll-snap-align:start}
   <label for="alfa">Parte del ingreso para el lote <output id="o_alfa"></output></label><input type="range" id="alfa" min="15" max="45" step="1" value="30">
   <label for="beta">Consumo mínimo (canastas básicas) <output id="o_beta"></output></label><input type="range" id="beta" min="0.5" max="2" step="0.1" value="1">
   <label for="universo">Quiénes</label><select id="universo"><option value="noprop">Hogares sin vivienda propia</option><option value="inq">Solo inquilinos</option><option value="todos">Todos los hogares</option></select>
-  <label for="compra">De los que pueden, compran por año <output id="o_compra"></output></label><input type="range" id="compra" min="1" max="20" step="1" value="5">
+  <label for="compra">De los que pueden, compran por año <output id="o_compra"></output></label><input type="range" id="compra" min="1" max="20" step="1" value="3">
   <button type="button" id="reset">Volver al plan municipal</button>
  </form></div>
  <div class="kpis">
@@ -465,7 +465,7 @@ const $=i=>document.getElementById(i);
 const fmt=n=>Math.round(n).toLocaleString('es-AR');
 const usd=n=>'USD '+fmt(n);
 const pct=n=>n.toLocaleString('es-AR',{maximumFractionDigits:1})+'%';
-const DEF={precio:28000,tc:1645,anticipo:30,ahorro:10000,alfa:30,beta:1,universo:'noprop',compra:5};
+const DEF={precio:28000,tc:1645,anticipo:30,ahorro:10000,alfa:30,beta:1,universo:'noprop',compra:3};
 const IDS=Object.keys(DEF);
 const T=window.DATOS;
 // nombres que se muestran; los datos conservan la clave. En gráficos va "Primer anillo" y en los textos "primer anillo de consolidación urbana"
