@@ -38,13 +38,16 @@ nav a:hover,nav a:focus-visible{color:var(--rosa)}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:end;min-height:min(760px,calc(100svh - 158px))}
 .hero .titular{font-family:var(--serif);font-weight:400;font-size:clamp(46px,5.9vw,80px);line-height:1;letter-spacing:-.02em;margin:0;text-wrap:balance}
 .hero p.intro{max-width:420px;margin:24px 0 32px;font-size:19px;line-height:1.5}
-#marco{display:block;width:100%;height:clamp(320px,calc(100svh - 300px),580px);padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#marco{display:block;width:100%;height:clamp(300px,calc(100svh - 340px),560px);padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .lectura{display:grid;margin-top:16px}
 .lectura>*{grid-area:1/1;margin:0;font-size:18px;line-height:1.45;max-width:480px;justify-self:center;text-align:center;text-wrap:balance;opacity:0;visibility:hidden;filter:blur(2px);transition:opacity 200ms ease,filter 200ms ease,visibility 0s 200ms}
 .lectura>.activa{opacity:1;visibility:visible;filter:none;transition:opacity 400ms ease 200ms,filter 400ms ease 200ms,visibility 0s 200ms}
 .lectura a{color:var(--papel);font-weight:600;text-underline-offset:4px;white-space:nowrap}
 .lectura .slogan{font-family:var(--serif);font-style:italic;font-size:30px;line-height:1.2}
 .lectura .slogan em{color:var(--rosa)}
+.pista{margin:14px 0 0;text-align:center;font-size:16px;color:var(--tinta-suave-osc);cursor:pointer}
+.dedo{display:none}
+@media (hover:none){.raton{display:none}.dedo{display:inline}}
 .boton{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:4px;font-size:16px;font-weight:600;text-decoration:none;transition:transform 160ms var(--sale),background-color 150ms ease,color 150ms ease}
 .boton:active{transform:scale(.97)}
 .boton-rosa{background:var(--rosa);color:var(--abismo)}
@@ -56,9 +59,9 @@ h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margi
 
 /* Informes: el texto baja y la figura queda fija y cambia con cada uno */
 .informes{padding:0}
-.informes .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
+.informes .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px}
 .notas{padding:112px 0 14vh}
-.informe-nota{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;min-height:78vh}
+.informe-nota{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;min-height:68vh}
 .informe-nota>*{margin:0;transition:opacity 300ms ease}
 .informe-nota h3{font-size:clamp(32px,3.7vw,48px);line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
 .informe-nota h3 a{color:inherit;text-decoration:none}
@@ -69,7 +72,7 @@ h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margi
 .seguir{margin:0;font-size:18px}
 .figura-fija{position:sticky;top:69px;height:calc(100svh - 69px)}
 #puntos-informes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#marco-informes{position:absolute;inset:7% 0}
+#marco-informes{position:absolute;inset:0;margin:auto;width:min(100%,380px);height:min(74%,340px)}
 @media (hover:hover) and (pointer:fine){
   .lectura a:hover,.contacto .canales a:hover{color:var(--rosa)}
   .informe-nota h3 a:hover{color:var(--rosa-texto)}
@@ -118,8 +121,8 @@ footer .logo{font-size:28px;color:var(--papel)}
   .informe-nota{min-height:84svh;justify-content:flex-start;padding-top:12svh;gap:14px}
   /* La figura arriba y el texto pasa por debajo */
   .informes .wrap{display:flex;flex-direction:column-reverse}
-  .figura-fija{top:0;height:46svh;background:var(--papel);z-index:2;margin:0 -24px}
-  #marco-informes{inset:16px 24px}
+  .figura-fija{top:0;height:42svh;background:var(--papel);z-index:2;margin:0 -24px}
+  #marco-informes{width:min(76%,320px);height:80%}
   .oficio{padding-left:0;margin-top:40px}
   #marco-contacto{height:300px}
 }

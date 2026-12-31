@@ -103,15 +103,16 @@ def completar(texto, c):
     return re.sub(r"{{(\w+)}}", lambda m: c[m[1]], texto)
 
 
-def dato_portada(rem, mes, cobertura):
-    """Salario mediano real para la animación de portada: ago-2017 = 100, sin los meses de aguinaldo."""
+def dato_portada(rem, mes, asal, mono):
+    """Datos de la página de inicio: salario mediano real (ago-2017 = 100, sin los meses de aguinaldo)
+    y cambio de asalariados y monotributistas desde nov-2023, en miles."""
     s = [v for d, v in zip(rem["d"], rem["med"]) if d >= "2017-08" and d[5:] not in ("06", "12")]
     cae = round(100 - s[-1] / s[0] * 100)
-    if round(cobertura) >= 100:
-        sys.exit("No se escribió nada. El sueldo mediano ya cubre la canasta: reescribí la nota del N° 01 en index.html.")
+    if asal >= 0 or mono <= 0:
+        sys.exit("No se escribió nada. Ya no hay menos asalariados y más monotributistas que en nov-2023: reescribí la nota del N° 01 en index.html y su figura.")
     if cae <= 0:
         sys.exit("No se escribió nada. El salario ya no está por debajo de agosto de 2017: reescribí la escena del N° 01 en index.html y assets/inicio.js.")
-    return {"mes": mes[0].upper() + mes[1:], "cae": cae, "cubre": round(cobertura), "mediana": [round(v / s[0] * 100, 1) for v in s]}
+    return {"mes": mes[0].upper() + mes[1:], "cae": cae, "asal": round(-asal), "mono": round(mono), "mediana": [round(v / s[0] * 100, 1) for v in s]}
 
 
 def armar(salida=None, igual=False):
@@ -129,7 +130,7 @@ def armar(salida=None, igual=False):
     c = textos.cifras(v)
     datos["mes"], datos["eil"] = c["mes"], textos.para_graficos(eil)
     pieza = lambda nombre: (PIEZAS / nombre).read_text(encoding="utf-8")
-    portada = dato_portada(datos["rem"], c["mes"], v["cob"])
+    portada = dato_portada(datos["rem"], c["mes"], v["asal"], v["mono"])
     html = (
         completar(pieza("cabeza.html") + pieza("cuerpo.html"), c)
         + '<script type="application/json" id="data">\n'
@@ -149,7 +150,8 @@ def armar(salida=None, igual=False):
         for patron, valor in [
             (r'(<script type="application/json" id="datos-01">)[^<]*', json.dumps(portada, separators=(",", ":"), ensure_ascii=False)),
             (r'(<span id="cae-01">)[^<]*', f"{portada['cae']}%"),
-            (r'(<span id="cubre-01">)[^<]*', f"{portada['cubre']}%"),
+            (r'(<span id="asal-01">)[^<]*', str(portada["asal"])),
+            (r'(<span id="mono-01">)[^<]*', str(portada["mono"])),
         ]:
             texto, cambios = re.subn(patron, lambda m: m[1] + valor, texto, count=1)
             if cambios != 1:

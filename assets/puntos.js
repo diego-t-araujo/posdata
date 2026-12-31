@@ -1,7 +1,11 @@
-/* Motor de puntos: dibuja una multitud de puntos en un lienzo y la lleva de una figura a otra.
-   Una figura es una función (caja, paso) que devuelve { t: [{x, y, r, c}], rot: [rótulos] }. */
+/* Motor de puntos: dibuja una multitud en un lienzo y la lleva de una figura a otra.
+   Cada unidad son los dos puntos del logo de Posdata: el de arriba más chico y el de abajo más grande.
+   Mientras viaja, los dos se juntan en uno. Al llegar, se abren.
+   Una figura es una función (caja, paso) que devuelve { t: [{x, y, r, c, g, h}], rot: [rótulos] }:
+   r es el radio del punto de abajo, g la inclinación y h: 0 deja un punto solo. */
+const ALTO = 2.45, CHICO = .75; // distancia entre los dos puntos y tamaño del de arriba, en radios
 const ROSA = [246,108,137], PAPEL = [245,243,240], NIEBLA = [143,179,209], VIOLETA = [166,149,242], VIOLETA_OSC = [122,99,219],
-  APAGADO = [86,107,129], ABISMO = [1,52,64], CELESTE = [120,150,172];
+  APAGADO = [86,107,129], ROSA_OSC = [199,55,90], ABISMO = [1,52,64], CELESTE = [120,150,172];
 const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 const suave = u => u < .5 ? 8 * u ** 4 : 1 - (-2 * u + 2) ** 4 / 2;
 const caida = u => u < .72 ? (u / .72) ** 2 : 1 - .07 * (1 - ((u - .86) / .14) ** 2); // cae y rebota apenas
@@ -11,7 +15,7 @@ class Puntos {
   constructor({ lienzo, zona, marco, n, fijos = 0, reposo = APAGADO, semilla = 1711 }) {
     Object.assign(this, { lienzo, zona, marco, n, fijos, reposo, ctx: lienzo.getContext('2d'), W: 0, H: 0, m: null, rotulos: [], cuadro: 0, visible: false, raton: null, figura: null, paso: 0 });
     let s = semilla; const azar = this.azar = () => (s = s * 16807 % 2147483647) / 2147483647;
-    this.p = Array.from({ length: n }, () => ({ x: 0, y: 0, r: 0, c: [...reposo], dx: 0, dy: 0, vx: 0, vy: 0, a: azar(), b: azar(), i: 0, t: null }));
+    this.p = Array.from({ length: n }, () => ({ x: 0, y: 0, r: 0, g: 0, h: 1, c: [...reposo], dx: 0, dy: 0, vx: 0, vy: 0, a: azar(), b: azar(), i: 0, t: null }));
     this.dibujar = this.dibujar.bind(this);
     this.medir(); this.desparramar();
     this.tam = new ResizeObserver(() => { if (this.medir() && this.figura) this.ir(this.figura, this.paso, true); });
@@ -19,7 +23,9 @@ class Puntos {
     this.ver = new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; if (this.visible) this.pedir(); });
     this.ver.observe(lienzo);
     if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      zona.addEventListener('pointermove', e => { if (quieto.matches) return; const h = lienzo.getBoundingClientRect(); this.raton = { x: e.clientX - h.left, y: e.clientY - h.top }; this.pedir(); });
+      zona.addEventListener('pointermove', e => { if (quieto.matches) return; const h = lienzo.getBoundingClientRect(); this.raton = { x: e.clientX - h.left, y: e.clientY - h.top }; this.pedir();
+        // Con el cursor quieto, la figura se vuelve a armar
+        clearTimeout(this.calma); this.calma = setTimeout(() => { this.raton = null; this.pedir(); }, 500); });
       zona.addEventListener('pointerleave', () => { this.raton = null; this.pedir(); });
     }
   }
@@ -33,7 +39,7 @@ class Puntos {
     return true;
   }
   desparramar() {
-    for (const q of this.p) { q.x = this.azar() * this.W; q.y = this.azar() * this.H; q.r = 1.6 + q.a * 1.6; q.c = [...(q.b > .97 ? ROSA : this.reposo)]; }
+    for (const q of this.p) { q.x = this.azar() * this.W; q.y = this.azar() * this.H; q.r = 1.5 + q.a * 1.5; q.c = [...(q.b > .97 ? ROSA : this.reposo)]; }
   }
   /* Sale siempre desde donde está cada punto, así que se puede interrumpir en cualquier momento */
   ir(figura, paso = 1, salto = quieto.matches) {
@@ -47,11 +53,11 @@ class Puntos {
     }
     for (const q of p) {
       const d = t[q.i], u = (d.x - m.x) / m.w;
-      q.o = { x: q.x, y: q.y, r: q.r, c: [...q.c] }; q.t = d; q.f = d.cae && mismo ? caida : suave;
+      q.o = { x: q.x, y: q.y, r: q.r, g: q.g, h: q.h, c: [...q.c] }; q.t = d; q.f = d.cae && mismo ? caida : suave;
       q.t0 = ahora + (mismo ? (d.cae ? q.a * 420 : u * 260) : u * 300 + q.a * 160);
       q.dur = salto ? 0 : mismo ? (d.cae ? 760 : 900) : 1050 + q.b * 250;
       q.arco = mismo ? 0 : (q.b - .5) * .35;
-      if (salto) { q.x = d.x; q.y = d.y; q.r = d.r; q.c = [...d.c]; q.t0 = 0; }
+      if (salto) { q.x = d.x; q.y = d.y; q.r = d.r; q.g = d.g || 0; q.h = d.h ?? 1; q.c = [...d.c]; q.t0 = 0; }
     }
     const viejos = new Set(this.rotulos.filter(r => r.o > .5).map(r => r.s));
     this.rotulos = rot.map(r => ({ ...r, o: salto || (mismo && viejos.has(r.s)) ? 1 : 0, t0: ahora + (mismo ? 520 : 900) }));
@@ -68,6 +74,8 @@ class Puntos {
         if (u < 1) vivo = true;
         const ex = d.x - o.x, ey = d.y - o.y, h = Math.sin(Math.PI * e) * q.arco;
         q.x = o.x + ex * e - ey * h; q.y = o.y + ey * e + ex * h; q.r = o.r + (d.r - o.r) * e;
+        const viaja = Math.min(1, Math.hypot(ex, ey) / 40), dh = d.h ?? 1;
+        q.g = o.g + ((d.g || 0) - o.g) * e; q.h = (o.h + (dh - o.h) * e) * (1 - Math.sin(Math.PI * e) * viaja);
         for (let i = 0; i < 3; i++) q.c[i] = o.c[i] + (d.c[i] - o.c[i]) * e;
       }
       // El cursor aparta los puntos, que vuelven con un resorte
@@ -80,12 +88,15 @@ class Puntos {
       if (Math.abs(q.vx) + Math.abs(q.vy) > .02) vivo = true;
       if (q.r < .1) continue;
       ctx.fillStyle = `rgb(${q.c[0] | 0},${q.c[1] | 0},${q.c[2] | 0})`;
-      ctx.beginPath(); ctx.arc(q.x + q.dx, q.y + q.dy, q.r, 0, 7); ctx.fill();
+      const s = ALTO / 2 * q.r * q.h, sx = Math.sin(q.g) * s, sy = Math.cos(q.g) * s, x = q.x + q.dx, y = q.y + q.dy;
+      ctx.beginPath(); ctx.arc(x - sx, y + sy, q.r, 0, 7); ctx.fill();
+      if (q.h > .02) { ctx.beginPath(); ctx.arc(x + sx, y - sy, q.r * CHICO, 0, 7); ctx.fill(); }
     }
     const base = Math.max(14, Math.min(17, this.m.w / 30));
     for (const r of this.rotulos) {
       if (ahora > r.t0) r.o = Math.min(1, r.o + .07);
       if (r.o < 1) vivo = true;
+      if (r.linea) { ctx.globalAlpha = r.o; ctx.fillStyle = `rgb(${r.c})`; ctx.fillRect(...r.linea); continue; }
       ctx.globalAlpha = r.o; ctx.fillStyle = `rgb(${r.c})`; ctx.textAlign = r.al || 'left';
       ctx.font = r.z ? `400 ${Math.max(20, r.z)}px "Instrument Serif", Georgia, serif` : `500 ${base}px "Instrument Sans", system-ui, sans-serif`;
       ctx.fillText(r.s, r.x, r.y, r.w || 400);
