@@ -114,20 +114,18 @@ const drawE=chart('figE',{dates:E.d,series:serE,from:()=>per.a,to:()=>per.b,keep
  oyentes.push(()=>{const {a,b}=per,sum=i=>E.priv[i]+E.pub[i],k=(t,f)=>[t,nf(f(b),0)+'<span class="u"> mil</span>',`${sig(Math.round(f(b)-f(a)))} mil desde ${lab(E.d[a])}`];
   kpis('kE',[k('Asalariados privados',i=>E.priv[i]),k('Asalariados públicos',i=>E.pub[i]),k('Monotributistas, sin el social',i=>E.mono[i]),k('Asalariados, privados y públicos',sum)]);drawE()});}
 /* flujos EIL */
-{const EIL={rama:[['Total',0.0,-0.8],['Industria manufacturera',-0.1,-1.5],['Construcción',0.3,-1.3],['Comercio, restaurantes y hoteles',0.1,0.2],['Transporte, almacenamiento y comunicaciones',0.1,-2.0],['Servicios financieros y a las empresas',-0.2,-1.7],['Servicios comunales, sociales y personales',0.3,0.3]],
-  tam:[['Total',0.0,-0.8],['10 a 49 trabajadores',0.1,-1.2],['50 a 199 trabajadores',0.2,0.0],['200 y más trabajadores',-0.1,-1.2]],
-  agl:[['Total aglomerados',0.0,-0.8],['Gran Buenos Aires',-0.1,-0.9],['Aglomerados del interior',0.4,-0.5],['Gran La Plata',1.7,2.5],['Gran Mendoza',0.4,0.5],['Gran Rosario',0.3,0.1],['Gran Mar del Plata',0.4,0.0],['Gran Córdoba',0.2,-1.4],['Gran Santa Fe',-0.3,-1.4],['Gran Jujuy',0.1,-1.8],['Gran Tucumán',0.1,-1.9],['Gran Bahía Blanca',0.2,-2.5],['Gran Paraná',0.3,-3.6]]};
+{const EIL=D.eil;
  let corte='rama',col=2;const box=$('figF'),sub=$('subF');
  const draw=()=>{let rows=EIL[corte].slice();const nfix=corte==='agl'?3:1;const head=rows.splice(0,nfix);rows.sort((a,b)=>b[col]-a[col]);rows=[...head,...rows];
    const M=Math.max(...rows.map(r=>Math.abs(r[col])),0.5)*1.75;
-   sub.textContent=(col===2?'Septiembre de 2026 contra septiembre de 2025':'Septiembre de 2026 contra agosto de 2026')+(corte==='rama'?', por rama de actividad.':corte==='tam'?', por tamaño de empresa.':', por aglomerado.');
+   sub.textContent=EIL.mes+' contra '+(col===2?EIL.mesAnio:EIL.mesPrevio)+(corte==='rama'?', por rama de actividad.':corte==='tam'?', por tamaño de empresa.':', por aglomerado.');
    box.innerHTML=rows.map((r,k)=>{const v=r[col],w=Math.abs(v)/M*50,l=v<0?50-w:50,c=v<0?'--pk':'--s2';
      const lbl=(v>0?'+':v<0?'−':'')+nf(Math.abs(v),1)+'%';
      return `<div class="nm${k<nfix?' tot':''}"${k===nfix-1&&nfix>1?' style="padding-bottom:8px"':''}>${r[0]}</div><div class="tr"><div class="z"></div>${v!==0?`<div class="br" style="left:${l}%;width:${Math.max(w,.4)}%;background:var(${c})"></div>`:''}<div class="vl" style="${v<0?`right:${100-l}%;margin-right:6px`:`left:${l+w}%;margin-left:6px`}">${lbl}</div></div>`}).join('')};
  const G={rama:'rama',tam:'tamaño',agl:'aglomerado'};
- const todo=()=>{draw();const T=EIL[corte][0],F=EIL[corte].slice(corte==='agl'?3:1).sort((a,b)=>a[col]-b[col]),mn=F[0],mx=F[F.length-1],v=r=>sig(r[col],1)+'%',cmp=col===2?'contra sep-25':'contra ago-26';
-  $('tF').textContent={rama:['En un mes, el empleo quedó igual','En un año, solo crecieron Comercio y los Servicios comunales'],tam:['En un mes, solo cayeron las empresas grandes','En un año, cayeron las empresas chicas y las grandes'],agl:['En un mes, el interior creció y el Gran Buenos Aires cayó','En un año, cayeron el Gran Buenos Aires y buena parte del interior']}[corte][col-1];
-  kpis('kF',[['Empleo privado en empresas',v(T),`en sep-26, ${cmp}`],['Entradas y salidas en el mes','1,9<span class="u"> cada 100</span>','entran tantos como salen'],[col===2||mn[col]<0?`Donde más cae, por ${G[corte]}`:`Donde menos crece, por ${G[corte]}`,v(mn),mn[0].split(',')[0]],[`Donde ${mx[col]>0?'más crece':'no cayó'}, por ${G[corte]}`,v(mx),mx[0].split(',')[0]]])};
+ const todo=()=>{draw();const T=EIL[corte][0],F=EIL[corte].slice(corte==='agl'?3:1).sort((a,b)=>a[col]-b[col]),mn=F[0],mx=F[F.length-1],v=r=>sig(r[col],1)+'%',cmp='contra '+(col===2?EIL.cortoAnio:EIL.cortoPrevio);
+  $('tF').textContent=EIL.titulos[corte][col-1];
+  kpis('kF',[['Empleo privado en empresas',v(T),`en ${EIL.corto}, ${cmp}`],['Entradas y salidas en el mes',`${nf(EIL.entra,1)} y ${nf(EIL.sale,1)}`,'cada 100 trabajadores'],[col===2||mn[col]<0?`Donde más cae, por ${G[corte]}`:`Donde menos crece, por ${G[corte]}`,v(mn),mn[0].split(',')[0]],[`Donde ${mx[col]>0?'más crece':'no cayó'}, por ${G[corte]}`,v(mx),mx[0].split(',')[0]]])};
  $('fCorte').onchange=ev=>{corte=ev.target.value;todo()};
  segs('fPer',[['Un año atrás',2],['Un mes atrás',1]],0,v=>{col=v;todo()});
  todo();}
@@ -145,7 +143,7 @@ const oR={dates:R.d,series:serR,from:()=>rem().a0,to:()=>rem().b0,keep:i=>!isSac
 const setR=()=>{serR.length=0;(conSM?[...base,sm]:base).forEach(se=>serR.push({...se,v:modo=='pesos'?se.v:idxv(se.v)}));
   if(modo=='pesos'){oR.fy=v=>'$'+nf(v/1e6,Math.round(v/1e4)%10?2:1)+'M';oR.fv=money;oR.ref=null}else{oR.fy=v=>nf(v,0);oR.fv=v=>nf(v,1);oR.ref=100}
   legend('legR',serR);
-  $('subR').textContent=(modo=='pesos'?'Remuneración bruta mensual, en pesos de agosto de 2026.':'Remuneración bruta real, noviembre de 2023 = 100.')+' Sin junio ni diciembre, los meses con aguinaldo.'};
+  $('subR').textContent=(modo=='pesos'?`Remuneración bruta mensual, en pesos de ${D.mes}.`:'Remuneración bruta real, noviembre de 2023 = 100.')+' Sin junio ni diciembre, los meses con aguinaldo.'};
 setR();
 const drawR=chart('figR',oR);
 segs('rUni',[['En pesos','pesos'],['Base 100','idx']],0,v=>{modo=v;setR();drawR()});
@@ -204,13 +202,16 @@ oyentes.push(()=>{const {a,b}=rem(),v=(k,x=b,y=a)=>(R[k][x]/R[k][y]-1)*100,ds='d
  kpis('kR',[['Sueldo mediano real',sig(v('med'),1)+'%',`${ds}, hoy $${nf(R.med[b])} brutos`],['Sueldo promedio real',sig(v('prom'),1)+'%',`${ds}, hoy $${nf(R.prom[b])} brutos`],['Mediano contra un año atrás',R.med_ia[b]==null?'–':sig(R.med_ia[b],1)+'%',R.med_ia[b]==null?'sin dato del año anterior':n>1?`${n} meses seguidos en baja`:`en ${lab(R.d[b])}`],['Salario mínimo real',sig(v('smvm'),1)+'%',`${ds}, es el ${nf(R.smvm[b]/R.med[b]*100,0)}% del mediano`]].map(k=>(k[2]=b===rI(E.d.length-1)?k[2]:k[2].replace('hoy',`en ${lab(R.d[b])},`),k)));
  drawR();drawV()});
 /* brecha */
+const UL=R.d.length-1-(isSac(R.d.length-1)?1:0);/* último mes sin aguinaldo */
+const MB=+R.d[UL].slice(5);
+const UB=R.d.findLastIndex(d=>!/-(01|02|03|04|06|12)$/.test(d));/* último mes sin aguinaldo ni bonos, para la brecha */
 const br=R.ratio.map(v=>+((v-1)*100).toFixed(1));
 const yrs=[...new Set(R.d.map(d=>d.slice(0,4)))].filter(y=>y>='2017');
-const ea=yrs.map(y=>{const v=R.d.map((d,k)=>d.slice(0,4)===y&&+d.slice(5)<=8?br[k]:null).filter(v=>v!=null);return {y,v:v.reduce((a,b)=>a+b,0)/v.length,n:v.length}}).filter(r=>r.n===8);
+const ea=yrs.map(y=>{const v=R.d.map((d,k)=>d.slice(0,4)===y&&+d.slice(5)<=MB?br[k]:null).filter(v=>v!=null);return {y,v:v.reduce((a,b)=>a+b,0)/v.length,n:v.length}}).filter(r=>r.n===MB);
 {const box=document.getElementById('figB');
  const rows=ea;const mx=Math.max(...rows.map(r=>r.v))*1.1;
  box.innerHTML=rows.map((r,k)=>`<div class="yc${k===rows.length-1?' last':''}" title="${r.y}: ${nf(r.v,1)}%"><div class="yv">${nf(r.v,1)}</div><div class="ybar" style="height:${r.v/mx*100}%"></div><div class="yy"><span class="pc">${r.y.slice(0,2)}</span>${r.y.slice(2)}</div></div>`).join('');}
-{const L=R.d.length-1,P=L-12;
+{const L=UB,P=L-12;
  const PER=[[N23,R.d[L],'Desde noviembre de 2023'],[R.d[P],R.d[L],'Último año'],['2023-08',N23,'Agosto a noviembre de 2023'],['2019-08','2023-08','Pandemia y alta inflación'],['2017-08','2019-08','Crisis de 2018 y 2019']];
  let sel=0;const at=d=>R.d.indexOf(d),vr=(k,a,b)=>(R[k][at(b)]/R[k][at(a)]-1)*100,pct=v=>sig(v,1)+'%';
  const F=PER.map(([a,b,t])=>({a,b,t,m:vr('med',a,b),p:vr('prom',a,b),s:br[at(a)],e:br[at(b)]}));
@@ -226,8 +227,8 @@ const ea=yrs.map(y=>{const v=R.d.map((d,k)=>d.slice(0,4)===y&&+d.slice(5)<=8?br[
  $('perSel').onchange=ev=>{sel=+ev.target.value;pinta()};$('perB').onclick=ev=>{const x=ev.target.closest('.r');if(x){sel=+x.dataset.i;pinta()}};pinta();}
 iniciar();
 /* pestañas: un solo panel de controles que pasa de una a otra */
-const FUENTE={empleo:'Fuente: SIPA. Serie original, sin desestacionalizar.',contrata:'Fuente: Encuesta de Indicadores Laborales, septiembre de 2026. Empresas privadas de 10 o más trabajadores en 11 aglomerados.',
- sueldos:'Fuente: SIPA e IPC-INDEC. Asalariados privados registrados.',canasta:'Fuente: SIPA y canastas del INDEC. Neto estimado, 83% del bruto.',brecha:'Fuente: SIPA e IPC-INDEC. Se comparan meses de agosto o noviembre para evitar el aguinaldo y los bonos.'};
+const FUENTE={empleo:'Fuente: SIPA. Serie original, sin desestacionalizar.',contrata:'Fuente: Encuesta de Indicadores Laborales, '+D.eil.mes.toLowerCase()+'. Empresas privadas de 10 o más trabajadores en 11 aglomerados.',
+ sueldos:'Fuente: SIPA e IPC-INDEC. Asalariados privados registrados.',canasta:'Fuente: SIPA y canastas del INDEC. Neto estimado, 83% del bruto.',brecha:'Fuente: SIPA e IPC-INDEC. Se comparan meses sin aguinaldo ni bonos: quedan afuera junio, diciembre y de enero a abril.'};
 {const VS=Object.keys(FUENTE),ctl=$('ctl'),hh=()=>$('tablero').style.setProperty('--hh',$('dbtop').offsetHeight+'px');
  const ver=h=>{VS.forEach(k=>{$('v-'+k).hidden=k!==h;document.querySelector(`.db .tl a[data-v="${k}"]`).setAttribute('aria-current',k===h?'page':'false')});
   $('slot-'+h).appendChild(ctl);ctl.querySelectorAll('[data-solo]').forEach(x=>x.hidden=!x.dataset.solo.split(' ').includes(h));$('fuente').textContent=FUENTE[h];hh()};

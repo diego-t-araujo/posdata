@@ -3,6 +3,7 @@
 Uso (desde esta carpeta):
     python armar.py            # escribe ../../<nombre de esta carpeta>.html (acá, 01.html)
     python armar.py salida.html
+    python armar.py --igual    # escribe aunque alguna afirmación del texto ya no se cumpla (solo para mirar)
 
 Qué hace:
 1. Lee los CSV de datos/ (IPC, empleo SIPA, remuneración SIPA, SMVM y canastas).
@@ -11,20 +12,28 @@ Qué hace:
    como JSON dentro de la página.
 3. Une cabeza.html + cuerpo.html + datos + graficos.js en un solo HTML.
 
+4. Reemplaza cada {{clave}} de las piezas por la cifra que calcula textos.py, y controla que lo que
+   dicen los títulos y los análisis siga siendo cierto. Si no, avisa qué frase falla y no escribe nada.
+5. Al armar 01.html, también escribe la metodología y la fecha del informe en la página de inicio.
+
 Requiere pandas.
 """
 import json
+import re
 import sys
 from pathlib import Path
 
 import pandas as pd
 
+import textos
+
 AQUI = Path(__file__).resolve().parent
 DATOS = AQUI / "datos"
 PIEZAS = AQUI / "piezas"
+INFORMES = AQUI.parent.parent
 
-# Parámetros del informe. Al actualizar los datos, cambiar MES_PRECIOS al último mes con salario.
-MES_PRECIOS = "2026-08-01"   # los salarios reales se expresan en pesos de este mes
+# Parámetros del informe. MES_PRECIOS es el último mes con salario: lo cambia actualizar.py --fijar-mes.
+MES_PRECIOS = "2026-09-01"   # los salarios reales se expresan en pesos de este mes
 BASE_EMPLEO = "2023-11-01"   # índice de empleo = 100 en este mes
 INICIO_EMPLEO = "2017-01-01" # primer mes de las series de empleo
 
@@ -65,7 +74,7 @@ def series(ipc, emp, rem, smvm, can):
     out = {
         "emp": {
             "d": [d.strftime("%Y-%m") for d in e.index],
-            **{k: [round(v, 1) for v in e[k]] for k in TIPOS.values()},
+            **{k: [round(v, 3) for v in e[k]] for k in TIPOS.values()},
             **{k + "_i": [round(v, 2) for v in (e[k] / b[k] * 100)] for k in ["priv", "pub", "casas", "mono", "auto"]},
         },
         "rem": {
@@ -86,21 +95,50 @@ def series(ipc, emp, rem, smvm, can):
     return out
 
 
-def armar(salida):
-    datos = series(*leer())
+def completar(texto, c):
+    faltan = sorted(set(re.findall(r"{{(\w+)}}", texto)) - set(c))
+    if faltan:
+        sys.exit(f"No se escribió nada. Las piezas piden cifras que textos.py no calcula: {', '.join(faltan)}")
+    return re.sub(r"{{(\w+)}}", lambda m: c[m[1]], texto)
+
+
+def armar(salida=None, igual=False):
+    tablas = leer()
+    eil = json.loads((DATOS / "eil.json").read_text(encoding="utf-8"))
+    datos = series(*tablas)
+    v = textos.calcular(*tablas, eil)
+    if f"{v['mes']:%Y-%m-%d}" != MES_PRECIOS:
+        sys.exit(f"No se escribió nada. MES_PRECIOS es {MES_PRECIOS} y los sueldos llegan a {v['mes']:%Y-%m-%d}.")
+    caidas = [t for t, vale in textos.afirmaciones(v) if not vale]
+    if caidas:
+        print("Estas afirmaciones del texto ya no se cumplen:", *caidas, sep="\n  - ")
+        if not igual:
+            sys.exit("No se escribió nada. Reescribí esas frases en piezas/cuerpo.html y ajustá textos.py.")
+    c = textos.cifras(v)
+    datos["mes"], datos["eil"] = c["mes"], textos.para_graficos(eil)
+    pieza = lambda nombre: (PIEZAS / nombre).read_text(encoding="utf-8")
     html = (
-        (PIEZAS / "cabeza.html").read_text(encoding="utf-8")
-        + (PIEZAS / "cuerpo.html").read_text(encoding="utf-8")
+        completar(pieza("cabeza.html") + pieza("cuerpo.html"), c)
         + '<script type="application/json" id="data">\n'
         + json.dumps(datos, separators=(",", ":"), ensure_ascii=True)
         + "</script><script>\n"
-        + (PIEZAS / "graficos.js").read_text(encoding="utf-8")
+        + pieza("graficos.js")
         + "\n</script></body></html>\n"
     )
-    Path(salida).write_text(html, encoding="utf-8")
-    return salida
+    destino = Path(salida) if salida else INFORMES / f"{AQUI.name}.html"
+    destino.write_text(html, encoding="utf-8")
+    if not salida:
+        (INFORMES / "metodologia-empleo-y-salario.md").write_text(completar(pieza("metodologia.md"), c), encoding="utf-8")
+        inicio = INFORMES.parent / "index.html"
+        texto, cambios = re.subn(r'(<span class="num">N° 01</span>.*?<span class="fecha">)[^<]*', rf"\g<1>Datos a {c['mes']}", inicio.read_text(encoding="utf-8"), count=1, flags=re.S)
+        if cambios != 1:
+            sys.exit("No encontré el informe N° 01 en index.html.")
+        inicio.write_text(texto, encoding="utf-8")
+    return destino
 
 
 if __name__ == "__main__":
-    destino = sys.argv[1] if len(sys.argv) > 1 else str(AQUI.parent.parent / f"{AQUI.name}.html")
-    print("Escrito:", armar(destino))
+    args = sys.argv[1:]
+    igual = "--igual" in args
+    args = [a for a in args if a != "--igual"]
+    print("Escrito:", armar(args[0] if args else None, igual))

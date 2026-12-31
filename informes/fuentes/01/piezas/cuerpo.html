@@ -1,11 +1,11 @@
 <body>
 <header class="band"><div class="wrap">
-<div class="brandrow"><div><a class="logo" href="../index.html" aria-label="Posdata: volver al inicio" style="text-decoration:none"><span class="pk">P</span>os<span class="pk">d</span>ata<span class="colon" aria-hidden="true"><i></i><i></i></span></a><div class="slogan">Ah, y una cosa más: ¿qué onda nuestros laburos y nuestros sueldos?</div></div><div class="meta"><a href="../index.html#informes" style="color:inherit">← Todos los informes</a> · Informe mensual N° 01 · Noviembre de 2026 · Por <a href="https://www.linkedin.com/in/araujo-poume-tomas/" target="_blank" rel="noopener" style="color:inherit">Diego Tomás Araujo Poumé</a></div></div>
+<div class="brandrow"><div><a class="logo" href="../index.html" aria-label="Posdata: volver al inicio" style="text-decoration:none"><span class="pk">P</span>os<span class="pk">d</span>ata<span class="colon" aria-hidden="true"><i></i><i></i></span></a><div class="slogan">Ah, y una cosa más: ¿qué onda nuestros laburos y nuestros sueldos?</div></div><div class="meta"><a href="../index.html#informes" style="color:inherit">← Todos los informes</a> · Informe mensual N° 01 · Datos a {{mes}} · Por <a href="https://www.linkedin.com/in/araujo-poume-tomas/" target="_blank" rel="noopener" style="color:inherit">Diego Tomás Araujo Poumé</a></div></div>
 <h1>Menos asalariados, más monotributo y un salario mediano que no se recupera</h1>
 <div class="herogrid"><div>
-<p class="lead"><b>En agosto de 2026 había 9,45 millones de asalariados registrados, 419 mil menos que en noviembre de 2023.</b> En el mismo período el monotributo sumó 201 mil personas. <b>El salario mediano compra 3,3% menos que hace un año</b> y la distancia con el promedio llegó a su punto más alto desde 2017.</p>
-<p class="lead" style="margin-top:14px">Un sueldo mediano neto <b>ya no alcanza para la canasta de pobreza de una familia de cuatro.</b> Cubre el 90%, y hace un año cubría el 96%. El salario mínimo, de $398.800 desde noviembre, perdió 41% de poder de compra desde noviembre de 2023.</p><a class="irtab" href="#tablero">Ir al tablero ↓</a></div>
-<figure class="hero" aria-label="Salario mediano real desde 2017"><svg></svg><figcaption class="hcap">Salario mediano real del sector privado registrado, ago-2017 a ago-2026, en pesos de agosto de 2026. La línea gris es el promedio.</figcaption></figure></div>
+<p class="lead"><b>En {{mes}} había {{asal_M}} millones de asalariados registrados, {{asal_baja}} mil menos que en noviembre de 2023.</b> En el mismo período el monotributo sumó {{mono_sube}} mil personas. <b>El salario mediano compra {{med_ia}}% menos que hace un año</b> y la distancia con el promedio es la más alta desde 2017.</p>
+<p class="lead" style="margin-top:14px">Un sueldo mediano neto <b>ya no alcanza para la canasta de pobreza de una familia de cuatro.</b> Cubre el {{cob}}%, y hace un año cubría el {{cob_antes}}%. El salario mínimo, de ${{smvm}} en {{smvm_mes}}, perdió {{smvm_real}}% de poder de compra entre noviembre de 2023 y {{smvm_real_mes}}.</p><a class="irtab" href="#tablero">Ir al tablero ↓</a></div>
+<figure class="hero" aria-label="Salario mediano real desde 2017"><svg></svg><figcaption class="hcap">Salario mediano real del sector privado registrado, ago-2017 a {{sal_corto}}, en pesos de {{mes}}. La línea gris es el promedio.</figcaption></figure></div>
 </div></header>
 
 <section class="db" id="tablero" aria-label="Tablero">
@@ -31,18 +31,18 @@
  <div class="slot" id="slot-contrata"></div>
  <div class="kpis" aria-live="polite" id="kF"></div>
  <div class="card"><h2 id="tF"></h2><p class="cap" id="subF"></p><div class="hb" id="figF" role="img" aria-label="Variación del empleo por rama, tamaño o aglomerado"></div></div>
- <div class="card"><h2>Nueve de cada diez empresas no esperan cambiar su dotación</h2><p class="cap">Qué esperan las empresas para los próximos tres meses.</p>
-  <div class="exp"><div><div class="l"><span>No espera cambios</span><span>92%</span></div><div class="t"><i style="width:92%;background:#566B81"></i></div></div>
-  <div><div class="l"><span>Espera sumar personal</span><span>4,2%</span></div><div class="t"><i style="width:4.2%;background:var(--s2)"></i></div></div>
-  <div><div class="l"><span>Espera reducirlo</span><span>3,6%</span></div><div class="t"><i style="width:3.6%;background:var(--pk)"></i></div></div></div>
-  <p class="pie">Los despidos fueron 0,6 cada 100 trabajadores en el mes, menos que hace un año. Lo que falta es contratación.</p></div>
+ <div class="card"><h2>{{exp_de_diez}} de cada diez empresas no esperan cambiar su dotación</h2><p class="cap">Qué esperan las empresas para los próximos tres meses.</p>
+  <div class="exp"><div><div class="l"><span>No espera cambios</span><span>{{exp_igual}}%</span></div><div class="t"><i style="width:{{exp_igual_css}}%;background:#566B81"></i></div></div>
+  <div><div class="l"><span>Espera sumar personal</span><span>{{exp_suma}}%</span></div><div class="t"><i style="width:{{exp_suma_css}}%;background:var(--s2)"></i></div></div>
+  <div><div class="l"><span>Espera reducirlo</span><span>{{exp_resta}}%</span></div><div class="t"><i style="width:{{exp_resta_css}}%;background:var(--pk)"></i></div></div></div>
+  <p class="pie">Los despidos fueron {{desp}} cada 100 trabajadores en el mes, {{desp_comp}}. Lo que falta es contratación.</p></div>
 </div></section>
 
 <section class="vista" id="v-sueldos" aria-label="Sueldos" hidden><div class="grid L-pr">
  <div class="slot" id="slot-sueldos"></div>
  <div class="kpis" aria-live="polite" id="kR"></div>
  <div class="card"><h2>El sueldo mediano no recuperó lo que perdió en 2018 y 2019</h2><p class="cap" id="subR"></p><div class="legend" id="legR"></div><div class="fill"><div class="fig" id="figR"><svg role="img" aria-label="Salario real mediano y promedio"></svg><div class="tip"></div></div></div></div>
- <div class="card"><h2>Hace 11 meses que la mediana pierde contra la inflación</h2><p class="cap">Variación real contra el mismo mes del año anterior.</p><div class="fill"><div class="fig" id="figV"><svg role="img" aria-label="Variación interanual real de la mediana y el promedio"></svg><div class="tip"></div></div></div></div>
+ <div class="card"><h2>Hace {{racha}} meses que la mediana pierde contra la inflación</h2><p class="cap">Variación real contra el mismo mes del año anterior.</p><div class="fill"><div class="fig" id="figV"><svg role="img" aria-label="Variación interanual real de la mediana y el promedio"></svg><div class="tip"></div></div></div></div>
 </div></section>
 
 <section class="vista" id="v-canasta" aria-label="Canasta" hidden><div class="grid L-uno">
@@ -55,54 +55,54 @@
  <div class="slot" id="slot-brecha"></div>
  <div class="kpis" aria-live="polite" id="kB"></div>
  <div class="card"><h2>Desde noviembre de 2023 el promedio sube y la mediana baja</h2><p class="cap">Variación real de cada salario y brecha al inicio (círculo vacío) y al final (lleno). Tocá un período.</p><div class="legend"><span><i style="background:var(--s1)"></i>Mediana</span><span><i style="background:var(--s2)"></i>Promedio</span></div><div class="per" id="perB"></div></div>
- <div class="card"><h2>La brecha de 2026 es la más alta desde 2017</h2><p class="cap">Brecha promedio de enero a agosto de cada año, en %.</p><div class="yb" id="figB" role="img" aria-label="Brecha promedio de enero a agosto por año"></div></div>
+ <div class="card"><h2>La brecha de {{anio}} es la más alta desde 2017</h2><p class="cap">Brecha promedio de {{ventana}} de cada año, en %.</p><div class="yb" id="figB" role="img" aria-label="Brecha promedio de {{ventana}} por año"></div></div>
 </div></section>
 </section>
 
 <section class="band plega"><div class="wrap"><details class="sec"><summary><p class="q">¿Hay menos trabajo, o el trabajo cambió de forma?</p><h2>Se despide poco, pero casi no se contrata, y crece el trabajo por cuenta propia</h2><span class="abrir"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb">
 <div class="twocol"><div class="ant"><h3>Menos asalariados y más monotributistas</h3>
-<p><b>Entre noviembre de 2023 y agosto de 2026 se perdieron 313 mil puestos asalariados privados y 106 mil públicos.</b> En el mismo período, 201 mil personas más se anotaron en el monotributo.</p>
-<p>El empleo privado registrado llegó a su máximo en agosto de 2023, con 6,39 millones de puestos. Hoy tiene 6,07 millones, casi lo mismo que en agosto de 2019. <b>Lo que se ganó en cuatro años se perdió en menos de tres.</b></p>
+<p><b>Entre noviembre de 2023 y {{mes}} se perdieron {{priv_baja}} mil puestos asalariados privados y {{pub_baja}} mil públicos.</b> En el mismo período, {{mono_sube}} mil personas más se anotaron en el monotributo.</p>
+<p>El empleo privado registrado llegó a su máximo en agosto de 2023, con {{priv_max}} millones de puestos. En {{mes}} tenía {{priv_M}} millones, casi lo mismo que en el mismo mes de 2019. <b>Casi todo lo que se ganó entre 2019 y 2023 ya se perdió.</b></p>
 <p>¿Los que perdieron un empleo asalariado se hicieron monotributistas? Estos datos no alcanzan para decirlo. El SIPA cuenta puestos, no sigue a personas, y un monotributista nuevo también puede ser alguien que antes trabajaba sin registrar. Lo que sí muestran es que <b>el trabajo registrado cambió de forma. Hay menos empleo en relación de dependencia y más trabajo por cuenta propia,</b> que no tiene aguinaldo, vacaciones pagas ni indemnización.</p>
-<p>La serie no está desestacionalizada. En abril de 2026 se perdieron 52 mil puestos privados, pero abril cae todos los años (49 mil en 2024, 51 mil en 2019), probablemente porque terminan los trabajos de temporada. La comparación que vale es contra el mismo mes del año anterior, y contra agosto de 2025 hay 132 mil asalariados privados menos.</p>
+<p>La serie no está desestacionalizada. En abril de 2026 se perdieron {{abr26}} mil puestos privados, pero abril suele caer ({{abr24}} mil en 2024, {{abr19}} mil en 2019), probablemente porque terminan los trabajos de temporada. La comparación que vale es contra el mismo mes del año anterior, y contra {{mes_antes}} hay {{priv_ia}} mil asalariados privados menos.</p>
 <a class="irtab" href="#tablero" data-ir="empleo">Ver el empleo ↑</a></div>
-<div class="ant"><h3>Entra la misma gente que sale</h3>
-<p><b>En septiembre de 2026, de cada 100 trabajadores de las empresas relevadas entraron 1,9 y salieron 1,9.</b> El empleo quedó igual que en agosto, pero en un nivel más bajo. Contra septiembre de 2025 hay 0,8% menos puestos, y ya van once meses sin crecimiento.</p>
-<p><b>El problema no parece ser una ola de despidos.</b> Los despidos sin causa y por fin del período de prueba fueron 0,6 cada 100 trabajadores, menos que hace un año. En 3,7 millones de puestos, son unos 22 mil en el mes. <b>Lo que falta es contratación.</b> En los septiembres de 2005 a 2012, según el gráfico del propio informe, la tasa de entrada solía estar entre 2,3 y 3,6.</p>
-<p><b>La caída no es pareja.</b> En el último año perdieron puestos Transporte (−2,0%), Servicios financieros y a las empresas (−1,7%), la Industria (−1,5%) y la Construcción (−1,3%). Solo crecieron los Servicios comunales, sociales y personales (+0,3%) y Comercio (+0,2%). Cayeron las empresas chicas y las grandes (−1,2% cada una), mientras que las medianas se sostuvieron. El Gran Buenos Aires cae más que el interior (−0,9% contra −0,5%).</p>
-<p>Las empresas miran los próximos tres meses con algo de optimismo. El saldo de expectativas es positivo (+0,6%) y más alto que el promedio del año. Pero <b>el 92% no espera cambiar su dotación, y el escenario más probable es que el empleo siga quieto.</b></p>
+<div class="ant"><h3>Entra casi la misma gente que sale</h3>
+<p><b>En {{eil_mes}}, de cada 100 trabajadores de las empresas relevadas entraron {{ent}} y salieron {{sal}}.</b> El empleo {{eil_mensual}}. Contra {{eil_mes_antes}} hay {{eil_ia}}% menos puestos, y ya van {{eil_racha}} meses sin crecimiento.</p>
+<p><b>El problema no parece ser una ola de despidos.</b> Los despidos sin causa y por fin del período de prueba fueron {{desp}} cada 100 trabajadores, {{desp_comp}}. En 3,7 millones de puestos, son unos {{desp_miles}} mil en el mes. <b>Lo que falta es contratación.</b> En ese mismo mes, entre 2005 y 2012, la tasa de entrada estuvo entre {{ent_min}} y {{ent_max}}.</p>
+<p><b>La caída no es pareja.</b> En el último año {{ramas_caen}}. {{ramas_crecen}} {{tamanos}} {{gba}}</p>
+<p>{{exp_texto}} <b>El {{exp_igual}}% no espera cambiar su dotación, y el escenario más probable es que el empleo siga quieto.</b></p>
 <a class="irtab" href="#tablero" data-ir="contrata">Ver las contrataciones ↑</a></div></div>
 </div></details></div></section>
 
-<section class="band plega"><div class="wrap"><details class="sec"><summary><p class="q">¿Alcanza un sueldo para que una familia no sea pobre?</p><h2>Un sueldo mediano neto compra 20% menos que en 2017 y no cubre la canasta de una familia de cuatro</h2><span class="abrir"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb">
+<section class="band plega"><div class="wrap"><details class="sec"><summary><p class="q">¿Alcanza un sueldo para que una familia no sea pobre?</p><h2>Un sueldo mediano neto compra {{med_2017}}% menos que en 2017 y no cubre la canasta de una familia de cuatro</h2><span class="abrir"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb">
 <div class="twocol"><div class="ant"><h3>El sueldo perdió contra los precios</h3>
-<p><b>El salario real cayó de golpe con la devaluación de diciembre de 2023.</b> En enero de 2024, la mediana compraba 10,5% menos que en noviembre. Durante 2024 recuperó buena parte, y <b>desde fines de 2025 vuelve a perder.</b> En agosto de 2026 está 3,3% abajo de un año atrás y 1,5% abajo de noviembre de 2023.</p>
-<p>En el plazo largo el cuadro es peor. <b>Quien cobra el salario mediano gana hoy 20% menos en términos reales que en agosto de 2017.</b> El promedio perdió 13%. Lo que se perdió en la crisis de 2018 y 2019 nunca se recuperó.</p>
-<p>La mediana lleva 11 meses seguidos por debajo del mismo mes del año anterior. El pico de fines de 2024, de casi +16%, no fue una mejora excepcional, porque esos meses se comparaban contra los de la devaluación. La inflación mensual subió de 1,7% en agosto a 2,2% en octubre. Si las paritarias no acompañan esa suba, la caída va a seguir.</p>
-<p><b>El salario mínimo perdió 41% desde noviembre de 2023.</b> Hoy equivale al 22% del salario mediano, y en 2017 equivalía al 43%. Pesa cada vez menos como referencia para los salarios formales, pero sigue importando para quienes cobran montos atados a él, como el seguro de desempleo.</p>
+<p><b>El salario real cayó de golpe con la devaluación de diciembre de 2023.</b> En enero de 2024, la mediana compraba 10,5% menos que en noviembre. Durante 2024 recuperó buena parte, y <b>desde fines de 2025 vuelve a perder.</b> En {{sal_mes}} está {{med_ia}}% abajo de un año atrás y {{med_nov}}% abajo de noviembre de 2023.</p>
+<p>En el plazo largo el cuadro es peor. <b>Quien cobra el salario mediano gana hoy {{med_2017}}% menos en términos reales que en agosto de 2017.</b> El promedio perdió {{prom_2017}}%. Lo que se perdió en la crisis de 2018 y 2019 nunca se recuperó.</p>
+<p>La mediana lleva {{racha}} meses seguidos por debajo del mismo mes del año anterior. El pico de fines de 2024, de casi +16%, no fue una mejora excepcional, porque esos meses se comparaban contra los de la devaluación. La inflación mensual fue de {{ipc_ant}}% en {{ipc_ant_mes}} y de {{ipc_ult}}% en {{ipc_ult_mes}}. Si las paritarias quedan por debajo de ese ritmo, la caída va a seguir.</p>
+<p><b>El salario mínimo perdió {{smvm_real}}% entre noviembre de 2023 y {{smvm_real_mes}}.</b> En {{sal_mes}} equivalía al {{smvm_med}}% del salario mediano, y en 2017, al {{smvm_med17}}%. Pesa cada vez menos como referencia para los salarios formales, pero sigue importando para quienes cobran montos atados a él, como el seguro de desempleo.</p>
 <a class="irtab" href="#tablero" data-ir="sueldos">Ver los sueldos ↑</a></div>
 <div class="ant"><h3>Con un solo sueldo no alcanza</h3>
-<p><b>En agosto de 2026, un sueldo mediano neto cubría el 90% de la canasta básica total de una familia de cuatro.</b> Con ese único ingreso, la familia queda por debajo de la línea de pobreza. En bruto, antes de descontar los aportes, el mismo sueldo cubría el 108%.</p>
-<p>Hace un año, la misma cuenta daba 96% en neto. <b>La cobertura cayó más que el salario real porque la canasta subió más que el IPC,</b> 38,3% contra 33,5% interanual.</p>
-<p><b>No es una situación nueva.</b> En neto, el sueldo mediano no llegó a cubrir la canasta en 80 de los 97 meses de la serie. Solo la superó entre 2017 y agosto de 2018, con un máximo de 113% en julio de 2017. El punto más bajo fue marzo de 2024, con 73%.</p>
+<p><b>En {{sal_mes}}, un sueldo mediano neto cubría el {{cob}}% de la canasta básica total de una familia de cuatro.</b> Con ese único ingreso, la familia queda por debajo de la línea de pobreza. En bruto, antes de descontar los aportes, el mismo sueldo cubría el {{cob_bruto}}%.</p>
+<p>Hace un año, la misma cuenta daba {{cob_antes}}% en neto. <b>La cobertura cayó más que el salario real porque la canasta subió más que el IPC,</b> {{cbt_ia}}% contra {{ipc_ia}}% interanual.</p>
+<p><b>No es una situación nueva.</b> En neto, el sueldo mediano no llegó a cubrir la canasta en {{mal}} de los {{meses}} meses de la serie, sin contar los de aguinaldo. Solo la superó entre 2017 y agosto de 2018, con un máximo de 113% en julio de 2017. El punto más bajo fue marzo de 2024, con 73%.</p>
 <p>Esta comparación supone que en el hogar trabaja una sola persona, y muchos hogares tienen dos ingresos o más. Además usa el salario de los asalariados privados registrados, que suele ser más alto que el de los informales.</p>
 <a class="irtab" href="#tablero" data-ir="canasta">Ver la canasta ↑</a></div></div>
 </div></details></div></section>
 
-<section class="band plega"><div class="wrap"><details class="sec"><summary><p class="q">¿Los aumentos llegan parejo a todos?</p><h2>La brecha entre el salario promedio y el mediano se abrió 3,7 puntos desde noviembre de 2023</h2><span class="abrir"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb">
+<section class="band plega"><div class="wrap"><details class="sec"><summary><p class="q">¿Los aumentos llegan parejo a todos?</p><h2>La brecha entre el salario promedio y el mediano se abrió {{br_sube}} puntos desde noviembre de 2023</h2><span class="abrir"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb">
 <div class="twocol"><div class="ant">
 <p>La brecha mide cuánto se separa el salario promedio del salario del trabajador del medio. Si los aumentos llegan parejo a todos, queda quieta. Si llegan más a los que ya ganan más, sube.</p>
-<p><b>Desde noviembre de 2023 la brecha pasó de 29,0% a 32,7%.</b> No se abrió porque cayeran los dos salarios. <b>El promedio subió 1,3% en términos reales y la mediana bajó 1,5%.</b> En el último año sumó 2,4 puntos. Medida de enero a agosto, 2026 marca 36,4%, el valor más alto desde 2017.</p>
-<p>La brecha viene subiendo desde antes. En 2017 era de 25,9% (enero a agosto), y en la crisis de 2018 y 2019 se abrió porque la mediana cayó más que el promedio. <b>Lo distinto de estos tres años es que el promedio sube y la mediana no.</b></p>
+<p><b>Desde noviembre de 2023 la brecha pasó de {{br_nov}}% a {{br}}% en {{br_mes}}.</b> No se abrió porque cayeran los dos salarios. <b>El promedio subió {{br_prom}}% en términos reales y la mediana bajó {{br_med}}%.</b> En el último año sumó {{br_ia}} puntos. Medida de {{ventana}}, {{anio}} marca {{br_anio}}%, el valor más alto desde 2017.</p>
+<p>La brecha viene subiendo desde antes. En 2017 era de {{br_2017}}% ({{ventana}}), y en la crisis de 2018 y 2019 se abrió porque la mediana cayó más que el promedio. <b>Lo distinto de estos tres años es que el promedio sube y la mediana no.</b></p>
 <a class="irtab" href="#tablero" data-ir="brecha">Ver la brecha ↑</a></div>
 <div class="ant"><p><b>Hay dos explicaciones posibles, y estos datos no permiten elegir entre ellas.</b> Una es que los aumentos se concentran arriba, en ramas con salarios altos. La otra es de composición, porque si se pierden puestos de salarios bajos el promedio sube aunque nadie cobre más. Para separarlas hace falta la remuneración por rama de actividad o los percentiles de la EPH.</p>
-<p>Entre enero y abril la brecha es más alta (36% en promedio, contra 27 a 29% el resto del año), probablemente por los bonos anuales y por el momento en que cierran las paritarias de los salarios altos.</p>
+<p>Entre enero y abril la brecha es más alta ({{br_verano}}% en promedio desde 2017, contra {{br_resto}}% el resto del año), probablemente por los bonos anuales y por el momento en que cierran las paritarias de los salarios altos.</p>
 <p>No es una medida completa de desigualdad, porque no dice qué pasa en cada punta de la distribución.</p></div></div>
 </div></details></div></section>
 
 <section class="band metodo"><div class="wrap"><p>¿Cómo se hizo? Fuentes, cálculos y límites.</p><a class="irtab" href="https://github.com/diego-t-araujo/posdata/blob/main/informes/metodologia-empleo-y-salario.md">Ver la metodología en GitHub →</a></div></section>
 
-<footer class="band ps"><div class="wrap"><div class="pd"><div><div class="pdl">P.D.</div><div class="fig2">8 de cada 10</div></div>
+<footer class="band ps"><div class="wrap"><div class="pd"><div><div class="pdl">P.D.</div><div class="fig2">{{anios_sin}} años</div></div>
 <div><p class="pdh">No sos vos, es el mercado laboral.</p>
-<p class="pdt">En 8 de cada 10 meses desde 2017, un sueldo mediano neto no alcanzó para la canasta de pobreza de una familia de cuatro. Hoy compra 0,90 canastas. Y las empresas casi no contratan: entran 1,9 de cada 100 trabajadores por mes.</p></div></div>
+<p class="pdt">Desde septiembre de 2018, un sueldo mediano neto no cubrió ni un solo mes la canasta de pobreza de una familia de cuatro, sin contar los meses de aguinaldo. En {{sal_mes}} pagaba el {{cob}}%. Y las empresas casi no contratan: entran {{ent}} de cada 100 trabajadores por mes.</p></div></div>
 <small>Posdata: · Ah, y una cosa más: el dato.</small></div></footer>
