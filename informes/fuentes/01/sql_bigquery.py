@@ -15,6 +15,7 @@ from pathlib import Path
 import actualizar
 
 TABLA = "`durable-firefly-492919-t8.informes.posdata_01`"
+DETALLE = """OPTIONS(description="Posdata: informe N° 01, empleo y salario real. Fuente y programa: github.com/diego-t-araujo/posdata, informes/fuentes/01")"""
 CLAVE = ["serie_id", "periodo"]
 
 
@@ -38,10 +39,10 @@ if "--control" in sys.argv:
 j = nueva.merge(tabla_de(ref)[CLAVE + ["valor"]], on=CLAVE, how="left", suffixes=("", "_viejo"))
 cambia = j[~((j.valor / j.valor_viejo - 1).abs() < 1e-7)]
 if cambia.empty:
-    print(f"CREATE OR REPLACE TABLE {TABLA} AS SELECT * FROM {TABLA}")
+    print(f"CREATE OR REPLACE TABLE {TABLA} {DETALLE} AS SELECT * FROM {TABLA}")
     sys.exit()
-grupos = ",\n".join(f"('{s}',[" + ",".join(f"('{p}',{v:.10g})" for p, v in zip(g.periodo, g.valor)) + "])" for s, g in cambia.groupby("serie_id", sort=False))
-print(f"""CREATE OR REPLACE TABLE {TABLA} AS
+grupos = ",\n".join(f"('{s}',[" + ",".join(f"('{p}',{float(f'{v:.10g}')!r})" for p, v in zip(g.periodo, g.valor)) + "])" for s, g in cambia.groupby("serie_id", sort=False))
+print(f"""CREATE OR REPLACE TABLE {TABLA} {DETALLE} AS
 WITH n AS (SELECT g.s serie_id, DATE(x.p) periodo, x.v valor FROM UNNEST(ARRAY<STRUCT<s STRING, f ARRAY<STRUCT<p STRING, v FLOAT64>>>>[
 {grupos}]) g, UNNEST(g.f) x),
 v AS (SELECT * FROM {TABLA}),
