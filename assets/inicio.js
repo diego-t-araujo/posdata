@@ -195,14 +195,20 @@ function portada() {
 /* ---------- Informes: la misma multitud cambia con el informe que estás leyendo ---------- */
 function informes() {
   const FIG = { balotaje, casa, errores, pilas, empleo }, notas = todos('.informe-nota'), f = new Puntos({ lienzo: uno('#puntos-informes'), zona: uno('.figura-fija'), marco: uno('#marco-informes'), n: N });
+  // El remate es un dato que el gráfico no dice. Aparece cuando la figura terminó de armarse
+  const remates = todos('.remates p'), rematar = n => remates.forEach(p => p.classList.toggle('activa', p.dataset.de === n));
+  // El del N° 01 sale de los datos del mes. Si el empleo cambia de signo, no se muestra
+  const { asal, mono } = DATOS.salario, razon = uno('#remate-01');
+  if (asal > 0 && mono > 0) razon.textContent = `${(asal / mono).toFixed(1).replace('.0', '').replace('.', ',')} asalariados`; else razon.parentNode.remove();
   let activa = null, reloj = 0, vista = false;
   const entrar = nota => {
     if (nota === activa) return;
     activa = nota; clearTimeout(reloj);
     notas.forEach(n => n.classList.toggle('activa', n === nota));
     const g = FIG[nota.dataset.figura];
-    if (quieto.matches) return f.ir(g, 1);
-    f.ir(g, 0); reloj = setTimeout(() => f.ir(g, 1), 1900);
+    if (quieto.matches) { rematar(nota.dataset.figura); return f.ir(g, 1); }
+    rematar(null); f.ir(g, 0);
+    reloj = setTimeout(() => { f.ir(g, 1); reloj = setTimeout(() => rematar(nota.dataset.figura), 1300); }, 1900);
   };
   // Los informes se pasan de costado: con las flechas, el dedo, el trackpad o un clic en la figura
   const riel = uno('.notas'), flechas = todos('.pasar button'), cual = () => Math.round(riel.scrollLeft / riel.clientWidth);

@@ -79,7 +79,15 @@ h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margi
 .seguir{grid-column:1;margin:0;padding-bottom:36px;font-size:17px}
 .figura-fija{grid-column:2;grid-row:1/-1;position:relative;margin:40px 0;border-radius:6px;background:var(--abismo);cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #puntos-informes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#marco-informes{position:absolute;inset:0;margin:auto;width:min(84%,600px);height:min(80%,560px)}
+#marco-informes{position:absolute;inset:112px 0 56px;margin:auto;width:min(84%,600px);height:auto;max-height:580px}
+.remates{position:absolute;top:28px;left:32px;right:32px;display:grid;color:var(--papel)}
+.remates p{grid-area:1/1;margin:0;display:flex;align-items:center;gap:18px;font-size:17px;line-height:1.35;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity 160ms ease,visibility 0s 160ms,transform 0s 160ms}
+.remates .activa{opacity:1;visibility:visible;transform:none;transition:opacity 400ms ease,transform 500ms var(--sale),visibility 0s}
+.remates b{flex:none;font-family:var(--serif);font-weight:400;font-size:clamp(40px,4vw,56px);line-height:1;letter-spacing:-.01em}
+.remates span{max-width:250px;text-wrap:balance}
+/* Marca de agua: si alguien captura el gráfico, se sabe de dónde salió */
+.marca{position:absolute;right:28px;bottom:20px;font-size:26px;color:var(--papel);opacity:.38;pointer-events:none}
+.marca .dp{filter:brightness(0) invert(.96)}
 @media (hover:hover) and (pointer:fine){
   .lectura a:hover,.contacto .canales a:hover{color:var(--rosa)}
   .informe-nota h3 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
@@ -126,8 +134,13 @@ footer .logo{font-size:28px;color:var(--papel)}
   #marco{height:min(80vw,440px)}
   .informes .wrap{display:flex;flex-direction:column;min-height:0}
   .encabezado{padding:36px 0 20px}
-  .figura-fija{order:1;height:min(96vw,420px);margin:0}
-  #marco-informes{width:min(84%,440px);height:84%}
+  .figura-fija{order:1;height:min(130vw,540px);margin:0}
+  #marco-informes{inset:120px 0 48px;width:min(86%,440px)}
+  .remates{top:20px;left:20px;right:20px}
+  .remates p{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;font-size:16px}
+  .remates b{font-size:38px}
+  .remates span{max-width:none}
+  .marca{right:18px;bottom:14px;font-size:22px}
   .notas{order:2}
   .seguir{order:3;padding:12px 0 40px}
   .informe-nota{justify-content:flex-start;gap:14px;padding:28px 8px 16px 0}
@@ -169,4 +182,5 @@ footer .logo{font-size:28px;color:var(--papel)}
   html{scroll-behavior:auto}
   .boton:active{transform:none}
   .lectura>*{filter:none}
+  .remates p{transform:none}
 }

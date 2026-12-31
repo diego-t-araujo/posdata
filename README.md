@@ -45,6 +45,6 @@ Regla: una sola cosa en rosa por pieza, el dato.
 - La animación es una multitud que pasa de una figura a otra. Cada unidad son los dos puntos del logo hechos personita. Cuando la figura está armada, saludan en ola. `assets/puntos.js` es el motor y `assets/inicio.js` tiene las figuras y los datos (`DATOS`).
 - El mapa con la lupa de servicios está en `servicios()` de `assets/inicio.js`. Es un dibujo de la Argentina, no un dato: cada personita ocupa un pedazo de territorio.
 - El dato del N° 01 lo escribe `informes/fuentes/01/armar.py` en `index.html` con cada actualización mensual. Los demás se cambian en `DATOS` y en la frase de `index.html`.
-- Para sumar un informe: copiar un `<article class="informe-nota">`, ponerlo primero y darle una figura propia en `inicio.js`. Cada figura muestra un antes y un después con un dato del informe.
+- Para sumar un informe: copiar un `<article class="informe-nota">`, ponerlo primero y darle una figura propia en `inicio.js`. Cada figura muestra un antes y un después con un dato del informe. Sumar también su remate en `.remates` (`data-de` con el nombre de la figura): un número que el gráfico no dice. El del N° 01 se calcula solo.
 - Tipografías: Instrument Serif para títulos y cifras grandes, Instrument Sans para todo lo demás. Sin letra de máquina de escribir.
 - Lo que no usamos: tarjetas numeradas, barritas de color, etiquetas en mayúsculas sobre los títulos, flechas decorativas y contenido repetido.
