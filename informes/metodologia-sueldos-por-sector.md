@@ -1,6 +1,6 @@
 # Metodología del informe de sueldos por sector
 
-Documento metodológico del informe N° 02 de Posdata, [Todos los sueldos perdieron desde 2017, pero el del Estado perdió más](https://diego-t-araujo.github.io/posdata/informes/02.html), noviembre de 2026.
+Documento metodológico del informe N° 02 de Posdata, [Todos los sueldos perdieron desde 2017, pero el del Estado perdió más](https://posdata.ar/informes/02.html), noviembre de 2026.
 
 ## 1. Fuentes y universo
 

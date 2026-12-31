@@ -1,6 +1,6 @@
 # Metodología de la proyección del balotaje 2027
 
-Documento metodológico del informe N° 03 de Posdata, [Un modelo que predijo 2023 con un punto de error ve el balotaje de 2027 empatado](https://diego-t-araujo.github.io/posdata/informes/03.html), diciembre de 2026.
+Documento metodológico del informe N° 03 de Posdata, [Un modelo que predijo 2023 con un punto de error ve el balotaje de 2027 empatado](https://posdata.ar/informes/03.html), diciembre de 2026.
 
 ## 1. El modelo
 

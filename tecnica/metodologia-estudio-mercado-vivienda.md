@@ -1,6 +1,6 @@
 # Metodología del estudio de mercado de vivienda
 
-Documento metodológico del informe técnico [Estudio de mercado de vivienda: modelo hedónico y SAE](https://diego-t-araujo.github.io/posdata/tecnica/estudio-mercado-vivienda.html), aplicado a Mercedes (Buenos Aires), diciembre de 2026.
+Documento metodológico del informe técnico [Estudio de mercado de vivienda: modelo hedónico y SAE](https://posdata.ar/tecnica/estudio-mercado-vivienda.html), aplicado a Mercedes (Buenos Aires), diciembre de 2026.
 
 El estudio junta dos estimaciones. La oferta sale de los avisos de terrenos y un modelo de precios. La demanda sale de estimar cuánto ganan los hogares de cada radio censal. El cruce calcula cuántos hogares podrían pagar un lote según su precio y su plan de pagos.
 
