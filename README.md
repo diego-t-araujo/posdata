@@ -42,7 +42,7 @@ Regla: una sola cosa en rosa por pieza, el dato.
 
 ## Página de inicio
 
-- La animación es una multitud que pasa de una figura a otra. Cada unidad son los dos puntos del logo hechos personita. Van con personitas los datos de gente y con puntos los de plata o lugares. `assets/puntos.js` es el motor y `assets/inicio.js` tiene las figuras y los datos (`DATOS`).
+- La animación es una multitud que pasa de una figura a otra. Cada unidad son los dos puntos del logo hechos personita. Cuando la figura está armada, saludan en ola. `assets/puntos.js` es el motor y `assets/inicio.js` tiene las figuras y los datos (`DATOS`).
 - El dato del N° 01 lo escribe `informes/fuentes/01/armar.py` en `index.html` con cada actualización mensual. Los demás se cambian en `DATOS` y en la frase de `index.html`.
 - Para sumar un informe: copiar un `<article class="informe-nota">`, ponerlo primero y darle una figura propia en `inicio.js`. Cada figura muestra un antes y un después con un dato del informe.
 - Tipografías: Instrument Serif para títulos y cifras grandes, Instrument Sans para todo lo demás. Sin letra de máquina de escribir.

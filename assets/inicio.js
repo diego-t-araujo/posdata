@@ -79,12 +79,12 @@ function votos(m, k) {
 }
 
 function sueldos(m, k) {
-  const s = escala(m), gx = 14.4 * s, gy = 14.4 * s, bloque = gx * 9, sep = 52 * s, tot = bloque * 3 + sep * 2;
-  const x0 = m.x + (m.w - tot) / 2, y0 = m.y + (m.h - 400 * s) / 2 + 30 * s, piso = y0 + 270 * s, t = [], rot = [];
+  const s = escala(m), gx = 14.4 * s, gy = 23 * s, bloque = gx * 9, sep = 52 * s, tot = bloque * 3 + sep * 2;
+  const x0 = m.x + (m.w - tot) / 2, y0 = m.y + (m.h - 400 * s) / 2 + 12 * s, piso = y0 + 296 * s, t = [], rot = [];
   DATOS.sueldos.forEach(([nombre, cae], b) => {
     const bx = x0 + b * (bloque + sep), cx = bx + bloque / 2;
     for (let i = 0; i < 100; i++) {
-      const cayo = i >= 100 - cae, j = i - (100 - cae), q = { x: bx + (i % 10) * gx, y: y0 + Math.floor(i / 10) * gy, r: 5.2 * s, h: 0, c: cayo ? (b ? NIEBLA : ROSA) : PAPEL };
+      const cayo = i >= 100 - cae, j = i - (100 - cae), q = { x: bx + (i % 10) * gx, y: y0 + Math.floor(i / 10) * gy, r: 4.8 * s, c: cayo ? (b ? NIEBLA : ROSA) : PAPEL };
       // Lo perdido cae y se apila en el piso
       if (cayo && k) { q.x = bx + (j % 10) * gx; q.y = piso - Math.floor(j / 10) * gy; q.cae = 1; }
       t.push(q);
@@ -98,7 +98,9 @@ function sueldos(m, k) {
 function mediana(m, k) {
   const { mediana: v, mes } = DATOS.salario, alto = Math.min(8.2, 240 / (100 - Math.min(...v))), s = escala(m), an = Math.min(m.w, 540 * s) - 24 * s, x0 = m.x + (m.w - an) / 2, y0 = m.y + (m.h - 400 * s) / 2 + 84 * s;
   const Y = q => y0 + (100 - q) * alto * s, X = i => x0 + an * i / (v.length - 1), t = [], fin = v[v.length - 1];
-  for (let i = 0; i < v.length; i++) t.push({ x: X(i), y: Y(k ? v[i] : 100), r: Math.max(1.4, 2.6 * s), h: 0, c: PAPEL });
+  // Una persona cada tres meses; el mes más bajo va siempre
+  const piso = v.indexOf(Math.min(...v));
+  for (let i = 3; i < v.length - 2; i++) if (i === piso || (i % 3 === 0 && Math.abs(i - piso) > 1)) t.push({ x: X(i), y: Y(k ? v[i] : 100), r: 5 * s, c: PAPEL });
   for (let i = 1; i < 23; i++) t.push({ x: x0 + an * i / 23, y: y0, r: Math.max(1.2, 1.9 * s), h: 0, c: k ? APAGADO : PAPEL });
   t.push({ x: X(0), y: y0, r: 9 * s, c: PAPEL }, { x: X(v.length - 1), y: Y(k ? fin : 100), r: 13 * s, c: ROSA });
   const rot = [{ s: 'Agosto de 2017', x: X(0) - 8 * s, y: y0 - 26 * s, c: PAPEL, al: 'left' }];
@@ -109,8 +111,8 @@ function mediana(m, k) {
 /* ---------- Figuras de los informes, cada una sobre su color (.figura-fija en posdata.css) ---------- */
 const punto = (x, y, r, c, mas) => ({ x, y, r, c, ...mas });
 
-// Las personas y los hogares van con personitas, en una celda más alta que ancha. La plata y los lugares, con puntos
-const RADIO = .34, FILA = 1.62, PUNTO = .37;
+// Todas las personitas van en la misma celda, más alta que ancha
+const RADIO = .34, FILA = 1.62;
 
 // N° 03: el mismo gráfico de votos de la portada
 const balotaje = votos;
@@ -128,29 +130,29 @@ function casa(m, k) {
 
 // Modelo: de cada 100 condados, los que falló cada forma de predecir
 function errores(m, k) {
-  const g = Math.min(30, m.w / 18), t = [], rot = [];
+  const g = Math.min(32, m.w / 18), v = g * FILA, t = [], rot = [];
   if (!k) {
-    const v = g, oy = m.y + (m.h - 6 * v) / 2;
-    for (let i = 0; i < 100; i++) t.push(punto(m.x + g * (i % 17 + .5), oy + Math.floor(i / 17) * v, g * PUNTO, PAPEL, { h: 0 }));
+    const oy = m.y + (m.h - 4 * v) / 2;
+    for (let i = 0; i < 100; i++) t.push(punto(m.x + g * (i % 18 + .5), oy + Math.floor(i / 18) * v, g * RADIO, PAPEL));
     return { t, rot: [{ s: 'De cada 100 condados…', x: m.x, y: oy - v, c: PAPEL }] };
   }
-  const alto = Math.min(m.h / 3, 120), oy = m.y + (m.h - alto * 3) / 2;
-  DATOS.modelo.forEach(([nombre, v], l) => {
-    const y = oy + l * alto + 26, n = 100 - Math.round(v);
-    for (let i = 0; i < n; i++) t.push(punto(m.x + g * (i + .5), y + 14 + g * .6, g * PUNTO, PAPEL, { h: 0 }));
-    rot.push({ s: `${nombre}: ${n} errores`, x: m.x, y, c: PAPEL });
+  const alto = Math.min(m.h / 3, 160), oy = m.y + (m.h - alto * 3) / 2;
+  DATOS.modelo.forEach(([nombre, acierta], l) => {
+    const y = oy + l * alto + 38, n = 100 - Math.round(acierta);
+    for (let i = 0; i < n; i++) t.push(punto(m.x + g * (i + .5), y + 16 + g * .7, g * RADIO, PAPEL));
+    rot.push({ s: `${n}`, x: m.x, y, c: PAPEL, z: 44 }, { s: l ? nombre : `errores: ${nombre.toLowerCase()}`, x: m.x + 48, y, c: PAPEL });
   });
   return { t, rot };
 }
 
 // N° 02: el sueldo público contra el privado registrado, que vale 100 en los dos momentos
 function pilas(m, k) {
-  const g = Math.min(26, m.w / 24, m.h / 13.5), v = g, piso = m.y + (m.h + 11 * v) / 2 - v * .6, x1 = m.x + m.w / 2 - 11.5 * g, x2 = x1 + 14 * g;
-  const pila = (x, n, c) => Array.from({ length: n }, (_, i) => punto(x + (i % 10) * g, piso - Math.floor(i / 10) * v, g * PUNTO, c, { h: 0 }));
-  const pub = DATOS.publico[k ? 1 : 0], t = pila(x1, DATOS.publico[0], ROSA).map((q, i) => i < pub ? q : { ...q, r: 0, y: piso });
+  const g = Math.min(26, m.w / 24, (m.h - 40) / (12 * FILA)), v = g * FILA, piso = m.y + (m.h + 11 * v) / 2 - v * .6 - 8, x1 = m.x + m.w / 2 - 11.5 * g, x2 = x1 + 14 * g;
+  const pila = (x, n, c) => Array.from({ length: n }, (_, i) => punto(x + (i % 10) * g, piso - Math.floor(i / 10) * v, g * RADIO, c));
+  const pub = DATOS.publico[k ? 1 : 0], d = pub - 100, t = pila(x1, DATOS.publico[0], ROSA).map((q, i) => i < pub ? q : { ...q, r: 0, y: piso });
   return { t: [...t, ...pila(x2, 100, PAPEL)], rot: [
-    { s: 'Estado', x: x1 - g * .4, y: piso + g * 1.6 + 16, c: ROSA }, { s: 'Privado registrado', x: x2 - g * .4, y: piso + g * 1.6 + 16, c: PAPEL },
-    { s: k ? '2026' : '2017', x: x1 - g * .4, y: piso - 11 * v, c: PAPEL, z: 44 } ] };
+    { s: `Estado, ${k ? 2026 : 2017}`, x: x1 - g * .4, y: piso + v * .6 + 18, c: ROSA }, { s: 'Privado registrado', x: x2 - g * .4, y: piso + v * .6 + 18, c: PAPEL },
+    { s: `${d > 0 ? '+' : '−'}${Math.abs(d)}%`, x: x1 - g * .4, y: piso - (Math.ceil(pub / 10) - .5) * v - g * .5, c: ROSA, z: 44 } ] };
 }
 
 // N° 01: cuánto cambió cada forma de trabajo desde nov-2023; cada personita son 10 mil

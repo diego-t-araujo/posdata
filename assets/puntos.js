@@ -2,7 +2,8 @@
    Cada unidad son los dos puntos del logo hechos personita: el de arriba es la cabeza y el de abajo, el cuerpo.
    Mientras viaja es una bolita. Al llegar, se para.
    Una figura es una función (caja, paso) que devuelve { t: [{x, y, r, c, g, h}], rot: [rótulos] }:
-   r es el radio del cuerpo, g la inclinación, h: 0 deja un punto solo (para plata o lugares) y saluda: true levanta la mano. */
+   r es el radio del cuerpo, g la inclinación, h: 0 deja un punto solo y saluda: true deja la mano levantada.
+   Cuando la figura está armada, la gente hace la ola: saludan una detrás de la otra. También saludan al cursor. */
 const CABEZA = .7, CUELLO = .24, TORSO = 2.05; // en radios del cuerpo
 const ROSA = [246,108,137], PAPEL = [245,243,240], NIEBLA = [143,179,209], VIOLETA = [166,149,242],
   APAGADO = [86,107,129], ABISMO = [1,52,64];
@@ -15,7 +16,7 @@ class Puntos {
   constructor({ lienzo, zona, marco, n, fijos = 0, reposo = APAGADO, semilla = 1711 }) {
     Object.assign(this, { lienzo, zona, marco, n, fijos, reposo, ctx: lienzo.getContext('2d'), W: 0, H: 0, m: null, rotulos: [], cuadro: 0, visible: false, raton: null, figura: null, paso: 0 });
     let s = semilla; const azar = this.azar = () => (s = s * 16807 % 2147483647) / 2147483647;
-    this.p = Array.from({ length: n }, () => ({ x: 0, y: 0, r: 0, g: 0, h: 1, c: [...reposo], dx: 0, dy: 0, vx: 0, vy: 0, a: azar(), b: azar(), i: 0, t: null }));
+    this.p = Array.from({ length: n }, () => ({ x: 0, y: 0, r: 0, g: 0, h: 1, mano: 0, c: [...reposo], dx: 0, dy: 0, vx: 0, vy: 0, a: azar(), b: azar(), i: 0, t: null }));
     this.dibujar = this.dibujar.bind(this);
     this.medir(); this.desparramar();
     this.tam = new ResizeObserver(() => { if (this.medir() && this.figura) this.ir(this.figura, this.paso, true); });
@@ -61,26 +62,42 @@ class Puntos {
     }
     const viejos = new Set(this.rotulos.filter(r => r.o > .5).map(r => r.s));
     this.rotulos = rot.map(r => ({ ...r, o: salto || (mismo && viejos.has(r.s)) ? 1 : 0, t0: ahora + (mismo ? 520 : 900) }));
-    this.figura = figura; this.paso = paso; this.pedir();
+    this.figura = figura; this.paso = paso;
+    // Dos olas: una al terminar de armarse y otra un rato después
+    clearTimeout(this.repite); this.ola = 0;
+    if (paso && !quieto.matches) {
+      this.ola = ahora + (salto ? 300 : mismo ? 1450 : 1800);
+      this.repite = setTimeout(() => { this.ola = performance.now(); this.pedir(); }, this.ola - ahora + 5200);
+    }
+    this.pedir();
   }
-  /* Cabeza, cuerpo y, si saluda, el brazo. Con h = 0 queda un círculo */
+  /* Cabeza, cuerpo y brazo. Con h = 0 queda un círculo */
   persona(q, ahora) {
-    const { ctx } = this, { r, h } = q, alto = r * (2 + (TORSO - 2) * h), pie = r * (1 - .62 * h), sube = r * (CABEZA * 2 + CUELLO) * h;
-    const x = q.x + q.dx, y = q.y + q.dy, g = q.g + q.dx * .012 * h; // se inclina cuando el cursor la empuja
-    let vivo = false;
+    const { ctx, m, raton } = this, { h } = q, r = q.r * (1 + (q.a - .5) * .12 * h); // no todas miden lo mismo
+    const x = q.x + q.dx, t = this.ola ? ahora - this.ola - (q.x - m.x) / m.w * 1300 - q.b * 90 : -1;
+    let vivo = !!this.ola && t < 760, brazo = 0, ola = 0;
+    if (h > .5) {
+      if (t > 0 && t < 760) ola = Math.sin(Math.PI * t / 760);
+      const cerca = raton && Math.hypot(x - raton.x, q.y - raton.y) < 110 ? 1 : 0;
+      q.mano += (cerca - q.mano) * .16;
+      if (Math.abs(cerca - q.mano) > .01) vivo = true; else q.mano = cerca;
+      brazo = Math.max(ola, q.mano);
+      if (q.t?.saluda) {
+        const s = quieto.matches ? 9e9 : ahora - q.t0 - q.dur;
+        brazo = Math.max(brazo, suave(Math.min(1, Math.max(0, s / 520))));
+        if (s < 520) vivo = true;
+      }
+    }
+    const alto = r * (2 + (TORSO - 2) * h), pie = r * (1 - .62 * h), sube = r * (CABEZA * 2 + CUELLO) * h, top = (sube - alto) / 2; // top: hombros
+    const y = q.y + q.dy - ola * r * .7, g = q.g + q.dx * .012 * h;
     ctx.save(); ctx.translate(x, y); if (g) ctx.rotate(g);
-    const top = (sube - alto) / 2; // hombros
     ctx.beginPath(); ctx.roundRect(-r, top, 2 * r, alto, [r, r, pie, pie]); ctx.fill();
     if (h > .02) { ctx.beginPath(); ctx.arc(0, top - r * (CUELLO + CABEZA) * h + r * CABEZA * (1 - h), r * CABEZA, 0, 7); ctx.fill(); }
-    if (q.t?.saluda && h > .5) {
-      const t = quieto.matches ? 9e9 : ahora - q.t0 - q.dur, a = suave(Math.min(1, Math.max(0, t / 520)));
-      const ola = t > 520 && t < 2320 ? Math.sin((t - 520) / 1800 * Math.PI * 6) * .2 * (1 - (t - 520) / 1800) : 0;
-      if (t < 2320) vivo = true;
-      const an = 2.75 - 2.3 * a + ola, hx = r * .72, hy = top + r * .72, l = r * 1.75;
-      if (a > 0) {
-        ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = r * .5; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx + Math.sin(an) * l, hy - Math.cos(an) * l); ctx.stroke();
-      }
+    if (brazo > .02) {
+      // El brazo sale del hombro hacia arriba, sin cruzarse con el de al lado
+      const an = .8 - .35 * brazo + (ola ? Math.sin(t / 60) * .16 * ola : 0), hx = r * .72, hy = top + r * .72, l = r * 1.75 * brazo;
+      ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = r * .5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx + Math.sin(an) * l, hy - Math.cos(an) * l); ctx.stroke();
     }
     ctx.restore();
     return vivo;
