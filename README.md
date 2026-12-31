@@ -21,7 +21,7 @@ Los informes interactivos (desde el N° 01) se arman con `informes/fuentes/NN/ar
 1. Copiá `informes/plantilla.html` con el número que sigue, por ejemplo `informes/02.html`.
 2. Reemplazá todo lo que está entre corchetes.
 3. Subí los gráficos a `informes/img/`.
-4. En `index.html`, actualizá el bloque "Último informe" y sumá una línea en "Todos los informes".
+4. Sumá el informe a `index.html` (ver "Página de inicio").
 
 ## Paleta
 
@@ -40,7 +40,10 @@ Regla: una sola cosa en rosa por pieza, el dato.
 - En temas electorales, violeta para La Libertad Avanza.
 - Las skills de diseño que usa Claude están en `.claude/skills/`.
 
-## Portada
+## Página de inicio
 
-- La animación está en `assets/portada.js`: 300 puntos que forman "Pd:" y se reordenan con el dato de cada informe. El dato del N° 01 lo escribe `informes/fuentes/01/armar.py` en `index.html` con cada actualización mensual. Para los demás, cambiar los números en `DATOS` y la frase de su escena en `index.html`.
+- La animación son puntos que pasan de una figura a otra. `assets/puntos.js` es el motor y `assets/inicio.js` tiene las figuras y los datos (`DATOS`).
+- El dato del N° 01 lo escribe `informes/fuentes/01/armar.py` en `index.html` con cada actualización mensual. El mapa del N° 03 lo escribe `informes/fuentes/03/puntos_inicio.py`. Los demás se cambian en `DATOS` y en la frase de `index.html`.
+- Para sumar un informe: copiar un `<article class="informe-nota">`, ponerlo primero y darle una figura propia en `inicio.js`. Cada figura muestra un antes y un después con un dato del informe.
 - Tipografías: Instrument Serif para títulos y cifras grandes, Instrument Sans para todo lo demás. Sin letra de máquina de escribir.
+- Lo que no usamos: tarjetas numeradas, barritas de color, etiquetas en mayúsculas sobre los títulos, flechas decorativas y contenido repetido.

@@ -86,7 +86,7 @@ En las piezas, `{{clave}}` es una cifra que calcula `textos.py`. No escribir a m
 4. Reescribir `textos.py` para las cifras y afirmaciones del informe nuevo.
 5. Revisar y reescribir los textos de `piezas/cuerpo.html`, con el número en la cabecera.
 6. Correr `python armar.py` y abrir `informes/02.html` para revisarlo.
-7. En `index.html`, actualizar el bloque "Último informe" (título, bajada, P.D. y fuente) y sumar una línea en "Todos los informes".
+7. Sumar el informe a `index.html`, con su figura (ver "Página de inicio" en el README del sitio).
 8. Subir los cambios a GitHub.
 
 ## Pendientes e ideas
