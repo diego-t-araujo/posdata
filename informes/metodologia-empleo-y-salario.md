@@ -1,23 +1,23 @@
 # Metodología del informe de empleo y salario real
 
-Documento metodológico del informe N° 01 de Posdata, [Menos asalariados, más monotributo y un salario mediano que no se recupera](https://diego-t-araujo.github.io/posdata/informes/01.html), noviembre de 2026.
+Documento metodológico del informe N° 01 de Posdata, [Menos asalariados, más monotributo y un salario mediano que no se recupera](https://diego-t-araujo.github.io/posdata/informes/01.html), con datos a septiembre de 2026.
 
 ## 1. Fuentes
 
-- **Empleo y remuneraciones.** SIPA, Secretaría de Trabajo. Datos hasta agosto de 2026.
-- **Contrataciones.** Encuesta de Indicadores Laborales (EIL), Secretaría de Trabajo, informe de noviembre de 2026 con datos de septiembre. Cubre empresas privadas registradas de 10 o más trabajadores (5 o más en algunos aglomerados) de 11 aglomerados urbanos, unos 3,7 millones de puestos.
-- **Precios y canastas.** IPC nivel general y canastas básicas (INDEC), hasta octubre de 2026.
-- **Salario mínimo, vital y móvil.** Hasta noviembre de 2026.
+- **Empleo y remuneraciones.** SIPA, Secretaría de Trabajo. Datos hasta septiembre de 2026.
+- **Contrataciones.** Encuesta de Indicadores Laborales (EIL), Secretaría de Trabajo, con datos de octubre de 2026. Cubre empresas privadas registradas de 10 o más trabajadores (5 o más en algunos aglomerados) de 11 aglomerados urbanos, unos 3,7 millones de puestos.
+- **Precios y canastas.** IPC nivel general y canastas básicas (INDEC), hasta noviembre de 2026.
+- **Salario mínimo, vital y móvil.** Hasta diciembre de 2026.
 
 ## 2. Cálculos
 
 - **Período de comparación.** Desde noviembre de 2023.
 - **Empleo.** Puestos registrados por modalidad, noviembre de 2023 = 100. El monotributo social no se grafica porque cayó a un tercio por cambios en el régimen, pero sí está en el total registrado.
-- **Salario real.** Remuneración bruta de los asalariados privados registrados, en pesos de agosto de 2026, deflactada por IPC.
+- **Salario real.** Remuneración bruta de los asalariados privados registrados, en pesos de septiembre de 2026, deflactada por IPC.
 - **Aguinaldo.** Los gráficos de nivel y de canasta excluyen junio y diciembre. Si el período elegido empieza o termina en uno de esos meses, las cifras toman el mes más cercano dentro del período.
 - **Salario neto estimado.** 83% del bruto (11% de jubilación, 3% de obra social y 3% de PAMI). No descuenta Ganancias ni cuota sindical.
 - **Canasta del hogar.** Canasta por adulto equivalente multiplicada por las unidades de cada hogar del INDEC (1 para un adulto, 2,46, 3,09 y 3,25 para hogares de 3, 4 y 5 personas). La familia de cuatro es el hogar 2 del INDEC.
-- **Brecha.** Salario promedio dividido el mediano, menos uno. Por año se comparan siempre los meses de enero a agosto, porque 2026 tiene datos hasta agosto y la brecha cambia según la época del año.
+- **Brecha.** Salario promedio dividido el mediano, menos uno. Por año se comparan siempre los mismos meses, de enero a septiembre, que son los que ya tienen datos en 2026, porque la brecha cambia según la época del año.
 
 ## 3. Límites
 
@@ -31,4 +31,4 @@ Documento metodológico del informe N° 01 de Posdata, [Menos asalariados, más 
 
 ## 4. Reproducción
 
-Los datos, los textos y el código están en [`informes/fuentes/01`](fuentes/01).
+Los datos, los textos y el código están en [`informes/fuentes/01`](fuentes/01). El informe se actualiza todos los meses.
