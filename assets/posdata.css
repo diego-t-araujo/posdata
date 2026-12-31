@@ -18,7 +18,14 @@ img{max-width:100%}
 /* Logo: P, d y dos puntos en rosa. Los dos puntos son una personita: cabeza y cuerpo */
 .logo{font-family:var(--serif);font-weight:400;line-height:1;letter-spacing:-.02em;white-space:nowrap}
 .logo .r{color:var(--rosa)}
-.dp{display:inline-block;width:.24em;height:.5em;margin-left:.05em;vertical-align:baseline;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 50' fill='%23F66C89'%3E%3Ccircle cx='12' cy='8.5' r='8.5'/%3E%3Cpath d='M0 33a12 12 0 0 1 24 0v12a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.dp{position:relative;display:inline-block;width:.24em;height:.5em;margin-left:.05em;vertical-align:baseline;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 50' fill='%23F66C89'%3E%3Ccircle cx='12' cy='8.5' r='8.5'/%3E%3Cpath d='M0 33a12 12 0 0 1 24 0v12a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+/* El brazo: saluda tres veces, descansa con la mano arriba y vuelve a empezar */
+.dp::after{content:"";position:absolute;left:.175em;bottom:.17em;width:.07em;height:.25em;border-radius:.035em;background:var(--rosa);transform-origin:50% 86%;transform:rotate(26deg);animation:saludo 2.4s ease-in-out infinite}
+@keyframes saludo{
+  0%,75%,100%{transform:rotate(26deg)}
+  6.25%,31.25%,56.25%{transform:rotate(44deg)}
+  18.75%,43.75%,68.75%{transform:rotate(8deg)}
+}
 
 /* Encabezado */
 header{background:var(--abismo);color:var(--papel);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--petroleo)}
@@ -88,6 +95,7 @@ h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margi
 /* Marca de agua: si alguien captura el gráfico, se sabe de dónde salió */
 .marca{position:absolute;right:28px;bottom:20px;font-size:26px;color:var(--papel);opacity:.38;pointer-events:none}
 .marca .dp{filter:brightness(0) invert(.96)}
+.marca .dp::after{animation:none}
 @media (hover:hover) and (pointer:fine){
   .oficio a:hover{color:var(--papel)}
   .lectura a:hover,.contacto .canales a:hover{color:var(--rosa)}
@@ -182,6 +190,7 @@ footer .logo{font-size:28px;color:var(--papel)}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  .dp::after{animation:none}
   .boton:active{transform:none}
   .lectura>*{filter:none}
   .remates p{transform:none}

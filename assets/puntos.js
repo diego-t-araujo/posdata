@@ -2,7 +2,7 @@
    Cada unidad son los dos puntos del logo hechos personita: el de arriba es la cabeza y el de abajo, el cuerpo.
    Mientras viaja es una bolita. Al llegar, se para.
    Una figura es una función (caja, paso) que devuelve { t: [{x, y, r, c, g, h}], rot: [rótulos] }:
-   r es el radio del cuerpo, g la inclinación, h: 0 deja un punto solo y saluda: true deja la mano levantada.
+   r es el radio del cuerpo, g la inclinación, h: 0 deja un punto solo y saluda: true la deja saludando siempre.
    Cuando la figura está armada, la gente hace la ola: saludan una detrás de la otra. También saludan al cursor. */
 const CABEZA = .7, CUELLO = .24, TORSO = 2.05; // en radios del cuerpo
 const ROSA = [246,108,137], PAPEL = [245,243,240], NIEBLA = [143,179,209], VIOLETA = [166,149,242],
@@ -75,7 +75,7 @@ class Puntos {
   persona(q, ahora) {
     const { ctx, m, raton } = this, { h } = q, r = q.r * (1 + (q.a - .5) * .12 * h); // no todas miden lo mismo
     const x = q.x + q.dx, t = this.ola ? ahora - this.ola - (q.x - m.x) / m.w * 1300 - q.b * 90 : -1;
-    let vivo = !!this.ola && t < 760, brazo = 0, ola = 0;
+    let vivo = !!this.ola && t < 760, brazo = 0, ola = 0, agita = 0;
     if (h > .5) {
       if (t > 0 && t < 760) ola = Math.sin(Math.PI * t / 760);
       const cerca = raton && Math.hypot(x - raton.x, q.y - raton.y) < 110 ? 1 : 0;
@@ -85,7 +85,11 @@ class Puntos {
       if (q.t?.saluda) {
         const s = quieto.matches ? 9e9 : ahora - q.t0 - q.dur;
         brazo = Math.max(brazo, suave(Math.min(1, Math.max(0, s / 520))));
-        if (s < 520) vivo = true;
+        // Saluda siempre: tres veces, descansa con la mano arriba y sigue. Es el mismo saludo del logo (posdata.css)
+        if (!quieto.matches) {
+          const c = Math.max(0, s - 520) % 2400 / 1800; vivo = true;
+          if (c < 1) agita = Math.sin(c * 6 * Math.PI) * .31;
+        }
       }
     }
     const alto = r * (2 + (TORSO - 2) * h), pie = r * (1 - .62 * h), sube = r * (CABEZA * 2 + CUELLO) * h, top = (sube - alto) / 2; // top: hombros
@@ -95,7 +99,7 @@ class Puntos {
     if (h > .02) { ctx.beginPath(); ctx.arc(0, top - r * (CUELLO + CABEZA) * h + r * CABEZA * (1 - h), r * CABEZA, 0, 7); ctx.fill(); }
     if (brazo > .02) {
       // El brazo sale del hombro hacia arriba, sin cruzarse con el de al lado
-      const an = .8 - .35 * brazo + (ola ? Math.sin(t / 60) * .16 * ola : 0), hx = r * .72, hy = top + r * .72, l = r * 1.75 * brazo;
+      const an = .8 - .35 * brazo + (ola ? Math.sin(t / 60) * .16 * ola : agita), hx = r * .72, hy = top + r * .72, l = r * 1.75 * brazo;
       ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = r * .5; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx + Math.sin(an) * l, hy - Math.cos(an) * l); ctx.stroke();
     }
