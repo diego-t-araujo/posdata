@@ -89,6 +89,7 @@ h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margi
 .marca{position:absolute;right:28px;bottom:20px;font-size:26px;color:var(--papel);opacity:.38;pointer-events:none}
 .marca .dp{filter:brightness(0) invert(.96)}
 @media (hover:hover) and (pointer:fine){
+  .oficio a:hover{color:var(--papel)}
   .lectura a:hover,.contacto .canales a:hover{color:var(--rosa)}
   .informe-nota h3 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 }
@@ -100,14 +101,15 @@ h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margi
 .pd p{margin:0;font-size:16px}
 .pd .fuente{font-size:13px;color:var(--tinta-suave-osc)}
 
-/* Servicios */
+/* Servicios. En el inicio las secciones alternan abismo y blanco */
+.servicios{background:var(--abismo);color:var(--papel)}
 .servicios .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
 #puntos-servicios{display:block;width:100%;height:min(680px,calc(100svh - 120px));min-height:480px}
 .oficio{display:grid;gap:28px}
 .oficio h2{margin-bottom:20px}
 .oficio p{margin:0;font-size:clamp(20px,2vw,24px);line-height:1.4;text-wrap:pretty}
-.oficio .para{margin-top:20px;font-size:18px;color:var(--pizarra)}
-.oficio a{color:var(--rosa-texto);font-weight:600;text-underline-offset:4px}
+.oficio .para{margin-top:20px;font-size:18px;color:var(--tinta-suave-osc)}
+.oficio a{color:var(--rosa);font-weight:600;text-underline-offset:4px}
 
 /* Sobre mí */
 .sobre-mi{background:#fff}

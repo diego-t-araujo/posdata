@@ -289,7 +289,7 @@ const MAPA = `
 // Por dónde pasa la lupa, en columnas y filas del mapa: norte, Cuyo, Patagonia y provincia de Buenos Aires
 const PARADAS = [[8, 3], [4.5, 10.5], [4.5, 19.5], [13, 12.5]];
 function servicios() {
-  const lienzo = uno('#puntos-servicios'), ctx = lienzo.getContext('2d'), TINTA = '#013440', TENUE = '#8FA0AF', CORAL = '#F66C89';
+  const lienzo = uno('#puntos-servicios'), ctx = lienzo.getContext('2d'), TINTA = '#F5F3F0', TENUE = '#6E8699', CORAL = '#F66C89', FONDO = '#013440';
   const gente = MAPA.flatMap((s, f) => [...s].flatMap((c, k) => c === '#' ? [{ k, f, a: (k * 7 + f * 13) % 17 / 17, b: (k * 11 + f * 5) % 19 / 19 }] : []));
   let W = 0, H = 0, g = 0, ox = 0, oy = 0, R = 0, cuadro = 0, visible = false, empezo = 0, parada = 0, llega = 0, cursor = null, antes = 0, pasos = 0;
   const L = { x: 0, y: 0, vx: 0, vy: 0 }; // centro de la lupa
@@ -322,7 +322,7 @@ function servicios() {
     for (const q of gente) { const e = entra(q); if (e) persona(X(q.k), Y(q.f), g * RADIO * e, q); }
 
     // Adentro de la lupa la gente se ve de cerca, y saluda
-    ctx.save(); ctx.beginPath(); ctx.arc(L.x, L.y, R, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); ctx.clip(); ctx.fillStyle = CORAL;
+    ctx.save(); ctx.beginPath(); ctx.arc(L.x, L.y, R, 0, 7); ctx.fillStyle = FONDO; ctx.fill(); ctx.clip(); ctx.fillStyle = CORAL;
     for (const q of gente) {
       const x = (X(q.k) - L.x) * 2.3, y = (Y(q.f) - L.y) * 2.3;
       if (Math.hypot(x, y) < R + g * 3) persona(L.x + x, L.y + y, g * RADIO * 2.3, { ...q, mano: quieto.matches ? q.b > .6 : Math.max(0, Math.sin(ahora / 420 + q.b * 6.3)) * 1.1 });
@@ -335,7 +335,7 @@ function servicios() {
     ctx.strokeStyle = TINTA; ctx.lineCap = 'round';
     ctx.lineWidth = g * .42; ctx.beginPath(); ctx.arc(L.x, L.y, R, 0, 7); ctx.stroke();
     // Primero un borde del color del fondo, que la despega del mapa
-    for (const [c, mas] of [['#F5F3F0', g * .3], [TINTA, 0]]) {
+    for (const [c, mas] of [[FONDO, g * .3], [TINTA, 0]]) {
       ctx.fillStyle = ctx.strokeStyle = c;
       persona(bx, by, r + mas, {});
       ctx.lineWidth = r * .5 + mas * 2; ctx.beginPath(); ctx.moveTo(bx - r * .7, by + r * .5); ctx.lineTo(mx, my); ctx.stroke();
