@@ -15,9 +15,9 @@ const DATOS = {
   // N° 01: salario mediano real (ago-2017 = 100, sin junio ni diciembre) y cambio del empleo desde nov-2023, en miles. Lo escribe informes/fuentes/01/armar.py en index.html
   salario: JSON.parse(document.getElementById('datos-01').textContent)
 };
-const N = 300, G1 = 298; // en la portada, los dos últimos son los dos puntos de "Pd:"
+const N = 300, G1 = 298; // en la portada, la última es la persona que hace de dos puntos en "Pd:"
 const uno = s => document.querySelector(s), todos = s => [...document.querySelectorAll(s)];
-const LETRAS = 165; // unidades que dibujan "Pd"; las demás esperan escondidas
+const LETRAS = 135; // unidades que dibujan "Pd"; las demás esperan escondidas
 let letras = null;
 
 /* ---------- Figuras de la portada ---------- */
@@ -28,7 +28,7 @@ function muestrearLetras() {
   const c = document.createElement('canvas'), k = c.getContext('2d', { willReadFrequently: true });
   c.width = 520; c.height = 400;
   k.font = '400 400px "Instrument Serif", Georgia, serif'; k.letterSpacing = '-8px';
-  const ancho = k.measureText('Pd').width, x0 = (520 - ancho - 92) / 2;
+  const ancho = k.measureText('Pd').width, x0 = (520 - ancho - 134) / 2;
   k.fillText('Pd', x0, 338);
   const img = k.getImageData(0, 0, 520, 400).data, cand = [];
   for (let y = 0; y < 400; y += 3) for (let x = 0; x < 520; x += 3) if (img[(y * 520 + x) * 4 + 3] > 200) cand.push([x, y]);
@@ -44,14 +44,16 @@ function muestrearLetras() {
     }
     i = sig;
   }
-  letras = { out, xp: x0 + ancho + 60 };
+  letras = { out, xp: x0 + ancho + 62 };
 }
 
 function pd(m) {
   if (!letras) muestrearLetras();
   const s = escala(m), ox = m.x + (m.w - 520 * s) / 2, oy = m.y + (m.h - 400 * s) / 2;
-  const t = letras.out.map(([x, y]) => ({ x: ox + x * s, y: oy + y * s, r: Math.max(2, 4.7 * s), c: ROSA }));
-  t.push({ x: ox + letras.xp * s, y: oy + 178 * s, r: 21 * s, h: 0, c: ROSA }, { x: ox + letras.xp * s, y: oy + 310 * s, r: 28 * s, h: 0, c: ROSA });
+  const t = letras.out.map(([x, y]) => ({ x: ox + x * s, y: oy + y * s, r: Math.max(2, 4.9 * s), c: ROSA }));
+  // Los dos puntos son una persona más grande, parada sobre el renglón, que levanta la mano
+  const uno = { x: ox + letras.xp * s, y: oy + 264 * s, r: 40 * s, c: ROSA };
+  t.push({ ...uno, r: 0 }, { ...uno, saluda: true });
   return { t, rot: [] };
 }
 
@@ -68,7 +70,7 @@ function votos(m, k, claro) {
   });
   sitios.sort((a, b) => b[0] - a[0] || a[1] - b[1]);
   const corte = Math.round(total * d.a / 100);
-  const t = sitios.map(([a, r], i) => ({ x: cx + Math.cos(a) * r, y: cy - Math.sin(a) * r, r: 6.6 * s, g: Math.PI / 2 - a, c: i < corte ? VIO : ROSA }));
+  const t = sitios.map(([a, r], i) => ({ x: cx + Math.cos(a) * r, y: cy - Math.sin(a) * r, r: 5.8 * s, c: i < corte ? VIO : ROS }));
   const f = v => v.toFixed(1).replace('.', ','), y = cy + 34 * s;
   return { t, rot: [
     ...(d.nota ? [{ s: d.nota, x: cx, y: cy - 2 * s, c: TIN, al: 'center' }] : []),
@@ -78,12 +80,12 @@ function votos(m, k, claro) {
 }
 
 function sueldos(m, k) {
-  const s = escala(m), gx = 13.4 * s, gy = 22.5 * s, bloque = gx * 9, sep = 58 * s, tot = bloque * 3 + sep * 2;
-  const x0 = m.x + (m.w - tot) / 2, y0 = m.y + (m.h - 400 * s) / 2 + 12 * s, piso = y0 + 296 * s, t = [], rot = [];
+  const s = escala(m), gx = 14.4 * s, gy = 14.4 * s, bloque = gx * 9, sep = 52 * s, tot = bloque * 3 + sep * 2;
+  const x0 = m.x + (m.w - tot) / 2, y0 = m.y + (m.h - 400 * s) / 2 + 30 * s, piso = y0 + 270 * s, t = [], rot = [];
   DATOS.sueldos.forEach(([nombre, cae], b) => {
     const bx = x0 + b * (bloque + sep), cx = bx + bloque / 2;
     for (let i = 0; i < 100; i++) {
-      const cayo = i >= 100 - cae, j = i - (100 - cae), q = { x: bx + (i % 10) * gx, y: y0 + Math.floor(i / 10) * gy, r: 3.7 * s, c: cayo ? (b ? NIEBLA : ROSA) : PAPEL };
+      const cayo = i >= 100 - cae, j = i - (100 - cae), q = { x: bx + (i % 10) * gx, y: y0 + Math.floor(i / 10) * gy, r: 5.2 * s, h: 0, c: cayo ? (b ? NIEBLA : ROSA) : PAPEL };
       // Lo perdido cae y se apila en el piso
       if (cayo && k) { q.x = bx + (j % 10) * gx; q.y = piso - Math.floor(j / 10) * gy; q.cae = 1; }
       t.push(q);
@@ -97,19 +99,19 @@ function sueldos(m, k) {
 function mediana(m, k) {
   const { mediana: v, mes } = DATOS.salario, alto = Math.min(8.2, 240 / (100 - Math.min(...v))), s = escala(m), an = Math.min(m.w, 540 * s) - 24 * s, x0 = m.x + (m.w - an) / 2, y0 = m.y + (m.h - 400 * s) / 2 + 84 * s;
   const Y = q => y0 + (100 - q) * alto * s, X = i => x0 + an * i / (v.length - 1), t = [], fin = v[v.length - 1];
-  for (let i = 0; i < v.length; i++) t.push({ x: X(i), y: Y(k ? v[i] : 100), r: Math.max(1.3, 2.3 * s), c: PAPEL });
+  for (let i = 0; i < v.length; i++) t.push({ x: X(i), y: Y(k ? v[i] : 100), r: Math.max(1.4, 2.6 * s), h: 0, c: PAPEL });
   for (let i = 1; i < 23; i++) t.push({ x: x0 + an * i / 23, y: y0, r: Math.max(1.2, 1.9 * s), h: 0, c: k ? APAGADO : PAPEL });
-  t.push({ x: X(0), y: y0, r: 9 * s, h: 0, c: PAPEL }, { x: X(v.length - 1), y: Y(k ? fin : 100), r: 15 * s, h: 0, c: ROSA });
+  t.push({ x: X(0), y: y0, r: 9 * s, c: PAPEL }, { x: X(v.length - 1), y: Y(k ? fin : 100), r: 13 * s, c: ROSA });
   const rot = [{ s: 'Agosto de 2017', x: X(0) - 8 * s, y: y0 - 26 * s, c: PAPEL, al: 'left' }];
   if (k) rot.push({ s: mes, x: x0 + an + 8 * s, y: Y(fin) + 92 * s, c: PAPEL, al: 'right' },
     { s: `−${DATOS.salario.cae}%`, x: x0 + an + 8 * s, y: Y(fin) + 62 * s, c: ROSA, z: 48 * s, al: 'right' });
   return { t, rot };
 }
-/* ---------- Figuras de los informes, sobre fondo claro ---------- */
+/* ---------- Figuras de los informes, sobre fondo rosado ---------- */
 const punto = (x, y, r, c, mas) => ({ x, y, r, c, ...mas });
 
-// Todas usan la misma celda. El aire entre unidades es mayor que entre los dos puntos de cada una: así se leen como ":"
-const RADIO = .27, FILA = 1.8;
+// Las personas y los hogares van con personitas, en una celda más alta que ancha. La plata y los lugares, con puntos
+const RADIO = .34, FILA = 1.62, PUNTO = .37;
 
 // N° 03: el mismo gráfico de votos de la portada
 const balotaje = (m, k) => votos(m, k, true);
@@ -122,21 +124,21 @@ function casa(m, k) {
   const g = Math.min(m.w / 23, m.h / (12 * FILA)), cx = m.x + m.w / 2, oy = m.y + (m.h - 11 * FILA * g) / 2;
   const pagan = Math.round(sitios.length * DATOS.vivienda.pagan / DATOS.vivienda.hogares);
   // Los que pueden, repartidos parejo por toda la casa
-  return { t: sitios.map(([x, f], i) => punto(cx + x * g, oy + f * FILA * g, g * RADIO, k && (i * pagan) % sitios.length < pagan ? ROSA : ABISMO)) };
+  return { t: sitios.map(([x, f], i) => punto(cx + x * g, oy + f * FILA * g, g * RADIO, k && (i * pagan) % sitios.length < pagan ? ROSA_OSC : ABISMO)) };
 }
 
 // Modelo: de cada 100 condados, los que falló cada forma de predecir
 function errores(m, k) {
   const g = Math.min(20, m.w / 19), t = [], rot = [];
   if (!k) {
-    const v = g * FILA, oy = m.y + (m.h - 6 * v) / 2;
-    for (let i = 0; i < 100; i++) t.push(punto(m.x + g * (i % 17 + .5), oy + Math.floor(i / 17) * v, g * RADIO, ABISMO));
+    const v = g, oy = m.y + (m.h - 6 * v) / 2;
+    for (let i = 0; i < 100; i++) t.push(punto(m.x + g * (i % 17 + .5), oy + Math.floor(i / 17) * v, g * PUNTO, ABISMO, { h: 0 }));
     return { t, rot: [{ s: 'De cada 100 condados…', x: m.x, y: oy - v, c: ABISMO }] };
   }
-  const alto = Math.min(m.h / 3, 100), oy = m.y + (m.h - alto * 3) / 2;
+  const alto = Math.min(m.h / 3, 84), oy = m.y + (m.h - alto * 3) / 2;
   DATOS.modelo.forEach(([nombre, v], l) => {
     const y = oy + l * alto + 26, n = 100 - Math.round(v);
-    for (let i = 0; i < n; i++) t.push(punto(m.x + g * (i + .5), y + 26, g * RADIO, ROSA));
+    for (let i = 0; i < n; i++) t.push(punto(m.x + g * (i + .5), y + 22, g * PUNTO, ROSA_OSC, { h: 0 }));
     rot.push({ s: `${nombre}: ${n} errores`, x: m.x, y, c: ABISMO });
   });
   return { t, rot };
@@ -144,19 +146,19 @@ function errores(m, k) {
 
 // N° 02: el sueldo público contra el privado registrado, que vale 100 en los dos momentos
 function pilas(m, k) {
-  const g = Math.min(m.w / 24, m.h / (13.5 * FILA)), v = g * FILA, piso = m.y + (m.h + 11 * v) / 2 - v * .6, x1 = m.x + m.w / 2 - 11.5 * g, x2 = x1 + 14 * g;
-  const pila = (x, n, c) => Array.from({ length: n }, (_, i) => punto(x + (i % 10) * g, piso - Math.floor(i / 10) * v, g * RADIO, c));
-  const pub = DATOS.publico[k ? 1 : 0], t = pila(x1, DATOS.publico[0], ROSA).map((q, i) => i < pub ? q : { ...q, r: 0, y: piso });
+  const g = Math.min(17, m.w / 24, m.h / 13.5), v = g, piso = m.y + (m.h + 11 * v) / 2 - v * .6, x1 = m.x + m.w / 2 - 11.5 * g, x2 = x1 + 14 * g;
+  const pila = (x, n, c) => Array.from({ length: n }, (_, i) => punto(x + (i % 10) * g, piso - Math.floor(i / 10) * v, g * PUNTO, c, { h: 0 }));
+  const pub = DATOS.publico[k ? 1 : 0], t = pila(x1, DATOS.publico[0], ROSA_OSC).map((q, i) => i < pub ? q : { ...q, r: 0, y: piso });
   return { t: [...t, ...pila(x2, 100, ABISMO)], rot: [
     { s: 'Estado', x: x1 - g * .4, y: piso + g * 1.6 + 16, c: ROSA_OSC }, { s: 'Privado registrado', x: x2 - g * .4, y: piso + g * 1.6 + 16, c: ABISMO },
     { s: k ? '2026' : '2017', x: x1 - g * .4, y: piso - 11 * v, c: ABISMO, z: 32 } ] };
 }
 
-// N° 01: cuánto cambió cada forma de trabajo desde nov-2023; cada unidad son 10 mil personas
+// N° 01: cuánto cambió cada forma de trabajo desde nov-2023; cada personita son 10 mil
 function empleo(m, k) {
   const { asal, mono } = DATOS.salario, a = Math.round(asal / 10), b = Math.round(mono / 10), col = 8, fa = Math.ceil(a / col), fb = Math.ceil(b / col);
   const g = Math.min(17, m.w / 21, (m.h - 90) / ((fa + fb) * FILA + 1)), v = g * FILA, linea = m.y + 45 + fb * v + g * .5, x1 = m.x + (m.w - 19 * g) / 2, x2 = x1 + 12 * g, t = [];
-  for (let i = 0; i < a; i++) t.push(punto(x1 + (i % col) * g, k ? linea + v * (Math.floor(i / col) + .65) : linea - v * (Math.floor(i / col) + .6), g * RADIO, k ? ROSA : ABISMO, { cae: k }));
+  for (let i = 0; i < a; i++) t.push(punto(x1 + (i % col) * g, k ? linea + v * (Math.floor(i / col) + .65) : linea - v * (Math.floor(i / col) + .6), g * RADIO, k ? ROSA_OSC : ABISMO, { cae: k }));
   for (let i = 0; i < b; i++) t.push(punto(x2 + (i % col) * g, linea - v * (k ? Math.floor(i / col) + .6 : 0), k ? g * RADIO : 0, ABISMO));
   const rot = [{ linea: [x1 - g, linea, 21 * g, 1.5], c: ABISMO, s: 'línea' }];
   if (k) rot.push({ s: `−${asal} mil`, x: x1 - g * .4, y: linea + fa * v + 38, c: ROSA_OSC, z: 32 }, { s: 'Asalariados', x: x1 - g * .4, y: linea - 14, c: ABISMO },
@@ -173,7 +175,7 @@ function portada() {
   function mostrar(n, fin) {
     escena = n; espera = null;
     textos.forEach((e, i) => { e.classList.toggle('activa', i === n); e.inert = i !== n; });
-    if (!n || quieto.matches) { f.ir(FIG[n], 1); if (fin) luego(fin, 2600); return; }
+    if (!n || quieto.matches) { f.ir(FIG[n], 1); if (fin) luego(fin, n ? 2600 : 4400); return; }
     f.ir(FIG[n], 0);
     luego(() => { f.ir(FIG[n], 1); if (fin) luego(fin, 4700); }, 2300);
   }
@@ -192,7 +194,7 @@ function portada() {
 /* ---------- Informes: la misma multitud cambia con el informe que estás leyendo ---------- */
 function informes() {
   const FIG = { balotaje, casa, errores, pilas, empleo }, notas = todos('.informe-nota'), f = new Puntos({ lienzo: uno('#puntos-informes'), zona: uno('.figura-fija'), marco: uno('#marco-informes'), n: N, reposo: CELESTE });
-  let activa = null, reloj = 0;
+  let activa = null, reloj = 0, vista = false;
   const entrar = nota => {
     if (nota === activa) return;
     activa = nota; clearTimeout(reloj);
@@ -201,30 +203,46 @@ function informes() {
     if (quieto.matches) return f.ir(g, 1);
     f.ir(g, 0); reloj = setTimeout(() => f.ir(g, 1), 1900);
   };
-  // La línea de lectura: el medio de la pantalla, o más abajo en el celular, donde la figura ocupa la parte de arriba
-  let ojo = null;
-  const chico = matchMedia('(max-width:860px)'), mirar = () => {
-    ojo?.disconnect();
-    ojo = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && entrar(e.target)), { rootMargin: chico.matches ? '-68% 0px -31% 0px' : '-50% 0px -49% 0px' });
-    notas.forEach(n => ojo.observe(n));
+  // Los informes se pasan de costado: con las flechas, el dedo, el trackpad o un clic en la figura
+  const riel = uno('.notas'), flechas = todos('.pasar button'), cual = () => Math.round(riel.scrollLeft / riel.clientWidth);
+  let destino = 0, quietud = 0; // a dónde va: dos toques seguidos pasan dos informes
+  const pasar = d => { const n = destino = Math.max(0, Math.min(notas.length - 1, destino + d)); riel.scrollTo({ left: n * riel.clientWidth, behavior: quieto.matches ? 'auto' : 'smooth' }); };
+  const mirar = () => {
+    const n = cual();
+    clearTimeout(quietud); quietud = setTimeout(() => { destino = cual(); }, 200);
+    flechas[0].disabled = n === 0; flechas[1].disabled = n === notas.length - 1;
+    if (vista) entrar(notas[n]);
   };
-  chico.addEventListener('change', mirar); mirar();
-  // Apenas se ve la figura, arranca con el informe más nuevo
-  const primera = new IntersectionObserver(([e]) => { if (e.isIntersecting) { primera.disconnect(); if (!activa) entrar(notas[0]); } }, { threshold: .5 });
-  primera.observe(uno('.figura-fija'));
+  riel.addEventListener('scroll', mirar, { passive: true });
+  flechas.forEach(b => b.addEventListener('click', () => pasar(+b.dataset.paso)));
+  const fija = uno('.figura-fija'); let desde = null;
+  fija.addEventListener('pointerdown', e => { desde = e.clientX; });
+  fija.addEventListener('pointerup', e => {
+    if (desde === null) return;
+    const d = e.clientX - desde; desde = null;
+    pasar(Math.abs(d) > 30 ? -Math.sign(d) : destino === notas.length - 1 ? -notas.length : 1);
+  });
+  const ver = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ver.disconnect(); vista = true; mirar(); } }, { threshold: .5 });
+  ver.observe(fija); mirar();
 }
 
-/* ---------- Contacto: la multitud termina en los dos puntos de "Posdata:" ---------- */
+/* ---------- Contacto: entre todos arman a la que levanta la mano ---------- */
 function contacto() {
-  const f = new Puntos({ lienzo: uno('#puntos-contacto'), zona: uno('.contacto'), marco: uno('#marco-contacto'), n: 220, reposo: CELESTE });
-  const dos = m => {
-    const R = Math.min(m.w * .3, m.h * .24), g = R / 5.6, t = [], cx = m.x + m.w / 2;
-    [[m.y + R * .9, R * .78], [m.y + m.h - R, R]].forEach(([y, r]) => {
-      for (let f = -4; f <= 4; f++) for (let i = -8; i <= 8; i++) if (Math.hypot(i * g, f * FILA * g) < r - g * .4) t.push(punto(cx + i * g, y + f * FILA * g, g * RADIO, ROSA));
-    });
+  const f = new Puntos({ lienzo: uno('#puntos-contacto'), zona: uno('.contacto'), marco: uno('#marco-contacto'), n: 460, reposo: APAGADO });
+  const gente = m => {
+    const R = Math.min(m.w / 3.6, m.h / 4.1), g = R / 8, v = g * FILA, t = [], cx = m.x + m.w / 2 - R * .4, hombros = m.y + m.h - 2.3 * R;
+    // Hombro y mano del brazo levantado
+    const hx = .72 * R, hy = .62 * R, bx = hx + .78 * R, by = hy - 1.75 * R, lb = Math.hypot(bx - hx, by - hy);
+    const adentro = (x, y) => {
+      if (Math.hypot(x, y + 1 * R) < .72 * R) return true;
+      if (Math.abs(x) < R && y > 0 && y < 2.2 * R) return y > R || Math.hypot(x, y - R) < R;
+      const u = Math.max(0, Math.min(1, ((x - hx) * (bx - hx) + (y - hy) * (by - hy)) / lb ** 2));
+      return Math.hypot(x - hx - u * (bx - hx), y - hy - u * (by - hy)) < .25 * R;
+    };
+    for (let y = -2 * R; y < 2.3 * R; y += v) for (let x = -8 * g; x < 2 * R; x += g) if (adentro(x, y)) t.push(punto(cx + x, hombros + y, g * RADIO, ROSA));
     return { t };
   };
-  const ver = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ver.disconnect(); f.ir(dos, 1); } }, { threshold: .5 });
+  const ver = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ver.disconnect(); f.ir(gente, 1); } }, { threshold: .5 });
   ver.observe(uno('#marco-contacto'));
 }
 

@@ -50,8 +50,14 @@
 
   <section class="informes" id="informes" aria-labelledby="t-informes">
     <div class="wrap">
-      <div class="notas">
+      <div class="encabezado">
         <h2 id="t-informes">Los informes</h2>
+        <div class="pasar">
+          <button type="button" data-paso="-1" aria-label="Informe anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+          <button type="button" data-paso="1" aria-label="Informe siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="notas" tabindex="0" role="group" aria-label="Informes, de izquierda a derecha">
         <article class="informe-nota" data-figura="balotaje">
           <p class="dato-nota"><span class="num">N° 03</span> <span class="fecha">Diciembre 2026</span></p>
           <h3><a href="informes/03.html">Un modelo que predijo 2023 con un punto de error ve el balotaje de 2027 empatado</a></h3>
@@ -79,15 +85,15 @@
         <article class="informe-nota" data-figura="empleo">
           <p class="dato-nota"><span class="num">N° 01</span> <span class="fecha">Datos a septiembre de 2026</span></p>
           <h3><a href="informes/01.html">Menos asalariados, más monotributo y un salario mediano que no se recupera</a></h3>
-          <p>Desde noviembre de 2023 hay <span id="asal-01">414</span> mil asalariados registrados menos y <span id="mono-01">207</span> mil monotributistas más. Cada par de puntos son 10 mil personas.</p>
+          <p>Desde noviembre de 2023 hay <span id="asal-01">414</span> mil asalariados registrados menos y <span id="mono-01">207</span> mil monotributistas más. Cada personita son 10 mil.</p>
           <a class="leer" href="informes/01.html" aria-label="Leer el informe N° 01">Leer</a>
         </article>
-        <p class="seguir">Cuando sale uno nuevo, lo comparto <a href="https://www.linkedin.com/in/araujo-poume-tomas/">en LinkedIn</a>.</p>
       </div>
       <div class="figura-fija" aria-hidden="true">
         <canvas id="puntos-informes"></canvas>
         <div id="marco-informes"></div>
       </div>
+      <p class="seguir">Cuando sale uno nuevo, lo comparto <a href="https://www.linkedin.com/in/araujo-poume-tomas/">en LinkedIn</a>.</p>
     </div>
   </section>
 

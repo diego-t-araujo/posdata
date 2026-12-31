@@ -1,13 +1,13 @@
 :root{
   --abismo:#013440; --petroleo:#234D68; --pizarra:#566B81;
   --rosa:#F66C89; --rosa-texto:#C7375A; --papel:#F5F3F0;
-  --tinta-suave-osc:#A9B6C3; --linea:#C9CED4;
+  --rosado:#F8D3DA; --tinta-suave-osc:#A9B6C3; --linea:#C9CED4;
   --serif:"Instrument Serif", Georgia, serif;
   --sans:"Instrument Sans", system-ui, sans-serif;
   --sale:cubic-bezier(.23,1,.32,1);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:69px}
 body{margin:0;background:var(--papel);color:var(--abismo);font-family:var(--sans);font-size:16px;line-height:1.6}
 a{color:var(--rosa-texto)}
 a:hover{color:var(--abismo)}
@@ -15,13 +15,10 @@ img{max-width:100%}
 .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
 .etiqueta{font-size:15px;font-weight:500}
 
-/* Logo: P, d y dos puntos en rosa */
+/* Logo: P, d y dos puntos en rosa. Los dos puntos son una personita: cabeza y cuerpo */
 .logo{font-family:var(--serif);font-weight:400;line-height:1;letter-spacing:-.02em;white-space:nowrap}
 .logo .r{color:var(--rosa)}
-.dp{display:inline-block;position:relative;width:.16em;height:.46em;margin-left:.04em;vertical-align:baseline}
-.dp::before,.dp::after{content:"";position:absolute;border-radius:50%;background:var(--rosa)}
-.dp::before{top:0;left:.02em;width:.12em;height:.12em}
-.dp::after{bottom:0;left:0;width:.16em;height:.16em}
+.dp{display:inline-block;width:.24em;height:.5em;margin-left:.05em;vertical-align:baseline;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 50' fill='%23F66C89'%3E%3Ccircle cx='12' cy='8.5' r='8.5'/%3E%3Cpath d='M0 33a12 12 0 0 1 24 0v12a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 
 /* Encabezado */
 header{background:var(--abismo);color:var(--papel);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--petroleo)}
@@ -57,25 +54,36 @@ section{padding:112px 0}
 h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5vw,60px);line-height:1.03;letter-spacing:-.015em;margin:0;text-wrap:balance}
 h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margin:0}
 
-/* Informes: el texto baja y la figura queda fija y cambia con cada uno */
-.informes{padding:0}
-.informes .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px}
-.notas{padding:112px 0 14vh}
-.informe-nota{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;min-height:68vh}
-.informe-nota>*{margin:0;transition:opacity 300ms ease}
-.informe-nota h3{font-size:clamp(32px,3.7vw,48px);line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+/* Informes: se pasan de costado; la figura queda en su lugar y cambia con cada uno */
+.informes{display:flex;align-items:center;min-height:calc(100svh - 69px);background:var(--rosado);padding:40px 0}
+.informes>.wrap{width:100%}
+.informes :focus-visible{outline-color:var(--abismo)}
+.informes .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:64px}
+.encabezado{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.pasar{display:flex;gap:8px}
+.pasar button{width:52px;height:52px;padding:0;border:0;border-radius:50%;background:var(--abismo);color:var(--papel);cursor:pointer;transition:transform 160ms var(--sale),opacity 200ms ease}
+.pasar button:active{transform:scale(.95)}
+.pasar button:disabled{opacity:.25;cursor:default;transform:none}
+.pasar svg{display:block;width:24px;height:24px;margin:auto;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.notas{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+.notas::-webkit-scrollbar{display:none}
+.informe-nota{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;height:clamp(400px,calc(100svh - 330px),520px);padding-right:32px}
+.informe-nota>*{margin:0}
+.informe-nota h3{font-size:clamp(32px,3.9vw,52px);line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
 .informe-nota h3 a{color:inherit;text-decoration:none}
-.informe-nota p{font-size:18px;line-height:1.5;max-width:460px}
-.informe-nota .dato-nota{font-size:16px;color:var(--pizarra)}
-.dato-nota .num{font-weight:600;color:var(--abismo);margin-right:8px}
+.informe-nota p{font-size:18px;line-height:1.5;max-width:480px}
+.informe-nota .dato-nota{font-size:16px}
+.dato-nota .num{font-weight:600;margin-right:8px}
 .leer{display:inline-flex;align-items:center;min-height:44px;font-size:18px;font-weight:600;text-underline-offset:5px;text-decoration-thickness:2px}
-.seguir{margin:0;font-size:18px}
-.figura-fija{position:sticky;top:69px;height:calc(100svh - 69px)}
+.informes .leer,.seguir a{color:var(--abismo)}
+.seguir a{white-space:nowrap}
+.seguir{grid-column:1/-1;margin:16px 0 0;font-size:17px}
+.figura-fija{position:relative;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #puntos-informes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#marco-informes{position:absolute;inset:0;margin:auto;width:min(100%,380px);height:min(74%,340px)}
+#marco-informes{position:absolute;inset:0;margin:auto;width:min(100%,400px);height:min(82%,350px)}
 @media (hover:hover) and (pointer:fine){
   .lectura a:hover,.contacto .canales a:hover{color:var(--rosa)}
-  .informe-nota h3 a:hover{color:var(--rosa-texto)}
+  .informe-nota h3 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 }
 
 /* P.D. de los informes simples (plantilla) */
@@ -99,7 +107,7 @@ h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margi
 .sobre-mi .estudios{font-size:17px;color:var(--pizarra);margin:32px 0 0}
 
 /* Contacto */
-.contacto{background:var(--petroleo);color:var(--papel)}
+.contacto{background:var(--abismo);color:var(--papel)}
 .contacto .wrap{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:center}
 .contacto p{max-width:480px;font-size:20px;line-height:1.5;margin:24px 0 0}
 .contacto h2{font-size:clamp(46px,7vw,88px)}
@@ -115,18 +123,18 @@ footer .logo{font-size:28px;color:var(--papel)}
   .hero .wrap,.contacto .wrap,.sobre-mi .wrap{grid-template-columns:minmax(0,1fr)}
   .hero .wrap{gap:24px;min-height:0}
   #marco{height:min(80vw,440px)}
-  .informes .wrap{display:block}
-  .notas{padding:24px 0 72px}
-  .informes h2{padding-top:32px}
-  .informe-nota{min-height:84svh;justify-content:flex-start;padding-top:12svh;gap:14px}
-  /* La figura arriba y el texto pasa por debajo */
-  .informes .wrap{display:flex;flex-direction:column-reverse}
-  .figura-fija{top:0;height:42svh;background:var(--papel);z-index:2;margin:0 -24px}
-  #marco-informes{width:min(76%,320px);height:80%}
+  .informes{padding:48px 0}
+  .informes .wrap{display:flex;flex-direction:column}
+  .figura-fija{order:1;height:min(76vw,320px);margin-top:16px}
+  #marco-informes{width:min(100%,340px);height:92%}
+  .notas{order:2}
+  .seguir{order:3}
+  .informe-nota{height:auto;justify-content:flex-start;gap:14px;padding:28px 8px 0 0}
   .oficio{padding-left:0;margin-top:40px}
   #marco-contacto{height:300px}
 }
 @media (max-width:640px){
+  html{scroll-padding-top:0}
   header{position:static}
   header .wrap{justify-content:center;gap:4px}
   nav a{padding:10px 9px;font-size:15px}

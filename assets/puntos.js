@@ -1,11 +1,11 @@
 /* Motor de puntos: dibuja una multitud en un lienzo y la lleva de una figura a otra.
-   Cada unidad son los dos puntos del logo de Posdata: el de arriba más chico y el de abajo más grande.
-   Mientras viaja, los dos se juntan en uno. Al llegar, se abren.
+   Cada unidad son los dos puntos del logo hechos personita: el de arriba es la cabeza y el de abajo, el cuerpo.
+   Mientras viaja es una bolita. Al llegar, se para.
    Una figura es una función (caja, paso) que devuelve { t: [{x, y, r, c, g, h}], rot: [rótulos] }:
-   r es el radio del punto de abajo, g la inclinación y h: 0 deja un punto solo. */
-const ALTO = 2.45, CHICO = .75; // distancia entre los dos puntos y tamaño del de arriba, en radios
-const ROSA = [246,108,137], PAPEL = [245,243,240], NIEBLA = [143,179,209], VIOLETA = [166,149,242], VIOLETA_OSC = [122,99,219],
-  APAGADO = [86,107,129], ROSA_OSC = [199,55,90], ABISMO = [1,52,64], CELESTE = [120,150,172];
+   r es el radio del cuerpo, g la inclinación, h: 0 deja un punto solo (para plata o lugares) y saluda: true levanta la mano. */
+const CABEZA = .7, CUELLO = .24, TORSO = 2.05; // en radios del cuerpo
+const ROSA = [246,108,137], PAPEL = [245,243,240], NIEBLA = [143,179,209], VIOLETA = [166,149,242], VIOLETA_OSC = [91,69,192],
+  APAGADO = [86,107,129], ROSA_OSC = [176,38,76], ABISMO = [1,52,64], CELESTE = [120,150,172];
 const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 const suave = u => u < .5 ? 8 * u ** 4 : 1 - (-2 * u + 2) ** 4 / 2;
 const caida = u => u < .72 ? (u / .72) ** 2 : 1 - .07 * (1 - ((u - .86) / .14) ** 2); // cae y rebota apenas
@@ -63,6 +63,28 @@ class Puntos {
     this.rotulos = rot.map(r => ({ ...r, o: salto || (mismo && viejos.has(r.s)) ? 1 : 0, t0: ahora + (mismo ? 520 : 900) }));
     this.figura = figura; this.paso = paso; this.pedir();
   }
+  /* Cabeza, cuerpo y, si saluda, el brazo. Con h = 0 queda un círculo */
+  persona(q, ahora) {
+    const { ctx } = this, { r, h } = q, alto = r * (2 + (TORSO - 2) * h), pie = r * (1 - .62 * h), sube = r * (CABEZA * 2 + CUELLO) * h;
+    const x = q.x + q.dx, y = q.y + q.dy, g = q.g + q.dx * .012 * h; // se inclina cuando el cursor la empuja
+    let vivo = false;
+    ctx.save(); ctx.translate(x, y); if (g) ctx.rotate(g);
+    const top = (sube - alto) / 2; // hombros
+    ctx.beginPath(); ctx.roundRect(-r, top, 2 * r, alto, [r, r, pie, pie]); ctx.fill();
+    if (h > .02) { ctx.beginPath(); ctx.arc(0, top - r * (CUELLO + CABEZA) * h + r * CABEZA * (1 - h), r * CABEZA, 0, 7); ctx.fill(); }
+    if (q.t?.saluda && h > .5) {
+      const t = quieto.matches ? 9e9 : ahora - q.t0 - q.dur, a = suave(Math.min(1, Math.max(0, t / 520)));
+      const ola = t > 520 && t < 2320 ? Math.sin((t - 520) / 1800 * Math.PI * 6) * .2 * (1 - (t - 520) / 1800) : 0;
+      if (t < 2320) vivo = true;
+      const an = 2.75 - 2.3 * a + ola, hx = r * .72, hy = top + r * .72, l = r * 1.75;
+      if (a > 0) {
+        ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = r * .5; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx + Math.sin(an) * l, hy - Math.cos(an) * l); ctx.stroke();
+      }
+    }
+    ctx.restore();
+    return vivo;
+  }
   pedir() { if (!this.cuadro && this.visible) this.cuadro = requestAnimationFrame(this.dibujar); }
   dibujar(ahora) {
     const { ctx, raton } = this; let vivo = false;
@@ -88,9 +110,7 @@ class Puntos {
       if (Math.abs(q.vx) + Math.abs(q.vy) > .02) vivo = true;
       if (q.r < .1) continue;
       ctx.fillStyle = `rgb(${q.c[0] | 0},${q.c[1] | 0},${q.c[2] | 0})`;
-      const s = ALTO / 2 * q.r * q.h, sx = Math.sin(q.g) * s, sy = Math.cos(q.g) * s, x = q.x + q.dx, y = q.y + q.dy;
-      ctx.beginPath(); ctx.arc(x - sx, y + sy, q.r, 0, 7); ctx.fill();
-      if (q.h > .02) { ctx.beginPath(); ctx.arc(x + sx, y - sy, q.r * CHICO, 0, 7); ctx.fill(); }
+      if (this.persona(q, ahora)) vivo = true;
     }
     const base = Math.max(14, Math.min(17, this.m.w / 30));
     for (const r of this.rotulos) {
