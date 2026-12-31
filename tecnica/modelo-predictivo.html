@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Posdata: ejemplo de modelo predictivo</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: Posdata: técnica — didáctico, sobrio, el proceso antes que el código.
    IDEA: un cuaderno de obra: cada paso de un modelo predictivo contado como una decisión, con su porqué.
    PICTURE: 429 condados; los 29 que cambiaron de partido en rosa: lo que la regla simple no ve y un modelo tendría que encontrar.
-   COLOUR and TYPE: Abismo, Petróleo, Pizarra, Papel; Rosa solo para el dato. Instrument Serif, IBM Plex Sans y Plex Mono.
+   COLOUR and TYPE: Abismo, Petróleo, Pizarra, Papel; Rosa solo para el dato. Instrument Serif, Instrument Sans.
    LAYOUT: cabecera sobre Abismo, índice de pasos, diez apartados con "la idea" y "en este trabajo", bloque P.D. al cierre. */
 :root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#013440);--card:light-dark(#F5F3F0,#0A3F4C);--ink:light-dark(#013440,#F5F3F0);--ink2:light-dark(#33444F,#D5DCE1);--mute:light-dark(#5E6266,#A9B2B8);--plane:light-dark(#E7E3DD,#1E4F5D);--rule:light-dark(#E9E6E1,#1E4F5D);--pk:#F66C89;--pkt:light-dark(#C7375A,#F66C89);
 --abismo:#013440;--papel:#F5F3F0;--pet:light-dark(#234D68,#8FB3D1);--piz:light-dark(#566B81,#A9B9C9);--niebla:light-dark(#B9CCDD,#2F6577)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
 header.band{background:var(--abismo);color:var(--papel);--ink:var(--papel);--ink2:#D5DCE1;--card:var(--abismo);--plane:#2A5A68;position:relative;overflow:hidden;isolation:isolate}
@@ -22,7 +22,7 @@ header.band::before{content:"";position:absolute;z-index:0;width:min(78vw,820px)
 .logo .pk{color:var(--pk)}.colon{display:inline-block;position:relative;width:.2em;height:.44em;margin-left:.06em}
 .colon i{position:absolute;display:block;border-radius:50%;background:var(--pk)}.colon i:first-child{width:.12em;height:.12em;top:0;left:.02em}.colon i:last-child{width:.16em;height:.16em;bottom:0;left:0}
 .slogan{font-family:"Instrument Serif",serif;font-style:italic;font-size:19px;color:#C9D3DC;margin-top:4px}
-.meta{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:#9FB0C0}
+.meta{font-family:"Instrument Sans",system-ui,sans-serif;font-size:12.5px;color:#9FB0C0}
 .brandrow{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid #2A5A68}
 @media(min-width:761px){.brandrow{flex-wrap:nowrap}.brandrow>div:first-child{flex:none}.brandrow .meta{text-align:right}}
 h1{font-family:"Instrument Serif",serif;font-weight:400;text-wrap:balance;margin:28px 0 14px;max-width:22ch;font-size:clamp(34px,4.4vw,54px);line-height:1.04}
@@ -34,7 +34,7 @@ h1{font-family:"Instrument Serif",serif;font-weight:400;text-wrap:balance;margin
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--plane);border:2px solid var(--plane);margin:18px 0 22px}
 header .kpis{margin-top:32px}
 .kpi{background:var(--card);padding:18px 18px 16px}.kpi h3{font-size:14px;font-weight:500;color:var(--ink2);margin:0 0 6px;min-height:2.9em}
-.kpi .v{font-family:"IBM Plex Mono",monospace;font-size:clamp(26px,3vw,34px);font-weight:500;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.kpi .v{font-family:"Instrument Sans",system-ui,sans-serif;font-size:clamp(26px,3vw,34px);font-weight:500;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
 .kpi .c{font-size:14px;color:var(--ink2);margin-top:6px}.kpi.hot{background:var(--pk);color:#013440}.kpi.hot h3,.kpi.hot .c{color:#013440}
 @media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:440px){.kpis{grid-template-columns:minmax(0,1fr)}.kpi h3{min-height:0}}
@@ -59,19 +59,19 @@ h2{font-family:"Instrument Serif",serif;font-size:clamp(26px,2.8vw,34px);line-he
 /* filas de barras */
 .rows{display:grid;gap:10px;max-width:900px}
 .row{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:12px;align-items:center;font-size:15px}
-.row .lab{color:var(--ink2)}.row .val{font-family:"IBM Plex Mono",monospace;text-align:right;white-space:nowrap;font-size:14px}
+.row .lab{color:var(--ink2)}.row .val{font-family:"Instrument Sans",system-ui,sans-serif;text-align:right;white-space:nowrap;font-size:14px}
 .track{position:relative;height:26px;background:var(--rule)}
 .bar{position:absolute;left:0;top:0;bottom:0;background:var(--pet)}
 .bar.pk{background:var(--pk)}.bar.soft{background:var(--niebla)}
 .ci{position:absolute;top:50%;height:2px;background:var(--ink);transform:translateY(-50%)}.ci::before,.ci::after{content:"";position:absolute;top:-5px;width:2px;height:12px;background:var(--ink)}.ci::before{left:0}.ci::after{right:0}
 .ref{position:absolute;top:-6px;bottom:-6px;width:0;border-left:1.5px dashed var(--ink2)}
 @media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 5em;gap:4px 10px}.row .lab{grid-column:1/-1}}
-.stack{display:flex;height:30px}.stack span{display:flex;align-items:center;padding:0 8px;font-family:"IBM Plex Mono",monospace;font-size:13px;white-space:nowrap;overflow:hidden}
+.stack{display:flex;height:30px}.stack span{display:flex;align-items:center;padding:0 8px;font-family:"Instrument Sans",system-ui,sans-serif;font-size:13px;white-space:nowrap;overflow:hidden}
 .stack .d{background:var(--pet);color:var(--papel)}.stack .r{background:var(--niebla);color:var(--abismo)}
 /* embudo */
 .funnel{display:grid;gap:8px;max-width:900px}
 .fun{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15em);gap:14px;align-items:center}
-.fun .b{height:40px;background:var(--pet);display:flex;align-items:center;padding:0 12px;color:var(--papel);font-family:"IBM Plex Mono",monospace;font-size:15px;white-space:nowrap}
+.fun .b{height:40px;background:var(--pet);display:flex;align-items:center;padding:0 12px;color:var(--papel);font-family:"Instrument Sans",system-ui,sans-serif;font-size:15px;white-space:nowrap}
 .fun:last-child .b{background:var(--abismo)}
 :root[data-theme=dark] .fun:last-child .b{background:#F5F3F0;color:#013440}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fun:last-child .b{background:#F5F3F0;color:#013440}}
@@ -79,11 +79,11 @@ h2{font-family:"Instrument Serif",serif;font-size:clamp(26px,2.8vw,34px);line-he
 @media(max-width:600px){.fun{grid-template-columns:minmax(0,1fr);gap:4px}}
 /* pasos de variables */
 .chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--plane);border:2px solid var(--plane);max-width:980px}
-.chain>div{background:var(--bg);padding:16px 18px}.chain .n{font-family:"IBM Plex Mono",monospace;font-size:34px;line-height:1}.chain .t{font-weight:500;margin:6px 0 4px}.chain p{margin:0;font-size:14px;color:var(--ink2)}
+.chain>div{background:var(--bg);padding:16px 18px}.chain .n{font-family:"Instrument Sans",system-ui,sans-serif;font-size:34px;line-height:1}.chain .t{font-weight:500;margin:6px 0 4px}.chain p{margin:0;font-size:14px;color:var(--ink2)}
 @media(max-width:700px){.chain{grid-template-columns:minmax(0,1fr)}}
 /* línea de tiempo */
 .time{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:900px}
-.time>div{padding:14px 14px 12px;background:var(--niebla);color:var(--abismo)}.time .y{font-family:"IBM Plex Mono",monospace;font-size:24px}.time .s{font-size:14px}
+.time>div{padding:14px 14px 12px;background:var(--niebla);color:var(--abismo)}.time .y{font-family:"Instrument Sans",system-ui,sans-serif;font-size:24px}.time .s{font-size:14px}
 .time>div.test{background:var(--abismo);color:var(--papel)}
 :root[data-theme=dark] .time>div.test{background:#F5F3F0;color:#013440}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .time>div.test{background:#F5F3F0;color:#013440}}
@@ -110,8 +110,8 @@ h2{font-family:"Instrument Serif",serif;font-size:clamp(26px,2.8vw,34px);line-he
 .or .dot{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-50%);background:var(--bg);border:2px solid var(--piz)}
 .or.sig .ln{background:var(--ink)}.or.sig .dot{background:var(--ink);border-color:var(--ink)}
 .or.main .ln{background:var(--pkt)}.or.main .dot{background:var(--pk);border-color:var(--pk)}
-.or .val{font-family:"IBM Plex Mono",monospace;text-align:right;font-size:14px;white-space:nowrap}
-.axis{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7.5em;gap:12px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--mute)}
+.or .val{font-family:"Instrument Sans",system-ui,sans-serif;text-align:right;font-size:14px;white-space:nowrap}
+.axis{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7.5em;gap:12px;font-family:"Instrument Sans",system-ui,sans-serif;font-size:12px;color:var(--mute)}
 .axis div{position:relative;height:18px}.axis span{position:absolute;transform:translateX(-50%)}
 .orl{position:absolute;top:0;bottom:0;border-left:1.5px dashed var(--ink2)}
 @media(max-width:600px){.or,.axis{grid-template-columns:minmax(0,1fr) 6.5em;gap:2px 8px}.or .lab{grid-column:1/-1}.axis>div:first-child{display:none}}
@@ -124,26 +124,25 @@ details.an summary::-webkit-details-marker{display:none}
 details.an summary::before{content:"";width:9px;height:9px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg);transition:transform .2s;margin:0 4px}
 details.an[open] summary::before{transform:rotate(45deg)}
 .ant{padding:4px 0 8px;font-size:17px;line-height:1.6}.ant p{margin:0 0 14px;max-width:68ch}
-code{font-family:"IBM Plex Mono",monospace;font-size:.88em;background:var(--card);padding:1px 5px;overflow-wrap:anywhere}
+code{font-family:"Instrument Sans",system-ui,sans-serif;font-size:.88em;background:var(--card);padding:1px 5px;overflow-wrap:anywhere}
 .ps{background:var(--abismo);color:var(--papel);position:relative;overflow:hidden;isolation:isolate}
 footer.ps::before{content:"";position:absolute;z-index:0;width:min(70vw,620px);aspect-ratio:1;border-radius:50%;border:1px solid #2A5A68;left:-26%;bottom:-70%;pointer-events:none}
 .ps .pd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
-.ps .pdl{font-family:"Instrument Serif",serif;font-size:clamp(28px,3vw,38px);color:#C9D3DC}.ps .fig2{font-family:"IBM Plex Mono",monospace;font-size:clamp(56px,7vw,96px);color:var(--pk);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.ps .pdl{font-family:"Instrument Serif",serif;font-size:clamp(28px,3vw,38px);color:#C9D3DC}.ps .fig2{font-family:"Instrument Sans",system-ui,sans-serif;font-size:clamp(56px,7vw,96px);color:var(--pk);line-height:1;letter-spacing:-.03em;white-space:nowrap}
 .ps .pdh{font-family:"Instrument Serif",serif;font-size:clamp(30px,3.6vw,46px);line-height:1.05;margin:0 0 14px;max-width:24ch}
-.ps .pdt{font-size:17px;line-height:1.55;color:#D5DCE1;max-width:62ch;margin:0}.ps small{display:block;margin-top:26px;font-size:13px;color:#9FB0C0;font-family:"IBM Plex Mono",monospace}
+.ps .pdt{font-size:17px;line-height:1.55;color:#D5DCE1;max-width:62ch;margin:0}.ps small{display:block;margin-top:26px;font-size:13px;color:#9FB0C0;font-family:"Instrument Sans",system-ui,sans-serif}
 @media(max-width:600px){.ps .pd{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:no-preference){.hero circle.pkd{animation:pop .9s ease-out both}@keyframes pop{from{opacity:0;r:0}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.waf i{transition:none}}
-</style></head><body>
+</style>
+<link rel="stylesheet" href="../assets/informe.css"></head><body>
 
 <header class="band"><div class="wrap">
-<div class="brandrow"><div><a class="logo" href="../index.html" aria-label="Posdata: volver al inicio" style="text-decoration:none"><span class="pk">P</span>os<span class="pk">d</span>ata<span class="colon" aria-hidden="true"><i></i><i></i></span></a><div class="slogan">Ah, y una cosa más: ¿cómo se arma un modelo predictivo?</div></div><div class="meta"><a href="../index.html#informes" style="color:inherit">← Todos los informes</a> · Posdata: técnica · Ejemplo de modelo predictivo · Censo y elecciones de EE.&nbsp;UU., 2008‑2020</div></div>
+<div class="brandrow"><div><a class="logo" href="../index.html" aria-label="Posdata: volver al inicio" style="text-decoration:none"><span class="pk">P</span>os<span class="pk">d</span>ata<span class="dp" aria-hidden="true"></span></a><div class="slogan">Ah, y una cosa más: ¿cómo se arma un modelo predictivo?</div></div><div class="meta"><a href="../index.html#informes" style="color:inherit">← Todos los informes</a> · Posdata: técnica · Ejemplo de modelo predictivo · Censo y elecciones de EE.&nbsp;UU., 2008‑2020</div></div>
 <div class="herogrid"><div>
 <h1>Un modelo predictivo, paso a paso: primero hay que ganarle a la regla más simple</h1>
 <p class="lead">Este es un ejemplo de cómo se trabaja un proyecto predictivo. La pregunta: ¿se puede anticipar qué partido gana en cada condado de Estados Unidos con datos del censo? Lo que importa acá no es tanto la respuesta como el camino. Qué datos sirven y cuáles no. Contra qué se compara. Cómo se evalúa sin hacerse trampa.</p>
 <p class="lead">Spoiler: en 2020, repetir el ganador de 2016 acertó más que cualquier modelo. Pero el modelo encontró otra utilidad.</p></div>
-<figure class="hero"><div class="fig" id="hero"><svg role="img" aria-label="429 condados de la prueba; 29 cambiaron de partido"></svg></div>
-<figcaption class="hcap">Cada punto es uno de los 429 condados de la prueba de 2020. Repetir el resultado de 2016 acierta en 400. Los <b>29 en rosa</b> cambiaron de partido: son los que un modelo tendría que encontrar.</figcaption></figure></div>
+<figure class="hero" aria-label="429 condados de la prueba; 29 cambiaron de partido"><div class="marco-f"></div><figcaption class="hcap">Los 429 condados de la prueba de 2020. Repetir el resultado de 2016 acierta en 400. Los <b>29 que levantan la mano</b> cambiaron de partido: son los que un modelo tendría que encontrar.</figcaption></figure></div>
 <div class="kpis">
 <div class="kpi"><h3>Observaciones condado‑año<br>después de limpiar</h3><div class="v">1.662</div><div class="c">de 7.526 filas originales</div></div>
 <div class="kpi"><h3>Variables del censo<br>que usa el modelo</h3><div class="v">25</div><div class="c">de 35 candidatas</div></div>
@@ -311,26 +310,20 @@ footer.ps::before{content:"";position:absolute;z-index:0;width:min(70vw,620px);a
 </div></details>
 </div></section>
 
-<footer class="band ps"><div class="wrap"><div class="pd"><div><div class="pdl">P.D.</div><div class="fig2">93,2%</div></div>
-<div><p class="pdh">La mejor predicción fue la más simple. El modelo sirve para avisar.</p>
-<p class="pdt">Repetir el ganador de 2016 acertó 93,2% de los condados en 2020. Ningún modelo con datos del censo le ganó. Pero donde el modelo contradijo a la regla, encontró 22 de los 29 condados que cambiaron de partido.</p></div></div>
+<footer class="band ps"><div class="wrap"><div class="pd"><div><div class="pdl">P.D.</div><div class="fig2">93,2%</div>
+<p class="pdh">La mejor predicción fue la más simple. El modelo sirve para avisar.</p>
+<p class="pdt">Repetir el ganador de 2016 acertó 93,2% de los condados en 2020. Ningún modelo con datos del censo le ganó. Pero donde el modelo contradijo a la regla, encontró 22 de los 29 condados que cambiaron de partido.</p></div>
+<figure class="pdn"><div class="marco-f"></div><figcaption class="hcap">Los 29 condados que cambiaron de partido en 2020. Los 22 que levantan la mano son los que el modelo marcó.</figcaption></figure></div>
 <small>Posdata: · Ah, y una cosa más: el dato. · Datos: US Census for Election Predictions 2000‑2020 (Kaggle). Elaboración propia en Python.</small></div></footer>
 
+<script src="../assets/puntos.js"></script><script src="../assets/figuras.js"></script><script src="../assets/informe.js"></script>
 <script>
 {
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const nf=(v,d=1)=>v.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d});
-/* cabecera: 429 puntos, 29 rosa */
-{const s=document.querySelector('#hero svg');
- let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
- const pk=new Set();while(pk.size<29)pk.add(Math.floor(rnd()*429));
- const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;
-  let best=null;for(let c=12;c<=60;c++){const r=Math.ceil(429/c),cell=Math.min(W/c,H/r);if(!best||cell>best.cell)best={c,r,cell}}
-  const {c,cell}=best,rad=cell*.36;let g='';
-  for(let i=0;i<429;i++){const x=(i%c+.5)*cell,y=(Math.floor(i/c)+.5)*cell;
-   g+=pk.has(i)?`<circle class="pkd" style="animation-delay:${(i%29)*25}ms" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(rad*1.15).toFixed(1)}" fill="#F66C89"/>`:`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(1)}" fill="#2A5A68"/>`}
-  s.innerHTML=g};
- const ro=new ResizeObserver(draw);ro.observe(s)}
+/* figuras de la cabecera y de la P.D. (assets/figuras.js) */
+{const F=figuras({condados:{total:429,cambian:29,encontro:22}});
+ animarFigura({caja:'header .marco-f',n:429,figura:F.condados});animarFigura({caja:'.pdn .marco-f',n:29,figura:F.encontrados});}
 /* embudo */
 {const F=[[7526,'Base original: condados y estados, 2000‑2020'],[1858,'Solo años con elección (se sacan 5.668 filas sin elección)'],[1666,'Solo condados con resultado (se sacan 188 filas de estados y la de Kansas City)'],[1662,'Sin el distrito de Alaska: base de trabajo, 474 condados']];
  document.getElementById('funnel').innerHTML=F.map(([n,t])=>`<div class="fun"><div><div class="b" style="width:max(${(n/7526*100).toFixed(1)}%,6.5em)">${n.toLocaleString('es-AR')}</div></div><p>${t}</p></div>`).join('')}

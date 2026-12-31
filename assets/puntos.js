@@ -4,7 +4,8 @@
    Una figura es una función (caja, paso) que devuelve { t: [{x, y, r, c, g, h}], rot: [rótulos] }:
    r es el radio del cuerpo, g la inclinación, h: 0 deja un punto solo y saluda: true la deja saludando siempre.
    gira: {x, y} hace que gire alrededor de ese hombro, para que un brazo hecho de gente también salude.
-   Cuando la figura está armada, la gente hace la ola: saludan una detrás de la otra. También saludan al cursor. */
+   Cuando la figura está armada, la gente hace la ola: saludan una detrás de la otra. También saludan al cursor.
+   Con ola: false no la hace, para las figuras donde la mano levantada es el dato. */
 const CABEZA = .7, CUELLO = .24, TORSO = 2.05; // en radios del cuerpo
 const ROSA = [246,108,137], PAPEL = [245,243,240], NIEBLA = [143,179,209], VIOLETA = [166,149,242],
   APAGADO = [86,107,129];
@@ -47,7 +48,7 @@ class Puntos {
   }
   /* Sale siempre desde donde está cada punto, así que se puede interrumpir en cualquier momento */
   ir(figura, paso = 1, salto = quieto.matches) {
-    const { t, rot = [] } = figura(this.m, paso), ahora = performance.now(), mismo = figura === this.figura && this.p[0].t, libres = this.n - this.fijos, { p, m } = this;
+    const { t, rot = [], ola = true } = figura(this.m, paso), ahora = performance.now(), mismo = figura === this.figura && this.p[0].t, libres = this.n - this.fijos, { p, m } = this;
     // Los puntos que sobran se esconden detrás de otro
     for (let i = 0, k = t.length - this.fijos; t.length < this.n; i++) t.splice(k, 0, { ...t[i % k], r: 0 });
     if (!mismo) {
@@ -68,7 +69,7 @@ class Puntos {
     this.figura = figura; this.paso = paso; this.armada = ahora + 1800;
     // Dos olas: una al terminar de armarse y otra un rato después
     clearTimeout(this.repite); this.ola = 0;
-    if (paso && !quieto.matches) {
+    if (paso && ola && !quieto.matches) {
       this.ola = ahora + (salto ? 300 : mismo ? 1450 : 1800);
       this.repite = setTimeout(() => { this.ola = performance.now(); this.pedir(); }, this.ola - ahora + 5200);
     }

@@ -27,6 +27,8 @@ import pandas as pd
 AQUI = Path(__file__).resolve().parent
 DATOS = AQUI / "datos"
 PIEZAS = AQUI / "piezas"
+ANIMACION = """<script src="../assets/puntos.js"></script><script src="../assets/figuras.js"></script><script src="../assets/informe.js"></script>
+"""
 
 PROVINCIAS = {
     "BUENOS AIRES": "Buenos Aires", "CATAMARCA": "Catamarca", "CHACO": "Chaco", "CHUBUT": "Chubut",
@@ -251,6 +253,7 @@ def armar(salida):
     html = (
         (PIEZAS / "cabeza.html").read_text(encoding="utf-8")
         + plegar((PIEZAS / "cuerpo.html").read_text(encoding="utf-8"))
+        + ANIMACION
         + '<script type="application/json" id="data">\n'
         + json.dumps(datos, separators=(",", ":"), ensure_ascii=True)
         + "</script><script>\n"

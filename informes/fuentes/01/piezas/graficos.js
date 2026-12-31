@@ -78,30 +78,10 @@ const oyentes=[];
  var iniciar=upd;}
 /* el mismo período en la serie de remuneraciones; las comparaciones saltean los meses con aguinaldo */
 const rI=k=>Math.max(0,R.d.indexOf(E.d[k])),rem=()=>{let a=rI(per.a),b=rI(per.b);const a0=a,b0=b;while(isSac(a))a++;while(isSac(b))b--;return {a,b,a0,b0}};
-/* ilustración de cabecera */
-{const sv=document.querySelector('.hero svg');
- const pts=R.d.map((d,i)=>({d,i,v:R.med[i],p:R.prom[i]})).filter(o=>!isSacH(o.i)&&o.d>='2017-08');
- function isSacH(i){return /-(06|12)$/.test(R.d[i])}
- const draw=()=>{const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;const narrow=W<420;
-   const m={l:4,r:narrow?92:96,t:28,b:22};const all=pts.flatMap(o=>[o.v,o.p]);
-   const lo=Math.min(...all)*0.9,hi=Math.max(...all)*1.04;
-   const X=k=>m.l+k/(pts.length-1)*(W-m.l-m.r),Y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);
-   const path=key=>'M'+pts.map((o,k)=>X(k).toFixed(1)+','+Y(o[key]).toFixed(1)).join('L');
-   let g='';
-   [0.25,0.5,0.75].forEach(f=>{const y=m.t+f*(H-m.t-m.b);g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="#2A5A68" stroke-dasharray="2 5"/>`});
-   g+=`<defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F66C89" stop-opacity=".28"/><stop offset="1" stop-color="#F66C89" stop-opacity="0"/></linearGradient></defs>`;
-   g+=`<path d="${path('p')}" fill="none" stroke="#C9D3DC" stroke-opacity=".45" stroke-width="1.5"/>`;
-   g+=`<path d="${path('v')}L${X(pts.length-1)},${H-m.b}L${X(0)},${H-m.b}Z" fill="url(#hg)"/>`;
-   g+=`<path d="${path('v')}" fill="none" stroke="#F66C89" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
-   const f=pts[0],l=pts[pts.length-1],ch=(l.v/f.v-1)*100;
-   g+=`<circle cx="${X(0)}" cy="${Y(f.v)}" r="4" fill="#013440" stroke="#F66C89" stroke-width="2"/>`;
-   g+=`<circle cx="${X(pts.length-1)}" cy="${Y(l.v)}" r="6" fill="#F66C89"/>`;
-   g+=`<text x="${X(pts.length-1)+12}" y="${Y(l.v)+2}" font-family="IBM Plex Mono,monospace" font-size="${narrow?20:26}" fill="#F66C89">${(ch>0?'+':'')+nf(ch,0).replace('-','−')}%</text>`;
-   g+=`<text x="${X(pts.length-1)+12}" y="${Y(l.v)+20}" font-family="IBM Plex Mono,monospace" font-size="11" fill="#C9D3DC">desde ${lab(f.d)}</text>`;
-   g+=`<text x="${X(pts.length-1)+12}" y="${Y(l.p)+4}" font-family="IBM Plex Mono,monospace" font-size="11" fill="#9FB0C0">promedio</text>`;
-   g+=`<text x="${m.l}" y="${H-4}" font-family="IBM Plex Mono,monospace" font-size="11" fill="#9FB0C0">${f.d.slice(0,4)}</text><text x="${W-m.r}" y="${H-4}" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="11" fill="#9FB0C0">${l.d.slice(0,4)}</text>`;
-   sv.innerHTML=g};
- new ResizeObserver(draw).observe(sv);}
+/* figuras de la cabecera y de la P.D. (assets/figuras.js) */
+{const s=R.med.filter((v,i)=>R.d[i]>='2017-08'&&!/-(06|12)$/.test(R.d[i])).map((v,i,a)=>+(v/a[0]*100).toFixed(1)),mes=D.mes[0].toUpperCase()+D.mes.slice(1);
+ const F=figuras({salario:{mediana:s,mes,cae:Math.round(100-s[s.length-1])},cubre:D.cubre});
+ animarFigura({caja:'header .marco-f',n:80,figura:F.mediana});animarFigura({caja:'.pdn .marco-f',n:100,figura:F.cobertura});}
 /* empleo */
 const serE=[{n:'Total registrado',s:'Total',c:'--ink',v:E.total.map(v=>+(v/E.total[E.d.indexOf('2023-11')]*100).toFixed(2)),w:2.75},{n:'Asalariados privados',s:'Privados',c:'--s1',v:E.priv_i},{n:'Asalariados públicos',s:'Públicos',c:'--s2',v:E.pub_i,off:true,dash:'7 4'},{n:'Casas particulares',s:'Casas part.',c:'--s3',v:E.casas_i,off:true,dash:'2 4',w:2.5},{n:'Monotributo',s:'Monotributo',c:'--s4',v:E.mono_i},{n:'Autónomos',s:'Autónomos',c:'--s5',v:E.auto_i,off:true,dash:'10 4'}];
 const keyE=['total','priv','pub','casas','mono','auto'];

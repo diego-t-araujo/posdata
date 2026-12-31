@@ -52,21 +52,10 @@ function chart(id,get){
 }
 const SEC=[['p','Público','Público','--s1'],['f','Privado registrado','Registrado','--s2'],['i','Privado informal','Informal','--s3',1]];
 const ser=src=>SEC.map(([k,n,s,c,d])=>({n,s,c,v:src[k],dash:!!d}));
-/* cabecera */
-{const sv=document.querySelector('.hero svg');const I={p:idx(D.med.p),f:idx(D.med.f),i:idx(D.med.i)};
- const draw=()=>{const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;const narrow=W<420,m={l:4,r:narrow?110:150,t:24,b:22};
-  const lo=55,hi=112,X=k=>m.l+k/9*(W-m.l-m.r),Yp=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b),path=a=>'M'+a.map((v,k)=>X(k).toFixed(1)+','+Yp(v).toFixed(1)).join('L');
-  let g=`<defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F66C89" stop-opacity=".28"/><stop offset="1" stop-color="#F66C89" stop-opacity="0"/></linearGradient></defs>`;
-  [100,80,60].forEach(v=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Yp(v)}" y2="${Yp(v)}" stroke="#2A5A68" stroke-dasharray="2 5"/><text x="${m.l+30}" y="${Yp(v)-4}" font-family="IBM Plex Mono,monospace" font-size="10" fill="#5E8494">${v}</text>`});
-  g+=`<path d="${path(I.f)}" fill="none" stroke="#C9D3DC" stroke-opacity=".55" stroke-width="1.5"/><path d="${path(I.i)}" fill="none" stroke="#C9D3DC" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="5 4"/>`;
-  g+=`<path d="${path(I.p)}L${X(9)},${H-m.b}L${X(0)},${H-m.b}Z" fill="url(#hg)"/><path d="${path(I.p)}" fill="none" stroke="#F66C89" stroke-width="3" stroke-linejoin="round"/>`;
-  g+=`<circle cx="${X(0)}" cy="${Yp(100)}" r="4" fill="#013440" stroke="#F66C89" stroke-width="2"/><circle cx="${X(9)}" cy="${Yp(I.p[9])}" r="6" fill="#F66C89"/>`;
-  const tx=X(9)+(narrow?10:26);
-  g+=`<text x="${tx}" y="${Yp(I.p[9])+4}" font-family="IBM Plex Mono,monospace" font-size="${narrow?20:26}" fill="#F66C89">−34%</text><text x="${tx}" y="${Yp(I.p[9])+21}" font-family="IBM Plex Mono,monospace" font-size="11" fill="#C9D3DC">público</text>`;
-  g+=`<text x="${tx}" y="${Yp(I.f[9])-2}" font-family="IBM Plex Mono,monospace" font-size="11" fill="#9FB0C0">registrado −14%</text><text x="${tx}" y="${Yp(I.i[9])-18}" font-family="IBM Plex Mono,monospace" font-size="11" fill="#9FB0C0">informal −9%</text>`;
-  g+=`<text x="${m.l}" y="${H-4}" font-family="IBM Plex Mono,monospace" font-size="11" fill="#9FB0C0">2017</text><text x="${X(9)}" y="${H-4}" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="11" fill="#9FB0C0">2026</text>`;
-  sv.innerHTML=g};
- const ro=new ResizeObserver(draw);ro.observe(sv);}
+/* figuras de la cabecera y de la P.D. (assets/figuras.js) */
+{const cae=k=>Math.round(100-idx(D.med[k])[9]),pub=i=>Math.round(D.med.p[i]/D.med.f[i]*100);
+ const F=figuras({sueldos:[['Público',cae('p')],['Privado registrado',cae('f')],['Informal',cae('i')]],publico:[pub(0),pub(9)]});
+ animarFigura({caja:'header .marco-f',n:300,figura:F.sueldos});animarFigura({caja:'.pdn .marco-f',n:210,figura:F.pilas});}
 const pesos=v=>'$'+nf(v),veces=v=>nf(v,2)+'<span class="u"> veces</span>',ult=()=>k0===Y.length-1,es0=()=>k0===0;
 const dif=v=>{const d=Math.round((v-1)*100);return d?`${Math.abs(d)}% ${d<0?'menos':'más'} por mes`:'cobran lo mismo por mes'};
 /* sueldos */

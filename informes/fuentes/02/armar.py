@@ -10,6 +10,8 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 PIEZAS = AQUI / "piezas"
+ANIMACION = """<script src="../assets/puntos.js"></script><script src="../assets/figuras.js"></script><script src="../assets/informe.js"></script>
+"""
 
 
 def armar(salida):
@@ -18,6 +20,7 @@ def armar(salida):
     html = (
         pieza("cabeza.html")
         + pieza("cuerpo.html")
+        + ANIMACION
         + '<script type="application/json" id="data">\n'
         + json.dumps(datos, separators=(",", ":"))
         + "</script><script>\n"

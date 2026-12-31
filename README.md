@@ -8,6 +8,8 @@ Sitio de Posdata:, informes mensuales de sociología con datos, por Diego Tomás
 
 - `index.html`: la página principal (presentación, informes, servicios, sobre mí, contacto).
 - `assets/posdata.css`: colores, tipografías y estilos de la marca. Todas las páginas lo usan.
+- `assets/puntos.js`, `figuras.js` e `informe.js`: el motor de las personitas, las figuras que comparten el inicio y los informes, y el que las anima en cada informe.
+- `assets/informe.css`: la identidad de los informes (letra, logo, colores, cabecera y P.D.). Se carga después de los estilos propios de cada uno.
 - `informes/plantilla.html`: la plantilla de un informe. No se publica en el menú.
 - `informes/01.html`, `02.html`…: un archivo por informe.
 - `tecnica/`: piezas didácticas sobre cómo se hace un trabajo con datos (por ejemplo, `modelo-predictivo.html`). Van en el archivo de informes con la etiqueta "Técnica", sin número.
@@ -31,10 +33,11 @@ Regla: una sola cosa en rosa por pieza, el dato.
 
 ## Estética de los informes
 
-- Cabecera sobre Abismo, sin fila de cifras. Los círculos y las líneas decorativas van solo ahí.
-- Tablero claro sobre Abismo, con los mismos márgenes que la cabecera. Las cifras destacadas van solo en el tablero, alternan rosa y Abismo y cambian con los controles.
+- Cabecera sobre Abismo: a la izquierda, título y resumen; a la derecha, una figura de personitas con el dato principal. Sin círculos ni líneas decorativas.
+- Tablero claro sobre blanco. Las cifras destacadas van solo ahí, sobre Abismo, con la primera en rosa, y cambian con los controles.
+- Las figuras van en la cabecera y en la P.D. El tablero no se anima solo: se usa para leer y comparar.
 - En la computadora el tablero entra entero en la pantalla y mide lo mismo en todas las pestañas (probar desde 1024 × 640 y 1280 × 600). Si algo no entra, se acorta el texto o se saca contenido antes de achicar la letra. En el celular sigue el scroll normal.
-- Después del tablero, pocos apartados plegables sobre Abismo, sin anidar, y el P.D. El método va en un documento aparte.
+- Después del tablero, pocos apartados plegables sobre blanco, sin anidar, y el P.D. sobre Abismo. El método va en un documento aparte.
 - Pocas etiquetas sobre los títulos, solo las que informan.
 - Las negritas, leídas solas, forman un texto que se entiende de corrido.
 - En temas electorales, violeta para La Libertad Avanza.
@@ -42,10 +45,10 @@ Regla: una sola cosa en rosa por pieza, el dato.
 
 ## Página de inicio
 
-- La animación es una multitud que pasa de una figura a otra. Cada unidad son los dos puntos del logo hechos personita. Cuando la figura está armada, saludan en ola. `assets/puntos.js` es el motor y `assets/inicio.js` tiene las figuras y los datos (`DATOS`).
+- La animación es una multitud que pasa de una figura a otra. Cada unidad son los dos puntos del logo hechos personita. Cuando la figura está armada, saludan en ola. `assets/puntos.js` es el motor, `assets/figuras.js` tiene las figuras y `assets/inicio.js`, los datos (`DATOS`) y el recorrido.
 - Las secciones alternan abismo y blanco, para que se note dónde empieza cada una.
 - El mapa con la lupa de servicios está en `servicios()` de `assets/inicio.js`. Es un dibujo de la Argentina, no un dato: cada personita ocupa un pedazo de territorio.
 - El dato del N° 01 lo escribe `informes/fuentes/01/armar.py` en `index.html` con cada actualización mensual. Los demás se cambian en `DATOS` y en la frase de `index.html`.
-- Para sumar un informe: copiar un `<article class="informe-nota">`, ponerlo primero y darle una figura propia en `inicio.js`. Cada figura muestra un antes y un después con un dato del informe. Sumar también su remate en `.remates` (`data-de` con el nombre de la figura): un número que el gráfico no dice. El del N° 01 se calcula solo.
+- Para sumar un informe: copiar un `<article class="informe-nota">`, ponerlo primero y darle una figura propia en `figuras.js`. Cada figura muestra un antes y un después con un dato del informe. Sumar también su remate en `.remates` (`data-de` con el nombre de la figura): un número que el gráfico no dice. El del N° 01 se calcula solo.
 - Tipografías: Instrument Serif para títulos y cifras grandes, Instrument Sans para todo lo demás. Sin letra de máquina de escribir.
 - Lo que no usamos: tarjetas numeradas, barritas de color, etiquetas en mayúsculas sobre los títulos, flechas decorativas y contenido repetido.

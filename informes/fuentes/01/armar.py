@@ -32,6 +32,8 @@ AQUI = Path(__file__).resolve().parent
 DATOS = AQUI / "datos"
 PIEZAS = AQUI / "piezas"
 INFORMES = AQUI.parent.parent
+ANIMACION = """<script src="../assets/puntos.js"></script><script src="../assets/figuras.js"></script><script src="../assets/informe.js"></script>
+"""
 
 # Parámetros del informe. MES_PRECIOS es el último mes con salario: lo cambia actualizar.py --fijar-mes.
 MES_PRECIOS = "2026-09-01"   # los salarios reales se expresan en pesos de este mes
@@ -129,10 +131,12 @@ def armar(salida=None, igual=False):
             sys.exit("No se escribió nada. Reescribí esas frases en piezas/cuerpo.html y ajustá textos.py.")
     c = textos.cifras(v)
     datos["mes"], datos["eil"] = c["mes"], textos.para_graficos(eil)
+    datos["cubre"] = round(v["cob"])
     pieza = lambda nombre: (PIEZAS / nombre).read_text(encoding="utf-8")
     portada = dato_portada(datos["rem"], c["mes"], v["asal"], v["mono"])
     html = (
         completar(pieza("cabeza.html") + pieza("cuerpo.html"), c)
+        + ANIMACION
         + '<script type="application/json" id="data">\n'
         + json.dumps(datos, separators=(",", ":"), ensure_ascii=True)
         + "</script><script>\n"
