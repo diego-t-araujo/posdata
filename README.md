@@ -39,3 +39,8 @@ Regla: una sola cosa en rosa por pieza, el dato.
 - Las negritas, leídas solas, forman un texto que se entiende de corrido.
 - En temas electorales, violeta para La Libertad Avanza.
 - Las skills de diseño que usa Claude están en `.claude/skills/`.
+
+## Portada
+
+- La animación está en `assets/portada.js`: 300 puntos que forman "Pd:" y se reordenan con el dato de cada informe. Al actualizar un informe, cambiar los números en `DATOS` y la frase de su escena en `index.html`.
+- Tipografías: Instrument Serif para títulos y cifras grandes, Instrument Sans para todo lo demás. Sin letra de máquina de escribir.
