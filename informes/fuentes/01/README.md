@@ -32,7 +32,7 @@ Desde esta carpeta:
 python armar.py
 ```
 
-Escribe `informes/01.html`, la metodología y la fecha del informe en `index.html`. Necesita `pandas`.
+Escribe `informes/01.html`, la metodología y, en `index.html`, la fecha del informe y el dato de la animación de portada. Necesita `pandas`.
 
 ## Actualización mensual
 

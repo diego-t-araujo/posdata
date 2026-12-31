@@ -42,5 +42,5 @@ Regla: una sola cosa en rosa por pieza, el dato.
 
 ## Portada
 
-- La animación está en `assets/portada.js`: 300 puntos que forman "Pd:" y se reordenan con el dato de cada informe. Al actualizar un informe, cambiar los números en `DATOS` y la frase de su escena en `index.html`.
+- La animación está en `assets/portada.js`: 300 puntos que forman "Pd:" y se reordenan con el dato de cada informe. El dato del N° 01 lo escribe `informes/fuentes/01/armar.py` en `index.html` con cada actualización mensual. Para los demás, cambiar los números en `DATOS` y la frase de su escena en `index.html`.
 - Tipografías: Instrument Serif para títulos y cifras grandes, Instrument Sans para todo lo demás. Sin letra de máquina de escribir.

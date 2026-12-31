@@ -1,6 +1,6 @@
 /* Portada: 300 puntos que arman "Pd:" y después cuentan el dato de cada informe.
    Cada escena tiene dos pasos: cómo era antes y cómo es ahora.
-   Para actualizar una escena se cambian los datos de DATOS y el texto en index.html. */
+   El N° 01 se actualiza solo con su informe. Los demás se cambian en DATOS y en el texto de index.html. */
 {
 const DATOS = {
   // N° 03: votos en el balotaje, en %
@@ -8,8 +8,8 @@ const DATOS = {
            ahora: { anio: '2027, proyección', a: 50.1, na: 'Milei', nb: 'Kicillof' } },
   // N° 02: cuánto perdió el sueldo mediano real entre 2017 y 2026, en %
   sueldos: [['Público', 34], ['Privado registrado', 14], ['Informal', 9]],
-  // N° 01: salario mediano real, ago-2017 = 100, sin junio ni diciembre
-  mediana: [100,98.4,98.7,97.6,96.9,94,93.2,95.1,95.5,92,91.8,86.5,87.2,89.6,90.1,84.5,84.7,83.7,85.5,86.5,84.9,83.1,85.1,82,86,86.2,85.3,81.5,81.5,81.7,80.7,80.3,83.5,81.7,81,81.6,81.2,80.8,81.8,81.6,82.9,82.3,81.5,83.5,83.2,81.4,82.1,81.5,83.4,79.2,81.9,82.3,79.2,80.9,80,79.2,80.7,82.3,83.1,83.6,86,83.5,82.3,80.8,72.3,72.1,71.6,75.9,76.6,79.6,79.2,79,81.8,80.9,83,81,81,80.7,80.9,82.1,82.3,81.3,81.5,79.7,81.2,79.3,78,79.2,77.9,79,79.5,79.3]
+  // N° 01: salario mediano real, ago-2017 = 100, sin junio ni diciembre. Lo escribe informes/fuentes/01/armar.py en index.html
+  salario: JSON.parse(document.getElementById('datos-01').textContent)
 };
 const N = 300, G1 = 298, G2 = 299; // los dos últimos son los dos puntos de "Pd:"
 const ROSA = [246,108,137], PAPEL = [245,243,240], NIEBLA = [143,179,209], VIOLETA = [166,149,242], APAGADO = [86,107,129];
@@ -102,14 +102,14 @@ function formaSueldos(k) {
 }
 
 function formaMediana(k) {
-  const v = DATOS.mediana, s = escala(), an = Math.min(m.w, 540 * s) - 24 * s, x0 = m.x + (m.w - an) / 2, y0 = m.y + (m.h - 400 * s) / 2 + 84 * s;
-  const Y = q => y0 + (100 - q) * 8.2 * s, X = i => x0 + an * i / (v.length - 1), t = [], fin = v[v.length - 1], g = 5.4 * s;
-  for (let i = 0; i < v.length; i++) for (let f = 0; f < 3; f++) t.push({ x: X(i), y: Y(k ? v[i] : 100) + (f - 1) * g, r: Math.max(1.4, 2.5 * s), c: PAPEL });
+  const { mediana: v, mes } = DATOS.salario, filas = v.length * 3 <= G1 ? 3 : 2, alto = Math.min(8.2, 240 / (100 - Math.min(...v))), s = escala(), an = Math.min(m.w, 540 * s) - 24 * s, x0 = m.x + (m.w - an) / 2, y0 = m.y + (m.h - 400 * s) / 2 + 84 * s;
+  const Y = q => y0 + (100 - q) * alto * s, X = i => x0 + an * i / (v.length - 1), t = [], fin = v[v.length - 1], g = 5.4 * s;
+  for (let i = 0; i < v.length; i++) for (let f = 0; f < filas; f++) t.push({ x: X(i), y: Y(k ? v[i] : 100) + (f - (filas - 1) / 2) * g, r: Math.max(1.4, 2.5 * s), c: PAPEL });
   for (let i = 0; t.length < G1; i++) t.push({ x: x0 + an * (i + 1) / 23, y: y0, r: Math.max(1.2, 1.9 * s), c: k ? APAGADO : PAPEL });
   t.push({ x: X(0), y: y0, r: 9 * s, c: PAPEL }, { x: X(v.length - 1), y: Y(k ? fin : 100), r: 15 * s, c: ROSA });
   const rot = [{ s: 'Agosto de 2017', x: X(0) - 8 * s, y: y0 - 26 * s, c: PAPEL, al: 'left' }];
-  if (k) rot.push({ s: 'Septiembre de 2026', x: x0 + an + 8 * s, y: Y(fin) + 92 * s, c: PAPEL, al: 'right' },
-    { s: `−${Math.round(100 - fin)}%`, x: x0 + an + 8 * s, y: Y(fin) + 62 * s, c: ROSA, serif: 1, z: 48 * s, al: 'right' });
+  if (k) rot.push({ s: mes, x: x0 + an + 8 * s, y: Y(fin) + 92 * s, c: PAPEL, al: 'right' },
+    { s: `−${DATOS.salario.cae}%`, x: x0 + an + 8 * s, y: Y(fin) + 62 * s, c: ROSA, serif: 1, z: 48 * s, al: 'right' });
   return { t, rot };
 }
 const FORMAS = [formaPd, formaVotos, formaSueldos, formaMediana];

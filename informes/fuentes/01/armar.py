@@ -14,7 +14,8 @@ Qué hace:
 
 4. Reemplaza cada {{clave}} de las piezas por la cifra que calcula textos.py, y controla que lo que
    dicen los títulos y los análisis siga siendo cierto. Si no, avisa qué frase falla y no escribe nada.
-5. Al armar 01.html, también escribe la metodología y la fecha del informe en la página de inicio.
+5. Al armar 01.html, también escribe la metodología y, en la página de inicio, la fecha del informe
+   y el dato de la animación de portada.
 
 Requiere pandas.
 """
@@ -102,6 +103,15 @@ def completar(texto, c):
     return re.sub(r"{{(\w+)}}", lambda m: c[m[1]], texto)
 
 
+def dato_portada(rem, mes):
+    """Salario mediano real para la animación de portada: ago-2017 = 100, sin los meses de aguinaldo."""
+    s = [v for d, v in zip(rem["d"], rem["med"]) if d >= "2017-08" and d[5:] not in ("06", "12")]
+    cae = round(100 - s[-1] / s[0] * 100)
+    if cae <= 0:
+        sys.exit("No se escribió nada. El salario ya no está por debajo de agosto de 2017: reescribí la escena del N° 01 en index.html y portada.js.")
+    return {"mes": mes[0].upper() + mes[1:], "cae": cae, "mediana": [round(v / s[0] * 100, 1) for v in s]}
+
+
 def armar(salida=None, igual=False):
     tablas = leer()
     eil = json.loads((DATOS / "eil.json").read_text(encoding="utf-8"))
@@ -117,6 +127,7 @@ def armar(salida=None, igual=False):
     c = textos.cifras(v)
     datos["mes"], datos["eil"] = c["mes"], textos.para_graficos(eil)
     pieza = lambda nombre: (PIEZAS / nombre).read_text(encoding="utf-8")
+    portada = dato_portada(datos["rem"], c["mes"])
     html = (
         completar(pieza("cabeza.html") + pieza("cuerpo.html"), c)
         + '<script type="application/json" id="data">\n'
@@ -133,6 +144,13 @@ def armar(salida=None, igual=False):
         texto, cambios = re.subn(r'(<span class="num">N° 01</span>.*?<span class="fecha">)[^<]*', rf"\g<1>Datos a {c['mes']}", inicio.read_text(encoding="utf-8"), count=1, flags=re.S)
         if cambios != 1:
             sys.exit("No encontré el informe N° 01 en index.html.")
+        for patron, valor in [
+            (r'(<script type="application/json" id="datos-01">)[^<]*', json.dumps(portada, separators=(",", ":"), ensure_ascii=False)),
+            (r'(<span id="cae-01">)[^<]*', f"{portada['cae']}%"),
+        ]:
+            texto, cambios = re.subn(patron, lambda m: m[1] + valor, texto, count=1)
+            if cambios != 1:
+                sys.exit("No encontré el dato del N° 01 en la portada (index.html).")
         inicio.write_text(texto, encoding="utf-8")
     return destino
 
