@@ -3,6 +3,7 @@
    Mientras viaja es una bolita. Al llegar, se para.
    Una figura es una función (caja, paso) que devuelve { t: [{x, y, r, c, g, h}], rot: [rótulos] }:
    r es el radio del cuerpo, g la inclinación, h: 0 deja un punto solo y saluda: true la deja saludando siempre.
+   gira: {x, y} hace que gire alrededor de ese hombro, para que un brazo hecho de gente también salude.
    Cuando la figura está armada, la gente hace la ola: saludan una detrás de la otra. También saludan al cursor. */
 const CABEZA = .7, CUELLO = .24, TORSO = 2.05; // en radios del cuerpo
 const ROSA = [246,108,137], PAPEL = [245,243,240], NIEBLA = [143,179,209], VIOLETA = [166,149,242],
@@ -10,6 +11,8 @@ const ROSA = [246,108,137], PAPEL = [245,243,240], NIEBLA = [143,179,209], VIOLE
 const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 const suave = u => u < .5 ? 8 * u ** 4 : 1 - (-2 * u + 2) ** 4 / 2;
 const caida = u => u < .72 ? (u / .72) ** 2 : 1 - .07 * (1 - ((u - .86) / .14) ** 2); // cae y rebota apenas
+// Agita tres veces, descansa con la mano arriba y vuelve a empezar. Es el mismo saludo del logo (posdata.css)
+const saludo = (s, vuelta) => { const c = Math.max(0, s) % vuelta / vuelta / .75; return c < 1 ? Math.sin(c * 6 * Math.PI) : 0; };
 
 class Puntos {
   /* zona: sección que ocupa el lienzo. marco: caja donde va la figura. fijos: cuántos puntos del final conservan su lugar */
@@ -62,7 +65,7 @@ class Puntos {
     }
     const viejos = new Set(this.rotulos.filter(r => r.o > .5).map(r => r.s));
     this.rotulos = rot.map(r => ({ ...r, o: salto || (mismo && viejos.has(r.s)) ? 1 : 0, t0: ahora + (mismo ? 520 : 900) }));
-    this.figura = figura; this.paso = paso;
+    this.figura = figura; this.paso = paso; this.armada = ahora + 1800;
     // Dos olas: una al terminar de armarse y otra un rato después
     clearTimeout(this.repite); this.ola = 0;
     if (paso && !quieto.matches) {
@@ -85,11 +88,7 @@ class Puntos {
       if (q.t?.saluda) {
         const s = quieto.matches ? 9e9 : ahora - q.t0 - q.dur;
         brazo = Math.max(brazo, suave(Math.min(1, Math.max(0, s / 520))));
-        // Saluda siempre: tres veces, descansa con la mano arriba y sigue. Es el mismo saludo del logo (posdata.css)
-        if (!quieto.matches) {
-          const c = Math.max(0, s - 520) % 2400 / 1800; vivo = true;
-          if (c < 1) agita = Math.sin(c * 6 * Math.PI) * .31;
-        }
+        if (!quieto.matches) { vivo = true; agita = saludo(s - 520, 2400) * .31; }
       }
     }
     const alto = r * (2 + (TORSO - 2) * h), pie = r * (1 - .62 * h), sube = r * (CABEZA * 2 + CUELLO) * h, top = (sube - alto) / 2; // top: hombros
@@ -120,6 +119,11 @@ class Puntos {
         const viaja = Math.min(1, Math.hypot(ex, ey) / 40), dh = d.h ?? 1;
         q.g = o.g + ((d.g || 0) - o.g) * e; q.h = (o.h + (dh - o.h) * e) * (1 - Math.sin(Math.PI * e) * viaja);
         for (let i = 0; i < 3; i++) q.c[i] = o.c[i] + (d.c[i] - o.c[i]) * e;
+      }
+      if (q.t?.gira && !quieto.matches) {
+        vivo = true;
+        const { gira, x, y } = q.t, an = saludo(ahora - this.armada, 3200) * .2;
+        if (an) { const c = Math.cos(an), s = Math.sin(an), dx = x - gira.x, dy = y - gira.y; q.x = gira.x + dx * c - dy * s; q.y = gira.y + dx * s + dy * c; q.g = an; }
       }
       // El cursor aparta los puntos, que vuelven con un resorte
       let fx = -q.dx * .09, fy = -q.dy * .09;

@@ -240,13 +240,16 @@ function contacto() {
     const R = Math.min(m.w / 3.6, m.h / 4.1), g = R / 8, v = g * FILA, t = [], cx = m.x + m.w / 2 - R * .4, hombros = m.y + m.h - 2.3 * R;
     // Hombro y mano del brazo levantado
     const hx = .72 * R, hy = .62 * R, bx = hx + .78 * R, by = hy - 1.75 * R, lb = Math.hypot(bx - hx, by - hy);
-    const adentro = (x, y) => {
-      if (Math.hypot(x, y + 1 * R) < .72 * R) return true;
-      if (Math.abs(x) < R && y > 0 && y < 2.2 * R) return y > R || Math.hypot(x, y - R) < R;
+    const cuerpo = (x, y) => Math.hypot(x, y + 1 * R) < .72 * R || (Math.abs(x) < R && y > 0 && y < 2.2 * R && (y > R || Math.hypot(x, y - R) < R));
+    const brazo = (x, y) => {
       const u = Math.max(0, Math.min(1, ((x - hx) * (bx - hx) + (y - hy) * (by - hy)) / lb ** 2));
       return Math.hypot(x - hx - u * (bx - hx), y - hy - u * (by - hy)) < .25 * R;
     };
-    for (let y = -2 * R; y < 2.3 * R; y += v) for (let x = -8 * g; x < 2 * R; x += g) if (adentro(x, y)) t.push(punto(cx + x, hombros + y, g * RADIO, ROSA));
+    for (let y = -2 * R; y < 2.3 * R; y += v) for (let x = -8 * g; x < 2 * R; x += g) {
+      if (cuerpo(x, y)) t.push(punto(cx + x, hombros + y, g * RADIO, ROSA));
+      // La gente del brazo saluda, y el brazo entero también
+      else if (brazo(x, y)) t.push(punto(cx + x, hombros + y, g * RADIO, ROSA, { saluda: true, gira: { x: cx + hx, y: hombros + hy } }));
+    }
     return { t };
   };
   const ver = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ver.disconnect(); f.ir(gente, 1); } }, { threshold: .5 });
