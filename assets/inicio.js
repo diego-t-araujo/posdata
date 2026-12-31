@@ -57,8 +57,7 @@ function pd(m) {
   return { t, rot: [] };
 }
 
-function votos(m, k, claro) {
-  const VIO = claro ? VIOLETA_OSC : VIOLETA, TIN = claro ? ABISMO : PAPEL, ROS = claro ? ROSA_OSC : ROSA;
+function votos(m, k) {
   const d = k ? DATOS.votos.ahora : DATOS.votos.antes, filas = 4, total = 100, s = Math.min(m.w / 500, m.h / 330);
   const R = 236 * s, r0 = 104 * s, cx = m.x + m.w / 2, cy = m.y + m.h / 2 + 96 * s, radios = [], sitios = [];
   for (let f = 0; f < filas; f++) radios.push(r0 + (R - r0) * f / (filas - 1));
@@ -70,13 +69,13 @@ function votos(m, k, claro) {
   });
   sitios.sort((a, b) => b[0] - a[0] || a[1] - b[1]);
   const corte = Math.round(total * d.a / 100);
-  const t = sitios.map(([a, r], i) => ({ x: cx + Math.cos(a) * r, y: cy - Math.sin(a) * r, r: 5.8 * s, c: i < corte ? VIO : ROS }));
+  const t = sitios.map(([a, r], i) => ({ x: cx + Math.cos(a) * r, y: cy - Math.sin(a) * r, r: 5.8 * s, c: i < corte ? VIOLETA : ROSA }));
   const f = v => v.toFixed(1).replace('.', ','), y = cy + 34 * s;
   return { t, rot: [
-    ...(d.nota ? [{ s: d.nota, x: cx, y: cy - 2 * s, c: TIN, al: 'center' }] : []),
-    { s: d.anio, x: cx, y: cy - 8 * s - (d.nota ? 16 : 0), c: TIN, z: 30 * s, al: 'center', w: 180 * s },
-    { s: `${d.na} ${f(d.a)}%`, x: cx - R, y, c: VIO, al: 'left' },
-    { s: `${d.nb} ${f(100 - d.a)}%`, x: cx + R, y, c: ROS, al: 'right' } ] };
+    ...(d.nota ? [{ s: d.nota, x: cx, y: cy - 2 * s, c: PAPEL, al: 'center' }] : []),
+    { s: d.anio, x: cx, y: cy - 8 * s - (d.nota ? 16 : 0), c: PAPEL, z: 30 * s, al: 'center', w: 180 * s },
+    { s: `${d.na} ${f(d.a)}%`, x: cx - R, y, c: VIOLETA, al: 'left' },
+    { s: `${d.nb} ${f(100 - d.a)}%`, x: cx + R, y, c: ROSA, al: 'right' } ] };
 }
 
 function sueldos(m, k) {
@@ -107,16 +106,16 @@ function mediana(m, k) {
     { s: `−${DATOS.salario.cae}%`, x: x0 + an + 8 * s, y: Y(fin) + 62 * s, c: ROSA, z: 48 * s, al: 'right' });
   return { t, rot };
 }
-/* ---------- Figuras de los informes, sobre fondo rosado ---------- */
+/* ---------- Figuras de los informes, cada una sobre su color (.figura-fija en posdata.css) ---------- */
 const punto = (x, y, r, c, mas) => ({ x, y, r, c, ...mas });
 
 // Las personas y los hogares van con personitas, en una celda más alta que ancha. La plata y los lugares, con puntos
 const RADIO = .34, FILA = 1.62, PUNTO = .37;
 
 // N° 03: el mismo gráfico de votos de la portada
-const balotaje = (m, k) => votos(m, k, true);
+const balotaje = votos;
 
-// Vivienda: una casa hecha de hogares sin casa propia; en rosa, la parte que puede pagar el lote
+// Vivienda: una casa hecha de hogares sin casa propia; en claro, la parte que puede pagar el lote
 function casa(m, k) {
   const sitios = [];
   [3, 7, 11, 15, 19, 23].forEach((n, f) => { for (let i = 0; i < n; i++) sitios.push([i - (n - 1) / 2, f]); });
@@ -124,45 +123,45 @@ function casa(m, k) {
   const g = Math.min(m.w / 23, m.h / (12 * FILA)), cx = m.x + m.w / 2, oy = m.y + (m.h - 11 * FILA * g) / 2;
   const pagan = Math.round(sitios.length * DATOS.vivienda.pagan / DATOS.vivienda.hogares);
   // Los que pueden, repartidos parejo por toda la casa
-  return { t: sitios.map(([x, f], i) => punto(cx + x * g, oy + f * FILA * g, g * RADIO, k && (i * pagan) % sitios.length < pagan ? ROSA_OSC : ABISMO)) };
+  return { t: sitios.map(([x, f], i) => punto(cx + x * g, oy + f * FILA * g, g * RADIO, k && (i * pagan) % sitios.length < pagan ? PAPEL : ABISMO)) };
 }
 
 // Modelo: de cada 100 condados, los que falló cada forma de predecir
 function errores(m, k) {
-  const g = Math.min(20, m.w / 19), t = [], rot = [];
+  const g = Math.min(30, m.w / 18), t = [], rot = [];
   if (!k) {
     const v = g, oy = m.y + (m.h - 6 * v) / 2;
-    for (let i = 0; i < 100; i++) t.push(punto(m.x + g * (i % 17 + .5), oy + Math.floor(i / 17) * v, g * PUNTO, ABISMO, { h: 0 }));
-    return { t, rot: [{ s: 'De cada 100 condados…', x: m.x, y: oy - v, c: ABISMO }] };
+    for (let i = 0; i < 100; i++) t.push(punto(m.x + g * (i % 17 + .5), oy + Math.floor(i / 17) * v, g * PUNTO, PAPEL, { h: 0 }));
+    return { t, rot: [{ s: 'De cada 100 condados…', x: m.x, y: oy - v, c: PAPEL }] };
   }
-  const alto = Math.min(m.h / 3, 84), oy = m.y + (m.h - alto * 3) / 2;
+  const alto = Math.min(m.h / 3, 120), oy = m.y + (m.h - alto * 3) / 2;
   DATOS.modelo.forEach(([nombre, v], l) => {
     const y = oy + l * alto + 26, n = 100 - Math.round(v);
-    for (let i = 0; i < n; i++) t.push(punto(m.x + g * (i + .5), y + 22, g * PUNTO, ROSA_OSC, { h: 0 }));
-    rot.push({ s: `${nombre}: ${n} errores`, x: m.x, y, c: ABISMO });
+    for (let i = 0; i < n; i++) t.push(punto(m.x + g * (i + .5), y + 14 + g * .6, g * PUNTO, PAPEL, { h: 0 }));
+    rot.push({ s: `${nombre}: ${n} errores`, x: m.x, y, c: PAPEL });
   });
   return { t, rot };
 }
 
 // N° 02: el sueldo público contra el privado registrado, que vale 100 en los dos momentos
 function pilas(m, k) {
-  const g = Math.min(17, m.w / 24, m.h / 13.5), v = g, piso = m.y + (m.h + 11 * v) / 2 - v * .6, x1 = m.x + m.w / 2 - 11.5 * g, x2 = x1 + 14 * g;
+  const g = Math.min(26, m.w / 24, m.h / 13.5), v = g, piso = m.y + (m.h + 11 * v) / 2 - v * .6, x1 = m.x + m.w / 2 - 11.5 * g, x2 = x1 + 14 * g;
   const pila = (x, n, c) => Array.from({ length: n }, (_, i) => punto(x + (i % 10) * g, piso - Math.floor(i / 10) * v, g * PUNTO, c, { h: 0 }));
-  const pub = DATOS.publico[k ? 1 : 0], t = pila(x1, DATOS.publico[0], ROSA_OSC).map((q, i) => i < pub ? q : { ...q, r: 0, y: piso });
-  return { t: [...t, ...pila(x2, 100, ABISMO)], rot: [
-    { s: 'Estado', x: x1 - g * .4, y: piso + g * 1.6 + 16, c: ROSA_OSC }, { s: 'Privado registrado', x: x2 - g * .4, y: piso + g * 1.6 + 16, c: ABISMO },
-    { s: k ? '2026' : '2017', x: x1 - g * .4, y: piso - 11 * v, c: ABISMO, z: 32 } ] };
+  const pub = DATOS.publico[k ? 1 : 0], t = pila(x1, DATOS.publico[0], ROSA).map((q, i) => i < pub ? q : { ...q, r: 0, y: piso });
+  return { t: [...t, ...pila(x2, 100, PAPEL)], rot: [
+    { s: 'Estado', x: x1 - g * .4, y: piso + g * 1.6 + 16, c: ROSA }, { s: 'Privado registrado', x: x2 - g * .4, y: piso + g * 1.6 + 16, c: PAPEL },
+    { s: k ? '2026' : '2017', x: x1 - g * .4, y: piso - 11 * v, c: PAPEL, z: 44 } ] };
 }
 
 // N° 01: cuánto cambió cada forma de trabajo desde nov-2023; cada personita son 10 mil
 function empleo(m, k) {
   const { asal, mono } = DATOS.salario, a = Math.round(asal / 10), b = Math.round(mono / 10), col = 8, fa = Math.ceil(a / col), fb = Math.ceil(b / col);
-  const g = Math.min(17, m.w / 21, (m.h - 90) / ((fa + fb) * FILA + 1)), v = g * FILA, linea = m.y + 45 + fb * v + g * .5, x1 = m.x + (m.w - 19 * g) / 2, x2 = x1 + 12 * g, t = [];
-  for (let i = 0; i < a; i++) t.push(punto(x1 + (i % col) * g, k ? linea + v * (Math.floor(i / col) + .65) : linea - v * (Math.floor(i / col) + .6), g * RADIO, k ? ROSA_OSC : ABISMO, { cae: k }));
+  const g = Math.min(28, m.w / 21, (m.h - 110) / ((fa + fb) * FILA + 1)), v = g * FILA, linea = m.y + 50 + fb * v + g * .5, x1 = m.x + (m.w - 19 * g) / 2, x2 = x1 + 12 * g, t = [];
+  for (let i = 0; i < a; i++) t.push(punto(x1 + (i % col) * g, k ? linea + v * (Math.floor(i / col) + .65) : linea - v * (Math.floor(i / col) + .6), g * RADIO, k ? PAPEL : ABISMO, { cae: k }));
   for (let i = 0; i < b; i++) t.push(punto(x2 + (i % col) * g, linea - v * (k ? Math.floor(i / col) + .6 : 0), k ? g * RADIO : 0, ABISMO));
   const rot = [{ linea: [x1 - g, linea, 21 * g, 1.5], c: ABISMO, s: 'línea' }];
-  if (k) rot.push({ s: `−${asal} mil`, x: x1 - g * .4, y: linea + fa * v + 38, c: ROSA_OSC, z: 32 }, { s: 'Asalariados', x: x1 - g * .4, y: linea - 14, c: ABISMO },
-    { s: `+${mono} mil`, x: x2 - g * .4, y: linea - fb * v - 14, c: ABISMO, z: 32 }, { s: 'Monotributistas', x: x2 - g * .4, y: linea + 26, c: ABISMO });
+  if (k) rot.push({ s: `−${asal} mil`, x: x1 - g * .4, y: linea + fa * v + 46, c: ABISMO, z: 44 }, { s: 'Asalariados', x: x1 - g * .4, y: linea - 14, c: ABISMO },
+    { s: `+${mono} mil`, x: x2 - g * .4, y: linea - fb * v - 14, c: ABISMO, z: 44 }, { s: 'Monotributistas', x: x2 - g * .4, y: linea + 26, c: ABISMO });
   return { t, rot };
 }
 
@@ -193,12 +192,13 @@ function portada() {
 
 /* ---------- Informes: la misma multitud cambia con el informe que estás leyendo ---------- */
 function informes() {
-  const FIG = { balotaje, casa, errores, pilas, empleo }, notas = todos('.informe-nota'), f = new Puntos({ lienzo: uno('#puntos-informes'), zona: uno('.figura-fija'), marco: uno('#marco-informes'), n: N, reposo: CELESTE });
+  const FIG = { balotaje, casa, errores, pilas, empleo }, notas = todos('.informe-nota'), f = new Puntos({ lienzo: uno('#puntos-informes'), zona: uno('.figura-fija'), marco: uno('#marco-informes'), n: N });
   let activa = null, reloj = 0, vista = false;
   const entrar = nota => {
     if (nota === activa) return;
     activa = nota; clearTimeout(reloj);
     notas.forEach(n => n.classList.toggle('activa', n === nota));
+    uno('.figura-fija').dataset.figura = nota.dataset.figura;
     const g = FIG[nota.dataset.figura];
     if (quieto.matches) return f.ir(g, 1);
     f.ir(g, 0); reloj = setTimeout(() => f.ir(g, 1), 1900);

@@ -54,12 +54,11 @@ section{padding:112px 0}
 h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5vw,60px);line-height:1.03;letter-spacing:-.015em;margin:0;text-wrap:balance}
 h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margin:0}
 
-/* Informes: se pasan de costado; la figura queda en su lugar y cambia con cada uno */
-.informes{display:flex;align-items:center;min-height:calc(100svh - 69px);background:var(--rosado);padding:40px 0}
-.informes>.wrap{width:100%}
+/* Informes: el texto se pasa de costado; al lado, un bloque de color hasta el borde que cambia con cada uno */
+.informes{padding:0;background:var(--rosado)}
+.informes .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:72px;min-height:max(560px,min(calc(100svh - 69px),860px))}
 .informes :focus-visible{outline-color:var(--abismo)}
-.informes .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:64px}
-.encabezado{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.encabezado{grid-column:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:40px}
 .pasar{display:flex;gap:8px}
 .pasar button{width:52px;height:52px;padding:0;border:0;border-radius:50%;background:var(--abismo);color:var(--papel);cursor:pointer;transition:transform 160ms var(--sale),opacity 200ms ease}
 .pasar button:active{transform:scale(.95)}
@@ -67,9 +66,9 @@ h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margi
 .pasar svg{display:block;width:24px;height:24px;margin:auto;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .notas{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
 .notas::-webkit-scrollbar{display:none}
-.informe-nota{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;height:clamp(400px,calc(100svh - 330px),520px);padding-right:32px}
+.informe-nota{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;padding:24px 16px 24px 0}
 .informe-nota>*{margin:0}
-.informe-nota h3{font-size:clamp(32px,3.9vw,52px);line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
+.informe-nota h3{font-size:clamp(32px,3.6vw,50px);line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
 .informe-nota h3 a{color:inherit;text-decoration:none}
 .informe-nota p{font-size:18px;line-height:1.5;max-width:480px}
 .informe-nota .dato-nota{font-size:16px}
@@ -77,10 +76,12 @@ h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margi
 .leer{display:inline-flex;align-items:center;min-height:44px;font-size:18px;font-weight:600;text-underline-offset:5px;text-decoration-thickness:2px}
 .informes .leer,.seguir a{color:var(--abismo)}
 .seguir a{white-space:nowrap}
-.seguir{grid-column:1/-1;margin:16px 0 0;font-size:17px}
-.figura-fija{position:relative;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.seguir{grid-column:1;margin:0;padding-bottom:36px;font-size:17px}
+.figura-fija{grid-column:2;grid-row:1/-1;position:relative;margin-right:calc((100% - 50vw) + 36px);background:var(--abismo);transition:background-color 600ms ease;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #puntos-informes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#marco-informes{position:absolute;inset:0;margin:auto;width:min(100%,400px);height:min(82%,350px)}
+.figura-fija[data-figura=casa],.figura-fija[data-figura=empleo]{background:var(--rosa)}
+.figura-fija[data-figura=errores]{background:var(--rosa-texto)}
+#marco-informes{position:absolute;inset:0;margin:auto;width:min(84%,600px);height:min(80%,560px)}
 @media (hover:hover) and (pointer:fine){
   .lectura a:hover,.contacto .canales a:hover{color:var(--rosa)}
   .informe-nota h3 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
@@ -94,17 +95,17 @@ h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margi
 .pd .fuente{font-size:13px;color:var(--tinta-suave-osc)}
 
 /* Servicios */
-.servicios{background:var(--abismo);color:var(--papel)}
 .servicios h2{max-width:820px}
 .oficio{margin:72px 0 0;display:grid;gap:28px;padding-left:calc(100% * 5 / 12)}
 .oficio p{margin:0;font-size:clamp(20px,2vw,24px);line-height:1.4;text-wrap:pretty}
-.oficio .para{margin-top:20px;font-size:18px;color:var(--tinta-suave-osc)}
-.oficio a{color:var(--rosa);font-weight:600;text-underline-offset:4px}
+.oficio .para{margin-top:20px;font-size:18px;color:var(--pizarra)}
+.oficio a{color:var(--rosa-texto);font-weight:600;text-underline-offset:4px}
 
 /* Sobre mí */
+.sobre-mi{background:var(--rosado)}
 .sobre-mi .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px}
 .sobre-mi p{margin:0 0 20px;font-size:20px;line-height:1.5;max-width:600px}
-.sobre-mi .estudios{font-size:17px;color:var(--pizarra);margin:32px 0 0}
+.sobre-mi .estudios{font-size:17px;margin:32px 0 0}
 
 /* Contacto */
 .contacto{background:var(--abismo);color:var(--papel)}
@@ -123,13 +124,13 @@ footer .logo{font-size:28px;color:var(--papel)}
   .hero .wrap,.contacto .wrap,.sobre-mi .wrap{grid-template-columns:minmax(0,1fr)}
   .hero .wrap{gap:24px;min-height:0}
   #marco{height:min(80vw,440px)}
-  .informes{padding:48px 0}
-  .informes .wrap{display:flex;flex-direction:column}
-  .figura-fija{order:1;height:min(76vw,320px);margin-top:16px}
-  #marco-informes{width:min(100%,340px);height:92%}
+  .informes .wrap{display:flex;flex-direction:column;min-height:0}
+  .encabezado{padding:36px 0 20px}
+  .figura-fija{order:1;height:min(96vw,420px);margin:0 -24px}
+  #marco-informes{width:min(84%,440px);height:84%}
   .notas{order:2}
-  .seguir{order:3}
-  .informe-nota{height:auto;justify-content:flex-start;gap:14px;padding:28px 8px 0 0}
+  .seguir{order:3;padding:12px 0 40px}
+  .informe-nota{justify-content:flex-start;gap:14px;padding:28px 8px 16px 0}
   .oficio{padding-left:0;margin-top:40px}
   #marco-contacto{height:300px}
 }
