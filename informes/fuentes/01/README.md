@@ -9,6 +9,7 @@ Todo lo necesario para volver a armar `informes/01.html` y para preparar el info
 | `armar.py` | Arma el informe. Lee los datos, calcula las series y une las piezas en un solo HTML. |
 | `textos.py` | Calcula las cifras de los textos y controla que lo que dicen los títulos y análisis siga siendo cierto. |
 | `actualizar.py` | Baja los datos nuevos (API del INDEC, planillas de SIPA y EIL), los controla contra los publicados y reescribe los CSV. |
+| `sql_bigquery.py` | Escribe el SQL que pone al día la tabla de BigQuery. |
 | `actualizar_01.ipynb` | Lo mismo en un cuaderno de Colab, con descarga del borrador y carga opcional en BigQuery. |
 | `piezas/cabeza.html` | Estilos: identidad Posdata: y la estética del informe de Mercedes, como en el N° 03 (tablero claro sobre Abismo, KPI alternados, apartados sobre Abismo). |
 | `piezas/cuerpo.html` | Textos: cabecera, tablero de una pantalla (empleo, contrataciones, sueldos, canasta, brecha), tres apartados plegables, enlace a la metodología y P.D. |
@@ -41,7 +42,7 @@ La misma página se actualiza todos los meses, con la fecha de los datos a la vi
 2. **Datos.** `python actualizar.py --api --bajar /tmp/planillas --fijar-mes --exportar /tmp/base_01.csv`. Busca solo las últimas planillas de SIPA y EIL. Con `--probar` muestra los cambios sin guardar. La clave de la API va en la variable `INDEC_API_TOKEN`, nunca en el repo.
 3. **Página.** `python armar.py`. Las cifras de los textos se calculan solas. Si un título o un análisis dejó de ser cierto, avisa cuál y no escribe nada: se reescribe esa frase en `piezas/cuerpo.html`, se ajusta la afirmación en `textos.py` y se corre de nuevo.
 4. **Publicar.** Subir a `main`. La corrida mensual de Claude publica sola.
-5. **Base.** El CSV del paso 2 se carga en la tabla `informes.posdata_01` de BigQuery. BigQuery solo guarda: el cálculo corre en Claude o en Colab.
+5. **Base.** `python sql_bigquery.py REF` escribe el SQL que pone al día la tabla `informes.posdata_01`, con `REF` = el último commit ya cargado. Con `--control` da las filas y sumas para verificar. Desde Colab se carga el CSV del paso 2. BigQuery solo guarda: el cálculo corre en Claude o en Colab.
 
 [Abrir el cuaderno en Colab](https://colab.research.google.com/github/diego-t-araujo/posdata/blob/main/informes/fuentes/01/actualizar_01.ipynb)
 
