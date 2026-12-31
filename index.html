@@ -7,7 +7,7 @@
 <meta name="description" content="Posdata: informes mensuales de sociología con datos, por Diego Tomás Araujo Poumé. Ah, y una cosa más: el dato.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="assets/posdata.css">
 </head>
 <body>
@@ -28,163 +28,116 @@
 
 <main>
   <section class="hero" id="inicio" aria-label="Presentación">
+    <canvas id="puntos" aria-hidden="true"></canvas>
     <div class="wrap">
-      <span class="etiqueta antetitulo">Informes mensuales · Sociología con datos</span>
-      <h1 class="titular">Lo que los datos dicen sobre cómo vivimos.</h1>
-      <p class="intro">¿Qué hay detrás de los números que leés todos los días? Cada mes, una pregunta. Los datos para responderla. Y al final, el dato que cambia la lectura.</p>
-      <div class="acciones">
-        <a class="boton boton-rosa boton-grande" href="#informes">Ver los informes</a>
-        <a class="enlace-secundario" href="#servicios">¿Necesitás datos para tu proyecto? →</a>
+      <div class="presentacion">
+        <h1 class="titular">Lo que los datos dicen sobre cómo vivimos.</h1>
+        <p class="intro">Soy sociólogo. Una vez por mes elijo una pregunta sobre trabajo, sueldos o política y la respondo con datos.</p>
+        <a class="boton boton-rosa" href="#informes">Ver los informes</a>
       </div>
-      <p class="slogan">Ah, y una cosa más: <em>el dato.</em></p>
+      <div class="escenario">
+        <button type="button" id="marco" aria-label="Ver el dato siguiente"></button>
+        <div class="lectura">
+          <p class="slogan activa">Ah, y una cosa más: <em>el dato.</em></p>
+          <p>En 2023 Milei sacó 55,7%. Para 2027, el modelo ve un balotaje empatado. <a href="informes/03.html">Leer el N° 03</a></p>
+          <p>El sueldo público compra 34% menos que en 2017. Es el que más perdió. <a href="informes/02.html">Leer el N° 02</a></p>
+          <p>El salario mediano registrado compra <span id="cae-01">21%</span> menos que en agosto de 2017. <a href="informes/01.html">Leer el N° 01</a></p>
+        </div>
+        <p class="pista"><span class="raton">Hacé clic en</span><span class="dedo">Tocá</span> la figura para seguir mirando</p>
+      </div>
     </div>
   </section>
 
-  <section id="informes" aria-labelledby="t-informes">
+  <section class="informes" id="informes" aria-labelledby="t-informes">
     <div class="wrap">
-      <div class="titulo-seccion">
-        <span class="barra" aria-hidden="true"></span>
-        <h2 id="t-informes">Último informe</h2>
-      </div>
-
-      <article class="destacado">
-        <div class="texto">
-          <span class="etiqueta meta">N° 03 · Diciembre 2026</span>
-          <h3>Un modelo que predijo 2023 con un punto de error ve el balotaje de 2027 empatado</h3>
-          <p class="bajada">¿Qué pasaría en 2027? Un modelo que aprendió cómo votaron los departamentos del país en 2015, 2019 y 2023 proyecta el balotaje Milei–Kicillof: mapa por departamento, quiénes cambiarían de lado, cada provincia, si se vota con el bolsillo y qué tan firme es el resultado.</p>
-          <div><a class="boton boton-rosa" href="informes/03.html">Leer informe completo</a></div>
+      <div class="encabezado">
+        <h2 id="t-informes">Los informes</h2>
+        <div class="pasar">
+          <button type="button" data-paso="-1" aria-label="Informe anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+          <button type="button" data-paso="1" aria-label="Informe siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
         </div>
-        <aside class="pd pd-grafico" aria-label="Posdata del informe">
-          <span class="etiqueta">P.D.</span>
-          <div class="votos">
-            <img src="informes/img/portada-03-votos.svg" width="444" height="232" alt="Cien puntos en semicírculo: 50 de Milei y 50 de Kicillof.">
-            <span class="cifra">50,1<small>%</small></span>
-          </div>
-          <div class="votos-rot"><span><b>Milei</b> 50,1</span><span><b>Kicillof</b> 49,9</span></div>
-          <p>El modelo ve un empate en 2027.<br>En 2023, Milei sacó 55,7%.</p>
-        </aside>
-      </article>
-
-      <a class="tecnica-aviso" href="tecnica/estudio-mercado-vivienda.html" style="display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;margin-top:48px;padding:20px 24px;border-left:3px solid var(--rosa);background:#fff;color:inherit;text-decoration:none">
-        <span class="etiqueta" style="color:var(--pizarra)">También en Posdata: técnica</span>
-        <span style="font-family:'Instrument Serif',serif;font-size:24px;line-height:1.2;flex:1 1 320px">Estudio de mercado de vivienda: modelo hedónico y SAE</span>
-        <span style="font-family:var(--mono);font-size:14px;color:#C7375A">Leer →</span>
-      </a>
-
-      <div class="titulo-seccion" style="margin-top:80px">
-        <h2>Todos los informes</h2>
       </div>
-      <ul class="archivo">
-        <li>
-          <a href="informes/03.html">
-            <span class="num">N° 03</span>
-            <h3>Un modelo que predijo 2023 con un punto de error ve el balotaje de 2027 empatado</h3>
-            <span class="fecha">Diciembre 2026</span>
-          </a>
-        </li>
-        <li>
-          <a href="tecnica/estudio-mercado-vivienda.html">
-            <span class="num">Técnica</span>
-            <h3>Estudio de mercado de vivienda: modelo hedónico y SAE</h3>
-            <span class="fecha">Diciembre 2026</span>
-          </a>
-        </li>
-        <li>
-          <a href="tecnica/modelo-predictivo.html">
-            <span class="num">Técnica</span>
-            <h3>Un modelo predictivo, paso a paso: primero hay que ganarle a la regla más simple</h3>
-            <span class="fecha">Noviembre 2026</span>
-          </a>
-        </li>
-        <li>
-          <a href="informes/02.html">
-            <span class="num">N° 02</span>
-            <h3>Todos los sueldos perdieron desde 2017, pero el del Estado perdió más</h3>
-            <span class="fecha">Noviembre 2026</span>
-          </a>
-        </li>
-        <li>
-          <a href="informes/01.html">
-            <span class="num">N° 01</span>
-            <h3>Menos asalariados, más monotributo y un salario mediano que no se recupera</h3>
-            <span class="fecha">Datos a septiembre de 2026</span>
-          </a>
-        </li>
-      </ul>
-      <p class="vacio">Los próximos informes van a aparecer acá, uno por mes.</p>
-      <div class="seguir">
-        <p><strong>¿Querés enterarte del próximo informe?</strong> Lo comparto en LinkedIn apenas sale.</p>
-        <a class="boton boton-oscuro" href="https://www.linkedin.com/in/araujo-poume-tomas/">Seguir en LinkedIn</a>
+      <div class="notas" tabindex="0" role="group" aria-label="Informes, de izquierda a derecha">
+        <article class="informe-nota" data-figura="balotaje">
+          <p class="dato-nota"><span class="num">N° 03</span> <span class="fecha">Diciembre 2026</span></p>
+          <h3><a href="informes/03.html">Un modelo que predijo 2023 con un punto de error ve el balotaje de 2027 empatado</a></h3>
+          <p>En 2023 Milei le sacó once puntos a Massa. Para 2027, el modelo proyecta 50,1% contra 49,9% de Kicillof.</p>
+          <a class="leer" href="informes/03.html" aria-label="Leer el informe N° 03">Leer</a>
+        </article>
+        <article class="informe-nota" data-figura="casa">
+          <p class="dato-nota"><span class="num">Técnica</span> <span class="fecha">Diciembre 2026</span></p>
+          <h3><a href="tecnica/estudio-mercado-vivienda.html">Estudio de mercado de vivienda: modelo hedónico y SAE</a></h3>
+          <p>En Mercedes hay 9.643 hogares sin casa propia. Los más claros pueden pagar un lote municipal con USD 10.000 ahorrados: son unos 1.200.</p>
+          <a class="leer" href="tecnica/estudio-mercado-vivienda.html" aria-label="Leer el estudio de mercado de vivienda">Leer</a>
+        </article>
+        <article class="informe-nota" data-figura="errores">
+          <p class="dato-nota"><span class="num">Técnica</span> <span class="fecha">Noviembre 2026</span></p>
+          <h3><a href="tecnica/modelo-predictivo.html">Un modelo predictivo, paso a paso: primero hay que ganarle a la regla más simple</a></h3>
+          <p>¿Qué partido gana en cada condado de Estados Unidos? En 2020, repetir el ganador de 2016 acertó más que los modelos que probé.</p>
+          <a class="leer" href="tecnica/modelo-predictivo.html" aria-label="Leer el modelo predictivo paso a paso">Leer</a>
+        </article>
+        <article class="informe-nota" data-figura="pilas">
+          <p class="dato-nota"><span class="num">N° 02</span> <span class="fecha">Noviembre 2026</span></p>
+          <h3><a href="informes/02.html">Todos los sueldos perdieron desde 2017, pero el del Estado perdió más</a></h3>
+          <p>En 2017 el Estado pagaba 10% más que el sector privado registrado. En 2026 paga 17% menos.</p>
+          <a class="leer" href="informes/02.html" aria-label="Leer el informe N° 02">Leer</a>
+        </article>
+        <article class="informe-nota" data-figura="empleo">
+          <p class="dato-nota"><span class="num">N° 01</span> <span class="fecha">Datos a septiembre de 2026</span></p>
+          <h3><a href="informes/01.html">Menos asalariados, más monotributo y un salario mediano que no se recupera</a></h3>
+          <p>Desde noviembre de 2023 hay <span id="asal-01">414</span> mil asalariados registrados menos y <span id="mono-01">207</span> mil monotributistas más. Cada personita son 10 mil.</p>
+          <a class="leer" href="informes/01.html" aria-label="Leer el informe N° 01">Leer</a>
+        </article>
       </div>
+      <div class="figura-fija">
+        <canvas id="puntos-informes" aria-hidden="true"></canvas>
+        <div class="remates">
+          <p data-de="balotaje"><b>0,2 puntos</b> <span>los separan. El modelo erró por 1,2 al predecir 2023.</span></p>
+          <p data-de="casa"><b>1 de cada 8</b> <span>hogares sin casa propia puede pagar el lote.</span></p>
+          <p data-de="errores"><b>93 de cada 100</b> <span>condados repitieron en 2020 el ganador de 2016.</span></p>
+          <p data-de="pilas"><b>27 puntos</b> <span>perdió el sueldo del Estado frente al privado desde 2017.</span></p>
+          <p data-de="empleo"><b id="remate-01"></b> <span>menos por cada monotributista más.</span></p>
+        </div>
+        <div id="marco-informes"></div>
+        <span class="logo marca" aria-hidden="true">Posdata<span class="dp"></span></span>
+      </div>
+      <p class="seguir">Cuando sale uno nuevo, lo comparto <a href="https://www.linkedin.com/in/araujo-poume-tomas/">en LinkedIn</a>.</p>
     </div>
   </section>
 
   <section class="servicios" id="servicios" aria-labelledby="t-servicios">
     <div class="wrap">
-      <div class="titulo-seccion">
-        <span class="barra" aria-hidden="true"></span>
-        <h2 id="t-servicios">Producción y procesamiento de datos</h2>
-      </div>
-      <p class="lead">Lo que hago para Posdata: también lo hago para otros. Para organizaciones, equipos de gestión y proyectos de investigación que necesitan datos claros para decidir.</p>
-      <div class="grilla">
-        <div class="servicio">
-          <span class="num">01</span>
-          <h3>Encuestas y opinión</h3>
-          <p>Diseño de cuestionarios y muestras. Procesamiento y análisis de resultados.</p>
-        </div>
-        <div class="servicio">
-          <span class="num">02</span>
-          <h3>Análisis de bases de datos</h3>
-          <p>Procesamiento de fuentes públicas y propias. Indicadores sociales, económicos y de condiciones de vida.</p>
-        </div>
-        <div class="servicio">
-          <span class="num">03</span>
-          <h3>Informes y tableros</h3>
-          <p>Informes periódicos y tableros interactivos. Datos presentados para que se entiendan.</p>
-        </div>
-      </div>
-      <div class="acciones">
-        <a class="boton boton-rosa" href="#contacto">Contame tu proyecto</a>
+      <canvas id="puntos-servicios" aria-hidden="true"></canvas>
+      <div class="oficio">
+        <h2 id="t-servicios">Lo que hago para Posdata: también lo hago para otros.</h2>
+        <p>Diseño encuestas: el cuestionario, la muestra y el análisis de los resultados.</p>
+        <p>Proceso bases de datos, públicas o propias, y armo indicadores sociales, económicos y de condiciones de vida.</p>
+        <p>Preparo informes periódicos y tableros interactivos que se entienden sin ayuda.</p>
+        <p class="para">Trabajo con organizaciones, equipos de gestión y proyectos de investigación. <a href="#contacto">Contame tu proyecto</a></p>
       </div>
     </div>
   </section>
 
-  <section id="sobre-mi" aria-labelledby="t-sobre">
+  <section class="sobre-mi" id="sobre-mi" aria-labelledby="t-sobre">
     <div class="wrap">
-      <div class="titulo-seccion">
-        <span class="barra" aria-hidden="true"></span>
-        <span class="etiqueta">Sobre mí</span>
-        <h2 id="t-sobre">Araujo Poumé, Diego Tomás</h2>
-      </div>
-      <div class="sobre">
-        <div class="monograma" aria-hidden="true"><span class="logo">Pd<span class="dp"></span></span></div>
-        <div>
-          <p>Soy sociólogo y analista de datos. Trabajo con estadísticas públicas, encuestas e indicadores sociales y económicos.</p>
-          <p>Posdata: es mi espacio propio. Acá publico informes sobre temas que me interesan, con datos y una lectura sociológica.</p>
-          <ul class="datos">
-            <li>Lic. en Sociología (UBA)</li>
-            <li>Magíster en Generación y Análisis de Información Estadística (UNTREF)</li>
-            <li>Consultor y Data Analysis estratégico</li>
-          </ul>
-        </div>
+      <h2 id="t-sobre">Diego Tomás Araujo Poumé</h2>
+      <div>
+        <p>Soy sociólogo y analista de datos. Trabajo con estadísticas públicas, encuestas e indicadores sociales y económicos.</p>
+        <p>Posdata: es mi espacio propio. Acá publico informes sobre temas que me interesan, con datos y una lectura sociológica.</p>
+        <p class="estudios">Licenciado en Sociología (UBA). Magíster en Generación y Análisis de Información Estadística (UNTREF). Consultor y Data Analysis estratégico.</p>
       </div>
     </div>
   </section>
 
   <section class="contacto" id="contacto" aria-labelledby="t-contacto">
+    <canvas id="puntos-contacto" aria-hidden="true"></canvas>
     <div class="wrap">
-      <div class="titulo-seccion">
-        <span class="barra" aria-hidden="true"></span>
-        <h2 id="t-contacto">Ah, y una cosa más.</h2>
+      <div>
+        <h2 id="t-contacto">Ah, y una cosa más</h2>
+        <p>¿Tenés una pregunta que se responde con datos? Escribime y lo pensamos juntos.</p>
+        <p class="canales"><a href="mailto:araujopoumetomas@gmail.com">araujopoumetomas@gmail.com</a> <a href="https://www.linkedin.com/in/araujo-poume-tomas/">LinkedIn</a></p>
       </div>
-      <p>¿Tenés una pregunta que se responde con datos? Escribime y lo pensamos juntos.</p>
-      <div class="acciones" style="margin:0 0 32px">
-        <a class="boton boton-rosa boton-grande" href="mailto:araujopoumetomas@gmail.com">Escribime</a>
-      </div>
-      <div class="canales">
-        <div><span>Correo</span> <a href="mailto:araujopoumetomas@gmail.com">araujopoumetomas@gmail.com</a></div>
-        <div><span>LinkedIn</span> <a href="https://www.linkedin.com/in/araujo-poume-tomas/">linkedin.com/in/araujo-poume-tomas</a></div>
-      </div>
+      <div id="marco-contacto" aria-hidden="true"></div>
     </div>
   </section>
 </main>
@@ -196,5 +149,8 @@
   </div>
 </footer>
 
+<script type="application/json" id="datos-01">{"mes":"Septiembre de 2026","cae":21,"asal":414,"mono":207,"mediana":[100.0,98.4,98.7,97.6,96.9,94.0,93.2,95.1,95.5,92.0,91.8,86.5,87.2,89.6,90.1,84.5,84.7,83.7,85.5,86.5,84.9,83.1,85.1,82.0,86.0,86.2,85.3,81.5,81.5,81.7,80.7,80.3,83.5,81.7,81.0,81.6,81.2,80.8,81.8,81.6,82.9,82.3,81.5,83.5,83.2,81.4,82.1,81.5,83.4,79.2,81.9,82.3,79.2,80.9,80.0,79.2,80.7,82.3,83.1,83.6,86.0,83.5,82.3,80.8,72.3,72.1,71.6,75.9,76.6,79.6,79.2,79.0,81.8,80.9,83.0,81.0,81.0,80.7,80.9,82.1,82.3,81.3,81.5,79.7,81.2,79.3,78.0,79.2,77.9,79.0,79.5,79.3]}</script>
+<script src="assets/puntos.js"></script>
+<script src="assets/inicio.js"></script>
 </body>
 </html>

@@ -32,7 +32,7 @@ Desde esta carpeta:
 python armar.py
 ```
 
-Escribe `informes/01.html`, la metodología y la fecha del informe en `index.html`. Necesita `pandas`.
+Escribe `informes/01.html`, la metodología y, en `index.html`, la fecha del informe y el dato de la animación de portada. Necesita `pandas`.
 
 ## Actualización mensual
 
@@ -86,7 +86,7 @@ En las piezas, `{{clave}}` es una cifra que calcula `textos.py`. No escribir a m
 4. Reescribir `textos.py` para las cifras y afirmaciones del informe nuevo.
 5. Revisar y reescribir los textos de `piezas/cuerpo.html`, con el número en la cabecera.
 6. Correr `python armar.py` y abrir `informes/02.html` para revisarlo.
-7. En `index.html`, actualizar el bloque "Último informe" (título, bajada, P.D. y fuente) y sumar una línea en "Todos los informes".
+7. Sumar el informe a `index.html`, con su figura (ver "Página de inicio" en el README del sitio).
 8. Subir los cambios a GitHub.
 
 ## Pendientes e ideas

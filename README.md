@@ -21,7 +21,7 @@ Los informes interactivos (desde el N° 01) se arman con `informes/fuentes/NN/ar
 1. Copiá `informes/plantilla.html` con el número que sigue, por ejemplo `informes/02.html`.
 2. Reemplazá todo lo que está entre corchetes.
 3. Subí los gráficos a `informes/img/`.
-4. En `index.html`, actualizá el bloque "Último informe" y sumá una línea en "Todos los informes".
+4. Sumá el informe a `index.html` (ver "Página de inicio").
 
 ## Paleta
 
@@ -39,3 +39,13 @@ Regla: una sola cosa en rosa por pieza, el dato.
 - Las negritas, leídas solas, forman un texto que se entiende de corrido.
 - En temas electorales, violeta para La Libertad Avanza.
 - Las skills de diseño que usa Claude están en `.claude/skills/`.
+
+## Página de inicio
+
+- La animación es una multitud que pasa de una figura a otra. Cada unidad son los dos puntos del logo hechos personita. Cuando la figura está armada, saludan en ola. `assets/puntos.js` es el motor y `assets/inicio.js` tiene las figuras y los datos (`DATOS`).
+- Las secciones alternan abismo y blanco, para que se note dónde empieza cada una.
+- El mapa con la lupa de servicios está en `servicios()` de `assets/inicio.js`. Es un dibujo de la Argentina, no un dato: cada personita ocupa un pedazo de territorio.
+- El dato del N° 01 lo escribe `informes/fuentes/01/armar.py` en `index.html` con cada actualización mensual. Los demás se cambian en `DATOS` y en la frase de `index.html`.
+- Para sumar un informe: copiar un `<article class="informe-nota">`, ponerlo primero y darle una figura propia en `inicio.js`. Cada figura muestra un antes y un después con un dato del informe. Sumar también su remate en `.remates` (`data-de` con el nombre de la figura): un número que el gráfico no dice. El del N° 01 se calcula solo.
+- Tipografías: Instrument Serif para títulos y cifras grandes, Instrument Sans para todo lo demás. Sin letra de máquina de escribir.
+- Lo que no usamos: tarjetas numeradas, barritas de color, etiquetas en mayúsculas sobre los títulos, flechas decorativas y contenido repetido.
