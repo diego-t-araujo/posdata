@@ -6,7 +6,7 @@
    Cuando la figura está armada, la gente hace la ola: saludan una detrás de la otra. También saludan al cursor. */
 const CABEZA = .7, CUELLO = .24, TORSO = 2.05; // en radios del cuerpo
 const ROSA = [246,108,137], PAPEL = [245,243,240], NIEBLA = [143,179,209], VIOLETA = [166,149,242],
-  APAGADO = [86,107,129], ABISMO = [1,52,64];
+  APAGADO = [86,107,129];
 const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 const suave = u => u < .5 ? 8 * u ** 4 : 1 - (-2 * u + 2) ** 4 / 2;
 const caida = u => u < .72 ? (u / .72) ** 2 : 1 - .07 * (1 - ((u - .86) / .14) ** 2); // cae y rebota apenas

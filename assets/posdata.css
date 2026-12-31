@@ -77,10 +77,8 @@ h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margi
 .informes .leer,.seguir a{color:var(--abismo)}
 .seguir a{white-space:nowrap}
 .seguir{grid-column:1;margin:0;padding-bottom:36px;font-size:17px}
-.figura-fija{grid-column:2;grid-row:1/-1;position:relative;margin-right:calc((100% - 50vw) + 36px);background:var(--abismo);transition:background-color 600ms ease;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.figura-fija{grid-column:2;grid-row:1/-1;position:relative;margin-right:calc((100% - 50vw) + 36px);background:var(--abismo);cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #puntos-informes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.figura-fija[data-figura=casa],.figura-fija[data-figura=empleo]{background:var(--rosa)}
-.figura-fija[data-figura=errores]{background:var(--rosa-texto)}
 #marco-informes{position:absolute;inset:0;margin:auto;width:min(84%,600px);height:min(80%,560px)}
 @media (hover:hover) and (pointer:fine){
   .lectura a:hover,.contacto .canales a:hover{color:var(--rosa)}

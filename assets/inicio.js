@@ -108,7 +108,7 @@ function mediana(m, k) {
     { s: `−${DATOS.salario.cae}%`, x: x0 + an + 8 * s, y: Y(fin) + 62 * s, c: ROSA, z: 48 * s, al: 'right' });
   return { t, rot };
 }
-/* ---------- Figuras de los informes, cada una sobre su color (.figura-fija en posdata.css) ---------- */
+/* ---------- Figuras de los informes, sobre abismo: el rosa marca el dato que importa y el resto va en papel ---------- */
 const punto = (x, y, r, c, mas) => ({ x, y, r, c, ...mas });
 
 // Todas las personitas van en la misma celda, más alta que ancha
@@ -125,7 +125,7 @@ function casa(m, k) {
   const g = Math.min(m.w / 23, m.h / (12 * FILA)), cx = m.x + m.w / 2, oy = m.y + (m.h - 11 * FILA * g) / 2;
   const pagan = Math.round(sitios.length * DATOS.vivienda.pagan / DATOS.vivienda.hogares);
   // Los que pueden, repartidos parejo por toda la casa
-  return { t: sitios.map(([x, f], i) => punto(cx + x * g, oy + f * FILA * g, g * RADIO, k && (i * pagan) % sitios.length < pagan ? PAPEL : ABISMO)) };
+  return { t: sitios.map(([x, f], i) => punto(cx + x * g, oy + f * FILA * g, g * RADIO, k && (i * pagan) % sitios.length < pagan ? ROSA : PAPEL)) };
 }
 
 // Modelo: de cada 100 condados, los que falló cada forma de predecir
@@ -139,8 +139,8 @@ function errores(m, k) {
   const alto = Math.min(m.h / 3, 160), oy = m.y + (m.h - alto * 3) / 2;
   DATOS.modelo.forEach(([nombre, acierta], l) => {
     const y = oy + l * alto + 38, n = 100 - Math.round(acierta);
-    for (let i = 0; i < n; i++) t.push(punto(m.x + g * (i + .5), y + 16 + g * .7, g * RADIO, PAPEL));
-    rot.push({ s: `${n}`, x: m.x, y, c: PAPEL, z: 44 }, { s: l ? nombre : `errores: ${nombre.toLowerCase()}`, x: m.x + 48, y, c: PAPEL });
+    for (let i = 0; i < n; i++) t.push(punto(m.x + g * (i + .5), y + 16 + g * .7, g * RADIO, l ? PAPEL : ROSA));
+    rot.push({ s: `${n}`, x: m.x, y, c: l ? PAPEL : ROSA, z: 44 }, { s: l ? nombre : `errores: ${nombre.toLowerCase()}`, x: m.x + 48, y, c: l ? PAPEL : ROSA });
   });
   return { t, rot };
 }
@@ -159,11 +159,11 @@ function pilas(m, k) {
 function empleo(m, k) {
   const { asal, mono } = DATOS.salario, a = Math.round(asal / 10), b = Math.round(mono / 10), col = 8, fa = Math.ceil(a / col), fb = Math.ceil(b / col);
   const g = Math.min(28, m.w / 21, (m.h - 110) / ((fa + fb) * FILA + 1)), v = g * FILA, linea = m.y + 50 + fb * v + g * .5, x1 = m.x + (m.w - 19 * g) / 2, x2 = x1 + 12 * g, t = [];
-  for (let i = 0; i < a; i++) t.push(punto(x1 + (i % col) * g, k ? linea + v * (Math.floor(i / col) + .65) : linea - v * (Math.floor(i / col) + .6), g * RADIO, k ? PAPEL : ABISMO, { cae: k }));
-  for (let i = 0; i < b; i++) t.push(punto(x2 + (i % col) * g, linea - v * (k ? Math.floor(i / col) + .6 : 0), k ? g * RADIO : 0, ABISMO));
-  const rot = [{ linea: [x1 - g, linea, 21 * g, 1.5], c: ABISMO, s: 'línea' }];
-  if (k) rot.push({ s: `−${asal} mil`, x: x1 - g * .4, y: linea + fa * v + 46, c: ABISMO, z: 44 }, { s: 'Asalariados', x: x1 - g * .4, y: linea - 14, c: ABISMO },
-    { s: `+${mono} mil`, x: x2 - g * .4, y: linea - fb * v - 14, c: ABISMO, z: 44 }, { s: 'Monotributistas', x: x2 - g * .4, y: linea + 26, c: ABISMO });
+  for (let i = 0; i < a; i++) t.push(punto(x1 + (i % col) * g, k ? linea + v * (Math.floor(i / col) + .65) : linea - v * (Math.floor(i / col) + .6), g * RADIO, ROSA, { cae: k }));
+  for (let i = 0; i < b; i++) t.push(punto(x2 + (i % col) * g, linea - v * (k ? Math.floor(i / col) + .6 : 0), k ? g * RADIO : 0, PAPEL));
+  const rot = [{ linea: [x1 - g, linea, 21 * g, 1.5], c: APAGADO, s: 'línea' }];
+  if (k) rot.push({ s: `−${asal} mil`, x: x1 - g * .4, y: linea + fa * v + 46, c: ROSA, z: 44 }, { s: 'Asalariados', x: x1 - g * .4, y: linea - 14, c: ROSA },
+    { s: `+${mono} mil`, x: x2 - g * .4, y: linea - fb * v - 14, c: PAPEL, z: 44 }, { s: 'Monotributistas', x: x2 - g * .4, y: linea + 26, c: PAPEL });
   return { t, rot };
 }
 
@@ -200,7 +200,6 @@ function informes() {
     if (nota === activa) return;
     activa = nota; clearTimeout(reloj);
     notas.forEach(n => n.classList.toggle('activa', n === nota));
-    uno('.figura-fija').dataset.figura = nota.dataset.figura;
     const g = FIG[nota.dataset.figura];
     if (quieto.matches) return f.ir(g, 1);
     f.ir(g, 0); reloj = setTimeout(() => f.ir(g, 1), 1900);
