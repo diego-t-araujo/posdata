@@ -162,8 +162,8 @@ function empleo(m, k) {
   for (let i = 0; i < a; i++) t.push(punto(x1 + (i % col) * g, k ? linea + v * (Math.floor(i / col) + .65) : linea - v * (Math.floor(i / col) + .6), g * RADIO, ROSA, { cae: k }));
   for (let i = 0; i < b; i++) t.push(punto(x2 + (i % col) * g, linea - v * (k ? Math.floor(i / col) + .6 : 0), k ? g * RADIO : 0, PAPEL));
   const rot = [{ linea: [x1 - g, linea, 21 * g, 1.5], c: APAGADO, s: 'línea' }];
-  if (k) rot.push({ s: `−${asal} mil`, x: x1 - g * .4, y: linea + fa * v + 46, c: ROSA, z: 44 }, { s: 'Asalariados', x: x1 - g * .4, y: linea - 14, c: ROSA },
-    { s: `+${mono} mil`, x: x2 - g * .4, y: linea - fb * v - 14, c: PAPEL, z: 44 }, { s: 'Monotributistas', x: x2 - g * .4, y: linea + 26, c: PAPEL });
+  if (k) rot.push({ s: `−${asal} mil`, x: x1 - g * .4, y: linea + fa * v + 46, c: ROSA, z: Math.min(44, m.w / 8) }, { s: 'Asalariados', x: x1 - g * .4, y: linea - 14, c: ROSA },
+    { s: `+${mono} mil`, x: x2 - g * .4, y: linea - fb * v - 14, c: PAPEL, z: Math.min(44, m.w / 8) }, { s: 'Monotributistas', x: x2 - g * .4, y: linea + 26, c: PAPEL });
   return { t, rot };
 }
 
@@ -247,7 +247,108 @@ function contacto() {
   ver.observe(uno('#marco-contacto'));
 }
 
+/* ---------- Servicios: una personita investiga el mapa con una lupa ---------- */
+// La Argentina en personitas: cada # es una. Sale de los contornos de informes/fuentes/03/datos/geo_departamentos.json
+const MAPA = `
+.....###.##
+.....########
+...############
+...##############
+...##############....##
+...###################
+..#################
+..################
+.################
+.###############
+..##############
+..##############
+..###############
+.################
+.################
+.##########
+.##########
+.#######
+.#######
+.#######
+.#######
+.#####
+.#####
+.######
+.#####
+#####
+.###.........##
+............##
+
+.....##`.slice(1).split('\n');
+// Por dónde pasa la lupa, en columnas y filas del mapa: norte, Cuyo, Patagonia y provincia de Buenos Aires
+const PARADAS = [[8, 3], [4.5, 10.5], [4.5, 19.5], [13, 12.5]];
+function servicios() {
+  const lienzo = uno('#puntos-servicios'), ctx = lienzo.getContext('2d'), TINTA = '#013440', TENUE = '#8FA0AF', CORAL = '#F66C89';
+  const gente = MAPA.flatMap((s, f) => [...s].flatMap((c, k) => c === '#' ? [{ k, f, a: (k * 7 + f * 13) % 17 / 17, b: (k * 11 + f * 5) % 19 / 19 }] : []));
+  let W = 0, H = 0, g = 0, ox = 0, oy = 0, R = 0, cuadro = 0, visible = false, empezo = 0, parada = 0, llega = 0, cursor = null, antes = 0, pasos = 0;
+  const L = { x: 0, y: 0, vx: 0, vy: 0 }; // centro de la lupa
+  const X = k => ox + (k + .5) * g, Y = f => oy + (f + .5) * g * FILA;
+  const sitio = n => ({ x: X(PARADAS[n][0]), y: Y(PARADAS[n][1]) });
+  // La misma personita del motor, sin ola ni resorte
+  const persona = (x, y, r, extra) => Puntos.prototype.persona.call({ ctx, m: { x: 0, w: 1 }, raton: null, ola: 0 }, { x, y, r, g: 0, h: 1, a: .5, b: 0, mano: 0, dx: 0, dy: 0, ...extra }, 0);
+  const pedir = () => { if (!cuadro && visible) cuadro = requestAnimationFrame(dibujar); };
+  function medir() {
+    const c = lienzo.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    if (c.width === W && c.height === H) return;
+    W = c.width; H = c.height; lienzo.width = W * dpr; lienzo.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g = Math.min(W / 24, H / (MAPA.length * FILA)); ox = (W - 23 * g) / 2; oy = (H - MAPA.length * FILA * g) / 2; R = g * 4.6;
+    Object.assign(L, sitio(parada), { vx: 0, vy: 0 }); pedir();
+  }
+  function dibujar(ahora) {
+    cuadro = 0;
+    const dt = Math.min(2, (ahora - antes) / 16.7), meta = cursor || sitio(parada); antes = ahora;
+    // La lupa va hacia su próxima parada, o hacia el cursor, con un resorte sin rebote
+    const k = cursor ? .02 : .0035, freno = cursor ? .76 : .89;
+    L.vx = (L.vx + (meta.x - L.x) * k * dt) * freno ** dt; L.vy = (L.vy + (meta.y - L.y) * k * dt) * freno ** dt;
+    L.x += L.vx * dt; L.y += L.vy * dt;
+    const rapidez = Math.hypot(L.vx, L.vy), lejos = Math.hypot(meta.x - L.x, meta.y - L.y); pasos += rapidez * dt;
+    if (!cursor && lejos < 3 && rapidez < .15) { if (!llega) llega = ahora; } else llega = 0;
+    if (llega && ahora - llega > 1100 && parada < PARADAS.length - 1) { parada++; llega = 0; }
+
+    ctx.clearRect(0, 0, W, H);
+    const entra = q => quieto.matches ? 1 : 1 - (1 - Math.min(1, Math.max(0, (ahora - empezo - q.f * 28 - q.a * 200) / 420))) ** 3;
+    ctx.fillStyle = TENUE;
+    for (const q of gente) { const e = entra(q); if (e) persona(X(q.k), Y(q.f), g * RADIO * e, q); }
+
+    // Adentro de la lupa la gente se ve de cerca, y saluda
+    ctx.save(); ctx.beginPath(); ctx.arc(L.x, L.y, R, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); ctx.clip(); ctx.fillStyle = CORAL;
+    for (const q of gente) {
+      const x = (X(q.k) - L.x) * 2.3, y = (Y(q.f) - L.y) * 2.3;
+      if (Math.hypot(x, y) < R + g * 3) persona(L.x + x, L.y + y, g * RADIO * 2.3, { ...q, mano: quieto.matches ? q.b > .6 : Math.max(0, Math.sin(ahora / 420 + q.b * 6.3)) * 1.1 });
+    }
+    ctx.restore();
+
+    // Aro, mango y la que investiga
+    const s = Math.SQRT1_2, mx = L.x + s * R * 1.72, my = L.y + s * R * 1.72, r = g * 1.45, camina = Math.min(1, rapidez);
+    const bx = mx + r * 1.95, by = my + r * 1.5 - Math.abs(Math.sin(pasos / 13)) * r * .22 * camina;
+    ctx.strokeStyle = TINTA; ctx.lineCap = 'round';
+    ctx.lineWidth = g * .42; ctx.beginPath(); ctx.arc(L.x, L.y, R, 0, 7); ctx.stroke();
+    // Primero un borde del color del fondo, que la despega del mapa
+    for (const [c, mas] of [['#F5F3F0', g * .3], [TINTA, 0]]) {
+      ctx.fillStyle = ctx.strokeStyle = c;
+      persona(bx, by, r + mas, {});
+      ctx.lineWidth = r * .5 + mas * 2; ctx.beginPath(); ctx.moveTo(bx - r * .7, by + r * .5); ctx.lineTo(mx, my); ctx.stroke();
+      ctx.lineWidth = g * .8 + mas * 2; ctx.beginPath(); ctx.moveTo(L.x + s * (R + g * .4 + mas), L.y + s * (R + g * .4 + mas)); ctx.lineTo(mx, my); ctx.stroke();
+    }
+    // Se queda quieta cuando termina la recorrida
+    const fin = !cursor && parada === PARADAS.length - 1 && llega && ahora - llega > 2600;
+    if (!fin && !quieto.matches) pedir();
+  }
+  if (quieto.matches) parada = PARADAS.length - 1;
+  medir(); new ResizeObserver(medir).observe(lienzo);
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    lienzo.addEventListener('pointermove', e => { if (quieto.matches) return; const c = lienzo.getBoundingClientRect(); cursor = { x: e.clientX - c.left, y: e.clientY - c.top }; pedir(); });
+    lienzo.addEventListener('pointerleave', () => { cursor = null; pedir(); });
+  }
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { empezo = empezo || performance.now(); pedir(); } }, { threshold: .25 }).observe(lienzo);
+}
+
 const letra = f => document.fonts.load(f, 'Pd').catch(() => {});
 Promise.race([Promise.all([letra('400 40px "Instrument Serif"'), letra('500 16px "Instrument Sans"')]), new Promise(r => setTimeout(r, 1500))])
-  .then(() => { portada(); informes(); contacto(); });
+  .then(() => { portada(); informes(); servicios(); contacto(); });
 }
