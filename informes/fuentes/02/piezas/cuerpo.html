@@ -10,15 +10,24 @@
 
 <section class="db" id="tablero" aria-label="Tablero">
 <div class="top" id="dbtop"><div class="row1"><div class="dbt">El tablero<span>Diez años de sueldos en una pantalla. Elegí un año.</span></div></div>
-<nav class="tl" aria-label="Pestañas del tablero"><a href="#tablero" data-v="sueldos">Sueldos</a><a href="#tablero" data-v="brechas">Brechas</a><a href="#tablero" data-v="canasta">Canasta</a><a href="#tablero" data-v="minimo">Salario mínimo</a></nav></div>
+<nav class="tl" aria-label="Pestañas del tablero"><a href="#tablero" data-v="mapa">Regiones y ramas</a><a href="#tablero" data-v="sueldos">Sueldos</a><a href="#tablero" data-v="brechas">Brechas</a><a href="#tablero" data-v="canasta">Canasta</a><a href="#tablero" data-v="minimo">Salario mínimo</a></nav></div>
 
-<section class="vista" id="v-sueldos" aria-label="Sueldos"><div class="grid L-uno">
- <div class="slot" id="slot-sueldos"><div class="ctl" id="ctl">
+<section class="vista" id="v-mapa" aria-label="Regiones y ramas"><div class="grid L-em">
+ <div class="slot" id="slot-mapa"><div class="ctl" id="ctl">
   <div class="grupo"><h3><label for="anio" style="all:unset">Año</label></h3><div class="anio" id="anioT" aria-hidden="true"></div><input type="range" id="anio" min="0" max="9" step="1"><div class="ext"><span>2017</span><span>2026</span></div><p class="pt" style="margin-top:8px">También podés tocar un año en el gráfico.</p></div>
+  <div data-solo="mapa"><h3>Sector</h3><div class="seg col" id="sS" role="group" aria-label="Sector"></div></div>
+  <div data-solo="mapa"><h3>Medida</h3><div class="seg" id="sM" role="group" aria-label="Unidad del mapa"></div><div class="esc" id="eEsc"></div></div>
   <div data-solo="sueldos"><h3>Medida</h3><div class="seg" id="sA" role="group" aria-label="Unidad del gráfico"></div></div>
   <div data-solo="brechas"><h3>Comparar</h3><div class="seg col" id="sB" role="group" aria-label="Sectores que se comparan"></div></div>
   <div data-solo="canasta"><h3>Medida</h3><div class="seg col" id="sD" role="group" aria-label="Medida"></div></div>
   <p class="pt fuente" id="fuente"></p></div></div>
+ <div class="kpis" aria-live="polite" id="kM"></div>
+ <div class="card"><h2 id="tM"></h2><p class="cap" id="subM"></p><div class="fill"><div class="fig" id="figM"><svg role="img" aria-label="Mapa del sueldo mediano por región"></svg><div class="tip"></div></div></div></div>
+ <div class="card"><h2 id="tR"></h2><p class="cap">Cada bloque es una rama, más grande cuanta más gente ocupa. Tocalo para ver el detalle.</p><div class="fill"><div class="fig mos" id="figR" role="img" aria-label="Ramas de actividad según cuánta gente ocupan y cómo cambió su sueldo mediano"></div></div></div>
+</div></section>
+
+<section class="vista" id="v-sueldos" aria-label="Sueldos" hidden><div class="grid L-uno">
+ <div class="slot" id="slot-sueldos"></div>
  <div class="kpis" aria-live="polite" id="kA"></div>
  <div class="card"><h2>El sueldo mediano público perdió un tercio de su poder de compra</h2><p class="cap" id="subA"></p><div class="legend" id="legA"></div><div class="fill"><div class="fig" id="figA"><svg role="img" aria-label="Sueldo mediano real por sector"></svg><div class="tip"></div></div></div></div>
 </div></section>
@@ -30,10 +39,11 @@
  <div class="card"><h2 id="tF"></h2><p class="cap">Diferencia por hora con un privado registrado de la misma educación, edad, sexo y región.</p><div class="fill"><div class="fig" id="figF"><svg role="img" aria-label="Diferencia por hora frente al privado registrado, a iguales características"></svg><div class="tip"></div></div></div></div>
 </div></section>
 
-<section class="vista" id="v-canasta" aria-label="Canasta" hidden><div class="grid L-uno">
+<section class="vista" id="v-canasta" aria-label="Canasta" hidden><div class="grid L-pr">
  <div class="slot" id="slot-canasta"></div>
  <div class="kpis" aria-live="polite" id="kD"></div>
  <div class="card"><h2 id="tD"></h2><p class="cap" id="subD"></p><div class="legend" id="legD"></div><div class="fill"><div class="fig" id="figD"><svg role="img" aria-label="Cobertura de la canasta básica total por sector"></svg><div class="tip"></div></div></div></div>
+ <div class="card"><h2 id="tH"></h2><p class="cap">Familia de cuatro. Tocá un año para elegirlo.</p><div class="calor" id="figH"></div></div>
 </div></section>
 
 <section class="vista" id="v-minimo" aria-label="Salario mínimo" hidden><div class="grid L-uno">

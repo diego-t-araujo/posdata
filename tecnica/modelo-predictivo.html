@@ -133,6 +133,124 @@ footer.ps::before{content:"";position:absolute;z-index:0;width:min(70vw,620px);a
 .ps .pdt{font-size:17px;line-height:1.55;color:#D5DCE1;max-width:62ch;margin:0}.ps small{display:block;margin-top:26px;font-size:13px;color:#9FB0C0;font-family:"Instrument Sans",system-ui,sans-serif}
 @media(max-width:600px){.ps .pd{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.waf i{transition:none}}
+/* ---- tablero: mismas reglas que los tableros de los informes, con la letra de esta página ---- */
+.tip{position:absolute;pointer-events:none;background:var(--card);font-family:"IBM Plex Mono",monospace;border:1px solid var(--rule);box-shadow:0 2px 10px rgb(0 0 0/.12);padding:8px 10px;font-size:13px;line-height:1.45;white-space:nowrap;display:none;z-index:2}
+.tip b{display:block;margin-bottom:2px}
+.tip span{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.db{color-scheme:light;--fk:auto;--dbg:light-dark(#ECE9E4,#012a33);--card:light-dark(#FFFFFF,#0A3F4C);--ink:light-dark(#013440,#F5F3F0);--ink2:light-dark(#33444F,#D5DCE1);--mute:light-dark(#5E6266,#A9B2B8);--plane:light-dark(#E9E5DF,#1E4F5D);--rule:light-dark(#E2DED8,#1E4F5D);--pk:#F66C89;--bar:light-dark(#566B81,#8FB3D1);--abismo:#013440;--papel:#F5F3F0;
+--sh:0 1px 2px rgb(1 52 64/.06),0 6px 18px rgb(1 52 64/.09),0 18px 40px -18px rgb(1 52 64/.18);--hh:0px}
+.db *{box-sizing:border-box;min-width:0}
+.db{margin:0;background:var(--abismo);color:var(--ink);font:15px/1.45 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.db a{color:inherit}
+.db .top{background:var(--abismo);color:var(--papel);padding:12px max(5vw,16px,(100% - 1240px)/2) 0;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px rgb(0 0 0/.18)}
+.db .row1{display:flex;justify-content:space-between;align-items:flex-end;gap:8px 16px;flex-wrap:wrap}
+.db h1{font:400 clamp(20px,2.1vw,27px)/1.12 "Instrument Serif",serif;margin:8px 0 0;max-width:80ch;text-wrap:balance}
+.db .tl{display:flex;overflow-x:auto;scrollbar-width:none;margin-top:6px;gap:2px}
+.db .tl a{flex:none;color:#C9D3DC;text-decoration:none;font-size:14.5px;padding:0 14px;min-height:44px;display:flex;align-items:center;border-bottom:3px solid transparent}
+.db .tl a:first-child{padding-left:0}
+.db .tl a[aria-current=page]{color:#fff;border-bottom-color:var(--pk)}
+.db .tl a:hover{color:#fff}
+.db a:focus-visible,.db button:focus-visible,.db input:focus-visible,.db select:focus-visible{outline:3px solid var(--pk);outline-offset:2px}
+.db .vista{padding:14px max(5vw,16px,(100% - 1240px)/2) 18px;border-top:0}
+.db .grid{display:grid;gap:14px;background:var(--dbg);border-radius:16px;padding:14px}
+.db .card{background:var(--card);border-radius:12px;box-shadow:var(--sh);padding:14px 16px;display:flex;flex-direction:column;position:relative}
+.db .card h2{font:400 21px/1.1 "Instrument Serif",serif;margin:0 0 2px;text-wrap:balance}
+.db .card .cap{font-size:12.5px;color:var(--mute);margin:2px 0 8px}
+.db .card .fill{flex:1;min-height:0;display:flex;flex-direction:column}
+.db .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.db .kpi{background:var(--card);border-radius:12px;box-shadow:var(--sh);padding:12px 14px}
+.db .kpi h3{font-size:12.5px;font-weight:500;color:var(--ink2);margin:0 0 4px;line-height:1.3}
+.db .kpi .v{font:500 clamp(22px,2.1vw,28px)/1.1 "IBM Plex Mono",monospace;letter-spacing:-.02em;white-space:nowrap}
+.db .kpi .v .u{font:400 .5em "IBM Plex Sans",sans-serif;letter-spacing:0}
+.db .kpi .c{font-size:12.5px;color:var(--ink2);margin-top:3px}
+.db .kpi{background:var(--pk);color:#013440}
+.db .kpi h3,.db .kpi .c{color:#013440}
+.db .kpi:nth-child(even){background:#013440;color:#F5F3F0}
+.db .kpi:nth-child(even) h3{color:#F5F3F0}
+.db .kpi:nth-child(even) .c{color:#C9D3DC}
+@media(max-width:700px){.db .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.db .kpi:nth-child(4n+3){background:#013440;color:#F5F3F0}.db .kpi:nth-child(4n+3) h3{color:#F5F3F0}.db .kpi:nth-child(4n+3) .c{color:#C9D3DC}.db .kpi:nth-child(4n){background:var(--pk);color:#013440}.db .kpi:nth-child(4n) h3,.db .kpi:nth-child(4n) .c{color:#013440}}
+.db .ctl{background:var(--abismo);color:var(--papel);border-radius:12px;box-shadow:var(--sh);padding:14px 16px}
+.db .ctl h3{font:500 12px "IBM Plex Mono",monospace;color:#9FB0C0;margin:6px 0 6px;letter-spacing:.03em}
+.db .ctl label{display:block;font-size:13px;color:#D5DCE1;margin:0 0 4px}
+.db .ctl output{float:right;font:500 13px "IBM Plex Mono",monospace;color:#fff}
+.db .ctl input[type=range]{width:100%;height:24px;margin:0 0 4px;accent-color:#F66C89}
+.db .ctl select{width:100%;font:16px "IBM Plex Sans",sans-serif;padding:7px;margin:2px 0 6px;background:#0A3F4C;color:#fff;border:1px solid #2A5A68;border-radius:6px}
+.db .ctl button{font:13.5px "IBM Plex Sans",sans-serif;min-height:40px;padding:0 12px;background:none;color:#fff;border:1px solid #567;border-radius:6px;cursor:pointer;width:100%;margin-top:6px}
+.db .seg{display:flex;border:1px solid #2A5A68;border-radius:6px;overflow:hidden;margin-bottom:6px}
+.db .seg button{flex:1;font:13px "IBM Plex Sans",sans-serif;min-height:36px;border:0;background:none;color:#D5DCE1;cursor:pointer}
+.db .seg button[aria-pressed=true]{background:#F5F3F0;color:#013440}
+.db .lbl{font:500 12px "IBM Plex Mono",monospace;color:var(--ink2);margin:4px 0 0}
+.db .leg{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:4px}
+.db .leg i{display:inline-block;width:12px;height:8px;border-radius:2px;margin-right:5px;vertical-align:middle}
+@media(max-height:860px){.db .grid{gap:10px;padding:10px}.db .vista{padding-top:10px;padding-bottom:12px}.db .ctl input[type=range]{height:18px;margin:0 0 2px}.db .ctl label{font-size:12.5px;margin:0 0 2px}.db .ctl h3{margin:4px 0}.db .ctl select{padding:5px}.db .ctl button{min-height:36px}.db .kpi{padding:10px 12px}.db .kpi .v{font-size:24px}.db .card{padding:12px 14px}}
+.db b{color:inherit}
+.db{scroll-margin-top:0}
+.db .kpis{background:none;border:0;margin:0}
+.db .kpi h3{min-height:0}
+.db .seg{max-width:none;flex:none}
+.db .seg button{padding:0}
+.db .card h2{max-width:none}
+.db .top{position:sticky;top:0;padding-top:10px}
+.db .dbt{font:400 26px/1 "Instrument Serif",serif;color:#fff}
+.db .dbt span{font:12px "IBM Plex Mono",monospace;color:#9FB0C0;margin-left:12px}
+.db{scroll-snap-align:start}
+.db .ctl{display:flex;flex-direction:column;height:100%}
+.db .ctl .fuente{margin-top:auto;padding-top:12px;border-top:1px solid #2A5A68}
+.db .ctl .pt{font-size:12px;color:#9FB0C0;margin:0 0 4px;line-height:1.4}
+.db .ctl .seg button{padding:0 4px;margin:0;width:auto;border:0;border-radius:0}
+.db .card h2{font-size:22px}
+.db .slot{grid-row:1/3}
+.db .kpis{grid-column:2/-1}
+.db .L-pr{grid-template-columns:250px minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:var(--fk) minmax(0,1fr)}
+.db .fill>.fig{flex:1;min-height:300px}
+@media(min-width:1000px) and (min-height:700px){.db .vista{height:calc(100vh - var(--hh));overflow:auto}.db .vista>.grid{height:100%}}
+@media(max-width:999px){.db .L-pr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:none}.db .slot,.db .kpis,.db .L-pr .card{grid-row:auto;grid-column:1/-1}.db .card{min-height:260px}}
+@media(max-width:700px){.db .L-pr{grid-template-columns:minmax(0,1fr)}.db .kpi .v{font-size:20px}}
+.db .tl a{transition:background-color .15s ease,color .15s ease,transform .16s var(--sale)}
+@media(max-width:700px){.db .kpi:nth-child(3){order:1}.db .kpi:nth-child(3){background:var(--pk);color:#013440}.db .kpi:nth-child(3) h3,.db .kpi:nth-child(3) .c{color:#013440}.db .kpi:nth-child(4){background:#013440;color:#F5F3F0}.db .kpi:nth-child(4) h3{color:#F5F3F0}.db .kpi:nth-child(4) .c{color:#C9D3DC}}
+.db .ctl{--ink:#F5F3F0;--ink2:#D5DCE1;--bg:#013440;--plane:#2A5A68;--rule:#2A5A68;color-scheme:dark}
+.db .ctl>div[data-solo]+.fuente{margin-top:auto}
+.db .ctl .grupo{margin-bottom:16px}
+.db .ctl .seg button{white-space:nowrap}
+.db .L-uno{grid-template-columns:250px minmax(0,1fr);grid-template-rows:var(--fk) minmax(0,1fr)}
+@media(max-width:999px){.db .L-uno{grid-template-columns:minmax(0,1fr);grid-template-rows:none}}
+.db .legend{font-size:13px;margin:0 0 8px}
+.db .kpi .v .n{font:400 20px/1.15 "Instrument Serif",serif;letter-spacing:0;white-space:normal;display:block}
+.db .kpi h3,.db .kpi .c{text-wrap:pretty}
+.db .ctl .seg.col{flex-direction:column;flex-wrap:nowrap}
+.db .ctl .seg.col button{min-height:40px;text-align:left;padding:0 12px;flex:none}
+.db .fig svg{cursor:pointer}
+@media(min-width:1000px){.db{--fk:116px}.db .top{display:flex;align-items:flex-end;gap:12px 34px;padding-top:8px}.db .top .row1{display:contents}.db .tl{order:1;margin:0;flex:none}.db .dbt{padding-bottom:11px;white-space:nowrap}.db .vista{height:max(100vh - var(--hh),500px);overflow:auto}.db .vista>.grid{height:100%}.db .card,.db .ctl,.db .fill,.db .fill>.fig,.db .fig.tall,.db .fig.sk,.db .fig.mapc{min-height:0}.db .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.db .kpi{overflow:hidden}.db .ctl .pt.fuente{padding-top:8px}.db .slot{display:flex;flex-direction:column}.db .slot>.ctl{flex:1}}
+@media(min-width:1000px) and (max-height:800px){.db{--fk:86px}.db .vista{padding-top:6px;padding-bottom:8px}.db .grid{gap:8px;padding:8px;border-radius:14px}.db .kpis{gap:8px}.db .kpi{padding:7px 11px}.db .kpi h3{font-size:12px;margin:0 0 2px;line-height:1.25}.db .kpi .v{font-size:22px}.db .kpi .c{font-size:12px;line-height:1.25;margin-top:2px}.db .card{padding:10px 13px}.db .card h2{font-size:20px}.db .card .cap{font-size:12px;line-height:1.35;margin:1px 0 5px}.db .legend{margin:0 0 4px;font-size:12.5px}.db .ctl{padding:9px 13px}.db .ctl .pt{font-size:11.5px;line-height:1.35}}
+@media(min-width:1000px) and (max-width:1199px){.db{--fk:102px}}
+@media(min-width:1000px) and (max-height:800px){.db .seg button{min-height:32px}}
+.db .seg button{margin-top:0}
+@media(min-width:701px) and (max-width:1199px){#dbtop span{display:none}}
+.db .L-em{grid-template-columns:250px minmax(0,.9fr) minmax(0,1.25fr);grid-template-rows:var(--fk) minmax(0,1fr)}
+@media(max-width:999px){.db .L-em{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.db .L-em .card{grid-row:auto;grid-column:1/-1}.db #figM{min-height:470px}.db #figR{min-height:400px}}
+@media(min-width:1000px) and (max-height:800px){.db #v-mapa .ctl .seg.col button{min-height:30px}.db #v-mapa .ctl .grupo{margin-bottom:6px}}
+@media(min-width:1000px) and (max-height:660px){.db #v-mapa .ctl .grupo .pt{display:none}.db .ctl .seg.col button{min-height:27px}.db .ctl .esc{margin-top:6px}}
+.db,.db :is(.kpi .v,.kpi .v .u,.dbt span,.ctl h3,.seg button,.tip,svg text){font-family:"Instrument Sans",system-ui,sans-serif}
+#tablero{scroll-margin-top:-72px}
+.irtab{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font:500 14px "IBM Plex Sans",sans-serif;color:var(--ink);border:1px solid var(--ink);padding:0 16px;min-height:44px;text-decoration:none}
+.irtab{margin-top:10px}.db .flu text{font-size:12.5px;fill:#33444F}.db .flu .nu{font:400 24px "Instrument Serif",serif;fill:#013440}.db .flu path,.db .flu rect{transition:d .42s cubic-bezier(.23,1,.32,1),y .42s cubic-bezier(.23,1,.32,1),height .42s cubic-bezier(.23,1,.32,1)}
+.db .kpi h3{min-height:0}.db .kpis{background:none;border:0;margin:0}.db .legend{margin:0 0 8px}.db .tl a{white-space:nowrap}
+.db h2{max-width:none}.db .seg{display:flex;flex-wrap:nowrap;margin:0 0 6px}
+.db .ctl .pt{font-size:13px;color:#D5DCE1;margin:0 0 8px}.db .ctl .pt.fuente{color:#9FB0C0;font-size:12px}
+@media(min-width:1000px) and (max-width:1199px){.db .card .odds{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2.6em;font-size:12.5px;gap:0 8px}}
+@media(max-width:999px){.db #figA,.db #figD{min-height:380px}.db .card .odds{min-height:360px}}
+@media(max-width:700px){.db .card .odds{grid-template-columns:minmax(0,7em) minmax(0,1fr) 2.4em;gap:0 8px;font-size:13px}}
+@media(min-width:701px) and (max-width:1199px){#dbtop span{display:none}}
+.db .barras{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:12px;min-height:220px}
+.db .barras .n{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:5px}.db .barras .n b{font-weight:600}
+.db .barras .t{position:relative;height:26px;background:#E9E5DF;border-radius:4px}.db .barras .t>i{position:absolute;top:0;bottom:0;left:0;border-radius:4px}
+.db .barras .t>.iv{top:50%;bottom:auto;height:2px;background:#013440;border-radius:0}.db .barras .t>.iv::before,.db .barras .t>.iv::after{content:"";position:absolute;top:-5px;width:2px;height:12px;background:#013440}.db .barras .t>.iv::before{left:0}.db .barras .t>.iv::after{right:0}
+.db .barras .t>.me{border-left:1.5px dashed #33444F;border-radius:0;top:-5px;bottom:-5px}
+.db .barras .dos{display:flex;gap:2px;background:none}.db .barras .dos span{display:flex;align-items:center;padding:0 9px;border-radius:4px;font-size:13px;font-weight:600;white-space:nowrap}.db .barras .dos span:last-of-type{justify-content:flex-end}
+.db .odds{flex:1;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.4em;grid-auto-rows:minmax(22px,1fr);gap:0 14px;align-items:center;font-size:14px;line-height:1.15}
+.db .odds .r{position:relative;height:100%;border-bottom:1px solid var(--rule)}.db .odds .r::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1.5px dashed #8C877F}
+.db .odds .r i{position:absolute;top:50%;transform:translateY(-50%)}.db .odds .ln{height:12px;border-radius:6px;opacity:.32}.db .odds .pu{width:16px;height:16px;margin-left:-8px;border-radius:50%;border:3px solid}
+.db .odds .va2{font-weight:600;text-align:right}.db .odds .eje{font-size:11.5px;white-space:nowrap;color:var(--mute);display:flex;justify-content:space-between;align-self:end;padding-bottom:4px}
 </style>
 <link rel="stylesheet" href="../assets/informe.css"></head><body>
 
@@ -141,16 +259,39 @@ footer.ps::before{content:"";position:absolute;z-index:0;width:min(70vw,620px);a
 <div class="herogrid"><div>
 <h1>Un modelo predictivo, paso a paso: primero hay que ganarle a la regla más simple</h1>
 <p class="lead">Este es un ejemplo de cómo se trabaja un proyecto predictivo. La pregunta: ¿se puede anticipar qué partido gana en cada condado de Estados Unidos con datos del censo? Lo que importa acá no es tanto la respuesta como el camino. Qué datos sirven y cuáles no. Contra qué se compara. Cómo se evalúa sin hacerse trampa.</p>
-<p class="lead">Spoiler: en 2020, repetir el ganador de 2016 acertó más que cualquier modelo. Pero el modelo encontró otra utilidad.</p></div>
+<p class="lead">Spoiler: en 2020, repetir el ganador de 2016 acertó más que cualquier modelo. Pero el modelo encontró otra utilidad.</p><a class="irtab" href="#tablero">Ir al tablero ↓</a></div>
 <figure class="hero" aria-label="429 condados de la prueba; 29 cambiaron de partido"><div class="marco-f"></div><figcaption class="hcap">Los 429 condados de la prueba de 2020. Repetir el resultado de 2016 acierta en 400. Los <b>29 que levantan la mano</b> cambiaron de partido: son los que un modelo tendría que encontrar.</figcaption></figure></div>
-<div class="kpis">
-<div class="kpi"><h3>Observaciones condado‑año<br>después de limpiar</h3><div class="v">1.662</div><div class="c">de 7.526 filas originales</div></div>
-<div class="kpi"><h3>Variables del censo<br>que usa el modelo</h3><div class="v">25</div><div class="c">de 35 candidatas</div></div>
-<div class="kpi hot"><h3>Aciertos de la regla<br>"igual que 2016"</h3><div class="v">93,2%</div><div class="c">la vara que el modelo no superó</div></div>
-<div class="kpi"><h3>Aciertos del mejor modelo<br>(random forest)</h3><div class="v">89,5%</div><div class="c">logística: 82,3%</div></div>
-<div class="kpi"><h3>Condados que cambiaron<br>de partido en 2020</h3><div class="v">29</div><div class="c">6,8% de los 429</div></div>
-<div class="kpi"><h3>Cambios que el modelo<br>marcó como alerta</h3><div class="v">22 de 29</div><div class="c">con 60 alertas en total</div></div>
-</div></div></header>
+</div></header>
+
+<section class="db" id="tablero" aria-label="Tablero">
+<div class="top" id="dbtop"><div class="row1"><div class="dbt">El tablero<span>El modelo entero en una pantalla. Abajo, paso a paso.</span></div></div>
+<nav class="tl" aria-label="Pestañas del tablero"><a href="#tablero" data-v="aciertos">La prueba</a><a href="#tablero" data-v="datos">Los datos</a><a href="#tablero" data-v="factores">Qué pesa</a></nav></div>
+
+<section class="vista" id="v-aciertos" aria-label="La prueba"><div class="grid L-pr">
+ <div class="slot" id="slot-aciertos"><div class="ctl" id="ctl">
+  <div data-solo="aciertos"><h3>Modelo</h3><div class="seg col" id="sMod" role="group" aria-label="Modelo"></div><p class="pt" style="margin-top:12px">La regla es la predicción más simple: cada condado vota igual que en 2016.</p></div>
+  <div data-solo="datos"><h3>La base</h3><p class="pt">Cada fila es un condado de Estados Unidos en un año. Casi todo lo que se descarta son años sin elección presidencial.</p></div>
+  <div data-solo="factores"><h3>Cómo leerlo</h3><p class="pt">A la derecha del 1, la característica va con condados republicanos. A la izquierda, con demócratas.</p><p class="pt">Punto lleno: se sostiene tras corregir por 25 pruebas a la vez. Punto vacío: puede ser azar.</p></div>
+  <p class="pt fuente" id="fuente"></p></div></div>
+ <div class="kpis" aria-live="polite" id="kA"></div>
+ <div class="card"><h2 id="tA"></h2><p class="cap">Los 429 condados de la prueba de 2020: qué pasó y qué dijo el modelo.</p><div class="fill"><div class="fig flu" id="figA"><svg role="img" aria-label="De 429 condados, 400 votaron igual que en 2016 y 29 cambiaron de partido, y qué dijo el modelo de cada grupo"></svg></div></div></div>
+ <div class="card"><h2>Nadie le ganó a la regla más simple</h2><p class="cap">% de aciertos en 2020, con intervalo del 95%. La línea marca el 50%.</p><div class="barras" id="bA"></div></div>
+</div></section>
+
+<section class="vista" id="v-datos" aria-label="Los datos" hidden><div class="grid L-pr">
+ <div class="slot" id="slot-datos"></div>
+ <div class="kpis" id="kD"></div>
+ <div class="card"><h2>De 7.526 filas, 1.662 sirven para responder la pregunta</h2><p class="cap">Casi todo lo que se descarta son años sin elección: ahí el dato no falta, no existe.</p><div class="fill"><div class="fig flu" id="figD"><svg role="img" aria-label="De 7.526 filas, 1.858 son de años con elección y 1.662 son condados con resultado"></svg></div></div></div>
+ <div class="card"><h2>El ganador cambia de una elección a otra</h2><p class="cap">Condados por partido ganador, en %. La línea marca la mitad.</p><div class="barras" id="bD"></div></div>
+</div></section>
+
+<section class="vista" id="v-factores" aria-label="Qué pesa" hidden><div class="grid L-pr">
+ <div class="slot" id="slot-factores"></div>
+ <div class="kpis" id="kF"></div>
+ <div class="card"><h2>El estado civil y el empleo se sostienen; el ingreso, no</h2><p class="cap">Por cuánto se multiplican las chances del republicano cuando la característica sube un desvío estándar (intervalo del 95%).</p><div class="odds" id="oF"></div></div>
+ <div class="card"><h2>Los dos modelos quedaron parejos</h2><p class="cap">Log-loss en validación cruzada. Más bajo es mejor.</p><div class="barras" id="bF"></div></div>
+</div></section>
+</section>
 
 <nav class="steps" aria-label="Pasos del trabajo"><div class="scroll">
 <a href="#pregunta">La pregunta</a><a href="#limpieza">Limpiar</a><a href="#objetivo">Qué predecir</a><a href="#variables">Variables</a><a href="#tiempo">Pasado y futuro</a><a href="#vara">La vara</a><a href="#modelos">Modelos</a><a href="#prueba">La prueba</a><a href="#alertas">Alertas</a><a href="#pesa">Qué pesa</a><a href="#cuidados">Cuidados</a>
@@ -316,7 +457,7 @@ footer.ps::before{content:"";position:absolute;z-index:0;width:min(70vw,620px);a
 <figure class="pdn"><div class="marco-f"></div><figcaption class="hcap">Los 29 condados que cambiaron de partido en 2020. Los 22 que levantan la mano son los que el modelo marcó.</figcaption></figure></div>
 <small>Posdata: · Ah, y una cosa más: el dato. · Datos: US Census for Election Predictions 2000‑2020 (Kaggle). Elaboración propia en Python.</small></div></footer>
 
-<script src="../assets/puntos.js"></script><script src="../assets/figuras.js"></script><script src="../assets/informe.js"></script>
+<script src="../assets/puntos.js"></script><script src="../assets/figuras.js"></script><script src="../assets/informe.js"></script><script src="../assets/tablero.js"></script><script src="../assets/mosaico.js"></script>
 <script>
 {
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -324,6 +465,53 @@ const nf=(v,d=1)=>v.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFract
 /* figuras de la cabecera y de la P.D. (assets/figuras.js) */
 {const F=figuras({condados:{total:429,cambian:29,encontro:22}});
  animarFigura({caja:'header .marco-f',n:429,figura:F.condados});animarFigura({caja:'.pdn .marco-f',n:29,figura:F.encontrados});}
+/* tablero */
+{const $=id=>document.getElementById(id),AZ='#5B93BF',CO='#F66C89',NE='#C9C4BB';
+ const kpis=(id,f)=>{$(id).innerHTML=f.map(k=>`<div class="kpi"><h3>${k[0]}</h3><div class="v">${k[1]}</div><div class="c">${Mos.va(k[2])}</div></div>`).join('');Mov.cifras($(id))};
+ const barras=(id,f)=>{$(id).innerHTML=f.map(([n,v,w,c,x=''],i)=>`<div><div class="n"><span>${n}</span><b>${v}</b></div><div class="t"><i data-f="${id+i}" data-g="l" style="width:${w}%;background:${c}"></i>${x}</div></div>`).join('')};
+ /* flujo en tres columnas: [nombre, columna, cantidad, color, rótulo en una o dos líneas, de dónde sale] */
+ const flujo=(id,N,modo)=>{const s=$(id).querySelector('svg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const an=10,hu=Math.min(58,H*.15),tot=N[0][2],e=(H-hu*3-8)/tot,cx=[0,W*.33,W*.68],o={},y0=[0,0,0];
+  N.forEach(([k,c,v,col,ro,de])=>{const n=o[k]={k,c,v,col,ro,de,h:Math.max(2,v*e),sale:0};n.y=y0[c]||(c===0?(H-n.h)/2:c===1?hu*.75:2);y0[c]=n.y+n.h+hu});
+  let cin='',nod='',txt='';
+  Object.values(o).forEach(n=>{const p=n.de&&o[n.de];if(p){const x0=cx[p.c]+an,x1=cx[n.c],ya=p.y+p.sale,m=(x0+x1)/2;p.sale+=n.h;cin+=`<path data-n="${n.k}" d="M${x0} ${ya}C${m} ${ya} ${m} ${n.y} ${x1} ${n.y}L${x1} ${n.y+n.h}C${m} ${n.y+n.h} ${m} ${ya+n.h} ${x0} ${ya+n.h}Z" fill="${n.col}" fill-opacity=".34"/>`}
+   nod+=`<rect data-fin="${n.k}" x="${cx[n.c]}" y="${n.y}" width="${an}" height="${n.h}" rx="2" fill="${n.col}"/>`;
+   const al=20+n.ro.length*15,y=Math.max(20,Math.min(H-al+18,n.y+n.h/2-al/2+17)),x=cx[n.c]+an+9;
+   txt+=`<text data-fin="${n.k}" class="nu" x="${x}" y="${y}">${n.v.toLocaleString('es-AR')}</text><text data-fin="${n.k}">${n.ro.map((l,i)=>`<tspan x="${x}" y="${y+16+i*15}">${l}</tspan>`).join('')}</text>`});
+  if(s.dataset.w===W+','+H&&modo!=='entra'){const t=document.createElementNS(s.namespaceURI,'svg');t.innerHTML=cin+nod;[...t.children].forEach((x,i)=>['d','y','height'].forEach(a=>x.hasAttribute(a)&&s.children[i].setAttribute(a,x.getAttribute(a))));s.querySelectorAll('text').forEach(x=>x.remove());s.insertAdjacentHTML('beforeend',txt)}
+  else s.innerHTML=cin+nod+txt;s.dataset.w=W+','+H;if(modo==='entra')Mov.lineas(s,{caja:[0,W,H],series:[],fines:[]},'entra')};
+ /* la prueba */
+ const M={rf:{n:'El random forest',ac:89.5,r:38,av:60},lr:{n:'La regresión logística',ac:82.3,r:69,av:91}};let m='rf';
+ const prueba=modo=>{const q=M[m];flujo('figA',[['todos',0,429,'#566B81',['condados']],['igual',1,400,'#A9B9C9',['votaron igual','que en 2016'],'todos'],['cambio',1,29,CO,['cambiaron','de partido'],'todos'],['bien',2,400-q.r,'#A9B9C9',['el modelo','también acertó'],'igual'],['falsa',2,q.r,'#566B81',['falsas alarmas'],'igual'],['aviso',2,22,CO,['el modelo avisó'],'cambio'],['no',2,7,'#96183A',['no los vio venir'],'cambio']],modo);
+  $('tA').textContent=`${q.n} encontró 22 de los 29 cambios, a costa de ${q.r} falsas alarmas`;
+  kpis('kA',[['Aciertos de la regla más simple','93,2%','400 de 429 condados'],['Aciertos '+(m==='rf'?'del random forest':'de la regresión logística'),nf(q.ac)+'%',`${'−'+nf(93.2-q.ac)} puntos contra la regla`],['Cambios de partido que detectó','22<span class="u"> de 29</span>','la regla no detecta ninguno'],['Alertas que fueron cambios reales',nf(2200/q.av)+'%',`22 de ${q.av} alertas; al azar, 6,8%`]]);
+};
+ const iv=(a,b)=>`<i class="iv" style="left:${a}%;width:${b-a}%"></i><i class="me" style="left:50%"></i>`;
+ barras('bA',[['Igual que 2016 (la regla)','93,2%',93.2,CO,iv(90.9,95.6)],['Random forest','89,5%',89.5,AZ,iv(86.7,92.3)],['Regresión logística','82,3%',82.3,AZ,iv(78.6,86)],['Siempre demócrata','51,3%',51.3,NE,iv(46.6,56.4)]]);
+ $('sMod').innerHTML='<button type="button" data-m="rf" aria-pressed="true">Random forest</button><button type="button" data-m="lr" aria-pressed="false">Regresión logística</button>';
+ $('sMod').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('sMod').children].forEach(x=>x.setAttribute('aria-pressed',x===b));m=b.dataset.m;prueba()};
+ /* los datos */
+ const base=modo=>flujo('figD',[['todas',0,7526,'#566B81',['filas']],['con',1,1858,CO,['de años','con elección'],'todas'],['sin',1,5668,'#C9C4BB',['de años','sin elección'],'todas'],['sirve',2,1662,CO,['condados con','resultado'],'con'],['otras',2,196,'#566B81',['filas que no','son condados'],'con']],modo);
+ kpis('kD',[['Filas de la base original','7.526','con 45 columnas'],['Filas que usa el modelo','1.662','474 condados, cuatro elecciones'],['Variables del censo que quedaron','25<span class="u"> de 35</span>','sin las que repetían información'],['Condados que cambiaron en 2020','29<span class="u"> de 429</span>','6,8%: por eso la regla acierta tanto']]);
+ $('bD').innerHTML='<div class="legend" style="justify-content:flex-start"><span><i style="background:'+AZ+'"></i>Demócrata</span><span><i style="background:'+CO+'"></i>Republicano</span></div>'+[[2008,219,156],[2012,216,213],[2016,193,236],[2020,220,209]].map(([y,d,r])=>{const p=d/(d+r)*100;return `<div><div class="n"><span>${y}${y===2020?', la prueba':''}</span><span style="color:var(--mute)">${d+r} condados</span></div><div class="t dos"><span data-f="d${y}" data-g="l" style="width:${p}%;background:#7EA8CA">${nf(p)}%</span><span data-f="r${y}" data-g="r" style="flex:1;background:${CO}">${nf(100-p)}%</span><i class="me" style="left:50%"></i></div></div>`}).join('');
+ /* qué pesa */
+ kpis('kF',[['Más nunca casados','0,21','chances: caen a la quinta parte'],['Más gente fuera de la fuerza laboral','4,30','chances: se multiplican por cuatro'],['Más viudos','0,56','chances: caen casi a la mitad'],['Asociaciones que se sostienen','3<span class="u"> de 25</span>','tras corregir por azar']]);
+ {const P=v=>(Math.log10(v)+1)/2*100;$('oF').innerHTML='<span></span><div class="eje"><span>← demócrata</span><span>republicano →</span></div><span></span>'+[['Nunca casados',.2075,.1421,.3032,1],['Fuera de la fuerza laboral',4.2995,2.8692,6.4429,1],['Viudos',.5649,.4047,.7885,1],['Con doctorado',.5573,.3778,.8221],['Población afroamericana',.6111,.4286,.8712],['Edad promedio',.5789,.3811,.8795],['Ingreso individual',2.4702,1.1892,5.1312]].map(([n,v,a,b,s],i)=>{const c=v<1?AZ:CO;return `<span>${s?`<b style="font-weight:600">${n}</b>`:n}</span><div class="r"><i class="ln" data-f="l${i}" data-g="${v<1?'r':'l'}" style="left:${P(a)}%;width:${P(b)-P(a)}%;background:${c}"></i><i class="pu" data-f="p${i}" style="left:${P(v)}%;border-color:${c};background:${s?c:'#fff'}"></i></div><span class="va2">${nf(v,2)}</span>`}).join('')}
+ barras('bF',[['Regresión logística','0,432',.432/.75*100,AZ],['Random forest','0,451',.451/.75*100,AZ],['Sin información (siempre 50%)','0,693',.693/.75*100,NE]]);
+ /* pestañas */
+ const FU='Fuente: US Census for Election Predictions 2000-2020 (Kaggle).',FUENTE={aciertos:FU+' Modelos entrenados con 2008, 2012 y 2016.',datos:FU,factores:FU+' Relaciones entre condados, no entre personas, y no causales.'};
+ Mov.alEntrar($('figA'),()=>prueba('entra'));Mov.alEntrar($('figD'),()=>base('entra'));
+ ['bA','bD','oF','bF'].forEach(k=>Mov.alEntrar($(k),()=>Mov.piezas($(k),()=>{},'entra')));
+ new ResizeObserver(()=>prueba()).observe($('figA'));new ResizeObserver(()=>base()).observe($('figD'));
+ const hh=()=>$('tablero').style.setProperty('--hh',$('dbtop').offsetHeight+'px'),VS=Object.keys(FUENTE);
+ const ver=h=>{VS.forEach(k=>{$('v-'+k).hidden=k!==h;document.querySelector(`.db .tl a[data-v="${k}"]`).setAttribute('aria-current',k===h?'page':'false')});$('slot-'+h).appendChild($('ctl'));$('ctl').querySelectorAll('[data-solo]').forEach(x=>x.hidden=x.dataset.solo!==h);$('fuente').textContent=FUENTE[h];hh();Mov.entrar(h)};
+ addEventListener('resize',hh);
+ document.querySelector('.db .tl').addEventListener('click',e=>{const a=e.target.closest('a[data-v]');if(!a)return;e.preventDefault();ver(a.dataset.v);$('tablero').scrollIntoView()});
+ ver('aciertos')}
+/* los gráficos del paso a paso también se dibujan al aparecer */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
+  e.target.querySelectorAll('.bar,.fun .b,.stack .d').forEach((x,i)=>x.animate([{transform:'scaleX(0)',transformOrigin:'0 50%'},{transform:'none',transformOrigin:'0 50%'}],{duration:600,delay:i*70,easing:'cubic-bezier(.23,1,.32,1)',fill:'backwards'}));
+  e.target.querySelectorAll('.time>div,.or').forEach((x,i)=>x.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:420,delay:i*60,easing:'cubic-bezier(.23,1,.32,1)',fill:'backwards'}))}),{threshold:.25});
+ requestAnimationFrame(()=>document.querySelectorAll('section.band').forEach(s=>s.querySelectorAll('.rows,.funnel,.ors').forEach(x=>io.observe(x))))}
 /* embudo */
 {const F=[[7526,'Base original: condados y estados, 2000‑2020'],[1858,'Solo años con elección (se sacan 5.668 filas sin elección)'],[1666,'Solo condados con resultado (se sacan 188 filas de estados y la de Kansas City)'],[1662,'Sin el distrito de Alaska: base de trabajo, 474 condados']];
  document.getElementById('funnel').innerHTML=F.map(([n,t])=>`<div class="fun"><div><div class="b" style="width:max(${(n/7526*100).toFixed(1)}%,6.5em)">${n.toLocaleString('es-AR')}</div></div><p>${t}</p></div>`).join('')}
@@ -364,7 +552,7 @@ const nf=(v,d=1)=>v.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFract
  rf.innerHTML=t;[lg,rf].forEach(e=>e.style.color='var(--ink)')}
 /* índice activo */
 {const links=[...document.querySelectorAll('nav.steps a')];const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))})},{rootMargin:'-40% 0px -55% 0px'});
- document.querySelectorAll('section[id]').forEach(s=>io.observe(s))}
+ document.querySelectorAll('section.band[id]').forEach(s=>io.observe(s))}
 }
 </script>
 </body></html>

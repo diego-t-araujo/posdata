@@ -16,7 +16,11 @@ Documento metodológico del informe N° 02 de Posdata, [Todos los sueldos perdie
 - **Canasta.** Canasta básica total de un hogar de cuatro integrantes, 3,09 adultos equivalentes. La vista por hogares usa el ingreso total del hogar según el sector de quien lo encabeza.
 - **Salario mínimo.** Canastas de una familia de cuatro que compra un salario mínimo.
 
+- **Regiones y ramas.** Sueldo mediano con el mismo universo y el mismo deflactor, para las seis regiones de la EPH (aglomerados urbanos, sin zonas rurales) y para doce ramas de actividad. Solo se muestran las ramas con 100 casos o más en todos los años; el resto va en «Otras ramas», sin cifra. En las regiones, cada sector tiene al menos 170 casos por año.
+
 ## 3. Límites
+
+- Por región y por rama hay menos casos que en el total del país. Diferencias de pocos puntos pueden ser azar.
 
 - Es el ingreso declarado en la encuesta, no el que figura en un recibo.
 - Las respuestas se concentran en números redondos, y a veces la mediana de dos sectores cae en el mismo valor. Con promedios el resultado es parecido.
@@ -27,4 +31,4 @@ Documento metodológico del informe N° 02 de Posdata, [Todos los sueldos perdie
 
 ## 4. Reproducción
 
-Las series, los textos y el código están en [`informes/fuentes/02`](fuentes/02). El cálculo desde los microdatos de la EPH no está publicado en el repositorio.
+Las series, los textos y el código están en [`informes/fuentes/02`](fuentes/02). Los sueldos por región y por rama se calculan con `regiones.py` desde los microdatos públicos de la EPH. El cálculo del resto de las series no está publicado en el repositorio.

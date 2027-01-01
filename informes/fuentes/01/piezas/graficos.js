@@ -7,8 +7,8 @@ const css=v=>getComputedStyle(document.getElementById('tablero')).getPropertyVal
 const $=id=>document.getElementById(id);
 const sig=(v,d=0)=>(v>0?'+':v<0?'−':'')+nf(Math.abs(v),d);
 /* tarjetas de cifras: [título, valor, aclaración]; rosa y Abismo se alternan por CSS */
-/* lo que baja va en rojo y lo que sube en verde; un cuarto elemento en true deja la tarjeta neutra */
-const va=s=>s.replace(/([+−])\d[\d.,]*(%| mil)?/g,(m,g)=>`<b class="va ${g==='+'?'sube':'baja'}">${m}</b>`);
+/* un cuarto elemento en true deja la tarjeta neutra, sin rojo ni verde */
+const va=Mos.va;
 const kpis=(id,f)=>{$(id).innerHTML=f.map(k=>{const q=k[3]?x=>x:va;return `<div class="kpi"><h3>${k[0]}</h3><div class="v">${q(k[1])}</div><div class="c">${q(k[2])}</div></div>`}).join('');Mov.cifras($(id))};
 const segs=(id,opts,def,fn)=>{const el=$(id);el.innerHTML=opts.map((o,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===def}">${o[0]}</button>`).join('');
   el.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;[...el.children].forEach(x=>x.setAttribute('aria-pressed',x===b));fn(opts[+b.dataset.i][1])}};
@@ -113,13 +113,9 @@ const drawE=chart('figE',{dates:E.d,series:serE,from:()=>per.a,to:()=>per.b,keep
   kpis('kE',[k('Asalariados privados',i=>E.priv[i]),k('Asalariados públicos',i=>E.pub[i]),k('Monotributistas, sin el social',i=>E.mono[i]),k('Asalariados, privados y públicos',sum)]);drawE()});}
 /* empleo privado por provincia y por sector, sin estacionalidad */
 {const PR=D.prov,RA=D.ramas,np=Object.keys(PR),nr=Object.keys(RA),CORTO={'Ciudad de Buenos Aires':'CABA','Santiago del Estero':'Sgo. del Estero'};
- let med='pct';const sv=$('figM').querySelector('svg'),tipM=$('figM').querySelector('.tip'),mos=$('figS');
+ let med='pct';const sv=$('figM').querySelector('svg'),mos=$('figS');
  const dif=s=>{const a=s[per.a],b=s[per.b];return {a,b,d:b-a,p:(b/a-1)*100}};
- /* color: del gris neutro al coral si baja y al azul si sube; el tope se ajusta al período */
- const BAJA=[[236,232,226],[246,108,137],[150,24,58]],SUBE=[[236,232,226],[126,168,202],[1,52,64]];
- const rgb=t=>{const P=t<0?BAJA:SUBE,x=Math.min(1,Math.abs(t))*2,i=Math.min(1,Math.floor(x)),u=x-i;return P[i].map((c,k)=>Math.round(c+(P[i+1][k]-c)*u))};
- const color=t=>`rgb(${rgb(t)})`,tinta=t=>{const [r,g,b]=rgb(t).map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b>.2?'#013440':'#fff'};
- const tope=()=>{const v=[...np.map(k=>PR[k]),...nr.map(k=>RA[k])].map(s=>Math.abs(dif(s).p)).sort((a,b)=>a-b),q=v[Math.floor(v.length*.85)];return [2,5,10,15,20,30,50].find(x=>x>=q)||80};
+ const {color}=Mos,tope=()=>Mos.tope([...np.map(k=>PR[k]),...nr.map(k=>RA[k])].map(s=>dif(s).p));
  const pc=v=>sig(v,1)+'%',mil=v=>Math.abs(v)<.05?'0':sig(v,Math.abs(v)<10?1:0)+' mil',ver=x=>med==='pct'?pc(x.p):mil(x.d);
  /* mapa */
  const caja=Object.values(D.mapa).flatMap(o=>[...o.t.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map(m=>[+m[1],+m[2]])),X0=Math.min(...caja.map(p=>p[0])),X1=Math.max(...caja.map(p=>p[0])),Y0=Math.min(...caja.map(p=>p[1])),Y1=Math.max(...caja.map(p=>p[1]));
@@ -135,16 +131,7 @@ const drawE=chart('figE',{dates:E.d,series:serE,from:()=>per.a,to:()=>per.b,keep
    L.forEach(e=>{const tx=l==='i'?0:T.W,nom=(CORTO[e.k]||e.k),an=l==='i'?'start':'end',pal=nom.length>11&&nom.includes(' ')?[nom.slice(0,nom.lastIndexOf(' ')),nom.slice(nom.lastIndexOf(' ')+1)]:[nom],w=Math.max(...pal.map(p=>p.length))*6.3+6;
     g+=`<path d="M${l==='i'?w:T.W-w} ${e.t-4}L${e.x} ${e.y}" stroke="${css('--ink2')}" stroke-width="1" fill="none"/><circle cx="${e.x}" cy="${e.y}" r="2.5" fill="${css('--ink')}"/><text font-size="12" style="font-family:inherit" fill="${css('--ink')}" text-anchor="${an}">${pal.map((p,i)=>`<tspan x="${tx}" y="${e.t+i*13}">${p}</tspan>`).join('')}<tspan x="${tx}" y="${e.t+pal.length*13+2}" font-weight="600" font-size="13">${ver(E[e.k])}</tspan></text>`})}
   sv.querySelector('.tx').innerHTML=g};
- /* mosaico: rectángulos de área proporcional a los puestos, lo más cuadrados que se pueda */
- const cuadrar=(it,x,y,w,h)=>{const out=[],S=it.reduce((s,i)=>s+i.v,0);it=it.map(i=>({...i,a:i.v/S*w*h}));
-  while(it.length){const c=Math.min(w,h),peor=f=>{const s=f.reduce((q,i)=>q+i.a,0),l=s/c;return Math.max(...f.map(i=>Math.max(l*l/i.a,i.a/(l*l))))};let n=1;while(n<it.length&&peor(it.slice(0,n+1))<=peor(it.slice(0,n)))n++;
-   const f=it.splice(0,n),l=f.reduce((q,i)=>q+i.a,0)/c;let p=0;f.forEach(i=>{const k=i.a/l;out.push(w>=h?{...i,x,y:y+p,w:l,h:k}:{...i,x:x+p,y,w:k,h:l});p+=k});if(w>=h){x+=l;w-=l}else{y+=l;h-=l}}return out};
- const mosaico=(E,M)=>{const W=mos.clientWidth,H=mos.clientHeight;if(!W)return;
-  const c=cuadrar(nr.map(k=>({k,v:E[k].b})).sort((a,b)=>b.v-a.v),0,0,W,H);
-  if(!mos.children.length)mos.innerHTML=nr.map(k=>`<div class="tl2" data-f="${k}" data-s="${k}"><div><span class="no"></span><span><span class="nu"></span><span class="pu"></span></span></div></div>`).join('')+'<div class="tip"></div>';
-  c.forEach(q=>{const el=mos.querySelector(`[data-s="${q.k}"]`),t=E[q.k].p/M,d=el.firstChild;
-   el.className='tl2 '+(q.w<34||q.h<20?'xs nada':q.w<62||q.h<46?'xs':q.w<92||q.h<62?'s':q.w<130||q.h<88?'m':'');Object.assign(el.style,{left:q.x+'px',top:q.y+'px',width:q.w+'px',height:q.h+'px'});
-   d.style.background=color(t);d.style.color=tinta(t);d.querySelector('.no').textContent=q.w<92||q.h<62?q.k.split(/,| y /)[0]:q.k;d.querySelector('.nu').textContent=ver(E[q.k]);d.querySelector('.pu').textContent=nf(E[q.k].b)+' mil puestos'})};
+ const mosaico=(E,M)=>Mos.pintar(mos,nr.map(k=>({k,v:E[k].b,t:E[k].p/M,nu:ver(E[k]),pu:nf(E[k].b)+' mil puestos'})));
  const dibujar=modo=>{const P=Object.fromEntries(np.map(k=>[k,dif(PR[k])])),S=Object.fromEntries(nr.map(k=>[k,dif(RA[k])])),M=tope(),ds=`${lab(E.d[per.a])} a ${lab(E.d[per.b])}`;
   const baja=np.filter(k=>P[k].p<=-.05).length,sube=np.filter(k=>P[k].p>=.05).length,porD=nr.slice().sort((a,b)=>S[a].d-S[b].d),porP=np.slice().sort((a,b)=>P[a].p-P[b].p),s0=porD[0],s1=porD[nr.length-1],p1=porP[np.length-1],i0=per.a,i1=per.b;
   $('tM').textContent=baja>=sube?`Hay menos empleo privado en ${baja} de las 24 provincias`:`Hay más empleo privado en ${sube} de las 24 provincias`;
@@ -160,11 +147,8 @@ const drawE=chart('figE',{dates:E.d,series:serE,from:()=>per.a,to:()=>per.b,keep
  segs('eMed',[['%','pct'],['Puestos','abs']],0,v=>{med=v;dibujar()});
  /* detalle al pasar o tocar, con la serie desde 2017 */
  const chispa=s=>{const a=Math.min(...s),b=Math.max(...s),x=i=>(i/(s.length-1)*150).toFixed(1),y=v=>(30-(v-a)/(b-a||1)*26).toFixed(1);return `<svg width="156" height="34" style="position:static;display:block;margin-top:6px;overflow:visible"><rect x="${x(per.a)}" y="0" width="${(x(per.b)-x(per.a)).toFixed(1)}" height="33" fill="${css('--plane')}"/><path d="M${s.map((v,i)=>x(i)+','+y(v)).join('L')}" fill="none" stroke="${css('--ink')}" stroke-width="1.5"/></svg><div style="color:var(--mute);font-size:11px;display:flex;justify-content:space-between;width:150px"><i style="font-style:normal">2017</i><i style="font-style:normal">${E.d[E.d.length-1].slice(0,4)}</i></div>`};
- const mostrar=(box,tip,k,s,ev)=>{const x=dif(s);tip.innerHTML=`<b>${k}</b><div>${nf(x.b,x.b<100?1:0)} mil puestos</div><div style="font-weight:600;color:${x.d<0?'#C4122F':'#0A7A3E'}">${mil(x.d)} (${pc(x.p)})</div>${chispa(s)}`;tip.style.display='block';const r=box.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
-  let l=ev.clientX-r.left+14,t=ev.clientY-r.top+14;if(l+w>r.width)l=Math.max(0,ev.clientX-r.left-w-14);if(t+h>r.height)t=Math.max(0,r.height-h);tip.style.left=l+'px';tip.style.top=t+'px'};
- const oir=(box,tip,sel,attr,datos)=>{const f=ev=>{const el=ev.target.closest(sel);box.querySelectorAll('.on').forEach(x=>x!==el&&x.classList.remove('on'));if(!el){tip().style.display='none';return}el.classList.add('on');mostrar(box,tip(),el.dataset[attr],datos[el.dataset[attr]],ev)};
-  box.addEventListener('pointermove',f);box.addEventListener('pointerdown',f);box.addEventListener('pointerleave',()=>{tip().style.display='none';box.querySelectorAll('.on').forEach(x=>x.classList.remove('on'))})};
- oir($('figM'),()=>tipM,'.pv','p',PR);oir(mos,()=>mos.querySelector('.tip'),'.tl2','s',RA);
+ const ficha=(k,s)=>{const x=dif(s);return `<b>${k}</b><div>${nf(x.b,x.b<100?1:0)} mil puestos</div><div style="font-weight:600;color:${x.d<0?'#C4122F':'#0A7A3E'}">${mil(x.d)} (${pc(x.p)})</div>${chispa(s)}`};
+ Mos.detalle($('figM'),'.pv',e=>ficha(e.dataset.p,PR[e.dataset.p]));Mos.detalle(mos,'.tl2',e=>ficha(e.dataset.s,RA[e.dataset.s]));
  let m0=0,m1=0;new ResizeObserver(()=>{if(mos.clientWidth&&(mos.clientWidth!==m0||mos.clientHeight!==m1||!T||sv.clientWidth!==T.W||sv.clientHeight!==T.H)){m0=mos.clientWidth;m1=mos.clientHeight;dibujar('fijo')}}).observe(mos);
  oyentes.push(()=>dibujar());Mov.alEntrar($('figM'),()=>dibujar('entra'));}
 /* entradas y salidas de trabajadores, desde 2005 */

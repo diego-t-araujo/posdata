@@ -52,3 +52,15 @@ section.band:nth-of-type(n){color-scheme:dark;background:#013440;color:var(--ink
 .db .agua.ab-d{right:18px;bottom:14px}.db .agua.sobre{bottom:54px}.db .agua.ab-i{left:18px;bottom:14px}.db .agua.ar-d{right:18px;top:58px}
 @media(max-width:700px){.db .agua:not(.medio){font-size:26px}.db .agua.ar-d{top:146px}.db #v-oferta .agua{top:auto;bottom:14px}}
 .agua .dp{filter:brightness(0)}.agua .dp::after{animation:none}
+/* Mosaico, escala de color y variaciones de las tarjetas (assets/mosaico.js) */
+:root{--sale:cubic-bezier(.23,1,.32,1)}
+.mos{overflow:hidden;border-radius:8px}.mos .tl2{position:absolute;padding:3px;transition:left .42s var(--sale),top .42s var(--sale),width .42s var(--sale),height .42s var(--sale)}
+.mos .tl2>div{height:100%;border-radius:6px;padding:8px 10px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;line-height:1.15;transition:background-color .42s var(--sale),color .42s var(--sale)}
+.mos .no{font-size:13px;font-weight:500}.mos .nu{font:400 clamp(20px,2vw,28px)/1 "Instrument Serif",serif;white-space:nowrap}.mos .pu{font-size:12px;display:block;margin-top:2px}
+.mos .m .nu{font-size:20px}.mos .m .pu{display:none}.mos .m .no{font-size:12px}.mos .m>div{padding:6px 8px}
+.mos .s .nu{font-size:15px}.mos .s .no{font-size:10.5px}.mos .s .pu{display:none}.mos .s>div{padding:4px 5px}.mos .xs .no,.mos .xs .pu{display:none}.mos .xs>div{padding:3px;justify-content:center;align-items:center}.mos .xs .nu{font-size:13px}.mos .nada .nu{display:none}
+.esc{margin-top:12px;font-size:12px;color:#D5DCE1}.esc .ba{height:10px;border-radius:5px;margin-bottom:5px}.esc .li{display:flex;justify-content:space-between}
+.esc .ci{display:flex;align-items:center;gap:8px;margin-top:6px}.esc .ci i{width:12px;height:12px;border-radius:50%}
+/* variaciones de las tarjetas: rojo si baja, verde si sube, sobre una etiqueta blanca para que se lean en los dos fondos */
+.db .kpi .va{display:inline-block;background:#fff;border-radius:5px;padding:0 .35em;font-weight:700}.db .kpi .va.baja{color:#C4122F}.db .kpi .va.sube{color:#0A7A3E}
+.db .kpi .c .va{padding:0 5px}
