@@ -268,7 +268,7 @@ details.sec[open]>.secb{transition:opacity .22s var(--sale),transform .22s var(-
 <link rel="stylesheet" href="../assets/informe.css"></head>
 <body>
 <header class="band"><div class="wrap">
-<div class="brandrow"><div><a class="logo" href="../index.html" aria-label="Posdata: volver al inicio" style="text-decoration:none"><span class="pk">P</span>os<span class="pk">d</span>ata<span class="dp" aria-hidden="true"></span></a><div class="slogan">Ah, y una cosa más: ¿qué onda nuestros laburos y nuestros sueldos?</div></div><div class="meta"><a href="../index.html#informes" style="color:inherit">← Todos los informes</a> · Informe mensual N° 01 · Datos a septiembre de 2026 · Por <a href="https://www.linkedin.com/in/araujo-poume-tomas/" target="_blank" rel="noopener" style="color:inherit">Diego Tomás Araujo Poumé</a></div></div>
+<div class="brandrow"><div><a class="logo" href="../index.html" aria-label="Posdata: volver al inicio" style="text-decoration:none"><span class="pk">P</span>os<span class="pk">d</span>ata<span class="dp" aria-hidden="true"></span></a><div class="slogan">Ah, y una cosa más: ¿qué onda nuestros laburos y nuestros sueldos?</div></div><div class="meta"><a href="../index.html#informes" style="color:inherit">← Todos los informes</a><span class="firma"><span class="sep"> · </span>Informe mensual N° 01 · Datos a septiembre de 2026 · Por <a href="https://www.linkedin.com/in/araujo-poume-tomas/" target="_blank" rel="noopener" style="color:inherit">Diego Tomás Araujo Poumé</a></span></div></div>
 <div class="herogrid"><div>
 <h1>Menos asalariados, más monotributo y un salario mediano que no se recupera</h1>
 <p class="lead"><b>En septiembre de 2026 había 9,46 millones de asalariados registrados, 414 mil menos que en noviembre de 2023.</b> En el mismo período el monotributo sumó 207 mil personas. <b>El salario mediano compra 2,4% menos que hace un año</b> y la distancia con el promedio es la más alta desde 2017.</p>
@@ -471,23 +471,9 @@ const oyentes=[];
 /* el mismo período en la serie de remuneraciones; las comparaciones saltean los meses con aguinaldo */
 const rI=k=>Math.max(0,R.d.indexOf(E.d[k])),rem=()=>{let a=rI(per.a),b=rI(per.b);const a0=a,b0=b;while(isSac(a))a++;while(isSac(b))b--;return {a,b,a0,b0}};
 /* cabecera: el gráfico del salario mediano, con la gente parada sobre la línea */
-{const sv=document.querySelector('header .marco-f svg'),pts=R.d.map((d,i)=>({d,v:R.med[i],p:R.prom[i]})).filter(o=>!/-(06|12)$/.test(o.d)&&o.d>='2017-08'),N=pts.length,f=pts[0],l=pts[N-1];
- const geo=(W,H)=>{const m={l:12,r:W<420?92:104,t:12,b:24},all=pts.flatMap(o=>[o.v,o.p]),lo=Math.min(...all)*.93,hi=Math.max(...all)*1.03;return {m,X:k=>m.l+k/(N-1)*(W-m.l-m.r),Y:v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b)}};
- /* e: cuánto bajó cada punto, de 0 (todos como en agosto de 2017) a 1 (el valor real). Baja con el mismo ritmo que la gente (assets/puntos.js) */
- let e=pts.map(()=>0),k=0,id=0;const T='"Instrument Sans",system-ui,sans-serif';
- const draw=()=>{const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;const narrow=W<420,{m,X,Y}=geo(W,H),y=(o,i,c)=>Y(f[c]+(o[c]-f[c])*e[i]),path=c=>'M'+pts.map((o,i)=>X(i).toFixed(1)+','+y(o,i,c).toFixed(1)).join('L'),fin=e[N-1],ye=y(l,N-1,'v'),yp=y(l,N-1,'p'),x=X(N-1)+(narrow?14:18);
-  let g='<defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F66C89" stop-opacity=".28"/><stop offset="1" stop-color="#F66C89" stop-opacity="0"/></linearGradient></defs>';
-  [.25,.5,.75].forEach(q=>{const yy=m.t+q*(H-m.t-m.b);g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${yy}" y2="${yy}" stroke="#2A5A68" stroke-dasharray="2 5"/>`});
-  g+=`<path d="${path('p')}" fill="none" stroke="#C9D3DC" stroke-opacity=".45" stroke-width="1.5"/><path d="${path('v')}L${X(N-1)},${H-m.b}L${X(0)},${H-m.b}Z" fill="url(#hg)"/><path d="${path('v')}" fill="none" stroke="#F66C89" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
-  g+=`<g font-family='${T}' font-size="13" fill="#C9D3DC"><g opacity="${Math.max(0,fin*2-1)}"><text x="${x}" y="${ye-2}" font-family='"Instrument Serif",serif' font-size="${narrow?34:42}" fill="#F66C89">${sig(Math.round((l.v/f.v-1)*100))}%</text><text x="${x}" y="${ye+17}">desde ${lab(f.d)}</text></g><text x="${x}" y="${yp+4}" fill="#9FB0C0">promedio</text><text x="${m.l}" y="${H-4}" fill="#9FB0C0">${f.d.slice(0,4)}</text><text x="${W-m.r}" y="${H-4}" text-anchor="end" fill="#9FB0C0">${l.d.slice(0,4)}</text></g>`;
-  sv.innerHTML=g};
- const gente=(m,q)=>{const {m:mm,X,Y}=geo(m.w,m.h),an=m.w-mm.l-mm.r,cada=Math.max(3,Math.ceil(13*(N-1)/an)),r=Math.min(5.4,an*cada/(N-1)*.36),pie=x=>1.845*x+1,t=[];
-  const pone=(i,r,c,mas)=>t.push({x:m.x+X(i),y:m.y+Y(q?pts[i].v:f.v)-pie(r),r,c,...mas});
-  for(let i=cada;i<N-2;i+=cada)pone(i,r,PAPEL);pone(0,r*1.5,PAPEL);pone(N-1,r*2,ROSA,{saluda:!!q});return {t}};
- const baja=q=>{cancelAnimationFrame(id);k=q;if(quieto.matches){e=e.map(()=>q);return draw()}
-  const de=e.slice(),t0=performance.now(),paso=t=>{let va=false;e=de.map((a,i)=>{const u=Math.min(1,Math.max(0,(t-t0-i/(N-1)*260)/900));if(u<1)va=true;return a+(q-a)*suave(u)});draw();if(va)id=requestAnimationFrame(paso)};id=requestAnimationFrame(paso)};
- new ResizeObserver(draw).observe(sv);
- animarFigura({caja:'header .marco-f',n:48,figura:gente,alPaso:q=>{if(q!==k||quieto.matches)baja(q)}});
+{const pts=R.d.map((d,i)=>({d,v:R.med[i],p:R.prom[i]})).filter(o=>!/-(06|12)$/.test(o.d)&&o.d>='2017-08'),f=pts[0],l=pts[pts.length-1];
+ const linea=lineaSalario(document.querySelector('header .marco-f svg'),{v:pts.map(o=>o.v),p:pts.map(o=>o.p),cambio:`${sig(Math.round((l.v/f.v-1)*100))}%`,desde:lab(f.d),anios:[f.d.slice(0,4),l.d.slice(0,4)]});
+ animarFigura({caja:'header .marco-f',n:48,figura:linea.gente,alPaso:linea.baja});
  animarFigura({caja:'.pdn .marco-f',n:100,figura:figuras({cubre:D.cubre}).cobertura});}
 /* empleo */
 const serE=[{n:'Total registrado',s:'Total',c:'--ink',v:E.total.map(v=>+(v/E.total[E.d.indexOf('2023-11')]*100).toFixed(2)),w:2.75},{n:'Asalariados privados',s:'Privados',c:'--s1',v:E.priv_i},{n:'Asalariados públicos',s:'Públicos',c:'--s2',v:E.pub_i,off:true,dash:'7 4'},{n:'Casas particulares',s:'Casas part.',c:'--s3',v:E.casas_i,off:true,dash:'2 4',w:2.5},{n:'Monotributo',s:'Monotributo',c:'--s4',v:E.mono_i},{n:'Autónomos',s:'Autónomos',c:'--s5',v:E.auto_i,off:true,dash:'10 4'}];

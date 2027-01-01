@@ -41,6 +41,19 @@ section.band:nth-of-type(n){color-scheme:dark;background:#013440;color:var(--ink
 .ps .fig2{font-size:clamp(72px,9vw,128px);margin:0 0 20px}
 .ps .pdn{margin:0}.ps .pdn .marco-f{height:min(360px,80vw)}
 @media(max-width:860px){header .herogrid{grid-template-columns:minmax(0,1fr);margin-top:28px}.marco-f{height:min(84vw,420px)}.ps .pd{grid-template-columns:minmax(0,1fr)}}
+/* En el celular el título sube: arriba quedan solo el logo, la vuelta a los informes y la bajada. La firma y la fecha van al pie de la cabecera */
+@media(max-width:760px){
+header.band{padding-top:16px}
+header.band>.wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+header.band>.wrap>*{grid-column:1/-1}
+header .brandrow,header .brandrow>div{display:contents}
+header .logo{grid-column:1;justify-self:start}
+header .meta>a{grid-column:2;grid-row:1;display:flex;align-items:center;min-height:44px}
+header .slogan{grid-column:1/-1;margin:0 0 16px;font-size:18px;line-height:1.25}
+header .firma{grid-column:1/-1;order:1;margin-top:28px;padding-top:16px;border-top:1px solid #2A5A68;font-size:15px;line-height:1.5;color:#9FB0C0}
+header .firma .sep{display:none}
+header .herogrid{margin-top:0;padding-top:20px;border-top:1px solid #2A5A68}
+header h1{font-size:clamp(32px,9vw,38px);margin-bottom:16px;text-wrap:pretty}}
 @media(prefers-reduced-motion:reduce){.dp::after{animation:none}}
 /* Hasta que el tablero aparece en pantalla, lo que se va a animar espera (assets/tablero.js) */
 .db.espera :is(.kpi .v,[data-n],[data-fin],[data-f]){visibility:hidden}

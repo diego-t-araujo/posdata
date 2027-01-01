@@ -10,7 +10,7 @@ function animarFigura({ caja, n, figura, pasos = [0, 1], llega = 1, alPaso = () 
   const empezar = () => { if (quieto.matches) return ir(llega); ir(0); seguir(); };
   const letra = document.fonts.load('400 40px "Instrument Serif"').catch(() => {});
   Promise.race([letra, new Promise(r => setTimeout(r, 1500))]).then(() => {
-    f = new Puntos({ lienzo, zona, marco, n });
+    f = new Puntos({ lienzo, zona, marco, n, junta: innerWidth <= 860 });
     const ver = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ver.disconnect(); empezar(); } }, { threshold: .4 });
     ver.observe(marco);
     marco.addEventListener('click', () => { if (!f.figura) return; clearTimeout(reloj); ir((i + 1) % pasos.length); });

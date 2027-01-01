@@ -12,14 +12,14 @@ const DATOS = {
   // Técnica: hogares sin vivienda propia que pueden pagar el lote, y aciertos de cada forma de predecir, en %
   vivienda: { hogares: 9643, pagan: 1203 },
   modelo: [['Repetir el ganador', 93.2], ['Random forest', 89.5], ['Regresión logística', 82.3]],
-  // N° 01: salario mediano real (ago-2017 = 100, sin junio ni diciembre) y cambio del empleo desde nov-2023, en miles. Lo escribe informes/fuentes/01/armar.py en index.html
+  // N° 01: salario mediano y promedio reales (mediano de ago-2017 = 100, sin junio ni diciembre) y cambio del empleo desde nov-2023, en miles. Lo escribe informes/fuentes/01/armar.py en index.html
   salario: JSON.parse(document.getElementById('datos-01').textContent)
 };
 const N = 300, G1 = 298; // en la portada, la última es la persona que hace de dos puntos en "Pd:"
 const uno = s => document.querySelector(s), todos = s => [...document.querySelectorAll(s)];
 const LETRAS = 135; // unidades que dibujan "Pd"; las demás esperan escondidas
 let letras = null;
-const { escala, punto, RADIO, FILA, votos, sueldos, mediana, casa, errores, pilas, empleo } = figuras(DATOS);
+const { escala, punto, RADIO, FILA, votos, sueldos, mediana, casa, errores, balanza } = figuras(DATOS);
 const balotaje = votos; // N° 03: el mismo gráfico de votos de la portada
 
 /* ---------- Figuras de la portada ---------- */
@@ -85,21 +85,24 @@ function portada() {
 
 /* ---------- Informes: la misma multitud cambia con el informe que estás leyendo ---------- */
 function informes() {
-  const FIG = { balotaje, casa, errores, pilas, empleo }, notas = todos('.informe-nota'), f = new Puntos({ lienzo: uno('#puntos-informes'), zona: uno('.figura-fija'), marco: uno('#marco-informes'), n: N });
+  // N° 01: el mismo gráfico que abre el informe. La línea va en un SVG, detrás de la gente
+  const { mediana: v, promedio: p, cae, cae_prom, mes } = DATOS.salario, caja = uno('.marco-linea');
+  const linea = lineaSalario(caja.firstElementChild, { v, p, cambio: `−${cae}%`, desde: 'ago-17', anios: ['2017', mes.slice(-4)] });
+  const FIG = { balotaje, casa, errores, balanza, salario: linea.gente }, notas = todos('.informe-nota'), f = new Puntos({ lienzo: uno('#puntos-informes'), zona: uno('.figura-fija'), marco: uno('#marco-informes'), n: N });
   // El remate es un dato que el gráfico no dice. Aparece cuando la figura terminó de armarse
   const remates = todos('.remates p'), rematar = n => remates.forEach(p => p.classList.toggle('activa', p.dataset.de === n));
-  // El del N° 01 sale de los datos del mes. Si el empleo cambia de signo, no se muestra
-  const { asal, mono } = DATOS.salario, razon = uno('#remate-01');
-  if (asal > 0 && mono > 0) razon.textContent = `${(asal / mono).toFixed(1).replace('.0', '').replace('.', ',')} asalariados`; else razon.parentNode.remove();
+  // El del N° 01 sale de los datos del mes. Si el promedio se recupera o cae más que el mediano, no se muestra
+  if (cae > cae_prom && cae_prom > 0) uno('#remate-01').textContent = `${cae_prom}%`; else uno('#remate-01').parentNode.remove();
   let activa = null, reloj = 0, vista = false;
   const entrar = nota => {
     if (nota === activa) return;
     activa = nota; clearTimeout(reloj);
     notas.forEach(n => n.classList.toggle('activa', n === nota));
-    const g = FIG[nota.dataset.figura];
-    if (quieto.matches) { rematar(nota.dataset.figura); return f.ir(g, 1); }
-    rematar(null); f.ir(g, 0);
-    reloj = setTimeout(() => { f.ir(g, 1); reloj = setTimeout(() => rematar(nota.dataset.figura), 1300); }, 1900);
+    const g = FIG[nota.dataset.figura], ir = k => { f.ir(g, k); if (g === linea.gente) linea.baja(k); };
+    caja.classList.toggle('activa', g === linea.gente);
+    if (quieto.matches) { rematar(nota.dataset.figura); return ir(1); }
+    rematar(null); ir(0);
+    reloj = setTimeout(() => { ir(1); reloj = setTimeout(() => rematar(nota.dataset.figura), 1300); }, 1900);
   };
   // Los informes se pasan de costado: con las flechas, el dedo, el trackpad o un clic en la figura
   const riel = uno('.notas'), flechas = todos('.pasar button'), cual = () => Math.round(riel.scrollLeft / riel.clientWidth);
