@@ -98,17 +98,7 @@ function bosque(m, k) {
     { s: f(rf[1]), x: xr, y: y + 2, c: PAPEL, z, al: 'right' }, { s: 'acierta el bosque', x: xr, y: y + 24, c: PAPEL, al: 'right', w: m.w * .46 }] : [] };
 }
 
-// N° 02: el sueldo público contra el privado registrado, que vale 100 en los dos momentos
-function pilas(m, k) {
-  const g = Math.min(26, m.w / 24, (m.h - 40) / (12 * FILA)), v = g * FILA, piso = m.y + (m.h + 11 * v) / 2 - v * .6 - 8, x1 = m.x + m.w / 2 - 11.5 * g, x2 = x1 + 14 * g;
-  const pila = (x, n, c) => Array.from({ length: n }, (_, i) => punto(x + (i % 10) * g, piso - Math.floor(i / 10) * v, g * RADIO, c));
-  const pub = DATOS.publico[k ? 1 : 0], d = pub - 100, t = pila(x1, DATOS.publico[0], ROSA).map((q, i) => i < pub ? q : { ...q, r: 0, y: piso });
-  return { t: [...t, ...pila(x2, 100, PAPEL)], rot: [
-    { s: `Estado, ${k ? 2026 : 2017}`, x: x1 - g * .4, y: piso + v * .6 + 18, c: ROSA }, { s: 'Privado registrado', x: x2 - g * .4, y: piso + v * .6 + 18, c: PAPEL },
-    { s: `${d > 0 ? '+' : '−'}${Math.abs(d)}%`, x: x1 - g * .4, y: piso - (Math.ceil(pub / 10) - .5) * v - g * .5, c: ROSA, z: 44 } ] };
-}
-
-// N° 02, página de inicio: los mismos sueldos en una balanza. Cada personita es un 5% del sueldo privado, que siempre pesa 20
+// Brecha salarial, página de inicio y apertura del informe: el sueldo del Estado contra el privado registrado en una balanza. Cada personita es un 5% del sueldo privado, que siempre pesa 20
 function balanza(m, k) {
   const g = Math.min(26, m.w / 21.6, (m.h - 84) / 16.6), v = g * FILA, r = g * RADIO, cx = m.x + m.w / 2, eje = m.y + (m.h - 84 - 16.6 * g) / 2 + 1.6 * g, piso = eje + 15 * g;
   const [antes, hoy] = DATOS.publico, pub = k ? hoy : antes, d = pub - 100, L = 6.2 * g, cuelga = 11 * g, medio = 4.5 * g;
@@ -143,7 +133,7 @@ const meses = (m, k) => ({ t: filas(m, DATOS.meses, 12, (i, g) => ({ c: ROSA, ..
 // Técnica: los condados que cambiaron; los que el modelo encontró levantan la mano
 const encontrados = (m, k) => ({ t: filas(m, DATOS.condados.cambian, 6, i => { const si = i < DATOS.condados.encontro; return { c: k && si ? ROSA : APAGADO, saluda: !!k && si }; }), ola: false });
 
-return { escala, punto, RADIO, FILA, votos, sueldos, dosModelos, bosque, pilas, balanza, cobertura, provincias, meses, encontrados };
+return { escala, punto, RADIO, FILA, votos, sueldos, dosModelos, bosque, balanza, cobertura, provincias, meses, encontrados };
 }
 
 /* N° 01: el gráfico del salario mediano con la gente parada sobre la línea. Lo usan la apertura del informe y su nota en la página de inicio.

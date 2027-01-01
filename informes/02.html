@@ -246,7 +246,7 @@ details.sec[open]>.secb{transition:opacity .22s var(--sale),transform .22s var(-
 <p class="h1sub">Todos los sueldos perdieron desde 2017, pero el del Estado perdió más: hoy paga menos que el privado registrado</p>
 <p class="lead"><b>A comienzos de 2026, el asalariado público mediano cobraba $1.000.000 por mes. En términos reales es 34% menos que en 2017.</b> El privado registrado perdió 14% y el informal, 9%. <b>En 2017 el Estado pagaba 10% más que el sector privado registrado y hoy paga 17% menos.</b></p>
 <p class="lead" style="margin-top:14px"><b>La diferencia no se explica por quiénes trabajan en cada lado.</b> A igual educación, edad, sexo y región, el Estado paga 6% menos por hora.</p><a class="irtab" href="#tablero">Ir al tablero ↓</a></div>
-<figure class="hero" aria-label="Cuánto perdió el sueldo mediano de cada sector entre 2017 y 2026"><div class="marco-f"></div><figcaption class="hcap">De cada 100 pesos que compraba el sueldo mediano de cada sector en 2017, los que se perdieron.</figcaption></figure></div>
+<figure class="hero" aria-label="Una balanza con el sueldo mediano del Estado y el del sector privado registrado, en 2017 y en 2026"><div class="marco-f"></div><figcaption class="hcap">El sueldo mediano del Estado frente al del privado registrado. Cada personita es un 5% del sueldo privado. <span class="pista">Tocá la balanza para comparar 2017 y 2026.</span></figcaption></figure></div>
 </div></header>
 
 <section class="db" id="tablero" aria-label="Tablero">
@@ -343,7 +343,7 @@ details.sec[open]>.secb{transition:opacity .22s var(--sale),transform .22s var(-
 <footer class="band ps"><div class="wrap"><div class="pd"><div><div class="pdl">P.D.</div><div class="fig2">66</div>
 <p class="pdh">El sueldo que más perdió fue el del Estado.</p>
 <p class="pdt">De cada 100 pesos que compraba un sueldo público mediano en 2017, hoy compra 66. Pasó de pagar 10% más que el privado registrado a pagar 17% menos. Y comparando a trabajadores parecidos, el Estado paga hoy menos por hora.</p></div>
-<figure class="pdn"><div class="marco-f"></div><figcaption class="hcap">El sueldo mediano del Estado frente al del privado registrado, que vale 100 en los dos años. <span class="pista">Tocá la figura para comparar 2017 y 2026.</span></figcaption></figure></div>
+<figure class="pdn"><div class="marco-f"></div><figcaption class="hcap">De cada 100 pesos que compraba el sueldo mediano de cada sector en 2017, los que se perdieron.</figcaption></figure></div>
 <small>Posdata: · Ah, y una cosa más: el dato.</small></div></footer>
 <script src="../assets/puntos.js"></script><script src="../assets/figuras.js"></script><script src="../assets/informe.js"></script><script src="../assets/tablero.js"></script><script src="../assets/mosaico.js"></script>
 <script type="application/json" id="data">
@@ -406,7 +406,7 @@ const ser=src=>SEC.map(([k,n,s,c,d])=>({n,s,c,v:src[k],dash:!!d}));
 /* figuras de la cabecera y de la P.D. (assets/figuras.js) */
 {const cae=k=>Math.round(100-idx(D.med[k])[9]),pub=i=>Math.round(D.med.p[i]/D.med.f[i]*100);
  const F=figuras({sueldos:[['Público',cae('p')],['Privado registrado',cae('f')],['Informal',cae('i')]],publico:[pub(0),pub(9)]});
- animarFigura({caja:'header .marco-f',n:300,figura:F.sueldos});animarFigura({caja:'.pdn .marco-f',n:210,figura:F.pilas});}
+ animarFigura({caja:'header .marco-f',n:42,figura:F.balanza});animarFigura({caja:'.pdn .marco-f',n:300,figura:F.sueldos});}
 const pesos=v=>'$'+nf(v),veces=v=>nf(v,2)+'<span class="u"> veces</span>',ult=()=>k0===Y.length-1,es0=()=>k0===0;
 /* cuánto cambió contra 2017, para las tarjetas */
 const contra=(v,d=2)=>es0()?'en 2017, el punto de partida':`${sg(Math.round((v[k0]/v[0]-1)*100))} (${nf(v[0],d)} en 2017)`;
