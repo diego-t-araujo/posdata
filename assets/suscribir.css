@@ -1,12 +1,12 @@
 /* Formulario para recibir los informes por mail (assets/suscribir.js) */
-.suscribir{display:grid;font-family:"Instrument Sans",system-ui,sans-serif;--tinta:#013440;--suave:#566B81;--borde:#566B81;--fondo:#fff;--error:#B3123A}
+.suscribir{display:grid;grid-template-columns:minmax(0,1fr);font-family:"Instrument Sans",system-ui,sans-serif;--tinta:#013440;--suave:#566B81;--borde:#566B81;--fondo:#fff;--error:#B3123A}
 .suscribir>*{grid-area:1/1}
 .suscribir label{display:block;font-size:18px;font-weight:600;line-height:1.3;color:var(--tinta)}
 .suscribir .fila{display:flex;gap:8px;margin-top:12px;max-width:480px}
 .suscribir input{flex:1;min-width:0;height:48px;padding:0 14px;border:1.5px solid var(--borde);border-radius:4px;background:var(--fondo);color:var(--tinta);font-family:inherit;font-size:16px;line-height:1.2}
 .suscribir input::placeholder{color:var(--suave);opacity:1}
 .suscribir input[aria-invalid]{border-color:var(--error)}
-.suscribir button{flex:none;min-width:124px;height:48px;padding:0 20px;border:0;border-radius:4px;background:#F66C89;color:#013440;font:600 16px/1 "Instrument Sans",system-ui,sans-serif;cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 150ms ease}
+.suscribir button{flex:none;min-width:124px;height:48px;padding:0 20px;border:0;border-radius:4px;background:#F66C89;color:#013440;font:600 16px/1 "Instrument Sans",system-ui,sans-serif;cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 150ms ease,color 150ms ease}
 .suscribir button:active{transform:scale(.97)}
 .suscribir button:disabled{cursor:default;opacity:.75}
 .suscribir .aviso,.suscribir .nota{margin:8px 0 0;font-size:15px;line-height:1.45;max-width:480px}
