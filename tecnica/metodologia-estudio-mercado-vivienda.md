@@ -1,14 +1,14 @@
 # Metodología del estudio de mercado de vivienda
 
-Documento metodológico del informe técnico [Dos modelos para estudiar un mercado de vivienda](https://diego-t-araujo.github.io/posdata/tecnica/estudio-mercado-vivienda.html), aplicado a Mercedes (Buenos Aires), diciembre de 2026.
+Documento metodológico del informe técnico [Dos modelos para estudiar un mercado de vivienda](https://diego-t-araujo.github.io/posdata/tecnica/estudio-mercado-vivienda.html), con el ejemplo de una ciudad intermedia de la provincia de Buenos Aires, diciembre de 2026.
 
 El estudio junta dos estimaciones. La oferta sale de los avisos de terrenos y un modelo de precios. La demanda sale de estimar cuánto ganan los hogares de cada radio censal. El cruce calcula cuántos hogares podrían pagar un lote según su precio y su plan de pagos.
 
 ## 1. La oferta
 
-**Avisos.** Son los terrenos y campos en venta en el partido de Mercedes publicados en Zonaprop, Argenprop y Mercado Libre desde el 30/11/2026, actualizados cada semana. El informe usa 251 avisos (204 terrenos y 47 campos), con datos al 28/12/2026. Un mismo terreno publicado en varios portales cuenta una vez. Se excluyen superficies inválidas, avisos repetidos y precios simbólicos o en pesos.
+**Avisos.** Son los terrenos y campos en venta en el partido publicados en Zonaprop, Argenprop y Mercado Libre desde el 30/11/2026, actualizados cada semana. El informe usa 251 avisos (204 terrenos y 47 campos), con datos al 28/12/2026. Un mismo terreno publicado en varios portales cuenta una vez. Se excluyen superficies inválidas, avisos repetidos y precios simbólicos o en pesos.
 
-**Zonas.** Cada aviso se asignó a una zona por la ubicación que marca el portal y, si no la trae, por sus calles o por el nombre del lugar. Quedaron 4 terrenos de la ciudad sin ubicar. La división sigue la zonificación municipal.
+**Zonas.** Cada aviso se asignó a una zona por la ubicación que marca el portal y, si no la trae, por sus calles o por el nombre del lugar. Quedaron 4 terrenos de la ciudad sin ubicar. La división sigue la norma de uso del suelo.
 
 - **Casco urbano.** Dentro de las avenidas 1, 2, 40 y 47.
 - **Primer anillo de consolidación urbana.** Desde esas avenidas hasta donde el lote mínimo es menor a 1.000 m².
@@ -16,7 +16,7 @@ El estudio junta dos estimaciones. La oferta sale de los avisos de terrenos y un
 - **Rural.** De ahí hacia afuera.
 - **Otras localidades.** Los pueblos del partido, aparte.
 
-El lote mínimo sale de la capa de zonificación de la Municipalidad. El análisis es por zona, no por lote.
+El lote mínimo sale de la capa pública de zonificación. El análisis es por zona, no por lote.
 
 **Acceso.** Para cada zona se calculó el porcentaje de hogares con cloaca, agua de red y gas (censo 2022) y las paradas de colectivo cada 1.000 hogares (SUBE).
 
@@ -46,13 +46,13 @@ El acceso explica 41% de lo que agrega saber en qué zona está el lote, y casi 
 
 ## 2. La demanda
 
-**Ingresos por radio.** Se tomaron 19.747 hogares de la EPH de la región pampeana y de los partidos del Gran Buenos Aires, entre el tercer trimestre de 2025 y el segundo de 2026. Para cada uno de los 126 radios censales de Mercedes se ajustó cuánto pesa cada hogar hasta reproducir lo que dice el censo 2022 de ese radio. Las variables de ajuste son tenencia de la vivienda, educación y edad del jefe, jefatura femenina, tamaño y tipo de hogar, hacinamiento, agua, cloaca, combustible, piso y educación del cónyuge. Es una técnica de estimación para áreas pequeñas (SAE) llamada microsimulación espacial, y el ajuste se hace por *raking*.
+**Ingresos por radio.** Se tomaron 19.747 hogares de la EPH de la región pampeana y de los partidos del Gran Buenos Aires, entre el tercer trimestre de 2025 y el segundo de 2026. Para cada uno de los 126 radios censales del partido se ajustó cuánto pesa cada hogar hasta reproducir lo que dice el censo 2022 de ese radio. Las variables de ajuste son tenencia de la vivienda, educación y edad del jefe, jefatura femenina, tamaño y tipo de hogar, hacinamiento, agua, cloaca, combustible, piso y educación del cónyuge. Es una técnica de estimación para áreas pequeñas (SAE) llamada microsimulación espacial, y el ajuste se hace por *raking*.
 
-**Validación.** Antes de aplicarla a Mercedes se probó en nueve aglomerados que la EPH sí encuesta: Gran La Plata, Bahía Blanca, Gran Santa Fe, Gran Paraná, Concordia, Santa Rosa–Toay, Mar del Plata, Río Cuarto y San Nicolás–Villa Constitución. Cada uno se estimó con el resto de la muestra y se comparó con su dato real. El error medio en el porcentaje de hogares con ingresos de $3,5 millones o más fue de 2,8 puntos, contra 3,8 sin ajustar por el censo.
+**Validación.** Antes de aplicarla se probó en nueve aglomerados que la EPH sí encuesta: Gran La Plata, Bahía Blanca, Gran Santa Fe, Gran Paraná, Concordia, Santa Rosa–Toay, Mar del Plata, Río Cuarto y San Nicolás–Villa Constitución. Cada uno se estimó con el resto de la muestra y se comparó con su dato real. El error medio en el porcentaje de hogares con ingresos de $3,5 millones o más fue de 2,8 puntos, contra 3,8 sin ajustar por el censo.
 
 **Quién puede pagar.** Cada hogar destina al lote lo menor entre una parte de su ingreso (30% en el caso base) y lo que le sobra después de cubrir la canasta básica total ($ 546.926 por adulto equivalente en octubre de 2026). Con eso se calcula cuánto necesita tener ahorrado al firmar para cumplir todos los pagos. Las cuotas se ajustan por salarios, así que se toman constantes en términos reales, al dólar de $ 1.645.
 
-**Cuánto puede ahorrar un hogar.** Con esa misma regla, el hogar mediano sin vivienda propia puede destinar hasta USD 241 por mes, y al 24% no le sobra nada. A ese ritmo, juntar el anticipo de USD 8.400 lleva unos 35 meses. Es un techo, no el ahorro observado, porque no descuenta el alquiler que paga cada hogar. Los USD 726 por mes son el promedio del 70% restante del lote (USD 19.600) repartido en los 27 meses del plan. El caso de 48 cuotas mantiene el 30% de anticipo y reparte el saldo en 48 pagos mensuales de USD 408, sin interés. Con USD 10.000 ahorrados pueden pagarlo 3.265 hogares, contra 1.208 con el plan municipal. El tablero agrupa hogares parecidos para calcular al instante, y por eso sus resultados difieren en unos pocos hogares (1.203 en ese caso).
+**Cuánto puede ahorrar un hogar.** Con esa misma regla, el hogar mediano sin vivienda propia puede destinar hasta USD 241 por mes, y al 24% no le sobra nada. A ese ritmo, juntar el anticipo de USD 8.400 lleva unos 35 meses. Es un techo, no el ahorro observado, porque no descuenta el alquiler que paga cada hogar. Los USD 726 por mes son el promedio del 70% restante del lote (USD 19.600) repartido en los 27 meses del plan. El caso de 48 cuotas mantiene el 30% de anticipo y reparte el saldo en 48 pagos mensuales de USD 408, sin interés. Con USD 10.000 ahorrados pueden pagarlo 3.265 hogares, contra 1.208 con el plan del ejemplo. El tablero agrupa hogares parecidos para calcular al instante, y por eso sus resultados difieren en unos pocos hogares (1.203 en ese caso).
 
 **Atrasos.** Se siguieron 687 hogares de la EPH que pueden pagar el lote y que la encuesta volvió a ver al trimestre siguiente. El 7,8% perdió un ocupado y quedó sin margen para la cuota media (5,6% con jefe asalariado registrado y 10,3% sin registrar). Es un techo de la mora por trimestre, no la mora, porque muchos recuperan el ingreso o se atrasan sin dejar de pagar.
 
@@ -64,7 +64,7 @@ El acceso explica 41% de lo que agrega saber en qué zona está el lote, y casi 
 - En el mapa del tablero, los bordes angostos de expansión que quedan al norte de la ciudad se suman al Este o al Oeste según el lado. Casi no tienen avisos. Otras localidades no se dibuja.
 - Los hogares y los servicios de cada zona se arman con los radios censales, que no coinciden justo con los límites de la zonificación.
 - El acceso se mide por zona, y son pocas zonas. Los coeficientes dicen cómo se ordenan, no cuánto subiría un lote puntual si le llegara la cloaca.
-- La estimación de ingresos no corrige el nivel salarial propio de cada ciudad. En Mercedes eso equivale a unos 250 hogares para arriba o para abajo.
+- La estimación de ingresos no corrige el nivel salarial propio de cada ciudad. En este caso eso equivale a unos 250 hogares para arriba o para abajo.
 - La EPH no pregunta por ahorros ni patrimonio, así que el ahorro previo es un supuesto. Es lo que más falta saber.
 - No entran los hijos adultos que viven con sus padres y podrían formar un hogar propio.
 - La compra anual del simulador es un supuesto.

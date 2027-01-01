@@ -44,7 +44,7 @@ const mpS=document.querySelector('#mapaz svg'),mpTip=document.querySelector('#ma
  mpS.setAttribute('viewBox','-480 -280 960 760');
  mpS.innerHTML=Object.keys(KM).map(k=>`<path class="zona" data-g="${k}" data-z="${k}" fill-rule="evenodd" d="${Z.zonas[k]||''}"/>`).join('')
   +Object.keys(KM).map(k=>`<path class="calle" data-c="${k}" d="${Z.calles[k]}"/>`).join('')+`<path class="elegida" d=""/><path class="borde" d="${Z.zonas['Primer anillo']}"/><path class="borde casco" d="${Z.zonas['Casco central']}"/>`
-  +'<g class="loteo"><path d="M-46-139l9 9-9 9-9-9z"/><path class="guia" d="M-55-139L-190-222"/></g><g class="fijo" data-x="-196" data-y="-232"><text>Predio Dupont</text></g>'
+  +'<g class="loteo"><path d="M-46-139l9 9-9 9-9-9z"/><path class="guia" d="M-55-139L-190-222"/></g><g class="fijo" data-x="-196" data-y="-232"><text>El loteo</text></g>'
   +Object.keys(KM).map(k=>`<g class="rot" data-r="${k}" data-z="${k}" role="button" tabindex="0"><rect rx="6" y="-22"/><text class="nom">${nom(k)}</text><text class="val" y="25"></text></g>`).join('');
  mpS.addEventListener('mousemove',e=>{const h=e.target.closest('[data-z]');if(!h){mpTip.style.display='none';return}
   const z=zona(h.dataset.z),r=mpS.parentNode.getBoundingClientRect();mpTip.innerHTML=`<b>${nom(z.z)}</b>`+(z.med==null?'':`USD ${nf(z.med)} por m²<br>Lote de 300 m², USD ${nf(z.p300)}<br>${z.n} avisos`);mpTip.style.display='block';
@@ -62,7 +62,7 @@ function mapaPinta(){
   r.setAttribute('transform',`translate(${x} ${y}) scale(${am})`);
   const w=Math.max(...[...r.querySelectorAll('text')].map(t=>t.getBBox().width))+16,q=r.querySelector('rect');q.setAttribute('width',w);q.setAttribute('x',-w/2);q.setAttribute('height',con?54:32)});
  $('mpT').textContent=!hay?'Las zonas siguen el lote mínimo que permite la norma':modo==='m2'?'El metro se abarata al alejarse del centro':'El mismo lote cuesta mucho más en el casco urbano que en la expansión';
- $('mpC').textContent=(!hay?'División según la zonificación municipal.':modo==='m2'?'Precio mediano por m² de los lotes de menos de 5.000 m².':'Lote de 300 m², estimado por el modelo.')+' Tocá una zona.';
+ $('mpC').textContent=(!hay?'División según la norma de uso del suelo.':modo==='m2'?'Precio mediano por m² de los lotes de menos de 5.000 m².':'Lote de 300 m², estimado por el modelo.')+' Tocá una zona.';
  $('mpL').innerHTML=`<span class="esc">${REGLA.map(([z,t])=>`<span>${[...new Set(z.map(k=>tono(k)[0]))].map(c=>`<i style="background:${c}"></i>`).join('')}${t}</span>`).join('')}</span>${KM[zsel]?'':`<span>${zsel} no está en el mapa.</span>`}`;
 }
 const nf=(v,d=0)=>v==null?'—':v.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d});

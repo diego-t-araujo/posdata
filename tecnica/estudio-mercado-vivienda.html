@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dos modelos para estudiar un mercado de vivienda: hedónico y SAE — Posdata: técnica</title>
-<meta name="description" content="Cómo combinar un modelo hedónico y una estimación en áreas pequeñas (SAE), con un ejemplo en Mercedes (Buenos Aires): precios de terrenos por tamaño, zona y servicios, ingresos de los hogares estimados por radio censal con la EPH y el censo 2022, y un simulador del plan de pagos.">
+<meta name="description" content="Cómo combinar un modelo hedónico y una estimación en áreas pequeñas (SAE): precios de terrenos por tamaño, zona y servicios, ingresos de los hogares estimados por radio censal con la EPH y el censo 2022, y un simulador del plan de pagos.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: Posdata: — informe de sociología con datos, sobrio, el dato primero.
@@ -324,9 +324,9 @@ html{scroll-snap-type:y proximity}.db{scroll-snap-align:start}
 <div class="herogrid"><div>
 <h1>Dos modelos para estudiar un mercado de vivienda</h1>
 <p class="h1sub">Un modelo hedónico para los precios y SAE para los ingresos</p>
-<p class="lead"><b>Para saber si una ciudad puede comprar la tierra que se ofrece faltan dos datos:</b> cuánto vale cada característica de un terreno y cuánto ganan los hogares de cada barrio. Los avisos dan un solo precio por todo junto, y la encuesta de ingresos (EPH) no llega a las ciudades chicas. <b>Este informe muestra cómo se estiman los dos.</b></p>
-<p class="lead" style="margin-top:14px"><b>El modelo hedónico descompone el precio</b> en tamaño, zona y servicios. <b>La estimación en áreas pequeñas (SAE) combina la EPH con el censo</b> para calcular ingresos radio por radio. El ejemplo es Mercedes, en la provincia de Buenos Aires, y un loteo que propone la Municipalidad. <b>Lo que se puede llevar a otra ciudad es el método.</b></p><a class="irtab" href="#tablero">Ir al tablero ↓</a></div>
-<figure class="hero" aria-label="Hogares sin vivienda propia que pueden pagar el lote según el ahorro previo"><div class="marco-f"></div><figcaption class="hcap"><span id="ahorroH">Hogares sin vivienda propia que pueden pagar el lote.</span> Es lo que se puede calcular al juntar los dos modelos. La Municipalidad pone 84 lotes a la venta. <span class="pista">Tocá la casa para cambiar el ahorro.</span></figcaption></figure></div>
+<p class="lead"><b>¿Cuánto vale la tierra y quién la puede pagar? Muchas ciudades no tienen ese dato, pero se puede estimar.</b> Este informe muestra cómo, con dos modelos, avisos de internet y estadísticas públicas.</p>
+<p class="lead" style="margin-top:14px"><b>El modelo hedónico descompone el precio</b> de un terreno en tamaño, zona y servicios. <b>La estimación en áreas pequeñas (SAE) calcula cuánto ganan los hogares de cada radio censal</b>, aunque la encuesta de ingresos (EPH) no llegue a esa ciudad. <b>Juntos permiten probar un proyecto antes de hacerlo:</b> a qué precio, con qué plan de pagos y para cuántos hogares. Lo que sigue es un ejemplo de lo posible, hecho con datos reales de una ciudad intermedia.</p><a class="irtab" href="#tablero">Ir al tablero ↓</a></div>
+<figure class="hero" aria-label="Hogares sin vivienda propia que pueden pagar el lote según el ahorro previo"><div class="marco-f"></div><figcaption class="hcap"><span id="ahorroH">Hogares sin vivienda propia que pueden pagar el lote.</span> Es lo que se puede calcular al juntar los dos modelos. El proyecto del ejemplo tiene 84 lotes a la venta. <span class="pista">Tocá la casa para cambiar el ahorro.</span></figcaption></figure></div>
 <div class="kpis">
 <div class="kpi"><h3>Modelo hedónico: diferencias <br>de precio que explica</h3><div class="v">92%</div><div class="c">y 91% con avisos que no había visto</div></div>
 <div class="kpi"><h3>SAE: radios censales <br>con ingreso estimado</h3><div class="v">126</div><div class="c">la EPH no encuesta ninguno</div></div>
@@ -340,14 +340,14 @@ html{scroll-snap-type:y proximity}.db{scroll-snap-align:start}
  <div class="ctl"><h3>Zona</h3><div class="zl" id="zl"></div>
   <div class="grupo"><h3>Comparar por</h3><div class="seg" id="segM"><button type="button" data-m="m2" aria-pressed="true">USD por m²</button><button type="button" data-m="l300" aria-pressed="false">Lote de 300 m²</button></div></div>
   <div class="grupo"><h3>Escala logarítmica</h3><div class="clave"><span><i class="med"></i>Precio mediano</span><span><i class="ric"></i>La mitad central de los avisos</span></div></div>
-  <p class="pt fuente">Fuente: 251 avisos (204 terrenos y 47 campos) de Zonaprop, Argenprop y Mercado Libre, con precios pedidos. Zonas y calles del visor municipal.</p></div>
+  <p class="pt fuente">Fuente: 251 avisos (204 terrenos y 47 campos) de Zonaprop, Argenprop y Mercado Libre, con precios pedidos. Zonas según la norma de uso del suelo.</p></div>
  <div class="kpis" aria-live="polite">
   <div class="kpi"><h3 id="z1h"></h3><div class="v" id="z1">–</div><div class="c" id="z1c">estimado por el modelo</div></div>
   <div class="kpi"><h3>Precio mediano del m²</h3><div class="v" id="z2">–</div><div class="c" id="z2c"></div></div>
-  <div class="kpi"><h3>Frente al lote municipal</h3><div class="v" id="z3">–</div><div class="c">que se vende a USD 28.000</div></div>
-  <div class="kpi"><h3>Hogares que pueden pagarlo</h3><div class="v" id="z4">–</div><div class="c">plan municipal y USD 10.000 ahorrados</div></div>
+  <div class="kpi"><h3>Frente al lote del ejemplo</h3><div class="v" id="z3">–</div><div class="c">que se vende a USD 28.000</div></div>
+  <div class="kpi"><h3>Hogares que pueden pagarlo</h3><div class="v" id="z4">–</div><div class="c">plan del ejemplo y USD 10.000 ahorrados</div></div>
  </div>
- <div class="card c-mapa"><h2 id="mpT"></h2><p class="cap" id="mpC"></p><div class="mapaz" id="mapaz"><svg role="img" aria-label="Mapa de Mercedes con las zonas del estudio"></svg><div class="tip"></div></div><div class="mley" id="mpL"></div></div>
+ <div class="card c-mapa"><h2 id="mpT"></h2><p class="cap" id="mpC"></p><div class="mapaz" id="mapaz"><svg role="img" aria-label="Mapa de la ciudad con las zonas del estudio"></svg><div class="tip"></div></div><div class="mley" id="mpL"></div></div>
  <div class="card"><h2 id="zT">El casco urbano cuesta el doble que el primer anillo</h2><p class="cap" id="zC"></p><div class="fill"><div class="bars" id="zb"></div><div class="axis" id="zax"></div></div></div>
  <div class="card" id="zd"></div>
 </div></section>
@@ -366,7 +366,7 @@ html{scroll-snap-type:y proximity}.db{scroll-snap-align:start}
   <label for="beta">Consumo mínimo (canastas básicas) <output id="o_beta"></output></label><input type="range" id="beta" min="0.5" max="2" step="0.1" value="1">
   <label for="universo">Quiénes</label><select id="universo"><option value="noprop">Hogares sin vivienda propia</option><option value="inq">Solo inquilinos</option><option value="todos">Todos los hogares</option></select>
   <label for="compra">De los que pueden, compran por año <output id="o_compra"></output></label><input type="range" id="compra" min="1" max="20" step="1" value="3">
-  <button type="button" id="reset">Volver al plan municipal</button>
+  <button type="button" id="reset">Volver al plan del ejemplo</button>
  </form></div>
  <div class="kpis">
   <div class="kpi"><h3>Hogares que pueden pagar el lote</h3><div class="v" id="k1">–</div><div class="c" id="k1c"></div></div>
@@ -398,9 +398,12 @@ html{scroll-snap-type:y proximity}.db{scroll-snap-align:start}
 <details class="sec"><summary><p class="q">¿Cómo se compara un lote con un campo?</p><h2>El modelo hedónico pone a todos los terrenos en igualdad de condiciones y mide cuánto aporta cada cosa al precio</h2><span class="abrir" aria-hidden="true"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb">
 <div class="twocol"><div class="ant">
 <p><b>Un terreno es un paquete.</b> Su precio junta tamaño, ubicación, servicios y mejoras, y el aviso no dice cuánto vale cada parte. El modelo hedónico compara muchos avisos a la vez y separa esos aportes. Acá usa 251 avisos de Zonaprop, Argenprop y Mercado Libre.</p>
+<p><b>Cómo funciona.</b> Es una regresión sobre el logaritmo del precio por m². Cada característica queda con su propio efecto, medido en porcentaje y a igualdad de las demás: cuánto cambia el precio si el terreno es más grande, si está en otra zona, si tiene mejoras o si ofrece financiación.</p>
 <p><b>Sin el modelo, la comparación engaña.</b> El metro va de USD 79 por m² en lotes chicos a menos de USD 2 en campos de más de 10 hectáreas, así que una zona de lotes grandes parece barata aunque no lo sea. El modelo compara las zonas a igual tamaño.</p>
 <p><b>Así se le puede poner precio a un mismo lote en cada zona.</b> Uno de 300 m² sale USD 29.700 en el primer anillo de consolidación urbana y USD 15.600 en la expansión Oeste. El casco urbano se ofrece 115% más caro que ese anillo.</p>
+<p><b>También dice qué pesa más.</b> La descomposición de Shapley reparte el poder explicativo entre las variables sin que importe cuál se carga primero. Acá el tamaño aporta casi la mitad, y la zona, menos de un tercio.</p>
 <p><b>Cloaca, agua, gas y colectivo explican 41% de lo que separa a una zona de otra.</b> Donde los servicios llegan a 10 puntos más de hogares, el metro sale 15% más. Pero no todo es servicios. Las tres expansiones tienen una cobertura parecida, y el Este vale casi lo mismo que el primer anillo de consolidación urbana, mientras que el Oeste vale la mitad. Son pocas zonas, así que el dato ordena, no dice cuánto subiría un lote puntual si le llegara la cloaca.</p>
+<p><b>Cómo se sabe si funciona.</b> Se lo prueba con avisos que no usó para aprender. Ahí explica el 91% de las diferencias de precio, casi lo mismo que con los propios (92%). El error mediano es de 22%: sirve para comparar zonas y fijar un rango, no para tasar un terreno puntual.</p>
 <a class="irtab" href="#tablero" data-ir="oferta">Ver precios por zona ↑</a></div>
 <div><p class="sub">Más servicios, más precio. Diferencia por m² frente al primer anillo, a igual tamaño, según hogares con cloaca, agua de red y gas. Zonas de la ciudad.</p>
 <div class="fig dot" id="dispersion"><svg role="img" aria-label="Servicios de la zona y diferencia de precio"></svg><div class="tip"></div></div></div></div>
@@ -410,24 +413,39 @@ html{scroll-snap-type:y proximity}.db{scroll-snap-align:start}
 <section class="band plega"><div class="wrap">
 <details class="sec"><summary><p class="q">¿Cómo se sabe cuánto ganan los hogares donde no hay encuesta?</p><h2>SAE toma hogares parecidos de la EPH y los acomoda hasta que cada radio se parece a su censo</h2><span class="abrir" aria-hidden="true"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb">
 <div class="twocol"><div class="ant">
-<p><b>Cada fuente tiene la mitad del dato.</b> La EPH pregunta los ingresos, pero no encuesta Mercedes. El censo llega a todos los hogares, pero no pregunta cuánto ganan.</p>
-<p><b>La solución es prestar hogares.</b> Se toman 19.747 de la región pampeana y del Gran Buenos Aires. Para cada uno de los 126 radios de Mercedes se ajusta cuánto pesa cada hogar hasta reproducir lo que dice el censo de ese radio: educación, edad, tenencia, tamaño del hogar, hacinamiento, agua y cloaca. Con esos pesos se calcula el ingreso.</p>
+<p><b>Cada fuente tiene la mitad del dato.</b> La EPH pregunta los ingresos, pero solo en los grandes aglomerados. El censo llega a todos los hogares, pero no pregunta cuánto ganan.</p>
+<p><b>La solución es prestar hogares.</b> Se toman 19.747 de la región pampeana y del Gran Buenos Aires. Para cada uno de los 126 radios de la ciudad se ajusta cuánto pesa cada hogar hasta reproducir lo que dice el censo de ese radio: educación, edad, tenencia, tamaño del hogar, hacinamiento, agua y cloaca. Con esos pesos se calcula el ingreso.</p>
+<p><b>El resultado es una población sintética:</b> hogares que no son los reales, pero que sumados se parecen a los de cada radio. La técnica se llama microsimulación espacial y el ajuste, <i>raking</i>. Permite preguntar lo que un promedio no contesta, como cuántos hogares inquilinos con dos ingresos podrían pagar una cuota.</p>
 <p><b>Después se prueba donde sí se conoce la respuesta.</b> Se hizo lo mismo con nueve aglomerados que la EPH encuesta, sin usar sus datos, y se comparó con el resultado real. El ajuste por el censo bajó el error de 3,8 a 2,8 puntos.</p>
-<p><b>Lo que no corrige</b> es el nivel de salarios propio de cada ciudad. Por eso cada resultado va con su margen, que en Mercedes es de unos 250 hogares para cada lado.</p></div>
+<p><b>Lo que no corrige</b> es el nivel de salarios propio de cada ciudad. Por eso cada resultado va con su margen, que en este caso es de unos 250 hogares para cada lado.</p></div>
 <div><p class="sub">Error medio en el porcentaje de hogares con ingresos de $3,5 millones o más, en puntos, en nueve aglomerados.</p>
 <div class="bars"><div class="r"><span>Sin el censo</span><div class="t"><div class="f" style="width:95%"></div></div><span class="n">3,8</span></div><div class="r"><span>Con el censo (SAE)</span><div class="t"><div class="f a" style="width:70%"></div></div><span class="n">2,8</span></div></div></div></div></div></details>
 </div></section>
 <section class="band plega"><div class="wrap">
 <details class="sec"><summary><p class="q">¿Qué se puede responder con los dos modelos juntos?</p><h2>Cuántos hogares llegan a un lote según el precio, el plan de pagos y el ahorro</h2><span class="abrir" aria-hidden="true"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb">
 <div class="twocol"><div class="ant">
-<p><b>El ejemplo es el loteo municipal:</b> lotes de entre USD 26.000 y 30.000, a pagar en dos años con 30% al firmar. Con USD 10.000 ahorrados lo pueden pagar unos 1.200 de los 9.643 hogares sin vivienda propia. Sin ahorros, ninguno.</p>
+<p><b>El ejemplo es un loteo de 84 lotes con servicios,</b> de entre USD 26.000 y 30.000, a pagar en dos años con 30% al firmar. Con USD 10.000 ahorrados lo pueden pagar unos 1.200 de los 9.643 hogares sin vivienda propia. Sin ahorros, ninguno.</p>
 <p><b>Frenan el anticipo y el plazo.</b> Un hogar típico tardaría casi tres años en juntar los USD 8.400, y después el plan pide unos USD 726 por mes. Con USD 15.000 ahorrados, los hogares que pueden pagar suben a unos 2.270.</p>
 <p><b>Dos ingresos en el hogar casi cuadruplican la chance</b>, y un título universitario la sextuplica. El empleo registrado la duplica y además se comprueba con un recibo de sueldo. Personas solas y hogares monoparentales casi no llegan, aunque son 4.700 de los 9.600 hogares sin vivienda propia.</p>
 <p><b>Uno de cada trece</b> hogares que pueden pagar pierde un ingreso y queda sin margen para la cuota en tres meses. Con jefe registrado es el 5,6%; sin registrar, el 10,3%. Es un techo de la mora, no la mora.</p>
 <p><b>Un lote más barato amplía mucho la demanda</b>, pero si es más barato porque no tiene servicios, no es el mismo producto.</p>
 <a class="irtab" href="#tablero" data-ir="demanda">Probar otros valores ↑</a></div>
-<div><p class="sub">Qué parte de cada grupo puede pagar el lote, entre los hogares sin vivienda propia, con el plan municipal y USD 10.000 ahorrados.</p>
+<div><p class="sub">Qué parte de cada grupo puede pagar el lote, entre los hogares sin vivienda propia, con el plan del ejemplo y USD 10.000 ahorrados.</p>
 <div class="bars pares" id="rasgosN"></div></div></div></div></details>
+</div></section>
+<section class="band plega"><div class="wrap">
+<details class="sec"><summary><p class="q">¿Para qué más sirve?</p><h2>Los mismos dos modelos se pueden llevar a otra ciudad y a otras preguntas</h2><span class="abrir" aria-hidden="true"><span class="a">Abrir</span><span class="c">Cerrar</span></span></summary><div class="secb">
+<div class="twocol"><div class="ant">
+<p><b>El hedónico sirve donde hay muchos precios de cosas distintas entre sí.</b></p>
+<p><b>Alquileres:</b> cuánto suma un ambiente, un balcón o estar cerca del tren.</p>
+<p><b>Obra pública:</b> cuánto más se paga un terreno donde ya hay cloaca o asfalto, como primera pista del valor que puede generar una obra.</p>
+<p><b>Seguimiento de precios:</b> si la tierra subió de verdad o si este mes se publicaron terrenos mejores.</p></div>
+<div class="ant">
+<p><b>SAE sirve donde una encuesta tiene el dato, pero no llega al barrio.</b></p>
+<p><b>Política social:</b> pobreza, informalidad o desempleo por radio censal, para decidir dónde poner un programa.</p>
+<p><b>Demanda de un servicio:</b> cuántos hogares de cada zona podrían pagarlo.</p>
+<p><b>Qué hace falta:</b> que la encuesta y el censo compartan variables relacionadas con lo que se quiere estimar, y una prueba donde el dato real exista.</p>
+<a class="irtab" href="../index.html#contacto">Contame tu proyecto</a></div></div></div></details>
 </div></section>
 <section class="band metodo"><div class="wrap"><p>¿Cómo se hizo? Fuentes, modelos, validación y límites.</p><a class="irtab" href="https://github.com/diego-t-araujo/posdata/blob/main/tecnica/metodologia-estudio-mercado-vivienda.md">Ver la metodología en GitHub →</a></div></section>
 
@@ -520,7 +538,7 @@ const mpS=document.querySelector('#mapaz svg'),mpTip=document.querySelector('#ma
  mpS.setAttribute('viewBox','-480 -280 960 760');
  mpS.innerHTML=Object.keys(KM).map(k=>`<path class="zona" data-g="${k}" data-z="${k}" fill-rule="evenodd" d="${Z.zonas[k]||''}"/>`).join('')
   +Object.keys(KM).map(k=>`<path class="calle" data-c="${k}" d="${Z.calles[k]}"/>`).join('')+`<path class="elegida" d=""/><path class="borde" d="${Z.zonas['Primer anillo']}"/><path class="borde casco" d="${Z.zonas['Casco central']}"/>`
-  +'<g class="loteo"><path d="M-46-139l9 9-9 9-9-9z"/><path class="guia" d="M-55-139L-190-222"/></g><g class="fijo" data-x="-196" data-y="-232"><text>Predio Dupont</text></g>'
+  +'<g class="loteo"><path d="M-46-139l9 9-9 9-9-9z"/><path class="guia" d="M-55-139L-190-222"/></g><g class="fijo" data-x="-196" data-y="-232"><text>El loteo</text></g>'
   +Object.keys(KM).map(k=>`<g class="rot" data-r="${k}" data-z="${k}" role="button" tabindex="0"><rect rx="6" y="-22"/><text class="nom">${nom(k)}</text><text class="val" y="25"></text></g>`).join('');
  mpS.addEventListener('mousemove',e=>{const h=e.target.closest('[data-z]');if(!h){mpTip.style.display='none';return}
   const z=zona(h.dataset.z),r=mpS.parentNode.getBoundingClientRect();mpTip.innerHTML=`<b>${nom(z.z)}</b>`+(z.med==null?'':`USD ${nf(z.med)} por m²<br>Lote de 300 m², USD ${nf(z.p300)}<br>${z.n} avisos`);mpTip.style.display='block';
@@ -538,7 +556,7 @@ function mapaPinta(){
   r.setAttribute('transform',`translate(${x} ${y}) scale(${am})`);
   const w=Math.max(...[...r.querySelectorAll('text')].map(t=>t.getBBox().width))+16,q=r.querySelector('rect');q.setAttribute('width',w);q.setAttribute('x',-w/2);q.setAttribute('height',con?54:32)});
  $('mpT').textContent=!hay?'Las zonas siguen el lote mínimo que permite la norma':modo==='m2'?'El metro se abarata al alejarse del centro':'El mismo lote cuesta mucho más en el casco urbano que en la expansión';
- $('mpC').textContent=(!hay?'División según la zonificación municipal.':modo==='m2'?'Precio mediano por m² de los lotes de menos de 5.000 m².':'Lote de 300 m², estimado por el modelo.')+' Tocá una zona.';
+ $('mpC').textContent=(!hay?'División según la norma de uso del suelo.':modo==='m2'?'Precio mediano por m² de los lotes de menos de 5.000 m².':'Lote de 300 m², estimado por el modelo.')+' Tocá una zona.';
  $('mpL').innerHTML=`<span class="esc">${REGLA.map(([z,t])=>`<span>${[...new Set(z.map(k=>tono(k)[0]))].map(c=>`<i style="background:${c}"></i>`).join('')}${t}</span>`).join('')}</span>${KM[zsel]?'':`<span>${zsel} no está en el mapa.</span>`}`;
 }
 const nf=(v,d=0)=>v==null?'—':v.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d});

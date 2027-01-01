@@ -30,6 +30,7 @@ Los informes interactivos (desde el N° 01) se arman con `informes/fuentes/NN/ar
 - Los informes no llevan número a la vista. `01`, `02`, `03` y `04` son solo nombres de archivo y de carpeta, y no se cambian para no romper enlaces.
 - **Los que se actualizan** se titulan por tema ("Empleo y salario registrado: situación y evolución", "Pronóstico electoral: el balotaje de 2027"). El hallazgo del momento va en la bajada (`.h1sub`) y la fecha de los datos, a la vista.
 - **Los que no se actualizan son técnicos.** Cuentan el método y la forma de trabajar. El resultado aparece como ejemplo, y cierran con una conclusión técnica y de opinión.
+- El informe de los dos modelos no nombra la ciudad del ejemplo: cuenta el método y lo que permite hacer.
 - El modelo electoral es propio de Posdata: y lo que hace se llama pronóstico.
 
 ## Paleta
