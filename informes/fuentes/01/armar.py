@@ -167,9 +167,9 @@ def armar(salida=None, igual=False):
     if not salida:
         (INFORMES / "metodologia-empleo-y-salario.md").write_text(completar(pieza("metodologia.md"), c), encoding="utf-8")
         inicio = INFORMES.parent / "index.html"
-        texto, cambios = re.subn(r'(<span class="num">N° 01</span>.*?<span class="fecha">)[^<]*', rf"\g<1>Datos a {c['mes']}", inicio.read_text(encoding="utf-8"), count=1, flags=re.S)
+        texto, cambios = re.subn(r'(data-figura="salario">.*?<span class="fecha">)[^<]*', rf"\g<1>Datos a {c['mes']}", inicio.read_text(encoding="utf-8"), count=1, flags=re.S)
         if cambios != 1:
-            sys.exit("No encontré el informe N° 01 en index.html.")
+            sys.exit("No encontré la nota del informe de salario (data-figura=\"salario\") en index.html.")
         for patron, valor in [
             (r'(<script type="application/json" id="datos-01">)[^<]*', json.dumps(portada, separators=(",", ":"), ensure_ascii=False)),
             (r'(<span id="cae-01">)[^<]*', f"{portada['cae']}%"),

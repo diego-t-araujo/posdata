@@ -4,7 +4,7 @@
 const DATOS = {
   // N° 03: votos en el balotaje, en %
   votos: { antes: { anio: '2023', a: 55.7, na: 'Milei', nb: 'Massa' },
-           ahora: { anio: '2027', nota: 'proyección', a: 50.1, na: 'Milei', nb: 'Kicillof' } },
+           ahora: { anio: '2027', nota: 'pronóstico', a: 50.1, na: 'Milei', nb: 'Kicillof' } },
   // N° 02: cuánto perdió el sueldo mediano real entre 2017 y 2026, en %
   sueldos: [['Público', 34], ['Privado registrado', 14], ['Informal', 9]],
   // N° 02: sueldo público mediano, con el privado registrado = 100, en 2017 y en 2026

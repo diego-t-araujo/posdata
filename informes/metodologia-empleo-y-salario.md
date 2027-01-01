@@ -1,6 +1,6 @@
 # Metodología del informe de empleo y salario real
 
-Documento metodológico del informe N° 01 de Posdata, [Menos asalariados, más monotributo y un salario mediano que no se recupera](https://diego-t-araujo.github.io/posdata/informes/01.html), con datos a septiembre de 2026.
+Documento metodológico del informe de Posdata: [Empleo y salario registrado: situación y evolución](https://diego-t-araujo.github.io/posdata/informes/01.html), con datos a septiembre de 2026.
 
 ## 1. Fuentes
 

@@ -89,7 +89,7 @@ En las piezas, `{{clave}}` es una cifra que calcula `textos.py`. No escribir a m
 2. Actualizar los CSV de `datos/` con los meses nuevos (mismas columnas). Revisar que el SIPA venga en orden.
 3. En `armar.py`, cambiar `MES_PRECIOS` al último mes con datos de salario.
 4. Reescribir `textos.py` para las cifras y afirmaciones del informe nuevo.
-5. Revisar y reescribir los textos de `piezas/cuerpo.html`, con el número en la cabecera.
+5. Revisar y reescribir los textos de `piezas/cuerpo.html`, con el tema como título y la fecha de los datos en la cabecera.
 6. Correr `python armar.py` y abrir `informes/02.html` para revisarlo.
 7. Sumar el informe a `index.html`, con su figura (ver "Página de inicio" en el README del sitio).
 8. Subir los cambios a GitHub.

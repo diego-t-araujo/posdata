@@ -12,7 +12,7 @@ Sitio de Posdata:, informes mensuales de sociología con datos, por Diego Tomás
 - `assets/informe.css`: la identidad de los informes (letra, logo, colores, cabecera y P.D.). Se carga después de los estilos propios de cada uno.
 - `informes/plantilla.html`: la plantilla de un informe. No se publica en el menú.
 - `informes/01.html`, `02.html`…: un archivo por informe.
-- `tecnica/`: piezas didácticas sobre cómo se hace un trabajo con datos (por ejemplo, `modelo-predictivo.html`). Van en el archivo de informes con la etiqueta "Técnica", sin número.
+- `tecnica/`: piezas didácticas sobre cómo se hace un trabajo con datos (por ejemplo, `modelo-predictivo.html`). Van en la página de inicio con la etiqueta "Técnica".
 - `informes/img/`: los gráficos de los informes.
 - `informes/fuentes/NN/`: datos, piezas y script (`armar.py`) de cada informe interactivo. Cada carpeta tiene su README con los pasos.
 
@@ -20,10 +20,17 @@ Sitio de Posdata:, informes mensuales de sociología con datos, por Diego Tomás
 
 Los informes interactivos (desde el N° 01) se arman con `informes/fuentes/NN/armar.py`: copiá la carpeta del informe anterior y seguí su README. Para un informe simple, sin gráficos interactivos:
 
-1. Copiá `informes/plantilla.html` con el número que sigue, por ejemplo `informes/02.html`.
+1. Copiá `informes/plantilla.html` con el número de archivo que sigue, por ejemplo `informes/05.html`.
 2. Reemplazá todo lo que está entre corchetes.
 3. Subí los gráficos a `informes/img/`.
 4. Sumá el informe a `index.html` (ver "Página de inicio").
+
+## Títulos y tipos de informe
+
+- Los informes no llevan número a la vista. `01`, `02`, `03` y `04` son solo nombres de archivo y de carpeta, y no se cambian para no romper enlaces.
+- **Los que se actualizan** se titulan por tema ("Empleo y salario registrado: situación y evolución", "Pronóstico electoral: el balotaje de 2027"). El hallazgo del momento va en la bajada (`.h1sub`) y la fecha de los datos, a la vista.
+- **Los que no se actualizan son técnicos.** Cuentan el método y la forma de trabajar. El resultado aparece como ejemplo, y cierran con una conclusión técnica y de opinión.
+- El modelo electoral es propio de Posdata: y lo que hace se llama pronóstico.
 
 ## Paleta
 

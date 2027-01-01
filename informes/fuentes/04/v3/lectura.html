@@ -1,8 +1,9 @@
 <section class="band"><div class="wrap">
-<p class="q">¿Cuánto cuesta la tierra?</p><h2>El tamaño del terreno pesa más que la zona, y el acceso a servicios explica {{share_acc}}% de la diferencia entre zonas</h2>
+<p class="q">¿Cómo se compara un lote con un campo?</p><h2>El modelo hedónico pone a todos los terrenos en igualdad de condiciones y mide cuánto aporta cada cosa al precio</h2>
 <div class="twocol"><div class="ant">
-<p><b>Cuanto más grande el terreno, más barato el metro.</b> Va de USD {{t1}} por m² en lotes chicos a menos de USD 2 en campos de más de 10 hectáreas. Por eso las zonas se comparan a igual tamaño.</p>
-<p><b>Un lote de 300 m² sale USD {{p300_pa}} en el primer anillo de consolidación urbana y USD {{p300_eo}} en la expansión Oeste.</b> El casco urbano se ofrece {{ef_cc}}% más caro que ese anillo.</p>
+<p><b>Un terreno es un paquete.</b> Su precio junta tamaño, ubicación, servicios y mejoras, y el aviso no dice cuánto vale cada parte. El modelo hedónico compara muchos avisos a la vez y separa esos aportes. Acá usa {{n}} avisos de Zonaprop, Argenprop y Mercado Libre.</p>
+<p><b>Sin el modelo, la comparación engaña.</b> El metro va de USD {{t1}} por m² en lotes chicos a menos de USD 2 en campos de más de 10 hectáreas, así que una zona de lotes grandes parece barata aunque no lo sea. El modelo compara las zonas a igual tamaño.</p>
+<p><b>Así se le puede poner precio a un mismo lote en cada zona.</b> Uno de 300 m² sale USD {{p300_pa}} en el primer anillo de consolidación urbana y USD {{p300_eo}} en la expansión Oeste. El casco urbano se ofrece {{ef_cc}}% más caro que ese anillo.</p>
 <p><b>Cloaca, agua, gas y colectivo explican {{share_acc}}% de lo que separa a una zona de otra.</b> Donde los servicios llegan a 10 puntos más de hogares, el metro sale {{ef_serv}}% más. Pero no todo es servicios. Las tres expansiones tienen una cobertura parecida, y el Este vale casi lo mismo que el primer anillo de consolidación urbana, mientras que el Oeste vale la mitad. Son pocas zonas, así que el dato ordena, no dice cuánto subiría un lote puntual si le llegara la cloaca.</p>
 <a class="irtab" href="#tablero" data-ir="oferta">Ver precios por zona ↑</a></div>
 <div><p class="sub">Más servicios, más precio. Diferencia por m² frente al primer anillo, a igual tamaño, según hogares con cloaca, agua de red y gas. Zonas de la ciudad.</p>
@@ -11,8 +12,19 @@
 <div><p class="sub">El tamaño explica más que la ubicación. Aporte al R² del modelo ({{r2}}), por grupo de variables. A igual zona y tamaño, si el aviso ofrece financiación el precio cambia {{otros_fin}}%.</p><div class="bars" id="sb"></div></div></div>
 </div></section>
 <section class="band"><div class="wrap">
-<p class="q">¿Quiénes pueden pagar el lote?</p><h2>Unos 1.200 hogares con USD 10.000 ahorrados; sin ahorros, ninguno</h2>
+<p class="q">¿Cómo se sabe cuánto ganan los hogares donde no hay encuesta?</p><h2>SAE toma hogares parecidos de la EPH y los acomoda hasta que cada radio se parece a su censo</h2>
 <div class="twocol"><div class="ant">
+<p><b>Cada fuente tiene la mitad del dato.</b> La EPH pregunta los ingresos, pero no encuesta Mercedes. El censo llega a todos los hogares, pero no pregunta cuánto ganan.</p>
+<p><b>La solución es prestar hogares.</b> Se toman 19.747 de la región pampeana y del Gran Buenos Aires. Para cada uno de los 126 radios de Mercedes se ajusta cuánto pesa cada hogar hasta reproducir lo que dice el censo de ese radio: educación, edad, tenencia, tamaño del hogar, hacinamiento, agua y cloaca. Con esos pesos se calcula el ingreso.</p>
+<p><b>Después se prueba donde sí se conoce la respuesta.</b> Se hizo lo mismo con nueve aglomerados que la EPH encuesta, sin usar sus datos, y se comparó con el resultado real. El ajuste por el censo bajó el error de 3,8 a 2,8 puntos.</p>
+<p><b>Lo que no corrige</b> es el nivel de salarios propio de cada ciudad. Por eso cada resultado va con su margen, que en Mercedes es de unos 250 hogares para cada lado.</p></div>
+<div><p class="sub">Error medio en el porcentaje de hogares con ingresos de $3,5 millones o más, en puntos, en nueve aglomerados.</p>
+<div class="bars"><div class="r"><span>Sin el censo</span><div class="t"><div class="f" style="width:95%"></div></div><span class="n">3,8</span></div><div class="r"><span>Con el censo (SAE)</span><div class="t"><div class="f a" style="width:70%"></div></div><span class="n">2,8</span></div></div></div></div>
+</div></section>
+<section class="band"><div class="wrap">
+<p class="q">¿Qué se puede responder con los dos modelos juntos?</p><h2>Cuántos hogares llegan a un lote según el precio, el plan de pagos y el ahorro</h2>
+<div class="twocol"><div class="ant">
+<p><b>El ejemplo es el loteo municipal:</b> lotes de entre USD 26.000 y 30.000, a pagar en dos años con 30% al firmar. Con USD 10.000 ahorrados lo pueden pagar unos 1.200 de los 9.643 hogares sin vivienda propia. Sin ahorros, ninguno.</p>
 <p><b>Frenan el anticipo y el plazo.</b> Un hogar típico tardaría casi tres años en juntar los USD 8.400, y después el plan pide unos USD 726 por mes. Con USD 15.000 ahorrados, los hogares que pueden pagar suben a unos 2.270.</p>
 <p><b>Dos ingresos en el hogar casi cuadruplican la chance</b>, y un título universitario la sextuplica. El empleo registrado la duplica y además se comprueba con un recibo de sueldo. Personas solas y hogares monoparentales casi no llegan, aunque son 4.700 de los 9.600 hogares sin vivienda propia.</p>
 <p><b>Uno de cada trece</b> hogares que pueden pagar pierde un ingreso y queda sin margen para la cuota en tres meses. Con jefe registrado es el 5,6%; sin registrar, el 10,3%. Es un techo de la mora, no la mora.</p>
