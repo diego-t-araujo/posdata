@@ -16,9 +16,9 @@ const caida = u => u < .72 ? (u / .72) ** 2 : 1 - .07 * (1 - ((u - .86) / .14) *
 const saludo = (s, vuelta) => { const c = Math.max(0, s) % vuelta / vuelta / .75; return c < 1 ? Math.sin(c * 6 * Math.PI) : 0; };
 
 class Puntos {
-  /* zona: sección que ocupa el lienzo. marco: caja donde va la figura. fijos: cuántos puntos del final conservan su lugar */
-  constructor({ lienzo, zona, marco, n, fijos = 0, reposo = APAGADO, semilla = 1711 }) {
-    Object.assign(this, { lienzo, zona, marco, n, fijos, reposo, ctx: lienzo.getContext('2d'), W: 0, H: 0, m: null, rotulos: [], cuadro: 0, visible: false, raton: null, figura: null, paso: 0 });
+  /* zona: sección que ocupa el lienzo. marco: caja donde va la figura. fijos: cuántos puntos del final conservan su lugar. junta: esperan en el marco y no por toda la zona */
+  constructor({ lienzo, zona, marco, n, fijos = 0, reposo = APAGADO, semilla = 1711, junta = false }) {
+    Object.assign(this, { lienzo, zona, marco, n, fijos, reposo, junta, ctx: lienzo.getContext('2d'), W: 0, H: 0, m: null, rotulos: [], cuadro: 0, visible: false, raton: null, figura: null, paso: 0 });
     let s = semilla; const azar = this.azar = () => (s = s * 16807 % 2147483647) / 2147483647;
     this.p = Array.from({ length: n }, () => ({ x: 0, y: 0, r: 0, g: 0, h: 1, mano: 0, c: [...reposo], dx: 0, dy: 0, vx: 0, vy: 0, a: azar(), b: azar(), i: 0, t: null }));
     this.dibujar = this.dibujar.bind(this);
@@ -44,7 +44,9 @@ class Puntos {
     return true;
   }
   desparramar() {
-    for (const q of this.p) { q.x = this.azar() * this.W; q.y = this.azar() * this.H; q.r = 1.5 + q.a * 1.5; q.c = [...(q.b > .97 ? ROSA : this.reposo)]; }
+    // En una columna (celular), la gente espera en su marco y no encima del texto
+    const c = this.junta ? this.m : { x: 0, y: 0, w: this.W, h: this.H };
+    for (const q of this.p) { q.x = c.x + this.azar() * c.w; q.y = c.y + this.azar() * c.h; q.r = 1.5 + q.a * 1.5; q.c = [...(q.b > .97 ? ROSA : this.reposo)]; }
   }
   /* Sale siempre desde donde está cada punto, así que se puede interrumpir en cualquier momento */
   ir(figura, paso = 1, salto = quieto.matches) {
