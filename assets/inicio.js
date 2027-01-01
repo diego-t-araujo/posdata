@@ -19,7 +19,7 @@ const N = 300, G1 = 298; // en la portada, la última es la persona que hace de 
 const uno = s => document.querySelector(s), todos = s => [...document.querySelectorAll(s)];
 const LETRAS = 135; // unidades que dibujan "Pd"; las demás esperan escondidas
 let letras = null;
-const { escala, punto, RADIO, FILA, votos, sueldos, mediana, casa, errores, pilas } = figuras(DATOS);
+const { escala, punto, RADIO, FILA, votos, sueldos, mediana, casa, errores, balanza } = figuras(DATOS);
 const balotaje = votos; // N° 03: el mismo gráfico de votos de la portada
 
 /* ---------- Figuras de la portada ---------- */
@@ -88,7 +88,7 @@ function informes() {
   // N° 01: el mismo gráfico que abre el informe. La línea va en un SVG, detrás de la gente
   const { mediana: v, promedio: p, cae, cae_prom, mes } = DATOS.salario, caja = uno('.marco-linea');
   const linea = lineaSalario(caja.firstElementChild, { v, p, cambio: `−${cae}%`, desde: 'ago-17', anios: ['2017', mes.slice(-4)] });
-  const FIG = { balotaje, casa, errores, pilas, salario: linea.gente }, notas = todos('.informe-nota'), f = new Puntos({ lienzo: uno('#puntos-informes'), zona: uno('.figura-fija'), marco: uno('#marco-informes'), n: N });
+  const FIG = { balotaje, casa, errores, balanza, salario: linea.gente }, notas = todos('.informe-nota'), f = new Puntos({ lienzo: uno('#puntos-informes'), zona: uno('.figura-fija'), marco: uno('#marco-informes'), n: N });
   // El remate es un dato que el gráfico no dice. Aparece cuando la figura terminó de armarse
   const remates = todos('.remates p'), rematar = n => remates.forEach(p => p.classList.toggle('activa', p.dataset.de === n));
   // El del N° 01 sale de los datos del mes. Si el promedio se recupera o cae más que el mediano, no se muestra

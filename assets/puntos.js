@@ -5,20 +5,24 @@
    r es el radio del cuerpo, g la inclinación, h: 0 deja un punto solo y saluda: true la deja saludando siempre.
    gira: {x, y} hace que gire alrededor de ese hombro, para que un brazo hecho de gente también salude.
    Cuando la figura está armada, la gente hace la ola: saludan una detrás de la otra. También saludan al cursor.
-   Con ola: false no la hace, para las figuras donde la mano levantada es el dato. */
+   Con ola: false no la hace, para las figuras donde la mano levantada es el dato.
+   trazos: [{pts, c, w}] son líneas que se dibujan detrás de la gente y se mueven con ella.
+   Con balancea: true todo pasa de un paso a otro a la vez y oscila antes de quedarse quieto, como una balanza. */
 const CABEZA = .7, CUELLO = .24, TORSO = 2.05; // en radios del cuerpo
 const ROSA = [246,108,137], PAPEL = [245,243,240], NIEBLA = [143,179,209], VIOLETA = [166,149,242],
   APAGADO = [86,107,129];
 const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 const suave = u => u < .5 ? 8 * u ** 4 : 1 - (-2 * u + 2) ** 4 / 2;
 const caida = u => u < .72 ? (u / .72) ** 2 : 1 - .07 * (1 - ((u - .86) / .14) ** 2); // cae y rebota apenas
+// Llega, se pasa y vuelve, cada vez menos
+const vaiven = u => u < 1 ? 1 - Math.exp(-5 * u) * (Math.cos(9 * u) + 5 / 9 * Math.sin(9 * u)) : 1;
 // Agita tres veces, descansa con la mano arriba y vuelve a empezar. Es el mismo saludo del logo (posdata.css)
 const saludo = (s, vuelta) => { const c = Math.max(0, s) % vuelta / vuelta / .75; return c < 1 ? Math.sin(c * 6 * Math.PI) : 0; };
 
 class Puntos {
   /* zona: sección que ocupa el lienzo. marco: caja donde va la figura. fijos: cuántos puntos del final conservan su lugar. junta: esperan en el marco y no por toda la zona */
   constructor({ lienzo, zona, marco, n, fijos = 0, reposo = APAGADO, semilla = 1711, junta = false }) {
-    Object.assign(this, { lienzo, zona, marco, n, fijos, reposo, junta, ctx: lienzo.getContext('2d'), W: 0, H: 0, m: null, rotulos: [], cuadro: 0, visible: false, raton: null, figura: null, paso: 0 });
+    Object.assign(this, { lienzo, zona, marco, n, fijos, reposo, junta, ctx: lienzo.getContext('2d'), W: 0, H: 0, m: null, rotulos: [], trazos: [], cuadro: 0, visible: false, raton: null, figura: null, paso: 0 });
     let s = semilla; const azar = this.azar = () => (s = s * 16807 % 2147483647) / 2147483647;
     this.p = Array.from({ length: n }, () => ({ x: 0, y: 0, r: 0, g: 0, h: 1, mano: 0, c: [...reposo], dx: 0, dy: 0, vx: 0, vy: 0, a: azar(), b: azar(), i: 0, t: null }));
     this.dibujar = this.dibujar.bind(this);
@@ -50,7 +54,7 @@ class Puntos {
   }
   /* Sale siempre desde donde está cada punto, así que se puede interrumpir en cualquier momento */
   ir(figura, paso = 1, salto = quieto.matches) {
-    const { t, rot = [], ola = true } = figura(this.m, paso), ahora = performance.now(), mismo = figura === this.figura && this.p[0].t, libres = this.n - this.fijos, { p, m } = this;
+    const { t, rot = [], ola = true, trazos = [], balancea = false } = figura(this.m, paso), ahora = performance.now(), mismo = figura === this.figura && this.p[0].t, libres = this.n - this.fijos, { p, m } = this;
     // Los puntos que sobran se esconden detrás de otro
     for (let i = 0, k = t.length - this.fijos; t.length < this.n; i++) t.splice(k, 0, { ...t[i % k], r: 0 });
     if (!mismo) {
@@ -60,12 +64,13 @@ class Puntos {
     }
     for (const q of p) {
       const d = t[q.i], u = (d.x - m.x) / m.w;
-      q.o = { x: q.x, y: q.y, r: q.r, g: q.g, h: q.h, c: [...q.c] }; q.t = d; q.f = d.cae && mismo ? caida : suave;
-      q.t0 = ahora + (mismo ? (d.cae ? q.a * 420 : u * 260) : u * 300 + q.a * 160);
-      q.dur = salto ? 0 : mismo ? (d.cae ? 760 : 900) : 1050 + q.b * 250;
+      q.o = { x: q.x, y: q.y, r: q.r, g: q.g, h: q.h, c: [...q.c] }; q.t = d; q.f = d.cae && mismo ? caida : balancea && mismo ? vaiven : suave; q.rigido = balancea && mismo && !d.cae;
+      q.t0 = ahora + (mismo ? (d.cae ? q.a * 420 : balancea ? 0 : u * 260) : u * 300 + q.a * 160);
+      q.dur = salto ? 0 : mismo ? (d.cae ? 760 : balancea ? 2200 : 900) : 1050 + q.b * 250;
       q.arco = mismo ? 0 : (q.b - .5) * .35;
       if (salto) { q.x = d.x; q.y = d.y; q.r = d.r; q.g = d.g || 0; q.h = d.h ?? 1; q.c = [...d.c]; q.t0 = 0; }
     }
+    this.trazos = trazos.map((r, i) => ({ ...r, a: r.pts, de: mismo && !salto && this.trazos[i] ? this.trazos[i].pts : r.pts, o: mismo || salto ? 1 : 0, t0: ahora + (mismo ? 0 : 800), f: balancea ? vaiven : suave, dur: balancea ? 2200 : 900 }));
     const viejos = new Set(this.rotulos.filter(r => r.o > .5).map(r => r.s));
     this.rotulos = rot.map(r => ({ ...r, o: salto || (mismo && viejos.has(r.s)) ? 1 : 0, t0: ahora + (mismo ? 520 : 900) }));
     this.figura = figura; this.paso = paso; this.armada = ahora + 1800;
@@ -113,13 +118,22 @@ class Puntos {
     const { ctx, raton } = this; let vivo = false;
     this.cuadro = 0;
     ctx.clearRect(0, 0, this.W, this.H);
+    for (const r of this.trazos) {
+      const u = Math.min(1, Math.max(0, (ahora - r.t0) / r.dur)), e = r.f(u);
+      if (u < 1) vivo = true;
+      if (r.o < 1 && ahora > r.t0) r.o = Math.min(1, r.o + .05);
+      r.pts = r.a.map(([x, y], i) => [r.de[i][0] + (x - r.de[i][0]) * e, r.de[i][1] + (y - r.de[i][1]) * e]);
+      ctx.globalAlpha = r.o; ctx.strokeStyle = `rgb(${r.c})`; ctx.lineWidth = r.w; ctx.lineCap = ctx.lineJoin = 'round';
+      ctx.beginPath(); for (const [x, y] of r.pts) ctx.lineTo(x, y); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
     for (const q of this.p) {
       if (q.t) {
         const u = q.dur ? Math.min(1, Math.max(0, (ahora - q.t0) / q.dur)) : 1, e = q.f(u), o = q.o, d = q.t;
         if (u < 1) vivo = true;
         const ex = d.x - o.x, ey = d.y - o.y, h = Math.sin(Math.PI * e) * q.arco;
         q.x = o.x + ex * e - ey * h; q.y = o.y + ey * e + ex * h; q.r = o.r + (d.r - o.r) * e;
-        const viaja = Math.min(1, Math.hypot(ex, ey) / 40), dh = d.h ?? 1;
+        const viaja = q.rigido ? 0 : Math.min(1, Math.hypot(ex, ey) / 40), dh = d.h ?? 1;
         q.g = o.g + ((d.g || 0) - o.g) * e; q.h = (o.h + (dh - o.h) * e) * (1 - Math.sin(Math.PI * e) * viaja);
         for (let i = 0; i < 3; i++) q.c[i] = o.c[i] + (d.c[i] - o.c[i]) * e;
       }

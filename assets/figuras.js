@@ -97,6 +97,26 @@ function pilas(m, k) {
     { s: `${d > 0 ? '+' : '−'}${Math.abs(d)}%`, x: x1 - g * .4, y: piso - (Math.ceil(pub / 10) - .5) * v - g * .5, c: ROSA, z: 44 } ] };
 }
 
+// N° 02, página de inicio: los mismos sueldos en una balanza. Cada personita es un 5% del sueldo privado, que siempre pesa 20
+function balanza(m, k) {
+  const g = Math.min(26, m.w / 21.6, (m.h - 84) / 16.6), v = g * FILA, r = g * RADIO, cx = m.x + m.w / 2, eje = m.y + (m.h - 84 - 16.6 * g) / 2 + 1.6 * g, piso = eje + 15 * g;
+  const [antes, hoy] = DATOS.publico, pub = k ? hoy : antes, d = pub - 100, L = 6.2 * g, cuelga = 11 * g, medio = 4.5 * g;
+  // Se inclina en proporción a la diferencia entre los dos sueldos
+  const an = d * 1.1 * Math.PI / 180, izq = [cx - L * Math.cos(an), eje + L * Math.sin(an)], der = [cx + L * Math.cos(an), eje - L * Math.sin(an)];
+  const sitio = i => i < 8 ? [i - 3.5, 0] : i < 15 ? [i - 11, 1] : i < 20 ? [i - 17, 2] : [i - 20.5, 3];
+  const plato = ([x, y], n, c) => Array.from({ length: n }, (_, i) => { const [a, f] = sitio(i), corre = f === 2 && n < 20 ? (20 - n) / 2 : 0; return punto(x + (a + corre) * g, y + cuelga - 1.845 * r - 2 - f * v, r, c); });
+  const quedan = Math.round(pub / 5), total = Math.round(antes / 5), caen = total - Math.round(hoy / 5);
+  // Lo que perdió el sueldo del Estado se cae del plato
+  const t = [...plato(izq, quedan, ROSA), ...Array(total - quedan).fill(0)].map((q, i) => i < quedan ? q : punto(cx - L + (i - quedan - (caen - 1) / 2) * 1.25 * g, piso - 1.845 * r - 1, r, APAGADO, { cae: 1 }));
+  const cuerda = ([x, y]) => ({ pts: [[x - medio, y + cuelga], [x, y], [x + medio, y + cuelga]], c: APAGADO, w: 1.5 }), base = ([x, y], c) => ({ pts: [[x - medio, y + cuelga], [x + medio, y + cuelga]], c, w: Math.max(3, g * .22) });
+  const z = Math.min(44, m.w / 7);
+  return { balancea: true, t: [...t, ...plato(der, 20, PAPEL)],
+    trazos: [{ pts: [[m.x, piso], [m.x + m.w, piso]], c: APAGADO, w: 1.5 }, cuerda(izq), cuerda(der), base(izq, ROSA), base(der, PAPEL),
+      { pts: [[cx, eje - .9 * g], [cx, piso]], c: NIEBLA, w: Math.max(3, g * .26) }, { pts: [[cx - 1.8 * g, piso], [cx + 1.8 * g, piso]], c: NIEBLA, w: Math.max(4, g * .36) }, { pts: [izq, [cx, eje], der], c: NIEBLA, w: Math.max(3, g * .26) }],
+    rot: [{ s: `Estado, ${k ? 2026 : 2017}`, x: cx - L, y: piso + 26, c: ROSA, al: 'center' }, { s: 'Privado registrado', x: cx + L, y: piso + 26, c: PAPEL, al: 'center' },
+      { s: `${d > 0 ? '+' : '−'}${Math.abs(d)}%`, x: cx - L, y: piso + 34 + z * .85, c: ROSA, z, al: 'center' }] };
+}
+
 // Técnica: los 429 condados de la prueba; los que cambiaron de partido levantan la mano
 function condados(m, k) {
   const { total, cambian } = DATOS.condados;
@@ -123,7 +143,7 @@ const meses = (m, k) => ({ t: filas(m, DATOS.meses, 12, (i, g) => ({ c: ROSA, ..
 // Técnica: los condados que cambiaron; los que el modelo encontró levantan la mano
 const encontrados = (m, k) => ({ t: filas(m, DATOS.condados.cambian, 6, i => { const si = i < DATOS.condados.encontro; return { c: k && si ? ROSA : APAGADO, saluda: !!k && si }; }), ola: false });
 
-return { escala, punto, RADIO, FILA, votos, sueldos, mediana, casa, errores, pilas, condados, cobertura, provincias, meses, encontrados };
+return { escala, punto, RADIO, FILA, votos, sueldos, mediana, casa, errores, pilas, balanza, condados, cobertura, provincias, meses, encontrados };
 }
 
 /* N° 01: el gráfico del salario mediano con la gente parada sobre la línea. Lo usan la apertura del informe y su nota en la página de inicio.
