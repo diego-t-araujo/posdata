@@ -21,3 +21,5 @@ function animarFigura({ caja, n, figura, pasos = [0, 1], llega = 1, alPaso = () 
 {const LUGAR = { 'v-empleo': [0, 'ab-i'], 'v-contrata': [0, 'ab-d'], 'v-canasta01': [0, 'ar-d'], 'v-brecha': [0, 'ab-d'], 'v-mapa': [0, 'ab-i'], 'v-cambios': [0, 'ab-i'], 'v-prov': [0, 'ab-d sobre'], 'v-oferta': [0, 'ar-d'], 'v-cruce': [1, 'ab-d'] };
  document.querySelectorAll('.db .vista').forEach(v => { const [i, l] = LUGAR[v.id + (v.querySelector('#figC') ? '01' : '')] || [0, 'medio'];
   v.querySelectorAll('.card')[i].insertAdjacentHTML('beforeend', `<span class="logo agua ${l}" aria-hidden="true">Posdata<span class="dp"></span></span>`); });}
+/* Formulario para recibir los informes por mail, debajo de la P.D. */
+document.head.append(Object.assign(document.createElement('script'), { src: document.currentScript.src.replace('informe.js', 'suscribir.js') }));

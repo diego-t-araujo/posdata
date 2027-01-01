@@ -48,6 +48,12 @@ Regla: una sola cosa en rosa por pieza, el dato.
 - En temas electorales, violeta para La Libertad Avanza.
 - Las skills de diseño que usa Claude están en `.claude/skills/`.
 
+## Recibir los informes por mail
+
+- `assets/suscribir.js` dibuja el formulario en la portada (debajo de la lista de informes) y al final de cada informe (debajo de la P.D., lo carga `assets/informe.js`). El estilo está en `assets/suscribir.css`.
+- Mientras `ACCION` esté vacía, no se muestra nada. Para activarlo, poner ahí la dirección del formulario integrado de MailerLite y probar un alta real antes de publicar.
+- En MailerLite, dejar activada la confirmación por mail (doble opt-in): el mensaje del formulario la anuncia.
+
 ## Página de inicio
 
 - La animación es una multitud que pasa de una figura a otra. Cada unidad son los dos puntos del logo hechos personita. Cuando la figura está armada, saludan en ola. `assets/puntos.js` es el motor, `assets/figuras.js` tiene las figuras y `assets/inicio.js`, los datos (`DATOS`) y el recorrido.
