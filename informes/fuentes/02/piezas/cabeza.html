@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Todos los sueldos perdieron desde 2017, pero el del Estado perdió más — Posdata:</title>
 <meta name="description" content="Cuánto perdieron desde 2017 los sueldos del Estado, del sector privado registrado y del informal, con datos de la EPH a comienzos de 2026.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: Posdata: — informe de sociología con datos, sobrio, el dato primero.
    IDEA: una carta que termina en posdata: el detalle que cambia la lectura.
    PICTURE: tres sueldos a escala real; el público, protagonista, en rosa; el registrado en Abismo y el informal en gris.
-   COLOUR and TYPE: Abismo, Petróleo, Pizarra, Papel; Rosa para el dato. Instrument Serif, IBM Plex Sans y Plex Mono.
+   COLOUR and TYPE: Abismo, Petróleo, Pizarra, Papel; Rosa para el dato. Instrument Serif, Instrument Sans; el tablero, con IBM Plex Sans y Plex Mono.
    LAYOUT: cabecera sobre Abismo sin fila de cifras, tablero claro sobre Abismo, tres apartados y P.D., como en el informe de Mercedes. */
 :root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#013440);--card:light-dark(#F5F3F0,#0A3F4C);--ink:light-dark(#013440,#F5F3F0);--ink2:light-dark(#33444F,#D5DCE1);--mute:light-dark(#5E6266,#A9B2B8);--plane:light-dark(#E7E3DD,#1E4F5D);--rule:light-dark(#E9E6E1,#1E4F5D);--pk:#F66C89;--neg:light-dark(#C7375A,#F66C89);
 --abismo:#013440;--papel:#F5F3F0;--s1:#F66C89;--s2:light-dark(#013440,#F5F3F0);--s3:light-dark(#8C877F,#B5AEA4);--s4:light-dark(#566B81,#8FB3D1)}
@@ -225,4 +225,16 @@ details.sec[open]>.secb{transition:opacity .22s var(--sale),transform .22s var(-
 .db .plan{height:20px}.db .zl button{min-height:32px}.db .seg button{min-height:32px}}
 @media(min-width:1000px) and (max-height:660px){.db .filo{gap:1px;margin:3px 0}.db .filo .r{padding:1px 4px}.hb{gap:0 12px;font-size:12.5px;line-height:1.15}.hb .tr{height:20px}.hb .br{top:3px}.hb .vl{top:2px}.db .bars .r{min-height:16px;padding-top:0;padding-bottom:0}}
 .db .seg button{margin-top:0}
-</style></head>
+@media(min-width:701px) and (max-width:1199px){#dbtop span{display:none}}
+/* regiones y ramas */
+.db .L-em{grid-template-columns:250px minmax(0,.9fr) minmax(0,1.25fr);grid-template-rows:var(--fk) minmax(0,1fr)}
+@media(max-width:999px){.db .L-em{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.db .L-em .card{grid-row:auto;grid-column:1/-1}.db #figM{min-height:470px}.db #figR{min-height:400px}}
+.db .calor{flex:1;min-height:0;display:grid;grid-template-columns:3.2em repeat(3,minmax(0,1fr));grid-template-rows:auto repeat(10,minmax(24px,1fr));gap:3px;align-items:stretch;font-size:13px}
+.db .calor b{font-weight:500;font-size:12px;color:var(--mute);text-align:center}.db .calor span{display:flex;align-items:center;justify-content:center;border-radius:4px;font:400 19px/1 "Instrument Serif",serif;cursor:pointer;transition:background-color .42s var(--sale),color .42s var(--sale)}
+.db .calor button{all:unset;cursor:pointer;display:flex;align-items:center;color:var(--mute);font-size:12.5px}.db .calor button.sel{color:var(--ink);font-weight:600}.db .calor span.sel{box-shadow:inset 0 0 0 2px #013440}
+@media(max-width:999px){.db .calor{grid-template-rows:auto repeat(10,34px)}}
+#figM .pv{stroke:#fff;stroke-width:1.2;vector-effect:non-scaling-stroke;transition:fill .42s var(--sale)}#figM .pv.on{stroke:#013440;stroke-width:2}#figM .tx{pointer-events:none}
+@media(min-width:1000px) and (max-height:800px){.db #v-mapa .ctl .seg.col button{min-height:30px}.db #v-mapa .ctl .grupo{margin-bottom:6px}.db #v-mapa .ctl .anio{font-size:28px}}
+@media(min-width:1000px) and (max-height:660px){.db #v-mapa .ctl .grupo .pt{display:none}.db .ctl .seg.col button{min-height:27px}.db .ctl .esc{margin-top:6px}}
+</style>
+<link rel="stylesheet" href="../assets/informe.css"></head>

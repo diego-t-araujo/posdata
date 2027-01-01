@@ -211,6 +211,52 @@ def desde_sipa(planilla, viejo):
     return emp, rem
 
 
+# Empleo asalariado privado sin estacionalidad: hoja de la planilla -> nombre corto de cada columna, por cómo empieza el título
+DESGLOSES = {
+    "ramas": ("A.2.2", {"agricultura": "Agro", "pesca": "Pesca", "explotacion de minas": "Minería y petróleo", "industrias": "Industria",
+                        "suministro": "Electricidad, gas y agua", "construccion": "Construcción", "comercio": "Comercio",
+                        "hoteles": "Hoteles y restaurantes", "transporte": "Transporte y comunicaciones", "intermediacion": "Finanzas",
+                        "actividades inmobiliarias": "Servicios a empresas", "ensenanza": "Enseñanza", "servicios sociales": "Salud",
+                        "servicios comunitarios": "Servicios comunitarios"}),
+    "provincias": ("A.5.2", {"buenos aires": "Buenos Aires", "cdad": "Ciudad de Buenos Aires", "catamarca": "Catamarca", "chaco": "Chaco", "chubut": "Chubut",
+                             "cordoba": "Córdoba", "corrientes": "Corrientes", "entre rios": "Entre Ríos", "formosa": "Formosa", "jujuy": "Jujuy",
+                             "la pampa": "La Pampa", "la rioja": "La Rioja", "mendoza": "Mendoza", "misiones": "Misiones", "neuquen": "Neuquén",
+                             "rio negro": "Río Negro", "salta": "Salta", "san juan": "San Juan", "san luis": "San Luis", "santa cruz": "Santa Cruz",
+                             "santa fe": "Santa Fe", "santiago": "Santiago del Estero", "tierra del fuego": "Tierra del Fuego", "tucuman": "Tucumán"}),
+}
+
+
+def desgloses(planilla, emp):
+    """Empleo privado por rama y por provincia, sin estacionalidad. Se reescribe entero: cada mes la fuente vuelve a estimar toda la serie."""
+    import openpyxl
+
+    libro = openpyxl.load_workbook(planilla, data_only=True, read_only=True)
+    salida = {}
+    for cual, (hoja, nombres) in DESGLOSES.items():
+        filas = list(libro[hoja].iter_rows(values_only=True, max_col=30)) if hoja in libro.sheetnames else []
+        if not filas or "sin estacionalidad" not in _sin_tildes(str(filas[0][0])):
+            raise ErrorDeDatos(f"La hoja {hoja} de SIPA ya no es la serie sin estacionalidad por {cual}.")
+        i = next(i for i, f in enumerate(filas) if str(f[0]).strip() == "Período")
+        titulos = [re.sub(r"\s+", " ", _sin_tildes(str(x or ""))).strip() for x in filas[i]]
+        cols = {n: [j for j, h in enumerate(titulos) if h.startswith(k)] for k, n in nombres.items()}
+        mal = [n for n, j in cols.items() if len(j) != 1]
+        if mal:
+            raise ErrorDeDatos(f"SIPA, hoja {hoja}: no encontré la columna de {', '.join(mal)}.")
+        datos = {}
+        for f in filas[i + 1:]:
+            m = _fecha_de_celda(f[0])
+            if m is not None and m >= pd.Timestamp("2017-01-01"):
+                datos.setdefault(m, [float(f[j[0]]) for j in cols.values()])
+        d = pd.DataFrame.from_dict(datos, orient="index", columns=list(cols)).sort_index()
+        privado = emp["Empleo asalariado en el sector privado"].reindex(d.index)
+        # Estacionalidad aparte, las partes tienen que dar el total de asalariados privados
+        if d.index[-1] != emp.index[-1] or ((d.sum(axis=1) / privado - 1).abs() > 0.02).any():
+            raise ErrorDeDatos(f"SIPA, hoja {hoja}: las partes no suman el empleo privado o falta el último mes.")
+        print(f"  Empleo por {cual}: hoja {hoja}, hasta {d.index[-1]:%m/%Y}")
+        salida[cual] = d.round(3)
+    return salida
+
+
 def bajar(cual, carpeta):
     """Baja la planilla más nueva que enlaza la página oficial."""
     import requests
@@ -431,6 +477,7 @@ def main(argumentos=None):
     if a.sipa:
         print("Planilla de SIPA:")
         emp, rem = desde_sipa(a.sipa, d)
+        partes = desgloses(a.sipa, emp)
         d["emp"] = unir(d["emp"], emp, "Empleo", 0.02)
         d["rem"] = unir(d["rem"], rem, "Remuneraciones", 0.02)
     ultimo = d["rem"].index[-1]
@@ -443,6 +490,9 @@ def main(argumentos=None):
         return
     if a.api or a.base or a.sipa:
         guardar(d)
+    if a.sipa:
+        for cual, tabla in partes.items():
+            tabla.rename_axis("fecha").to_csv(DATOS / f"{cual}.csv", date_format="%Y-%m-%d", lineterminator="\n")
     if eil:
         ruta_eil.write_text(json.dumps(eil, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if a.exportar:

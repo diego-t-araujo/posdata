@@ -284,4 +284,7 @@ function panel(){const q=cuentas();$('paisH').textContent=`${lugar||'El país'} 
  document.addEventListener('click',e=>{const a=e.target.closest('.db .tl a[data-v],a[data-ir]');if(!a)return;e.preventDefault();ver(a.dataset.v||a.dataset.ir);
    $('tablero').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
  panel();ver('mapa');}
+/* figuras de la cabecera y de la P.D. (assets/figuras.js) */
+{const F=figuras({votos:{antes:{anio:'2023',a:D.pais.m23,na:'Milei',nb:'Massa'},ahora:{anio:'2027',nota:'proyección',a:D.pais.m27,na:'Milei',nb:'Kicillof'}},provincias:D.prov.map(p=>p[2]).sort((a,b)=>b-a)});
+ animarFigura({caja:'header .marco-f',n:100,figura:F.votos});animarFigura({caja:'.pdn .marco-f',n:24,figura:F.provincias});}
 }

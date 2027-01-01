@@ -1,21 +1,22 @@
 <body>
 <header class="band"><div class="wrap">
-<div class="brandrow"><div><a class="logo" href="../index.html" aria-label="Posdata: volver al inicio" style="text-decoration:none"><span class="pk">P</span>os<span class="pk">d</span>ata<span class="colon" aria-hidden="true"><i></i><i></i></span></a><div class="slogan">Ah, y una cosa más: ¿qué onda nuestros laburos y nuestros sueldos?</div></div><div class="meta"><a href="../index.html#informes" style="color:inherit">← Todos los informes</a> · Informe mensual N° 01 · Datos a {{mes}} · Por <a href="https://www.linkedin.com/in/araujo-poume-tomas/" target="_blank" rel="noopener" style="color:inherit">Diego Tomás Araujo Poumé</a></div></div>
-<h1>Menos asalariados, más monotributo y un salario mediano que no se recupera</h1>
+<div class="brandrow"><div><a class="logo" href="../index.html" aria-label="Posdata: volver al inicio" style="text-decoration:none"><span class="pk">P</span>os<span class="pk">d</span>ata<span class="dp" aria-hidden="true"></span></a><div class="slogan">Ah, y una cosa más: ¿qué onda nuestros laburos y nuestros sueldos?</div></div><div class="meta"><a href="../index.html#informes" style="color:inherit">← Todos los informes</a> · Informe mensual N° 01 · Datos a {{mes}} · Por <a href="https://www.linkedin.com/in/araujo-poume-tomas/" target="_blank" rel="noopener" style="color:inherit">Diego Tomás Araujo Poumé</a></div></div>
 <div class="herogrid"><div>
+<h1>Menos asalariados, más monotributo y un salario mediano que no se recupera</h1>
 <p class="lead"><b>En {{mes}} había {{asal_M}} millones de asalariados registrados, {{asal_baja}} mil menos que en noviembre de 2023.</b> En el mismo período el monotributo sumó {{mono_sube}} mil personas. <b>El salario mediano compra {{med_ia}}% menos que hace un año</b> y la distancia con el promedio es la más alta desde 2017.</p>
 <p class="lead" style="margin-top:14px">Un sueldo mediano neto <b>ya no alcanza para la canasta de pobreza de una familia de cuatro.</b> Cubre el {{cob}}%, y hace un año cubría el {{cob_antes}}%. El salario mínimo, de ${{smvm}} en {{smvm_mes}}, perdió {{smvm_real}}% de poder de compra entre noviembre de 2023 y {{smvm_real_mes}}.</p><a class="irtab" href="#tablero">Ir al tablero ↓</a></div>
-<figure class="hero" aria-label="Salario mediano real desde 2017"><svg></svg><figcaption class="hcap">Salario mediano real del sector privado registrado, ago-2017 a {{sal_corto}}, en pesos de {{mes}}. La línea gris es el promedio.</figcaption></figure></div>
+<figure class="hero" aria-label="Salario mediano real desde 2017"><div class="marco-f"><svg aria-hidden="true"></svg></div><figcaption class="hcap">Salario mediano real del sector privado registrado, ago-2017 a {{sal_corto}}, en pesos de {{mes}}. La línea gris es el promedio, que perdió {{prom_2017}}%.</figcaption></figure></div>
 </div></header>
 
 <section class="db" id="tablero" aria-label="Tablero">
 <div class="top" id="dbtop"><div class="row1"><div class="dbt">El tablero<span>Empleo, sueldos y canasta en una pantalla. Mové los controles.</span></div></div>
-<nav class="tl" aria-label="Pestañas del tablero"><a href="#tablero" data-v="empleo">Empleo</a><a href="#tablero" data-v="contrata">Contrataciones</a><a href="#tablero" data-v="sueldos">Sueldos</a><a href="#tablero" data-v="canasta">Canasta</a><a href="#tablero" data-v="brecha">Brecha</a></nav></div>
+<nav class="tl" aria-label="Pestañas del tablero"><a href="#tablero" data-v="empleo">Empleo</a><a href="#tablero" data-v="evolucion">Evolución</a><a href="#tablero" data-v="contrata">Contrataciones</a><a href="#tablero" data-v="sueldos">Sueldos</a><a href="#tablero" data-v="canasta">Canasta</a><a href="#tablero" data-v="brecha">Brecha</a></nav></div>
 
-<section class="vista" id="v-empleo" aria-label="Empleo"><div class="grid L-uno">
+<section class="vista" id="v-empleo" aria-label="Empleo"><div class="grid L-em">
  <div class="slot" id="slot-empleo"><div class="ctl" id="ctl">
-  <div class="grupo" data-solo="empleo sueldos canasta" id="slP"></div>
-  <div data-solo="empleo"><h3>Series, tocá para mostrar u ocultar</h3><div id="legE"></div></div>
+  <div class="grupo" data-solo="empleo evolucion sueldos canasta" id="slP"></div>
+  <div data-solo="empleo"><h3>Medir el cambio en</h3><div class="seg" id="eMed" role="group" aria-label="Unidad del cambio"></div><div class="esc" id="eEsc"></div></div>
+  <div data-solo="evolucion"><h3>Series, tocá para mostrar u ocultar</h3><div id="legE"></div></div>
   <div data-solo="contrata"><div class="grupo"><h3>Comparar con</h3><div class="seg" id="fPer" role="group" aria-label="Período"></div></div><h3><label for="fCorte" style="all:unset">Ver por</label></h3><select id="fCorte"><option value="rama">Rama de actividad</option><option value="tam">Tamaño de empresa</option><option value="agl">Aglomerado</option></select></div>
   <div data-solo="sueldos"><div class="grupo"><h3>Unidad</h3><div class="seg" id="rUni" role="group" aria-label="Unidad del gráfico de salarios"></div></div><h3>Salario mínimo</h3><div class="seg" id="rSM" role="group" aria-label="Salario mínimo"></div></div>
   <div data-solo="canasta"><h3>Sueldo</h3><div class="seg" id="cSal" role="group" aria-label="Salario"></div><div class="seg" id="cNet" role="group" aria-label="Salario bruto o neto"></div>
@@ -23,8 +24,16 @@
    <h3 style="margin-top:12px"><label for="cHog" style="all:unset">Hogar</label></h3><select id="cHog"></select><p class="pt" id="hogDesc"></p></div>
   <div data-solo="brecha"><h3><label for="perSel" style="all:unset">Período</label></h3><select id="perSel"></select><p class="pt" style="margin-top:12px">La brecha es cuánto supera el salario promedio al mediano. Si sube, los salarios de arriba se alejan del trabajador del medio.</p></div>
   <p class="pt fuente" id="fuente"></p></div></div>
+ <div class="kpis" aria-live="polite" id="kM"></div>
+ <div class="card"><h2 id="tM"></h2><p class="cap" id="subM"></p><div class="fill"><div class="fig" id="figM"><svg role="img" aria-label="Mapa de la variación del empleo privado registrado por provincia"></svg><div class="tip"></div></div></div></div>
+ <div class="card"><h2 id="tS"></h2><p class="cap">Cada bloque es un sector, más grande cuantos más puestos tiene. Tocalo para ver el detalle.</p><div class="fill"><div class="fig mos" id="figS" role="img" aria-label="Sectores según su tamaño y la variación de sus puestos"></div></div></div>
+</div></section>
+
+<section class="vista" id="v-evolucion" aria-label="Evolución" hidden><div class="grid L-pr">
+ <div class="slot" id="slot-evolucion"></div>
  <div class="kpis" aria-live="polite" id="kE"></div>
  <div class="card"><h2>El empleo asalariado cae desde fines de 2023 y el monotributo es lo único que crece</h2><p class="cap">Puestos registrados por modalidad, noviembre de 2023 = 100. El total incluye al monotributo social, y de ahí su salto a fines de 2024.</p><div class="fill"><div class="fig" id="figE"><svg role="img" aria-label="Índice de empleo registrado por modalidad"></svg><div class="tip"></div></div></div></div>
+ <div class="card"><h2 id="tH"></h2><p class="cap">Trabajadores que entran y salen de las empresas por mes, cada 100. Promedio de 12 meses.</p><div class="legend" id="legH"></div><div class="fill"><div class="fig" id="figH"><svg role="img" aria-label="Tasas de entrada y de salida de trabajadores desde 2005"></svg><div class="tip"></div></div></div></div>
 </div></section>
 
 <section class="vista" id="v-contrata" aria-label="Contrataciones" hidden><div class="grid L-pr">
@@ -102,7 +111,8 @@
 
 <section class="band metodo"><div class="wrap"><p>¿Cómo se hizo? Fuentes, cálculos y límites.</p><a class="irtab" href="https://github.com/diego-t-araujo/posdata/blob/main/informes/metodologia-empleo-y-salario.md">Ver la metodología en GitHub →</a></div></section>
 
-<footer class="band ps"><div class="wrap"><div class="pd"><div><div class="pdl">P.D.</div><div class="fig2">{{anios_sin}} años</div></div>
-<div><p class="pdh">No sos vos, es el mercado laboral.</p>
-<p class="pdt">Desde septiembre de 2018, un sueldo mediano neto no cubrió ni un solo mes la canasta de pobreza de una familia de cuatro, sin contar los meses de aguinaldo. En {{sal_mes}} pagaba el {{cob}}%. Y las empresas casi no contratan: entran {{ent}} de cada 100 trabajadores por mes.</p></div></div>
+<footer class="band ps"><div class="wrap"><div class="pd"><div><div class="pdl">P.D.</div><div class="fig2">{{anios_sin}} años</div>
+<p class="pdh">No sos vos, es el mercado laboral.</p>
+<p class="pdt">Desde septiembre de 2018, un sueldo mediano neto no cubrió ni un solo mes la canasta de pobreza de una familia de cuatro, sin contar los meses de aguinaldo. En {{sal_mes}} pagaba el {{cob}}%. Y las empresas casi no contratan: entran {{ent}} de cada 100 trabajadores por mes.</p></div>
+<figure class="pdn"><div class="marco-f"></div><figcaption class="hcap">De cada 100 pesos de la canasta de una familia de cuatro, un sueldo mediano neto cubre {{cob}}.</figcaption></figure></div>
 <small>Posdata: · Ah, y una cosa más: el dato.</small></div></footer>

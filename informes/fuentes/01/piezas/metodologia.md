@@ -4,8 +4,8 @@ Documento metodológico del informe N° 01 de Posdata, [Menos asalariados, más 
 
 ## 1. Fuentes
 
-- **Empleo y remuneraciones.** SIPA, Secretaría de Trabajo. Datos hasta {{mes}}.
-- **Contrataciones.** Encuesta de Indicadores Laborales (EIL), Secretaría de Trabajo, con datos de {{eil_mes}}. Cubre empresas privadas registradas de 10 o más trabajadores (5 o más en algunos aglomerados) de 11 aglomerados urbanos, unos 3,7 millones de puestos.
+- **Empleo y remuneraciones.** SIPA, Secretaría de Trabajo. Datos hasta {{mes}}. El mapa por provincia y el gráfico por sector del tablero usan las series sin estacionalidad; los totales por modalidad, la serie original. Por eso las sumas pueden diferir un poco.
+- **Contrataciones.** Encuesta de Indicadores Laborales (EIL), Secretaría de Trabajo, con datos de {{eil_mes}}. Cubre empresas privadas registradas de 10 o más trabajadores (5 o más en algunos aglomerados) de 11 aglomerados urbanos, unos 3,7 millones de puestos. Las entradas y salidas del tablero son promedios de 12 meses.
 - **Precios y canastas.** IPC nivel general y canastas básicas (INDEC), hasta {{ipc_ult_mes}}.
 - **Salario mínimo, vital y móvil.** Hasta {{smvm_mes}}.
 

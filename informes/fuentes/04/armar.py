@@ -17,6 +17,10 @@ sys.path.insert(0, str(OF))
 from valores_tablero import valores  # noqa: E402
 
 
+ANIMACION = """<script src="../assets/puntos.js"></script><script src="../assets/figuras.js"></script><script src="../assets/informe.js"></script>
+"""
+
+
 def leer(p):
     return Path(p).read_text(encoding="utf-8")
 
@@ -49,7 +53,7 @@ def armar(salida):
          "puente": json.loads(leer(AQUI / "datos/puente.json"))}
     T["mapa"] = json.loads(leer(AQUI / "mapa/zonas.json"))
     html = (leer(V / "cabeza.html") + cuerpo
-            + "<script>window.DATOS=" + json.dumps(T, ensure_ascii=False) + ";</script>\n<script>" + leer(OF / "graficos.js") + "</script>\n"
+            + ANIMACION + "<script>window.DATOS=" + json.dumps(T, ensure_ascii=False) + ";</script>\n<script>" + leer(OF / "graficos.js") + "</script>\n"
             + '<script type="application/json" id="data">\n' + json.dumps(D, separators=(",", ":"), ensure_ascii=True)
             + "</script><script>\n" + leer(V / "app.js") + "\n</script></body></html>\n")
     Path(salida).write_text(html, encoding="utf-8")
