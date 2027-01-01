@@ -470,7 +470,7 @@ const nf=(v,d=1)=>v.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFract
  const kpis=(id,f)=>{$(id).innerHTML=f.map(k=>`<div class="kpi"><h3>${k[0]}</h3><div class="v">${k[1]}</div><div class="c">${Mos.va(k[2])}</div></div>`).join('');Mov.cifras($(id))};
  const barras=(id,f)=>{$(id).innerHTML=f.map(([n,v,w,c,x=''],i)=>`<div><div class="n"><span>${n}</span><b>${v}</b></div><div class="t"><i data-f="${id+i}" data-g="l" style="width:${w}%;background:${c}"></i>${x}</div></div>`).join('')};
  /* flujo en tres columnas: [nombre, columna, cantidad, color, rótulo en una o dos líneas, de dónde sale] */
- const flujo=(id,N,modo)=>{const s=$(id).querySelector('svg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const an=10,hu=Math.min(58,H*.15),tot=N[0][2],e=(H-hu*3-8)/tot,cx=[0,W*.33,W*.68],o={},y0=[0,0,0];
+ const flujo=(id,N,modo)=>{const s=$(id).querySelector('svg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const an=10,hu=Math.min(58,H*.15),tot=N[0][2],e=(H-hu*3-8)/tot,cx=[0,W*(W<380?.3:.33),W*(W<380?.63:.68)],o={},y0=[0,0,0];
   N.forEach(([k,c,v,col,ro,de])=>{const n=o[k]={k,c,v,col,ro,de,h:Math.max(2,v*e),sale:0};n.y=y0[c]||(c===0?(H-n.h)/2:c===1?hu*.75:2);y0[c]=n.y+n.h+hu});
   let cin='',nod='',txt='';
   Object.values(o).forEach(n=>{const p=n.de&&o[n.de];if(p){const x0=cx[p.c]+an,x1=cx[n.c],ya=p.y+p.sale,m=(x0+x1)/2;p.sale+=n.h;cin+=`<path data-n="${n.k}" d="M${x0} ${ya}C${m} ${ya} ${m} ${n.y} ${x1} ${n.y}L${x1} ${n.y+n.h}C${m} ${n.y+n.h} ${m} ${ya+n.h} ${x0} ${ya+n.h}Z" fill="${n.col}" fill-opacity=".34"/>`}
