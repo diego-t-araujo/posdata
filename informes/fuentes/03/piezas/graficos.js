@@ -106,9 +106,9 @@ const escala=()=>{const k=modo==='dif'?'d':'m';
   $('tMapa').textContent=modo==='m27'?(lugar?`${en}Milei ganaría en ${q.g27} de ${dep(q.n)}`:'Milei conserva el centro del país y Cuyo; Kicillof gana la provincia de Buenos Aires, el noreste y casi todo el noroeste')
     :modo==='m23'?`${lugar?en+'Milei':'Milei'} ganó en ${q.g23} de ${dep(q.n)} en 2023`
     :lugar?`${en}Milei pasaría de ${nf(q.m23,1)}% a ${nf(q.m27,1)}%`:'El modelo le resta votos a Milei casi en todas partes';
-  $('subMapa').textContent=(modo==='m27'?'% de votos para Milei en el balotaje 2027 proyectado. Con borde oscuro, los departamentos que pasarían a Kicillof.'
+  $('subMapa').textContent=(modo==='m27'?'% de votos para Milei en el balotaje 2027, según el pronóstico. Con borde oscuro, los departamentos que pasarían a Kicillof.'
     :modo==='m23'?'% de votos para Milei en el balotaje de 2023, resultado real.'
-    :'Proyección de 2027 menos resultado de 2023, en puntos. Con borde oscuro, los departamentos que pasarían a Kicillof.')+(lugar?' Tocá la provincia para volver al país.':' Tocá una provincia para acercarte.');
+    :'Pronóstico de 2027 menos resultado de 2023, en puntos. Con borde oscuro, los departamentos que pasarían a Kicillof.')+(lugar?' Tocá la provincia para volver al país.':' Tocá una provincia para acercarte.');
   const e=gente(q.elF);
   const d=lugar||'el país',real=modo==='m23';
   if(real)kpi('m1','Departamentos donde ganó Massa',un(q.n-q.g23,'de '+q.n),`Milei ganó en ${q.g23}`);
@@ -142,7 +142,7 @@ redibujar.push(pintar);vivo($('mapa'),pintar);
    const nodos=(lista,lado)=>{let y=m.t;return lista.map(n=>{const v=F.filter(f=>f[lado]===n).reduce((a,f)=>a+f[u],0);const o={n,v,y,h:v*k};if(v)y+=v*k+gap;return o}).filter(o=>o.v)};
    const L=nodos(izq,'de'),R=nodos(der,'a');const x0=m.l,x1=W-m.r;
    const oy={};L.forEach(n=>oy['L'+n.n]=n.y);R.forEach(n=>oy['R'+n.n]=n.y);
-   let g=`<defs><linearGradient id="skG" gradientUnits="userSpaceOnUse" x1="${x0+nw}" x2="${x1-nw}" y1="0" y2="0"><stop offset="0" stop-color="${MILEI}"/><stop offset="1" stop-color="${KICILLOF}"/></linearGradient></defs><text x="${x0+nw/2}" y="14" text-anchor="middle" font-size="12" fill="${css('--mute')}">2023 (real)</text><text x="${x1-nw/2}" y="14" text-anchor="middle" font-size="12" fill="${css('--mute')}">2027 (proyectado)</text>`;
+   let g=`<defs><linearGradient id="skG" gradientUnits="userSpaceOnUse" x1="${x0+nw}" x2="${x1-nw}" y1="0" y2="0"><stop offset="0" stop-color="${MILEI}"/><stop offset="1" stop-color="${KICILLOF}"/></linearGradient></defs><text x="${x0+nw/2}" y="14" text-anchor="middle" font-size="12" fill="${css('--mute')}">2023 (real)</text><text x="${x1-nw/2}" y="14" text-anchor="middle" font-size="12" fill="${css('--mute')}">2027 (pronóstico)</text>`;
    const orden=[...F].sort((a,b)=>(a.de===b.de?der.indexOf(a.a)-der.indexOf(b.a):izq.indexOf(a.de)-izq.indexOf(b.de)));
    const cintas=orden.map(f=>{const h=f[u]*k,ya=oy['L'+f.de],yb=oy['R'+f.a];oy['L'+f.de]+=h;oy['R'+f.a]+=h;return {f,h,ya,yb}});
    cintas.forEach((c,i)=>{const xa=x0+nw,xb=x1-nw,xm=(xa+xb)/2,hot=c.f.de!==c.f.a&&c.f.de==='Milei';
@@ -285,6 +285,6 @@ function panel(){const q=cuentas();$('paisH').textContent=`${lugar||'El país'} 
    $('tablero').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
  panel();ver('mapa');}
 /* figuras de la cabecera y de la P.D. (assets/figuras.js) */
-{const F=figuras({votos:{antes:{anio:'2023',a:D.pais.m23,na:'Milei',nb:'Massa'},ahora:{anio:'2027',nota:'proyección',a:D.pais.m27,na:'Milei',nb:'Kicillof'}},provincias:D.prov.map(p=>p[2]).sort((a,b)=>b-a)});
+{const F=figuras({votos:{antes:{anio:'2023',a:D.pais.m23,na:'Milei',nb:'Massa'},ahora:{anio:'2027',nota:'pronóstico',a:D.pais.m27,na:'Milei',nb:'Kicillof'}},provincias:D.prov.map(p=>p[2]).sort((a,b)=>b-a)});
  animarFigura({caja:'header .marco-f',n:100,figura:F.votos});animarFigura({caja:'.pdn .marco-f',n:24,figura:F.provincias});}
 }

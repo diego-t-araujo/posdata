@@ -56,7 +56,7 @@ const ser=src=>SEC.map(([k,n,s,c,d])=>({n,s,c,v:src[k],dash:!!d}));
 /* figuras de la cabecera y de la P.D. (assets/figuras.js) */
 {const cae=k=>Math.round(100-idx(D.med[k])[9]),pub=i=>Math.round(D.med.p[i]/D.med.f[i]*100);
  const F=figuras({sueldos:[['Público',cae('p')],['Privado registrado',cae('f')],['Informal',cae('i')]],publico:[pub(0),pub(9)]});
- animarFigura({caja:'header .marco-f',n:300,figura:F.sueldos});animarFigura({caja:'.pdn .marco-f',n:210,figura:F.pilas});}
+ animarFigura({caja:'header .marco-f',n:42,figura:F.balanza});animarFigura({caja:'.pdn .marco-f',n:300,figura:F.sueldos});}
 const pesos=v=>'$'+nf(v),veces=v=>nf(v,2)+'<span class="u"> veces</span>',ult=()=>k0===Y.length-1,es0=()=>k0===0;
 /* cuánto cambió contra 2017, para las tarjetas */
 const contra=(v,d=2)=>es0()?'en 2017, el punto de partida':`${sg(Math.round((v[k0]/v[0]-1)*100))} (${nf(v[0],d)} en 2017)`;

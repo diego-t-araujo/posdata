@@ -1,8 +1,10 @@
-# Metodología de la proyección del balotaje 2027
+# Metodología del pronóstico del balotaje 2027
 
-Documento metodológico del informe N° 03 de Posdata, [Un modelo que predijo 2023 con un punto de error ve el balotaje de 2027 empatado](https://diego-t-araujo.github.io/posdata/informes/03.html), diciembre de 2026.
+Documento metodológico del informe de Posdata: [Pronóstico electoral: el balotaje de 2027](https://diego-t-araujo.github.io/posdata/informes/03.html), diciembre de 2026.
 
 ## 1. El modelo
+
+**De quién es y qué hace.** Es un modelo propio de Posdata:, hecho por Diego Tomás Araujo Poumé. Hace un pronóstico: aprende de cómo votó cada departamento en elecciones anteriores y con eso anticipa la siguiente. No usa encuestas.
 
 **Qué se predice.** El porcentaje de votos afirmativos del oficialismo nacional en cada departamento, en la vuelta que definió cada elección. Son el balotaje de 2015 (Scioli), la primera vuelta de 2019 (Macri) y el balotaje de 2023 (Massa). Para 2027, el oficialismo es Milei.
 
@@ -34,7 +36,7 @@ El modelo explica el 81% de las diferencias entre departamentos. La regla simple
 
 ## 3. Los escenarios de 2027
 
-% de votos para Milei según el método de proyección y el supuesto sobre el ingreso de los hogares.
+% de votos para Milei según el método de pronóstico y el supuesto sobre el ingreso de los hogares.
 
 | Método | Mediana (principal) | Promedio con rezago | Promedio | Igual a 2023 |
 | --- | ---: | ---: | ---: | ---: |
@@ -42,7 +44,7 @@ El modelo explica el 81% de las diferencias entre departamentos. La regla simple
 | Random forest | 48,8 | 49,2 | 50,4 | 48,8 |
 | Regla simple | 48,6 | 48,6 | 48,6 | 48,6 |
 
-La regla simple resta 7,1 puntos, lo que perdieron en promedio los oficialismos en 2015, 2019 y 2023, y no usa el ingreso. El escenario principal usa la mediana del ingreso de la EPH del primer semestre de 2026, que cayó 2% frente a 2023. El ingreso promedio subió 13,5%, empujado por los ingresos más altos. El N° 01 y el N° 02 de Posdata muestran que el sueldo típico no se recuperó así, y por eso ese escenario no es el principal.
+La regla simple resta 7,1 puntos, lo que perdieron en promedio los oficialismos en 2015, 2019 y 2023, y no usa el ingreso. El escenario principal usa la mediana del ingreso de la EPH del primer semestre de 2026, que cayó 2% frente a 2023. El ingreso promedio subió 13,5%, empujado por los ingresos más altos. Los informes de Posdata: sobre salario registrado y brecha salarial muestran que el sueldo típico no se recuperó así, y por eso ese escenario no es el principal.
 
 ## 4. Voto egotrópico y voto sociotrópico
 

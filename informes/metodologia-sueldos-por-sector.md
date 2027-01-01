@@ -1,6 +1,6 @@
 # Metodología del informe de sueldos por sector
 
-Documento metodológico del informe N° 02 de Posdata, [Todos los sueldos perdieron desde 2017, pero el del Estado perdió más](https://diego-t-araujo.github.io/posdata/informes/02.html), noviembre de 2026.
+Documento metodológico del informe de Posdata: [Brecha salarial en la Argentina: situación y evolución](https://diego-t-araujo.github.io/posdata/informes/02.html), noviembre de 2026.
 
 ## 1. Fuentes y universo
 
@@ -10,7 +10,7 @@ Documento metodológico del informe N° 02 de Posdata, [Todos los sueldos perdie
 
 ## 2. Cálculos
 
-- **Sueldo.** Ingreso mensual mediano de la ocupación principal, en pesos de comienzos de 2026, deflactado por IPC. Es lo que la persona cobra, así que no hace falta pasar de bruto a neto como en el N° 01.
+- **Sueldo.** Ingreso mensual mediano de la ocupación principal, en pesos de comienzos de 2026, deflactado por IPC. Es lo que la persona cobra, así que no hace falta pasar de bruto a neto como en el informe de empleo y salario registrado.
 - **Brechas.** Cociente entre los sueldos medianos de dos sectores.
 - **A iguales características.** Diferencia en el sueldo por hora frente al privado registrado entre trabajadores con la misma educación, edad, sexo y región. En 2026, para el sector público, el rango de error va de −11% a −2%.
 - **Canasta.** Canasta básica total de un hogar de cuatro integrantes, 3,09 adultos equivalentes. La vista por hogares usa el ingreso total del hogar según el sector de quien lo encabeza.

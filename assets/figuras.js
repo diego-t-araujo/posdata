@@ -45,59 +45,60 @@ function sueldos(m, k) {
   return { t, rot };
 }
 
-function mediana(m, k) {
-  const { mediana: v, mes } = DATOS.salario, alto = Math.min(8.2, 240 / (100 - Math.min(...v))), s = escala(m), an = Math.min(m.w, 540 * s) - 24 * s, x0 = m.x + (m.w - an) / 2, y0 = m.y + (m.h - 400 * s) / 2 + 84 * s;
-  const Y = q => y0 + (100 - q) * alto * s, X = i => x0 + an * i / (v.length - 1), t = [], fin = v[v.length - 1];
-  // Una persona cada tres meses; el mes más bajo va siempre
-  const piso = v.indexOf(Math.min(...v));
-  for (let i = 3; i < v.length - 2; i++) if (i === piso || (i % 3 === 0 && Math.abs(i - piso) > 1)) t.push({ x: X(i), y: Y(k ? v[i] : 100), r: 5 * s, c: PAPEL });
-  for (let i = 1; i < 23; i++) t.push({ x: x0 + an * i / 23, y: y0, r: Math.max(1.2, 1.9 * s), h: 0, c: k ? APAGADO : PAPEL });
-  t.push({ x: X(0), y: y0, r: 9 * s, c: PAPEL }, { x: X(v.length - 1), y: Y(k ? fin : 100), r: 13 * s, c: ROSA });
-  const rot = [{ s: 'Agosto de 2017', x: X(0) - 8 * s, y: y0 - 26 * s, c: PAPEL, al: 'left' }];
-  if (k) rot.push({ s: mes, x: x0 + an + 8 * s, y: Y(fin) + 92 * s, c: PAPEL, al: 'right' },
-    { s: `−${DATOS.salario.cae}%`, x: x0 + an + 8 * s, y: Y(fin) + 62 * s, c: ROSA, z: 48 * s, al: 'right' });
-  return { t, rot };
-}
-
-// Vivienda: una casa hecha de hogares sin casa propia; en claro, la parte que puede pagar el lote
-function casa(m, k) {
-  const sitios = [];
-  [3, 7, 11, 15, 19, 23].forEach((n, f) => { for (let i = 0; i < n; i++) sitios.push([i - (n - 1) / 2, f]); });
-  for (let f = 6; f < 12; f++) for (let i = -8; i <= 8; i++) if (!(f > 7 && Math.abs(i) < 2)) sitios.push([i, f]);
-  const g = Math.min(m.w / 23, m.h / (12 * FILA)), cx = m.x + m.w / 2, oy = m.y + (m.h - 11 * FILA * g) / 2;
-  const pagan = Math.round(sitios.length * DATOS.vivienda.pagan / DATOS.vivienda.hogares);
-  // Los que pueden, repartidos parejo por toda la casa
-  return { t: sitios.map(([x, f], i) => punto(cx + x * g, oy + f * FILA * g, g * RADIO, k && (i * pagan) % sitios.length < pagan ? ROSA : PAPEL)) };
-}
-
-// Modelo: de cada 100 condados, los que falló cada forma de predecir
-function errores(m, k) {
-  const g = Math.min(32, m.w / 18), v = g * FILA, t = [], rot = [];
+// Dos modelos: una casa de cien personitas. Primero el hedónico la desarma en lo que forma su precio; después SAE muestra cuánto ganan los hogares de cada zona
+function dosModelos(m, k) {
+  const cx = m.x + m.w / 2;
   if (!k) {
-    const oy = m.y + (m.h - 4 * v) / 2;
-    for (let i = 0; i < 100; i++) t.push(punto(m.x + g * (i % 18 + .5), oy + Math.floor(i / 18) * v, g * RADIO, PAPEL));
-    return { t, rot: [{ s: 'De cada 100 condados…', x: m.x, y: oy - v, c: PAPEL }] };
+    const sitios = [];
+    [3, 6, 9, 12, 14].forEach((n, f) => { for (let i = 0; i < n; i++) sitios.push([i - (n - 1) / 2, f]); });
+    for (let f = 5; f < 11; f++) for (let i = 0; i < 10; i++) if (f < 9 || i < 4 || i > 5) sitios.push([i - 4.5, f]);
+    const g = Math.min(m.w / 14, m.h / (11 * FILA), 36), oy = m.y + (m.h - 10 * FILA * g) / 2;
+    return { t: sitios.map(([x, f]) => punto(cx + x * g, oy + f * FILA * g, g * RADIO, PAPEL)) };
   }
-  const alto = Math.min(m.h / 3, 160), oy = m.y + (m.h - alto * 3) / 2;
-  DATOS.modelo.forEach(([nombre, acierta], l) => {
-    const y = oy + l * alto + 38, n = 100 - Math.round(acierta);
-    for (let i = 0; i < n; i++) t.push(punto(m.x + g * (i + .5), y + 16 + g * .7, g * RADIO, l ? PAPEL : ROSA));
-    rot.push({ s: `${n}`, x: m.x, y, c: l ? PAPEL : ROSA, z: 44 }, { s: l ? nombre : `errores: ${nombre.toLowerCase()}`, x: m.x + 48, y, c: l ? PAPEL : ROSA });
+  // Columnas que se apilan desde el piso. En cada una, las primeras `rosa` son el dato
+  const col = k === 1 ? 5 : 4, grupos = k === 1 ? DATOS.precio.map(([s, n], i) => ({ s, n, rosa: i ? 0 : n, v: n })) : DATOS.ingreso.map(([s, n]) => ({ s, n: 20, rosa: n, v: n }));
+  const hueco = 1.5, ancho = grupos.length * col + (grupos.length - 1) * hueco, altas = Math.max(...grupos.map(q => Math.ceil(q.n / col)));
+  const g = Math.min(m.w / ancho, (m.h - 130) / (altas * FILA), 27), v = g * FILA, piso = m.y + (m.h + altas * v - 20) / 2, t = [], z = Math.min(40, g * 2.1);
+  const rot = [{ s: k === 1 ? 'Qué explica el precio de un terreno, de cada 100' : 'Hogares que ganan $ 3,5 millones o más, de cada 20', x: cx, y: piso - altas * v - z - 12, c: PAPEL, al: 'center', w: m.w }];
+  grupos.forEach((q, b) => {
+    const x0 = cx - ancho * g / 2 + b * (col + hueco) * g, medio = x0 + col * g / 2;
+    for (let i = 0; i < q.n; i++) t.push(punto(x0 + (i % col + .5) * g, piso - (Math.floor(i / col) + .5) * v, g * RADIO, i < q.rosa ? ROSA : k === 1 ? PAPEL : APAGADO));
+    rot.push({ s: `${q.v}`, x: medio, y: piso - Math.ceil(q.n / col) * v - 8, c: q.rosa ? ROSA : PAPEL, z, al: 'center' }, { s: q.s, x: medio, y: piso + 24, c: PAPEL, al: 'center', w: (col + hueco * .8) * g });
   });
   return { t, rot };
 }
 
-// N° 02: el sueldo público contra el privado registrado, que vale 100 en los dos momentos
-function pilas(m, k) {
-  const g = Math.min(26, m.w / 24, (m.h - 40) / (12 * FILA)), v = g * FILA, piso = m.y + (m.h + 11 * v) / 2 - v * .6 - 8, x1 = m.x + m.w / 2 - 11.5 * g, x2 = x1 + 14 * g;
-  const pila = (x, n, c) => Array.from({ length: n }, (_, i) => punto(x + (i % 10) * g, piso - Math.floor(i / 10) * v, g * RADIO, c));
-  const pub = DATOS.publico[k ? 1 : 0], d = pub - 100, t = pila(x1, DATOS.publico[0], ROSA).map((q, i) => i < pub ? q : { ...q, r: 0, y: piso });
-  return { t: [...t, ...pila(x2, 100, PAPEL)], rot: [
-    { s: `Estado, ${k ? 2026 : 2017}`, x: x1 - g * .4, y: piso + v * .6 + 18, c: ROSA }, { s: 'Privado registrado', x: x2 - g * .4, y: piso + v * .6 + 18, c: PAPEL },
-    { s: `${d > 0 ? '+' : '−'}${Math.abs(d)}%`, x: x1 - g * .4, y: piso - (Math.ceil(pub / 10) - .5) * v - g * .5, c: ROSA, z: 44 } ] };
+// Parsimonia: un random forest es un bosque de árboles de decisión. Crecen de a uno, y abajo los espera una sola personita, la regla más simple
+// Cada árbol se abre distinto: [nodo, de qué nodo sale, corrimiento, altura]. Las puntas son las que votan
+const ARBOLES = [
+  [[0, -1, 0, .36], [1, 0, -.24, .62], [2, 0, .24, .6], [3, 1, -.38, .9], [4, 1, -.13, .96], [5, 2, .13, .9], [6, 2, .38, .86]],
+  [[0, -1, 0, .34], [1, 0, -.27, .58], [2, 0, .2, .64], [3, 2, .02, .96], [4, 2, .36, .9]],
+  [[0, -1, 0, .4], [1, 0, -.2, .66], [2, 0, .28, .62], [3, 1, -.37, .92], [4, 1, -.06, .98]],
+  [[0, -1, 0, .32], [1, 0, -.22, .56], [2, 0, .22, .6], [3, 1, -.38, .82], [4, 1, -.12, .9], [5, 2, .12, .94], [6, 2, .38, .88]]
+];
+function bosque(m, k) {
+  const col = 4, fil = 2, abajo = Math.min(118, m.h * .28), g = Math.min(m.w / col, (m.h - abajo) / fil / 1.02, 165), r = Math.min(g * .058, 8), alto = Math.min((m.h - abajo) / fil, g * 1.12);
+  const x0 = m.x + (m.w - col * g) / 2, y0 = m.y + (m.h - abajo - fil * alto) / 2, t = [], trazos = [], NODO = [143, 179, 209];
+  for (let a = 0; a < col * fil; a++) {
+    const nodos = ARBOLES[(a * 3 + Math.floor(a / col)) % 4], lado = a % 3 === 1 ? -1 : 1, x = x0 + (a % col + .5) * g, piso = y0 + (Math.floor(a / col) + 1) * alto - 6;
+    const pos = i => i < 0 ? [x, piso] : [x + nodos[i][2] * g * lado, piso - nodos[i][3] * (alto - r * 5)], nivel = i => i < 0 ? 0 : 1 + nivel(nodos[i][1]);
+    const turno = a * 170;
+    nodos.forEach(([i, de]) => {
+      const A = pos(de), B = pos(i), n = nivel(i) - 1, hoja = !nodos.some(q => q[1] === i), espera = turno + n * 420;
+      trazos.push({ pts: [A, k ? B : A], c: APAGADO, w: Math.max(1.5, r * (n ? .55 : .95)), espera });
+      // En el primer paso cada árbol es una sola personita parada en el piso
+      const semilla = !i && !k;
+      t.push(punto(...(k ? B : semilla ? [x, piso - r * 2] : A), k || semilla ? r * (hoja ? 1.12 : 1) : 0, hoja ? PAPEL : NODO, { espera }));
+    });
+  }
+  const [regla, rf] = DATOS.modelo, R = Math.min(17, abajo * .15), y = m.y + m.h - R * 2.4, xs = m.x + Math.max(R * 1.6, (m.w - 420) / 2), f = v => `${v.toFixed(1).replace('.', ',')}%`, z = Math.min(38, m.w / 10), xr = Math.min(m.x + m.w, xs + 420);
+  t.push(punto(xs, y, R, ROSA, { saluda: !!k, espera: 1500 }));
+  return { t, trazos, ola: false, rot: k ? [
+    { s: f(regla[1]), x: xs + R * 2.4, y: y + 2, c: ROSA, z }, { s: 'acierta la regla', x: xs + R * 2.4, y: y + 24, c: PAPEL },
+    { s: f(rf[1]), x: xr, y: y + 2, c: PAPEL, z, al: 'right' }, { s: 'acierta el bosque', x: xr, y: y + 24, c: PAPEL, al: 'right', w: m.w * .46 }] : [] };
 }
 
-// N° 02, página de inicio: los mismos sueldos en una balanza. Cada personita es un 5% del sueldo privado, que siempre pesa 20
+// Brecha salarial, página de inicio y apertura del informe: el sueldo del Estado contra el privado registrado en una balanza. Cada personita es un 5% del sueldo privado, que siempre pesa 20
 function balanza(m, k) {
   const g = Math.min(26, m.w / 21.6, (m.h - 84) / 16.6), v = g * FILA, r = g * RADIO, cx = m.x + m.w / 2, eje = m.y + (m.h - 84 - 16.6 * g) / 2 + 1.6 * g, piso = eje + 15 * g;
   const [antes, hoy] = DATOS.publico, pub = k ? hoy : antes, d = pub - 100, L = 6.2 * g, cuelga = 11 * g, medio = 4.5 * g;
@@ -117,17 +118,6 @@ function balanza(m, k) {
       { s: `${d > 0 ? '+' : '−'}${Math.abs(d)}%`, x: cx - L, y: piso + 34 + z * .85, c: ROSA, z, al: 'center' }] };
 }
 
-// Técnica: los 429 condados de la prueba; los que cambiaron de partido levantan la mano
-function condados(m, k) {
-  const { total, cambian } = DATOS.condados;
-  let c = 12, g = 0;
-  for (let n = 12; n <= 60; n++) { const q = Math.min(m.w / n, m.h / (Math.ceil(total / n) * FILA)); if (q > g) { g = q; c = n; } }
-  let s = 7; const azar = () => (s = s * 16807 % 2147483647) / 2147483647, elegidos = new Set();
-  while (elegidos.size < cambian) elegidos.add(Math.floor(azar() * total));
-  const oy = m.y + (m.h - Math.ceil(total / c) * g * FILA) / 2, ox = m.x + (m.w - c * g) / 2;
-  return { t: Array.from({ length: total }, (_, i) => punto(ox + (i % c + .5) * g, oy + (Math.floor(i / c) + .5) * g * FILA, g * RADIO, k && elegidos.has(i) ? ROSA : APAGADO, { saluda: k && elegidos.has(i) })), ola: false };
-}
-
 /* ---------- Figuras de la P.D. ---------- */
 // Filas de gente centradas en la caja. quien(i) da el color y lo demás de cada una
 const filas = (m, n, col, quien, tope = 40) => {
@@ -143,7 +133,7 @@ const meses = (m, k) => ({ t: filas(m, DATOS.meses, 12, (i, g) => ({ c: ROSA, ..
 // Técnica: los condados que cambiaron; los que el modelo encontró levantan la mano
 const encontrados = (m, k) => ({ t: filas(m, DATOS.condados.cambian, 6, i => { const si = i < DATOS.condados.encontro; return { c: k && si ? ROSA : APAGADO, saluda: !!k && si }; }), ola: false });
 
-return { escala, punto, RADIO, FILA, votos, sueldos, mediana, casa, errores, pilas, balanza, condados, cobertura, provincias, meses, encontrados };
+return { escala, punto, RADIO, FILA, votos, sueldos, dosModelos, bosque, balanza, cobertura, provincias, meses, encontrados };
 }
 
 /* N° 01: el gráfico del salario mediano con la gente parada sobre la línea. Lo usan la apertura del informe y su nota en la página de inicio.

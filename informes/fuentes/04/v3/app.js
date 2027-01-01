@@ -44,7 +44,7 @@ const mpS=document.querySelector('#mapaz svg'),mpTip=document.querySelector('#ma
  mpS.setAttribute('viewBox','-480 -280 960 760');
  mpS.innerHTML=Object.keys(KM).map(k=>`<path class="zona" data-g="${k}" data-z="${k}" fill-rule="evenodd" d="${Z.zonas[k]||''}"/>`).join('')
   +Object.keys(KM).map(k=>`<path class="calle" data-c="${k}" d="${Z.calles[k]}"/>`).join('')+`<path class="elegida" d=""/><path class="borde" d="${Z.zonas['Primer anillo']}"/><path class="borde casco" d="${Z.zonas['Casco central']}"/>`
-  +'<g class="loteo"><path d="M-46-139l9 9-9 9-9-9z"/><path class="guia" d="M-55-139L-190-222"/></g><g class="fijo" data-x="-196" data-y="-232"><text>Predio Dupont</text></g>'
+  +'<g class="loteo"><path d="M-46-139l9 9-9 9-9-9z"/><path class="guia" d="M-55-139L-190-222"/></g><g class="fijo" data-x="-196" data-y="-232"><text>El loteo</text></g>'
   +Object.keys(KM).map(k=>`<g class="rot" data-r="${k}" data-z="${k}" role="button" tabindex="0"><rect rx="6" y="-22"/><text class="nom">${nom(k)}</text><text class="val" y="25"></text></g>`).join('');
  mpS.addEventListener('mousemove',e=>{const h=e.target.closest('[data-z]');if(!h){mpTip.style.display='none';return}
   const z=zona(h.dataset.z),r=mpS.parentNode.getBoundingClientRect();mpTip.innerHTML=`<b>${nom(z.z)}</b>`+(z.med==null?'':`USD ${nf(z.med)} por m²<br>Lote de 300 m², USD ${nf(z.p300)}<br>${z.n} avisos`);mpTip.style.display='block';
@@ -62,7 +62,7 @@ function mapaPinta(){
   r.setAttribute('transform',`translate(${x} ${y}) scale(${am})`);
   const w=Math.max(...[...r.querySelectorAll('text')].map(t=>t.getBBox().width))+16,q=r.querySelector('rect');q.setAttribute('width',w);q.setAttribute('x',-w/2);q.setAttribute('height',con?54:32)});
  $('mpT').textContent=!hay?'Las zonas siguen el lote mínimo que permite la norma':modo==='m2'?'El metro se abarata al alejarse del centro':'El mismo lote cuesta mucho más en el casco urbano que en la expansión';
- $('mpC').textContent=(!hay?'División según la zonificación municipal.':modo==='m2'?'Precio mediano por m² de los lotes de menos de 5.000 m².':'Lote de 300 m², estimado por el modelo.')+' Tocá una zona.';
+ $('mpC').textContent=(!hay?'División según la norma de uso del suelo.':modo==='m2'?'Precio mediano por m² de los lotes de menos de 5.000 m².':'Lote de 300 m², estimado por el modelo.')+' Tocá una zona.';
  $('mpL').innerHTML=`<span class="esc">${REGLA.map(([z,t])=>`<span>${[...new Set(z.map(k=>tono(k)[0]))].map(c=>`<i style="background:${c}"></i>`).join('')}${t}</span>`).join('')}</span>${KM[zsel]?'':`<span>${zsel} no está en el mapa.</span>`}`;
 }
 const nf=(v,d=0)=>v==null?'—':v.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -145,10 +145,11 @@ run();ofertaPinta();
   ['Pareja con hijos','Personas solas',g('Tipo de hogar','Pareja con hijos'),g('Tipo de hogar','Unipersonal')]]
  .map(([a,b,x,y])=>`<div class="par">`+[[a,x,1],[b,y,0]].map(([n,v,h])=>`<div class="r"><span>${n}</span><div class="t"><div class="f${h?' a':''}" style="width:${v/40*100}%"></div></div><span class="n">${pct(v)}</span></div>`).join('')+'</div>').join('');}
 // figuras de la cabecera y de la P.D. (assets/figuras.js), con el plan original
-{const pl=plan(DEF.precio,DEF.anticipo),S=H.map(r=>needed(r[2],r[3],pl,DEF)),xs=curva(S,DEF),total=H.reduce((s,r)=>s+(inU(r[1],DEF.universo)?r[4]:0),0);$('hk1').textContent=fmt(xs[DEF.ahorro/1000][1]);
- const V={hogares:total,pagan:0},F=figuras({vivienda:V,meses:35}),pagan=a=>xs[a/1000][1];
- animarFigura({caja:'header .marco-f',n:200,pasos:[0,10000,20000,30000],figura:(m,a)=>{V.pagan=pagan(a);return F.casa(m,1)},
-  alPaso:a=>{const p=Math.round(pagan(a));$('ahorroH').textContent=`${a?`Con USD ${fmt(a)} ahorrados`:'Sin ahorros'} ${p?`pueden pagar el lote ${fmt(p)}`:'no puede pagar el lote ninguno'} de los ${fmt(total)} hogares sin casa propia.`}});
+{const suma=T.shap.reduce((s,x)=>s+x.v,0),parte=i=>Math.round(T.shap[i].v/suma*100),p=[parte(0),parte(1),parte(2)];
+ const rico=z=>{let a=0,b=0;H.forEach(r=>{if(C.zonas[r[0]]===z){b+=r[4];if(r[2]>=3.5e6)a+=r[4]}});return Math.round(20*a/b)};
+ const F=figuras({precio:[['Tamaño',p[0]],['Zona',p[1]],['Lote o campo',p[2]],['Lo demás',100-p[0]-p[1]-p[2]]],ingreso:[['Casco','Casco central'],['Anillo','Primer anillo'],['Este','Expansión Este'],['Sur','Expansión Sur'],['Oeste','Expansión Oeste']].map(([n,z])=>[n,rico(z)]),meses:35});
+ animarFigura({caja:'header .marco-f',n:100,pasos:[0,1,2],llega:2,pausa:5200,figura:F.dosModelos,
+  alPaso:k=>{$('figH').textContent=['Un terreno o una casa llegan al aviso con un solo precio.','El modelo hedónico separa ese precio en partes. El tamaño es la que más pesa.','SAE estima cuánto ganan los hogares de cada zona, en una ciudad que la EPH no encuesta.'][k]}});
  animarFigura({caja:'.pdn .marco-f',n:35,figura:F.meses});}
 // pestañas del tablero
 const VS=['oferta','demanda','cruce'],form=$('f');

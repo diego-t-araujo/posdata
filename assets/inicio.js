@@ -4,13 +4,14 @@
 const DATOS = {
   // N° 03: votos en el balotaje, en %
   votos: { antes: { anio: '2023', a: 55.7, na: 'Milei', nb: 'Massa' },
-           ahora: { anio: '2027', nota: 'proyección', a: 50.1, na: 'Milei', nb: 'Kicillof' } },
-  // N° 02: cuánto perdió el sueldo mediano real entre 2017 y 2026, en %
-  sueldos: [['Público', 34], ['Privado registrado', 14], ['Informal', 9]],
+           ahora: { anio: '2027', nota: 'pronóstico', a: 50.1, na: 'Milei', nb: 'Kicillof' } },
   // N° 02: sueldo público mediano, con el privado registrado = 100, en 2017 y en 2026
   publico: [110, 83],
-  // Técnica: hogares sin vivienda propia que pueden pagar el lote, y aciertos de cada forma de predecir, en %
-  vivienda: { hogares: 9643, pagan: 1203 },
+  // Técnica, dos modelos: de cada 100 partes del precio que explica el hedónico, las de cada grupo de variables (informes/fuentes/04/oferta/datos_tablero.json),
+  // y hogares de cada 20 que ganan $ 3,5 millones o más según SAE, por zona (informes/fuentes/04/datos/hogares.json)
+  precio: [['Tamaño', 47], ['Zona', 30], ['Lote o campo', 19], ['Lo demás', 4]],
+  ingreso: [['Casco', 4], ['Anillo', 3], ['Este', 6], ['Sur', 5], ['Oeste', 2]],
+  // Técnica, parsimonia: aciertos de cada forma de predecir, en %
   modelo: [['Repetir el ganador', 93.2], ['Random forest', 89.5], ['Regresión logística', 82.3]],
   // N° 01: salario mediano y promedio reales (mediano de ago-2017 = 100, sin junio ni diciembre) y cambio del empleo desde nov-2023, en miles. Lo escribe informes/fuentes/01/armar.py en index.html
   salario: JSON.parse(document.getElementById('datos-01').textContent)
@@ -19,8 +20,10 @@ const N = 300, G1 = 298; // en la portada, la última es la persona que hace de 
 const uno = s => document.querySelector(s), todos = s => [...document.querySelectorAll(s)];
 const LETRAS = 135; // unidades que dibujan "Pd"; las demás esperan escondidas
 let letras = null;
-const { escala, punto, RADIO, FILA, votos, sueldos, mediana, casa, errores, balanza } = figuras(DATOS);
+const { escala, punto, RADIO, FILA, votos, dosModelos, bosque, balanza } = figuras(DATOS);
 const balotaje = votos; // N° 03: el mismo gráfico de votos de la portada
+// N° 01: el gráfico que abre el informe. La línea va en un SVG, detrás de la gente
+const lineaEn = caja => { const { mediana: v, promedio: p, cae, mes } = DATOS.salario; return lineaSalario(caja.firstElementChild, { v, p, cambio: `−${cae}%`, desde: 'ago-17', anios: ['2017', mes.slice(-4)] }); };
 
 /* ---------- Figuras de la portada ---------- */
 
@@ -60,16 +63,19 @@ function pd(m) {
 
 /* ---------- Portada: una vuelta y se queda en "Pd:" ---------- */
 function portada() {
-  const FIG = [pd, votos, sueldos, mediana], textos = todos('.lectura > *'), marco = uno('#marco');
+  // Los tres informes que se actualizan, con las mismas figuras de sus notas
+  const caja = uno('.hero .marco-linea'), linea = lineaEn(caja), FIG = [pd, votos, balanza, linea.gente], textos = todos('.lectura > *'), marco = uno('#marco');
   const f = new Puntos({ lienzo: uno('#puntos'), zona: uno('.hero'), marco, n: N, fijos: 2 });
   let escena = 0, reloj = 0, vista = false, espera = null;
   const luego = (g, ms) => { clearTimeout(reloj); reloj = setTimeout(g, ms); };
   function mostrar(n, fin) {
     escena = n; espera = null;
     textos.forEach((e, i) => { e.classList.toggle('activa', i === n); e.inert = i !== n; });
-    if (!n || quieto.matches) { f.ir(FIG[n], 1); if (fin) luego(fin, n ? 2600 : 4400); return; }
-    f.ir(FIG[n], 0);
-    luego(() => { f.ir(FIG[n], 1); if (fin) luego(fin, 4700); }, 2300);
+    const g = FIG[n], ir = k => { f.ir(g, k); if (g === linea.gente) linea.baja(k); };
+    caja.classList.toggle('activa', g === linea.gente);
+    if (!n || quieto.matches) { ir(1); if (fin) luego(fin, n ? 2600 : 4400); return; }
+    ir(0);
+    luego(() => { ir(1); if (fin) luego(fin, 4700); }, 2300);
   }
   function seguir(n) {
     // En el celular la figura queda más abajo: el recorrido la espera hasta que se vea
@@ -85,10 +91,8 @@ function portada() {
 
 /* ---------- Informes: la misma multitud cambia con el informe que estás leyendo ---------- */
 function informes() {
-  // N° 01: el mismo gráfico que abre el informe. La línea va en un SVG, detrás de la gente
-  const { mediana: v, promedio: p, cae, cae_prom, mes } = DATOS.salario, caja = uno('.marco-linea');
-  const linea = lineaSalario(caja.firstElementChild, { v, p, cambio: `−${cae}%`, desde: 'ago-17', anios: ['2017', mes.slice(-4)] });
-  const FIG = { balotaje, casa, errores, balanza, salario: linea.gente }, notas = todos('.informe-nota'), f = new Puntos({ lienzo: uno('#puntos-informes'), zona: uno('.figura-fija'), marco: uno('#marco-informes'), n: N });
+  const { cae, cae_prom } = DATOS.salario, caja = uno('.figura-fija .marco-linea'), linea = lineaEn(caja);
+  const FIG = { balotaje, modelos: dosModelos, bosque, balanza, salario: linea.gente }, notas = todos('.informe-nota'), f = new Puntos({ lienzo: uno('#puntos-informes'), zona: uno('.figura-fija'), marco: uno('#marco-informes'), n: N });
   // El remate es un dato que el gráfico no dice. Aparece cuando la figura terminó de armarse
   const remates = todos('.remates p'), rematar = n => remates.forEach(p => p.classList.toggle('activa', p.dataset.de === n));
   // El del N° 01 sale de los datos del mes. Si el promedio se recupera o cae más que el mediano, no se muestra
@@ -102,7 +106,9 @@ function informes() {
     caja.classList.toggle('activa', g === linea.gente);
     if (quieto.matches) { rematar(nota.dataset.figura); return ir(1); }
     rematar(null); ir(0);
-    reloj = setTimeout(() => { ir(1); reloj = setTimeout(() => rematar(nota.dataset.figura), 1300); }, 1900);
+    reloj = setTimeout(() => { ir(1); reloj = setTimeout(() => { rematar(nota.dataset.figura);
+      // Dos modelos: después del hedónico viene SAE, con su propio remate
+      if (g === dosModelos) reloj = setTimeout(() => { rematar(null); ir(2); reloj = setTimeout(() => rematar('modelos-sae'), 1300); }, 4600); }, g === bosque ? 2600 : 1300); }, 1900);
   };
   // Los informes se pasan de costado: con las flechas, el dedo, el trackpad o un clic en la figura
   const riel = uno('.notas'), flechas = todos('.pasar button'), cual = () => Math.round(riel.scrollLeft / riel.clientWidth);

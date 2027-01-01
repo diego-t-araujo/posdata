@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="es" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Posdata: ejemplo de modelo predictivo</title>
+<title>Parsimonia: cuando la regla más simple le gana al modelo — Posdata: técnica</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: Posdata: técnica — didáctico, sobrio, el proceso antes que el código.
    IDEA: un cuaderno de obra: cada paso de un modelo predictivo contado como una decisión, con su porqué.
-   PICTURE: 429 condados; los 29 que cambiaron de partido en rosa: lo que la regla simple no ve y un modelo tendría que encontrar.
+   PICTURE: un bosque de árboles de decisión hechos de personitas y, abajo, una sola en rosa: la regla más simple, que acertó más.
    COLOUR and TYPE: Abismo, Petróleo, Pizarra, Papel; Rosa solo para el dato. Instrument Serif, Instrument Sans.
    LAYOUT: cabecera sobre Abismo, índice de pasos, diez apartados con "la idea" y "en este trabajo", bloque P.D. al cierre. */
 :root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#013440);--card:light-dark(#F5F3F0,#0A3F4C);--ink:light-dark(#013440,#F5F3F0);--ink2:light-dark(#33444F,#D5DCE1);--mute:light-dark(#5E6266,#A9B2B8);--plane:light-dark(#E7E3DD,#1E4F5D);--rule:light-dark(#E9E6E1,#1E4F5D);--pk:#F66C89;--pkt:light-dark(#C7375A,#F66C89);
@@ -255,12 +255,13 @@ footer.ps::before{content:"";position:absolute;z-index:0;width:min(70vw,620px);a
 <link rel="stylesheet" href="../assets/informe.css"></head><body>
 
 <header class="band"><div class="wrap">
-<div class="brandrow"><div><a class="logo" href="../index.html" aria-label="Posdata: volver al inicio" style="text-decoration:none"><span class="pk">P</span>os<span class="pk">d</span>ata<span class="dp" aria-hidden="true"></span></a><div class="slogan">Ah, y una cosa más: ¿cómo se arma un modelo predictivo?</div></div><div class="meta"><a href="../index.html#informes" style="color:inherit">← Todos los informes</a><span class="firma"><span class="sep"> · </span>Posdata: técnica · Ejemplo de modelo predictivo · Censo y elecciones de EE.&nbsp;UU., 2008‑2020</span></div></div>
+<div class="brandrow"><div><a class="logo" href="../index.html" aria-label="Posdata: volver al inicio" style="text-decoration:none"><span class="pk">P</span>os<span class="pk">d</span>ata<span class="dp" aria-hidden="true"></span></a><div class="slogan">Ah, y una cosa más: ¿y si gana la regla más simple?</div></div><div class="meta"><a href="../index.html#informes" style="color:inherit">← Todos los informes</a><span class="firma"><span class="sep"> · </span>Informe técnico · Noviembre de 2026 · Por <a href="https://www.linkedin.com/in/araujo-poume-tomas/" target="_blank" rel="noopener" style="color:inherit">Diego Tomás Araujo Poumé</a></span></div></div>
 <div class="herogrid"><div>
-<h1>Un modelo predictivo, paso a paso: primero hay que ganarle a la regla más simple</h1>
-<p class="lead">Este es un ejemplo de cómo se trabaja un proyecto predictivo. La pregunta: ¿se puede anticipar qué partido gana en cada condado de Estados Unidos con datos del censo? Lo que importa acá no es tanto la respuesta como el camino. Qué datos sirven y cuáles no. Contra qué se compara. Cómo se evalúa sin hacerse trampa.</p>
-<p class="lead">Spoiler: en 2020, repetir el ganador de 2016 acertó más que cualquier modelo. Pero el modelo encontró otra utilidad.</p><a class="irtab" href="#tablero">Ir al tablero ↓</a></div>
-<figure class="hero" aria-label="429 condados de la prueba; 29 cambiaron de partido"><div class="marco-f"></div><figcaption class="hcap">Los 429 condados de la prueba de 2020. Repetir el resultado de 2016 acierta en 400. Los <b>29 que levantan la mano</b> cambiaron de partido: son los que un modelo tendría que encontrar.</figcaption></figure></div>
+<h1>Parsimonia: cuando la regla más simple le gana al modelo</h1>
+<p class="h1sub">Un modelo predictivo, paso a paso</p>
+<p class="lead"><b>El principio de parsimonia dice que, entre dos explicaciones que funcionan igual, conviene la más simple.</b> Este informe lo pone a prueba con un caso: anticipar qué partido gana en cada condado de Estados Unidos. De un lado, una regla de una línea, que gana el mismo que la vez anterior. Del otro, dos modelos con 25 variables del censo.</p>
+<p class="lead"><b>La regla acertó más.</b> Lo que importa acá no son los condados, sino el camino: qué datos sirven, contra qué se compara un modelo y cómo se lo evalúa sin hacerse trampa.</p><a class="irtab" href="#tablero">Ir al tablero ↓</a></div>
+<figure class="hero" aria-label="Un bosque de árboles de decisión hechos de personitas y, abajo, una sola personita: la regla más simple"><div class="marco-f"></div><figcaption class="hcap">Un <b>random forest</b> hace crecer 500 árboles de decisión y los promedia. La regla más simple repite el resultado de 2016. En 2020 acertó más la regla. <span class="pista">Tocá la figura para verlo crecer de nuevo.</span></figcaption></figure></div>
 </div></header>
 
 <section class="db" id="tablero" aria-label="Tablero">
@@ -294,7 +295,7 @@ footer.ps::before{content:"";position:absolute;z-index:0;width:min(70vw,620px);a
 </section>
 
 <nav class="steps" aria-label="Pasos del trabajo"><div class="scroll">
-<a href="#pregunta">La pregunta</a><a href="#limpieza">Limpiar</a><a href="#objetivo">Qué predecir</a><a href="#variables">Variables</a><a href="#tiempo">Pasado y futuro</a><a href="#vara">La vara</a><a href="#modelos">Modelos</a><a href="#prueba">La prueba</a><a href="#alertas">Alertas</a><a href="#pesa">Qué pesa</a><a href="#cuidados">Cuidados</a>
+<a href="#pregunta">La pregunta</a><a href="#limpieza">Limpiar</a><a href="#objetivo">Qué predecir</a><a href="#variables">Variables</a><a href="#tiempo">Pasado y futuro</a><a href="#vara">La vara</a><a href="#modelos">Modelos</a><a href="#prueba">La prueba</a><a href="#alertas">Alertas</a><a href="#pesa">Qué pesa</a><a href="#cuidados">Cuidados</a><a href="#parsimonia">Conclusión</a>
 </div></nav>
 
 <section class="band" id="pregunta"><div class="wrap">
@@ -451,8 +452,15 @@ footer.ps::before{content:"";position:absolute;z-index:0;width:min(70vw,620px);a
 </div></details>
 </div></section>
 
+<section class="band" id="parsimonia"><div class="wrap">
+<p class="q">¿Qué nos llevamos de todo esto?</p>
+<h2>La complejidad se justifica con resultados, no con la cantidad de variables</h2>
+<div class="two"><div class="idea"><h4>La conclusión técnica</h4><p>El voto anterior ya resume casi todo lo que el censo dice de un condado, y algo más. Los modelos trabajaron solo con el censo, y ni 25 variables ni 500 árboles compensaron que les faltara ese dato. Una buena variable le ganó a un algoritmo complejo.</p><p>Tampoco gana siempre. En nuestro <a href="../informes/03.html" style="color:inherit">pronóstico electoral</a>, el modelo le ganó a la regla simple: erró por 1,2 puntos en 2023, contra 4,6. Pero el elegido fue una regresión lineal, más simple que el random forest que también probamos.</p></div>
+<div><h4>La opinión</h4><p>Un modelo sofisticado impresiona, y por eso se lo discute menos. Debería ser al revés: cuanto más difícil es de explicar, más tiene que demostrar.</p><p>Empezar por la regla más simple no es falta de ambición. Es la única forma de saber si lo que vino después sirvió para algo.</p></div></div>
+</div></section>
+
 <footer class="band ps"><div class="wrap"><div class="pd"><div><div class="pdl">P.D.</div><div class="fig2">93,2%</div>
-<p class="pdh">La mejor predicción fue la más simple. El modelo sirve para avisar.</p>
+<p class="pdh">La mejor predicción fue la más simple. Un modelo sofisticado tiene que ganarse su lugar.</p>
 <p class="pdt">Repetir el ganador de 2016 acertó 93,2% de los condados en 2020. Ningún modelo con datos del censo le ganó. Pero donde el modelo contradijo a la regla, encontró 22 de los 29 condados que cambiaron de partido.</p></div>
 <figure class="pdn"><div class="marco-f"></div><figcaption class="hcap">Los 29 condados que cambiaron de partido en 2020. Los 22 que levantan la mano son los que el modelo marcó.</figcaption></figure></div>
 <small>Posdata: · Ah, y una cosa más: el dato. · Datos: US Census for Election Predictions 2000‑2020 (Kaggle). Elaboración propia en Python.</small></div></footer>
@@ -463,8 +471,8 @@ footer.ps::before{content:"";position:absolute;z-index:0;width:min(70vw,620px);a
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const nf=(v,d=1)=>v.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d});
 /* figuras de la cabecera y de la P.D. (assets/figuras.js) */
-{const F=figuras({condados:{total:429,cambian:29,encontro:22}});
- animarFigura({caja:'header .marco-f',n:429,figura:F.condados});animarFigura({caja:'.pdn .marco-f',n:29,figura:F.encontrados});}
+{const F=figuras({condados:{cambian:29,encontro:22},modelo:[['Repetir el ganador',93.2],['Random forest',89.5]]});
+ animarFigura({caja:'header .marco-f',n:60,figura:F.bosque});animarFigura({caja:'.pdn .marco-f',n:29,figura:F.encontrados});}
 /* tablero */
 {const $=id=>document.getElementById(id),AZ='#5B93BF',CO='#F66C89',NE='#C9C4BB';
  const kpis=(id,f)=>{$(id).innerHTML=f.map(k=>`<div class="kpi"><h3>${k[0]}</h3><div class="v">${k[1]}</div><div class="c">${Mos.va(k[2])}</div></div>`).join('');Mov.cifras($(id))};
