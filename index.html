@@ -82,21 +82,22 @@
           <p>En 2017 el Estado pagaba 10% más que el sector privado registrado. En 2026 paga 17% menos.</p>
           <a class="leer" href="informes/02.html" aria-label="Leer el informe N° 02">Leer</a>
         </article>
-        <article class="informe-nota" data-figura="empleo">
+        <article class="informe-nota" data-figura="salario">
           <p class="dato-nota"><span class="num">N° 01</span> <span class="fecha">Datos a septiembre de 2026</span></p>
           <h3><a href="informes/01.html">Menos asalariados, más monotributo y un salario mediano que no se recupera</a></h3>
-          <p>Desde noviembre de 2023 hay <span id="asal-01">414</span> mil asalariados registrados menos y <span id="mono-01">207</span> mil monotributistas más. Cada personita son 10 mil.</p>
+          <p>Desde noviembre de 2023 hay <span id="asal-01">414</span> mil asalariados registrados menos y <span id="mono-01">207</span> mil monotributistas más. La línea rosa es el salario mediano, descontada la inflación.</p>
           <a class="leer" href="informes/01.html" aria-label="Leer el informe N° 01">Leer</a>
         </article>
       </div>
       <div class="figura-fija">
+        <div class="marco-linea" aria-hidden="true"><svg></svg></div>
         <canvas id="puntos-informes" aria-hidden="true"></canvas>
         <div class="remates">
           <p data-de="balotaje"><b>0,2 puntos</b> <span>los separan. El modelo erró por 1,2 al predecir 2023.</span></p>
           <p data-de="casa"><b>1 de cada 8</b> <span>hogares sin casa propia puede pagar el lote.</span></p>
           <p data-de="errores"><b>93 de cada 100</b> <span>condados repitieron en 2020 el ganador de 2016.</span></p>
           <p data-de="pilas"><b>27 puntos</b> <span>perdió el sueldo del Estado frente al privado desde 2017.</span></p>
-          <p data-de="empleo"><b id="remate-01"></b> <span>menos por cada monotributista más.</span></p>
+          <p data-de="salario"><b id="remate-01"></b> <span>perdió el salario promedio, la línea gris. El mediano perdió más.</span></p>
         </div>
         <div id="marco-informes"></div>
         <span class="logo marca" aria-hidden="true">Posdata<span class="dp"></span></span>
@@ -149,7 +150,7 @@
   </div>
 </footer>
 
-<script type="application/json" id="datos-01">{"mes":"Septiembre de 2026","cae":21,"asal":414,"mono":207,"mediana":[100.0,98.4,98.7,97.6,96.9,94.0,93.2,95.1,95.5,92.0,91.8,86.5,87.2,89.6,90.1,84.5,84.7,83.7,85.5,86.5,84.9,83.1,85.1,82.0,86.0,86.2,85.3,81.5,81.5,81.7,80.7,80.3,83.5,81.7,81.0,81.6,81.2,80.8,81.8,81.6,82.9,82.3,81.5,83.5,83.2,81.4,82.1,81.5,83.4,79.2,81.9,82.3,79.2,80.9,80.0,79.2,80.7,82.3,83.1,83.6,86.0,83.5,82.3,80.8,72.3,72.1,71.6,75.9,76.6,79.6,79.2,79.0,81.8,80.9,83.0,81.0,81.0,80.7,80.9,82.1,82.3,81.3,81.5,79.7,81.2,79.3,78.0,79.2,77.9,79.0,79.5,79.3]}</script>
+<script type="application/json" id="datos-01">{"mes":"Septiembre de 2026","cae":21,"asal":414,"mono":207,"cae_prom":12,"mediana":[100.0,98.4,98.7,97.6,96.9,94.0,93.2,95.1,95.5,92.0,91.8,86.5,87.2,89.6,90.1,84.5,84.7,83.7,85.5,86.5,84.9,83.1,85.1,82.0,86.0,86.2,85.3,81.5,81.5,81.7,80.7,80.3,83.5,81.7,81.0,81.6,81.2,80.8,81.8,81.6,82.9,82.3,81.5,83.5,83.2,81.4,82.1,81.5,83.4,79.2,81.9,82.3,79.2,80.9,80.0,79.2,80.7,82.3,83.1,83.6,86.0,83.5,82.3,80.8,72.3,72.1,71.6,75.9,76.6,79.6,79.2,79.0,81.8,80.9,83.0,81.0,81.0,80.7,80.9,82.1,82.3,81.3,81.5,79.7,81.2,79.3,78.0,79.2,77.9,79.0,79.5,79.3],"promedio":[121.5,120.2,121.8,121.3,127.6,119.9,123.3,119.9,118.7,115.3,113.5,109.1,108.5,110.4,117.1,109.7,113.2,108.6,108.8,110.1,108.4,105.3,109.7,105.7,114.9,113.9,114.0,105.0,102.5,104.4,103.3,104.2,106.5,105.1,110.5,107.9,110.5,106.8,104.1,106.7,106.6,106.4,107.4,108.6,114.1,109.6,114.0,108.5,107.9,103.7,103.5,104.4,103.4,105.9,113.1,109.4,112.7,108.2,105.7,109.0,107.1,105.4,106.6,104.2,99.8,100.1,99.6,101.9,99.7,103.9,102.9,103.1,105.9,106.0,114.3,111.5,113.0,110.3,105.7,108.8,107.2,107.3,107.3,105.5,113.2,110.3,110.3,110.4,104.2,105.1,105.6,106.5]}</script>
 <script src="assets/puntos.js"></script>
 <script src="assets/figuras.js"></script>
 <script src="assets/inicio.js"></script>

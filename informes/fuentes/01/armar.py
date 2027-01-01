@@ -123,15 +123,16 @@ def completar(texto, c):
 
 
 def dato_portada(rem, mes, asal, mono):
-    """Datos de la página de inicio: salario mediano real (ago-2017 = 100, sin los meses de aguinaldo)
+    """Datos de la página de inicio: salario mediano y promedio reales (mediano de ago-2017 = 100, sin los meses de aguinaldo)
     y cambio de asalariados y monotributistas desde nov-2023, en miles."""
     s = [v for d, v in zip(rem["d"], rem["med"]) if d >= "2017-08" and d[5:] not in ("06", "12")]
-    cae = round(100 - s[-1] / s[0] * 100)
+    p = [v for d, v in zip(rem["d"], rem["prom"]) if d >= "2017-08" and d[5:] not in ("06", "12")]
+    cae, cae_prom = round(100 - s[-1] / s[0] * 100), round(100 - p[-1] / p[0] * 100)
     if asal >= 0 or mono <= 0:
-        sys.exit("No se escribió nada. Ya no hay menos asalariados y más monotributistas que en nov-2023: reescribí la nota del N° 01 en index.html y su figura.")
+        sys.exit("No se escribió nada. Ya no hay menos asalariados y más monotributistas que en nov-2023: reescribí la nota del N° 01 en index.html.")
     if cae <= 0:
-        sys.exit("No se escribió nada. El salario ya no está por debajo de agosto de 2017: reescribí la escena del N° 01 en index.html y assets/inicio.js.")
-    return {"mes": mes[0].upper() + mes[1:], "cae": cae, "asal": round(-asal), "mono": round(mono), "mediana": [round(v / s[0] * 100, 1) for v in s]}
+        sys.exit("No se escribió nada. El salario ya no está por debajo de agosto de 2017: reescribí la escena y el remate del N° 01 en index.html y assets/inicio.js.")
+    return {"mes": mes[0].upper() + mes[1:], "cae": cae, "asal": round(-asal), "mono": round(mono), "cae_prom": cae_prom, "mediana": [round(v / s[0] * 100, 1) for v in s], "promedio": [round(v / s[0] * 100, 1) for v in p]}
 
 
 def armar(salida=None, igual=False):
