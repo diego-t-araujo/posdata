@@ -11,7 +11,7 @@ Todo lo necesario para volver a armar `informes/01.html` y para preparar el info
 | `actualizar.py` | Baja los datos nuevos (API del INDEC, planillas de SIPA y EIL), los controla contra los publicados y reescribe los CSV. |
 | `sql_bigquery.py` | Escribe el SQL que pone al día la tabla de BigQuery. |
 | `actualizar_01.ipynb` | Lo mismo en un cuaderno de Colab, con descarga del borrador y carga opcional en BigQuery. |
-| `piezas/cabeza.html` | Estilos: identidad Posdata: y la estética del informe de Mercedes, como en el N° 03 (tablero claro sobre Abismo, KPI alternados, apartados sobre blanco). |
+| `piezas/cabeza.html` | Estilos: identidad Posdata: y la estética del informe de Mercedes, como en el N° 03 (tablero claro sobre Abismo, KPI alternados, apartados sobre Abismo). |
 | `piezas/cuerpo.html` | Textos: cabecera, tablero de una pantalla (empleo, contrataciones, sueldos, canasta, brecha), tres apartados plegables, enlace a la metodología y P.D. |
 | `piezas/graficos.js` | Gráficos y tablero. El período elegido mueve los KPI y los gráficos de empleo, sueldos y canasta. |
 | `piezas/metodologia.md` | Metodología. `armar.py` la escribe en `informes/metodologia-empleo-y-salario.md`: editar acá, no allá. |

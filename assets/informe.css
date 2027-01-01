@@ -1,6 +1,6 @@
 /* Identidad de los informes. Se carga después de los estilos propios de cada uno.
    El tablero (.db) no se toca: conserva la letra, los colores y las tarjetas de cada informe. Por eso las reglas generales llevan :not(.db *).
-   Cabecera y tablero abismo, apartados sobre blanco, P.D. abismo. */
+   Cabecera, apartados y P.D. sobre abismo. */
 body,:is(.meta,.tip,.hcap,.irtab,.abrir,.scale,.val,.rowlab,.yv,.yy,.axis,.axis text,.bars .n,.cols h3,.dv .lb,.exp .l span,.hb .vl,.mz .lb,.per .dd,.kpi .v .u,.ps small,.fig svg text,table.t th,table.t td):not(.db *){font-family:"Instrument Sans",system-ui,sans-serif}
 /* Logo: los dos puntos son una personita que saluda (igual que en posdata.css) */
 .logo{display:block;letter-spacing:-.02em;white-space:nowrap}
@@ -32,9 +32,9 @@ header .irtab{background:#F66C89;border-color:#F66C89;color:#013440;font-size:16
 header .kpi:nth-child(n),header .kpi.hot:nth-child(n){background:#013440;color:#F5F3F0}
 header .kpi:nth-child(n) h3{color:#F5F3F0}header .kpi:nth-child(n) .c{color:#C9D3DC}
 header .kpi.hot .v{color:#F66C89}
-.kpi.hot:not(.db *){background:var(--card);color:var(--ink)}.kpi.hot :is(h3,.c):not(.db *){color:var(--ink2)}.kpi.hot .v:not(.db *){color:#C7375A}
-/* Apartados sobre blanco */
-section.band.plega:nth-of-type(n),section.band.metodo:nth-of-type(n){color-scheme:light;background:#fff}
+.kpi.hot:not(.db *){background:var(--card);color:var(--ink)}.kpi.hot :is(h3,.c):not(.db *){color:var(--ink2)}.kpi.hot .v:not(.db *){color:var(--pk)}
+/* Todo el informe sobre abismo: los apartados usan los valores oscuros de la paleta */
+section.band:nth-of-type(n){color-scheme:dark;background:#013440;color:var(--ink)}
 /* P.D.: el número, la lectura y la gente */
 .ps .pd{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px)}
 .ps .pdl{font-size:clamp(28px,3vw,38px);font-style:italic}

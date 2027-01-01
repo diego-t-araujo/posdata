@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Posdata: ejemplo de modelo predictivo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -67,11 +67,11 @@ h2{font-family:"Instrument Serif",serif;font-size:clamp(26px,2.8vw,34px);line-he
 .ref{position:absolute;top:-6px;bottom:-6px;width:0;border-left:1.5px dashed var(--ink2)}
 @media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 5em;gap:4px 10px}.row .lab{grid-column:1/-1}}
 .stack{display:flex;height:30px}.stack span{display:flex;align-items:center;padding:0 8px;font-family:"Instrument Sans",system-ui,sans-serif;font-size:13px;white-space:nowrap;overflow:hidden}
-.stack .d{background:var(--pet);color:var(--papel)}.stack .r{background:var(--niebla);color:var(--abismo)}
+.stack .d{background:var(--pet);color:var(--abismo)}.stack .r{background:var(--niebla);color:var(--papel)}
 /* embudo */
 .funnel{display:grid;gap:8px;max-width:900px}
 .fun{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15em);gap:14px;align-items:center}
-.fun .b{height:40px;background:var(--pet);display:flex;align-items:center;padding:0 12px;color:var(--papel);font-family:"Instrument Sans",system-ui,sans-serif;font-size:15px;white-space:nowrap}
+.fun .b{height:40px;background:var(--pet);display:flex;align-items:center;padding:0 12px;color:var(--abismo);font-family:"Instrument Sans",system-ui,sans-serif;font-size:15px;white-space:nowrap}
 .fun:last-child .b{background:var(--abismo)}
 :root[data-theme=dark] .fun:last-child .b{background:#F5F3F0;color:#013440}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fun:last-child .b{background:#F5F3F0;color:#013440}}
@@ -83,7 +83,7 @@ h2{font-family:"Instrument Serif",serif;font-size:clamp(26px,2.8vw,34px);line-he
 @media(max-width:700px){.chain{grid-template-columns:minmax(0,1fr)}}
 /* línea de tiempo */
 .time{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:900px}
-.time>div{padding:14px 14px 12px;background:var(--niebla);color:var(--abismo)}.time .y{font-family:"Instrument Sans",system-ui,sans-serif;font-size:24px}.time .s{font-size:14px}
+.time>div{padding:14px 14px 12px;background:var(--niebla);color:var(--papel)}.time .y{font-family:"Instrument Sans",system-ui,sans-serif;font-size:24px}.time .s{font-size:14px}
 .time>div.test{background:var(--abismo);color:var(--papel)}
 :root[data-theme=dark] .time>div.test{background:#F5F3F0;color:#013440}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .time>div.test{background:#F5F3F0;color:#013440}}

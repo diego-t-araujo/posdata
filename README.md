@@ -38,7 +38,7 @@ Regla: una sola cosa en rosa por pieza, el dato.
 - La estética no saca información: si una figura reemplaza a un gráfico, el dato que se pierde va en el epígrafe.
 - Las figuras van en la cabecera y en la P.D. El tablero no se anima solo: se usa para leer y comparar.
 - En la computadora el tablero entra entero en la pantalla y mide lo mismo en todas las pestañas (probar desde 1024 × 640 y 1280 × 600). Si algo no entra, se acorta el texto o se saca contenido antes de achicar la letra. En el celular sigue el scroll normal.
-- Después del tablero, pocos apartados plegables sobre blanco, sin anidar, y el P.D. sobre Abismo. El método va en un documento aparte.
+- Después del tablero, pocos apartados plegables, sin anidar, y el P.D. Todo el informe va sobre Abismo. El método va en un documento aparte.
 - Pocas etiquetas sobre los títulos, solo las que informan.
 - Las negritas, leídas solas, forman un texto que se entiende de corrido.
 - En temas electorales, violeta para La Libertad Avanza.
