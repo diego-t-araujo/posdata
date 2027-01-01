@@ -36,7 +36,9 @@ Regla: una sola cosa en rosa por pieza, el dato.
 - Cabecera sobre Abismo: a la izquierda, título y resumen; a la derecha, una figura de personitas con el dato principal. Sin círculos ni líneas decorativas.
 - El tablero conserva su diseño propio: panel claro sobre Abismo, KPI alternados en rosa y Abismo, IBM Plex. `assets/informe.css` no lo toca (reglas con `:not(.db *)`). Las cifras destacadas van solo ahí y cambian con los controles.
 - La estética no saca información: si una figura reemplaza a un gráfico, el dato que se pierde va en el epígrafe.
-- Las figuras van en la cabecera y en la P.D. El tablero no se anima solo: se usa para leer y comparar.
+- Las figuras van en la cabecera y en la P.D. En el tablero no hay personitas.
+- El movimiento del tablero (`assets/tablero.js`, por ahora en el N° 01) solo muestra el camino hasta el dato: al abrir una pestaña las líneas se dibujan, y al mover un control cada punto va de donde estaba a donde queda. Dura menos de un segundo y el final es igual al tablero sin movimiento.
+- Cada pestaña del tablero lleva "Posdata:" como marca de agua, detrás del gráfico y sin tapar rótulos. El lugar se elige en `assets/informe.js`.
 - En la computadora el tablero entra entero en la pantalla y mide lo mismo en todas las pestañas (probar desde 1024 × 640 y 1280 × 600). Si algo no entra, se acorta el texto o se saca contenido antes de achicar la letra. En el celular sigue el scroll normal.
 - Después del tablero, pocos apartados plegables, sin anidar, y el P.D. Todo el informe va sobre Abismo. El método va en un documento aparte.
 - Pocas etiquetas sobre los títulos, solo las que informan.

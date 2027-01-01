@@ -42,3 +42,13 @@ section.band:nth-of-type(n){color-scheme:dark;background:#013440;color:var(--ink
 .ps .pdn{margin:0}.ps .pdn .marco-f{height:min(360px,80vw)}
 @media(max-width:860px){header .herogrid{grid-template-columns:minmax(0,1fr);margin-top:28px}.marco-f{height:min(84vw,420px)}.ps .pd{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.dp::after{animation:none}}
+/* Hasta que el tablero aparece en pantalla, lo que se va a animar espera (assets/tablero.js) */
+.db.espera :is(.kpi .v,[data-n],[data-fin],[data-f]){visibility:hidden}
+.marco-f svg{display:block;width:100%;height:100%;min-height:0;overflow:visible}
+/* Marca de agua de los tableros: detrás del gráfico, nunca encima (assets/informe.js) */
+.db .card:has(>.agua){isolation:isolate}
+.db .agua{position:absolute;z-index:-1;color:#013440;pointer-events:none;user-select:none;font-size:32px;opacity:.2}
+.db .agua.medio{left:50%;top:56%;transform:translate(-50%,-50%);font-size:clamp(54px,8vw,112px);opacity:.07}
+.db .agua.ab-d{right:18px;bottom:14px}.db .agua.sobre{bottom:54px}.db .agua.ab-i{left:18px;bottom:14px}.db .agua.ar-d{right:18px;top:58px}
+@media(max-width:700px){.db .agua:not(.medio){font-size:26px}.db .agua.ar-d{top:146px}.db #v-oferta .agua{top:auto;bottom:14px}}
+.agua .dp{filter:brightness(0)}.agua .dp::after{animation:none}
