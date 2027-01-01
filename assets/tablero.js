@@ -21,7 +21,7 @@ const Mov = (() => {
     return (sg ? (v < 0 ? '−' : '+') : '') + t; }); };
   function cifras(cont, modo = 'cambia') {
     const antes = cifrasDe.get(cont); antes?.cortar?.();
-    const fin = [...cont.querySelectorAll('.kpi .v')].map(v => { const nodo = v.firstChild, s = antes?.nodos?.get(nodo) ?? nodo.nodeValue ?? ''; return { nodo, s, ns: leer(s) }; });
+    const fin = [...cont.querySelectorAll('.kpi .v')].map(v => { const nodo = document.createTreeWalker(v, 4).nextNode(), s = antes?.nodos?.get(nodo) ?? nodo.nodeValue ?? ''; return { nodo, s, ns: leer(s) }; });
     const est = { ve: fin.map(f => f.ns.map(n => n.v)), nodos: new Map(fin.map(f => [f.nodo, f.s])) }; cifrasDe.set(cont, est);
     if (!activo(cont)) { fin.forEach(f => { f.nodo.nodeValue = f.s; }); return; }
     const de = fin.map((f, i) => f.ns.map((n, k) => modo === 'entra' || antes?.ve[i]?.length !== f.ns.length ? 0 : antes.ve[i][k]));
@@ -72,6 +72,10 @@ const Mov = (() => {
       el.animate([de, de.opacity === 0 ? { opacity: 1 } : { ...de, transform: 'none' }], op); });
   }
 
+  /* ---- grupos que aparecen de a uno, sin cambiar de lugar ---- */
+  const aparecer = (...grupos) => grupos.forEach(g => { if (g.length && activo(g[0])) g.forEach((el, i) => { const svg = el instanceof SVGElement; if (svg) el.style.transformBox = 'fill-box';
+    el.animate([{ opacity: 0, transform: 'scale(.9)', transformOrigin: '50% 50%' }, { opacity: 1, transform: 'none', transformOrigin: '50% 50%' }], { duration: 420, delay: i * Math.min(28, 420 / g.length), easing: SALE, fill: 'backwards' }); }); });
+
   /* ---- entrada de cada pestaña ---- */
   const alEntrar = (el, f) => entradas.push([el.closest('.vista').id, f]);
   const entrar = h => { if (h) { if (h === actual) return; actual = h; } const v = document.getElementById('v-' + actual);
@@ -80,5 +84,5 @@ const Mov = (() => {
     const abrir = mover => { if (!espera) return; espera = false; db.classList.remove('espera'); ver.disconnect(); if (mover) entrar(); };
     const ver = new IntersectionObserver(([e]) => { if (e.isIntersecting && (e.intersectionRatio >= .2 || e.intersectionRect.height > innerHeight * .35)) abrir(true); }, { threshold: [0, .05, .1, .2, .3] });
     ver.observe(db); addEventListener('beforeprint', () => abrir(false)); }
-  return { cifras, lineas, piezas, alEntrar, entrar };
+  return { cifras, lineas, piezas, aparecer, alEntrar, entrar };
 })();

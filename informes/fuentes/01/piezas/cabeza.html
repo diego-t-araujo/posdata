@@ -257,5 +257,22 @@ details.sec[open]>.secb{transition:opacity .22s var(--sale),transform .22s var(-
 .db .plan{height:20px}.db .zl button{min-height:32px}.db .seg button{min-height:32px}}
 @media(min-width:1000px) and (max-height:660px){.db .filo{gap:1px;margin:3px 0}.db .filo .r{padding:1px 4px}.hb{gap:0 12px;font-size:12.5px;line-height:1.15}.hb .tr{height:20px}.hb .br{top:3px}.hb .vl{top:2px}.db .bars .r{min-height:16px;padding-top:0;padding-bottom:0}}
 .db .seg button{margin-top:0}
+@media(min-width:701px) and (max-width:1199px){#dbtop span{display:none}.db #v-empleo .agua{font-size:23px;bottom:8px}}
+/* empleo: mapa por provincia y mosaico por sector */
+.db .L-em{grid-template-columns:250px minmax(0,.9fr) minmax(0,1.25fr);grid-template-rows:var(--fk) minmax(0,1fr)}
+@media(max-width:999px){.db .L-em{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.db .L-em .card{grid-row:auto;grid-column:1/-1}.db #figM{min-height:470px}.db #figS{min-height:400px}}
+#figM .pv{stroke:#fff;stroke-width:1;vector-effect:non-scaling-stroke;transition:fill .42s var(--sale)}#figM .pv.on{stroke:#013440;stroke-width:2}
+#figM .ci{transition:r .42s var(--sale),fill .42s var(--sale);fill-opacity:.82;stroke:#fff;stroke-width:1;pointer-events:none}
+#figM text{pointer-events:none}#figM .tx b{font-weight:600}
+.mos{overflow:hidden;border-radius:8px}.mos .tl2{position:absolute;padding:3px;transition:left .42s var(--sale),top .42s var(--sale),width .42s var(--sale),height .42s var(--sale)}
+.mos .tl2>div{height:100%;border-radius:6px;padding:8px 10px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;line-height:1.15;transition:background-color .42s var(--sale),color .42s var(--sale)}
+.mos .no{font-size:13px;font-weight:500}.mos .nu{font:400 clamp(20px,2vw,28px)/1 "Instrument Serif",serif;white-space:nowrap}.mos .pu{font-size:12px;display:block;margin-top:2px}
+.mos .m .nu{font-size:20px}.mos .m .pu{display:none}.mos .m .no{font-size:12px}.mos .m>div{padding:6px 8px}
+.mos .s .nu{font-size:15px}.mos .s .no{font-size:10.5px}.mos .s .pu{display:none}.mos .s>div{padding:4px 5px}.mos .xs .no,.mos .xs .pu{display:none}.mos .xs>div{padding:3px;justify-content:center;align-items:center}.mos .xs .nu{font-size:13px}.mos .nada .nu{display:none}
+.esc{margin-top:12px;font-size:12px;color:#D5DCE1}.esc .ba{height:10px;border-radius:5px;margin-bottom:5px}.esc .li{display:flex;justify-content:space-between}
+.esc .ci{display:flex;align-items:center;gap:8px;margin-top:6px}.esc .ci i{width:12px;height:12px;border-radius:50%}
+/* variaciones de las tarjetas: rojo si baja, verde si sube, sobre una etiqueta blanca para que se lean en los dos fondos */
+.db .kpi .va{display:inline-block;background:#fff;border-radius:5px;padding:0 .35em;font-weight:700}.db .kpi .va.baja{color:#C4122F}.db .kpi .va.sube{color:#0A7A3E}
+.db .kpi .c .va{padding:0 5px}
 </style>
 <link rel="stylesheet" href="../assets/informe.css"></head>

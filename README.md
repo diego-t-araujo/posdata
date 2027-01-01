@@ -38,6 +38,8 @@ Regla: una sola cosa en rosa por pieza, el dato.
 - La estética no saca información: si una figura reemplaza a un gráfico, el dato que se pierde va en el epígrafe.
 - Las figuras van en la cabecera y en la P.D. En el tablero no hay personitas.
 - El movimiento del tablero (`assets/tablero.js`, por ahora en el N° 01) solo muestra el camino hasta el dato: al abrir una pestaña las líneas se dibujan, y al mover un control cada punto va de donde estaba a donde queda. Dura menos de un segundo y el final es igual al tablero sin movimiento.
+- En las tarjetas del N° 01 la variación va en negrita sobre una etiqueta blanca: roja si baja, verde si sube. El fondo de la tarjeta no cambia. Una suba que no es buena noticia (la brecha) queda neutra.
+- El mapa y el mosaico de sectores del N° 01 usan una misma escala: coral si baja, gris si no se mueve, azul si sube. El título dice el dato y se recalcula con el período.
 - Cada pestaña del tablero lleva "Posdata:" como marca de agua, detrás del gráfico y sin tapar rótulos. El lugar se elige en `assets/informe.js`.
 - En la computadora el tablero entra entero en la pantalla y mide lo mismo en todas las pestañas (probar desde 1024 × 640 y 1280 × 600). Si algo no entra, se acorta el texto o se saca contenido antes de achicar la letra. En el celular sigue el scroll normal.
 - Después del tablero, pocos apartados plegables, sin anidar, y el P.D. Todo el informe va sobre Abismo. El método va en un documento aparte.

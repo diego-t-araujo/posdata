@@ -9,15 +9,18 @@ Todo lo necesario para volver a armar `informes/01.html` y para preparar el info
 | `armar.py` | Arma el informe. Lee los datos, calcula las series y une las piezas en un solo HTML. |
 | `textos.py` | Calcula las cifras de los textos y controla que lo que dicen los títulos y análisis siga siendo cierto. |
 | `actualizar.py` | Baja los datos nuevos (API del INDEC, planillas de SIPA y EIL), los controla contra los publicados y reescribe los CSV. |
+| `mapa.py` | Une los departamentos del N° 03 en provincias. Se corre solo si cambia el contorno (necesita `shapely`). |
 | `sql_bigquery.py` | Escribe el SQL que pone al día la tabla de BigQuery. |
 | `actualizar_01.ipynb` | Lo mismo en un cuaderno de Colab, con descarga del borrador y carga opcional en BigQuery. |
 | `piezas/cabeza.html` | Estilos: identidad Posdata: y la estética del informe de Mercedes, como en el N° 03 (tablero claro sobre Abismo, KPI alternados, apartados sobre Abismo). |
-| `piezas/cuerpo.html` | Textos: cabecera, tablero de una pantalla (empleo, contrataciones, sueldos, canasta, brecha), tres apartados plegables, enlace a la metodología y P.D. |
+| `piezas/cuerpo.html` | Textos: cabecera, tablero de una pantalla (empleo, evolución, contrataciones, sueldos, canasta, brecha), tres apartados plegables, enlace a la metodología y P.D. |
 | `piezas/graficos.js` | Gráficos y tablero. El período elegido mueve los KPI y los gráficos de empleo, sueldos y canasta. |
 | `piezas/metodologia.md` | Metodología. `armar.py` la escribe en `informes/metodologia-empleo-y-salario.md`: editar acá, no allá. |
 | `../../metodologia-empleo-y-salario.md` | Fuentes, cálculos y límites. El informe lo enlaza. |
 | `datos/ipc.csv` | IPC nivel general (INDEC), desde dic-2016. |
 | `datos/emp.csv` | Empleo registrado por modalidad (SIPA), en miles, desde 2012. |
+| `datos/ramas.csv`, `datos/provincias.csv` | Asalariados privados por sector y por provincia (SIPA, hojas A.2.2 y A.5.2), en miles y sin estacionalidad, desde 2017. |
+| `datos/mapa_provincias.json` | Contorno de las 24 provincias para el mapa. Lo arma `mapa.py` con los departamentos del N° 03; no cambia cada mes. |
 | `datos/rem.csv` | Remuneración bruta mediana y promedio (SIPA), desde dic-2016. |
 | `datos/smvm.csv` | Salario mínimo, vital y móvil, desde dic-2016. |
 | `datos/canastas.csv` | CBA y CBT por adulto equivalente (INDEC), desde dic-2016. |
@@ -72,7 +75,9 @@ En las piezas, `{{clave}}` es una cifra que calcula `textos.py`. No escribir a m
 - La brecha se compara contra noviembre de 2023 sin usar meses de aguinaldo ni de bonos (junio, diciembre y de enero a abril).
 - El tablero arranca en noviembre de 2023.
 - Los gráficos de salario excluyen junio y diciembre, que incluyen aguinaldo.
-- La serie de empleo es original, no desestacionalizada: comparar siempre contra el mismo mes de otro año.
+- El mapa y los sectores van sin estacionalidad, porque la serie original engaña en las provincias con zafra (Tucumán). Por eso sus sumas difieren un poco de los totales.
+- En las tarjetas, la variación va en rojo si baja y en verde si sube. La brecha queda neutra: que suba no es una buena noticia.
+- La serie de empleo total es original, no desestacionalizada: comparar siempre contra el mismo mes de otro año.
 - Salario neto estimado = bruto × 0,83 (11% jubilación, 3% obra social, 3% PAMI). No descuenta Ganancias ni cuota sindical.
 - La familia tipo es el hogar 2 del INDEC: 4 integrantes, 3,09 adultos equivalentes.
 - Deflactor: IPC-INDEC, que sigue con ponderaciones de la ENGHo 2004/05.
@@ -91,7 +96,6 @@ En las piezas, `{{clave}}` es una cifra que calcula `textos.py`. No escribir a m
 
 ## Pendientes e ideas
 
-- Graficar la serie de entradas y salidas de la EIL, que ya está en `datos/eil.json`.
 - Sumar una línea de sensibilidad con un IPC de canasta 2017/18 (González-Rozada o Equilibra).
 - Cruzar la brecha con percentiles de la EPH y sumar a los trabajadores informales.
 - Simplificar los controles del apartado de canastas.

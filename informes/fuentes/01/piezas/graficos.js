@@ -7,7 +7,9 @@ const css=v=>getComputedStyle(document.getElementById('tablero')).getPropertyVal
 const $=id=>document.getElementById(id);
 const sig=(v,d=0)=>(v>0?'+':v<0?'−':'')+nf(Math.abs(v),d);
 /* tarjetas de cifras: [título, valor, aclaración]; rosa y Abismo se alternan por CSS */
-const kpis=(id,f)=>{$(id).innerHTML=f.map(k=>`<div class="kpi"><h3>${k[0]}</h3><div class="v">${k[1]}</div><div class="c">${k[2]}</div></div>`).join('');Mov.cifras($(id))};
+/* lo que baja va en rojo y lo que sube en verde; un cuarto elemento en true deja la tarjeta neutra */
+const va=s=>s.replace(/([+−])\d[\d.,]*(%| mil)?/g,(m,g)=>`<b class="va ${g==='+'?'sube':'baja'}">${m}</b>`);
+const kpis=(id,f)=>{$(id).innerHTML=f.map(k=>{const q=k[3]?x=>x:va;return `<div class="kpi"><h3>${k[0]}</h3><div class="v">${q(k[1])}</div><div class="c">${q(k[2])}</div></div>`}).join('');Mov.cifras($(id))};
 const segs=(id,opts,def,fn)=>{const el=$(id);el.innerHTML=opts.map((o,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===def}">${o[0]}</button>`).join('');
   el.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;[...el.children].forEach(x=>x.setAttribute('aria-pressed',x===b));fn(opts[+b.dataset.i][1])}};
 function nice(lo,hi,n){const st=(hi-lo)/n,p=10**Math.floor(Math.log10(st)),m=[1,2,2.5,5,10].find(k=>k*p>=st)*p;const out=[];for(let v=Math.ceil(lo/m)*m;v<=hi+1e-9;v+=m)out.push(+v.toFixed(6));return out}
@@ -109,6 +111,80 @@ const drawE=chart('figE',{dates:E.d,series:serE,from:()=>per.a,to:()=>per.b,keep
  box.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const se=serE[+b.dataset.k];if(!se.off&&serE.filter(x=>!x.off).length===1)return;se.off=!se.off;const k=b.dataset.k;paint();box.querySelector(`[data-k="${k}"]`).focus({preventScroll:true});drawE()};
  oyentes.push(()=>{const {a,b}=per,sum=i=>E.priv[i]+E.pub[i],k=(t,f)=>[t,nf(f(b),0)+'<span class="u"> mil</span>',`${sig(Math.round(f(b)-f(a)))} mil desde ${lab(E.d[a])}`];
   kpis('kE',[k('Asalariados privados',i=>E.priv[i]),k('Asalariados públicos',i=>E.pub[i]),k('Monotributistas, sin el social',i=>E.mono[i]),k('Asalariados, privados y públicos',sum)]);drawE()});}
+/* empleo privado por provincia y por sector, sin estacionalidad */
+{const PR=D.prov,RA=D.ramas,np=Object.keys(PR),nr=Object.keys(RA),CORTO={'Ciudad de Buenos Aires':'CABA','Santiago del Estero':'Sgo. del Estero'};
+ let med='pct';const sv=$('figM').querySelector('svg'),tipM=$('figM').querySelector('.tip'),mos=$('figS');
+ const dif=s=>{const a=s[per.a],b=s[per.b];return {a,b,d:b-a,p:(b/a-1)*100}};
+ /* color: del gris neutro al coral si baja y al azul si sube; el tope se ajusta al período */
+ const BAJA=[[236,232,226],[246,108,137],[150,24,58]],SUBE=[[236,232,226],[126,168,202],[1,52,64]];
+ const rgb=t=>{const P=t<0?BAJA:SUBE,x=Math.min(1,Math.abs(t))*2,i=Math.min(1,Math.floor(x)),u=x-i;return P[i].map((c,k)=>Math.round(c+(P[i+1][k]-c)*u))};
+ const color=t=>`rgb(${rgb(t)})`,tinta=t=>{const [r,g,b]=rgb(t).map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b>.2?'#013440':'#fff'};
+ const tope=()=>{const v=[...np.map(k=>PR[k]),...nr.map(k=>RA[k])].map(s=>Math.abs(dif(s).p)).sort((a,b)=>a-b),q=v[Math.floor(v.length*.85)];return [2,5,10,15,20,30,50].find(x=>x>=q)||80};
+ const pc=v=>sig(v,1)+'%',mil=v=>Math.abs(v)<.05?'0':sig(v,Math.abs(v)<10?1:0)+' mil',ver=x=>med==='pct'?pc(x.p):mil(x.d);
+ /* mapa */
+ const caja=Object.values(D.mapa).flatMap(o=>[...o.t.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map(m=>[+m[1],+m[2]])),X0=Math.min(...caja.map(p=>p[0])),X1=Math.max(...caja.map(p=>p[0])),Y0=Math.min(...caja.map(p=>p[1])),Y1=Math.max(...caja.map(p=>p[1]));
+ let T=null;
+ const armar=()=>{const W=sv.clientWidth,H=sv.clientHeight;if(!W)return false;if(T&&T.W===W&&T.H===H)return true;
+  const lado=Math.min(66,W*.2),s=Math.min((W-2*lado)/(X1-X0),(H-6)/(Y1-Y0)),ox=(W-(X1-X0)*s)/2-X0*s,oy=(H-(Y1-Y0)*s)/2-Y0*s;T={W,H,s,x:v=>ox+v*s,y:v=>oy+v*s};
+  sv.innerHTML=`<g transform="translate(${ox} ${oy}) scale(${s})">${np.map(k=>`<path class="pv" data-f="${k}" data-p="${k}" d="${D.mapa[k].t}"/>`).join('')}<path d="${D.mapa.Malvinas.t}" fill="#D9D4CC"/></g>${np.map(k=>{const [x,y]=D.mapa[k].c;return `<circle class="ci" data-c="${k}" cx="${T.x(x)}" cy="${T.y(y)}" r="0"/>`}).join('')}<g class="tx"></g>`;
+  return true};
+ const rotulos=E=>{/* se nombran los extremos; el resto, al tocar */
+  const o=np.slice().sort((a,b)=>(med==='pct'?E[a].p-E[b].p:E[a].d-E[b].d)),q=[...new Set([o[0],o[1],o[o.length-1]])].filter(k=>med==='pct'?Math.abs(E[k].p)>=.05:Math.abs(E[k].d)>=.05),pos={i:[],d:[]};
+  q.forEach(k=>{const [cx,cy]=D.mapa[k].c,l=(cx-X0)/(X1-X0)<.42&&cy<(Y0+Y1)*.62?'i':'d';pos[l].push({k,x:T.x(cx),y:T.y(cy)})});
+  let g='';for(const l of ['i','d']){const L=pos[l].sort((a,b)=>a.y-b.y);L.forEach((e,i)=>{e.t=Math.max(14,Math.min(T.H-36,e.y));if(i&&e.t-L[i-1].t<38)e.t=L[i-1].t+38});
+   L.forEach(e=>{const tx=l==='i'?0:T.W,nom=(CORTO[e.k]||e.k),an=l==='i'?'start':'end',pal=nom.length>11&&nom.includes(' ')?[nom.slice(0,nom.lastIndexOf(' ')),nom.slice(nom.lastIndexOf(' ')+1)]:[nom],w=Math.max(...pal.map(p=>p.length))*6.3+6;
+    g+=`<path d="M${l==='i'?w:T.W-w} ${e.t-4}L${e.x} ${e.y}" stroke="${css('--ink2')}" stroke-width="1" fill="none"/><circle cx="${e.x}" cy="${e.y}" r="2.5" fill="${css('--ink')}"/><text font-size="12" style="font-family:inherit" fill="${css('--ink')}" text-anchor="${an}">${pal.map((p,i)=>`<tspan x="${tx}" y="${e.t+i*13}">${p}</tspan>`).join('')}<tspan x="${tx}" y="${e.t+pal.length*13+2}" font-weight="600" font-size="13">${ver(E[e.k])}</tspan></text>`})}
+  sv.querySelector('.tx').innerHTML=g};
+ /* mosaico: rectángulos de área proporcional a los puestos, lo más cuadrados que se pueda */
+ const cuadrar=(it,x,y,w,h)=>{const out=[],S=it.reduce((s,i)=>s+i.v,0);it=it.map(i=>({...i,a:i.v/S*w*h}));
+  while(it.length){const c=Math.min(w,h),peor=f=>{const s=f.reduce((q,i)=>q+i.a,0),l=s/c;return Math.max(...f.map(i=>Math.max(l*l/i.a,i.a/(l*l))))};let n=1;while(n<it.length&&peor(it.slice(0,n+1))<=peor(it.slice(0,n)))n++;
+   const f=it.splice(0,n),l=f.reduce((q,i)=>q+i.a,0)/c;let p=0;f.forEach(i=>{const k=i.a/l;out.push(w>=h?{...i,x,y:y+p,w:l,h:k}:{...i,x:x+p,y,w:k,h:l});p+=k});if(w>=h){x+=l;w-=l}else{y+=l;h-=l}}return out};
+ const mosaico=(E,M)=>{const W=mos.clientWidth,H=mos.clientHeight;if(!W)return;
+  const c=cuadrar(nr.map(k=>({k,v:E[k].b})).sort((a,b)=>b.v-a.v),0,0,W,H);
+  if(!mos.children.length)mos.innerHTML=nr.map(k=>`<div class="tl2" data-f="${k}" data-s="${k}"><div><span class="no"></span><span><span class="nu"></span><span class="pu"></span></span></div></div>`).join('')+'<div class="tip"></div>';
+  c.forEach(q=>{const el=mos.querySelector(`[data-s="${q.k}"]`),t=E[q.k].p/M,d=el.firstChild;
+   el.className='tl2 '+(q.w<34||q.h<20?'xs nada':q.w<62||q.h<46?'xs':q.w<92||q.h<62?'s':q.w<130||q.h<88?'m':'');Object.assign(el.style,{left:q.x+'px',top:q.y+'px',width:q.w+'px',height:q.h+'px'});
+   d.style.background=color(t);d.style.color=tinta(t);d.querySelector('.no').textContent=q.w<92||q.h<62?q.k.split(/,| y /)[0]:q.k;d.querySelector('.nu').textContent=ver(E[q.k]);d.querySelector('.pu').textContent=nf(E[q.k].b)+' mil puestos'})};
+ const dibujar=modo=>{const P=Object.fromEntries(np.map(k=>[k,dif(PR[k])])),S=Object.fromEntries(nr.map(k=>[k,dif(RA[k])])),M=tope(),ds=`${lab(E.d[per.a])} a ${lab(E.d[per.b])}`;
+  const baja=np.filter(k=>P[k].p<=-.05).length,sube=np.filter(k=>P[k].p>=.05).length,porD=nr.slice().sort((a,b)=>S[a].d-S[b].d),porP=np.slice().sort((a,b)=>P[a].p-P[b].p),s0=porD[0],s1=porD[nr.length-1],p1=porP[np.length-1],i0=per.a,i1=per.b;
+  $('tM').textContent=baja>=sube?`Hay menos empleo privado en ${baja} de las 24 provincias`:`Hay más empleo privado en ${sube} de las 24 provincias`;
+  $('subM').textContent=`Asalariados registrados, ${ds}, sin estacionalidad.`;
+  const pl=k=>/^(Servicios|Hoteles|Finanzas)| y /.test(k);$('tS').textContent=-S[s0].d>S[s1].d?`${s0} ${pl(s0)?'perdieron':'perdió'} ${nf(-S[s0].d)} mil puestos, más que ningún otro sector`:`${s1} ${pl(s1)?'sumaron':'sumó'} ${nf(S[s1].d)} mil puestos, más que ningún otro sector`;
+  const dp=E.priv[i1]-E.priv[i0];
+  kpis('kM',[['Asalariados privados',nf(E.priv[i1])+'<span class="u"> mil</span>',`${sig(Math.round(dp))} mil desde ${lab(E.d[i0])}`],['Provincias que perdieron puestos',`${baja}<span class="u"> de 24</span>`,P[porP[0]].p<0?`${porP[0]} ${pc(P[porP[0]].p)}`:'ninguna bajó'],
+   ['Sector que más '+(S[s0].d<0?'perdió':'tardó'),`<span class="n">${s0}</span>`,`${mil(S[s0].d)} ${pc(S[s0].p)}`],['Provincia que más '+(P[p1].p>0?'creció':'resistió'),`<span class="n">${p1}</span>`,`${pc(P[p1].p)} ${mil(P[p1].d)}`]]);
+  $('eEsc').innerHTML=`<div class="ba" style="background:linear-gradient(90deg,${[-1,-.5,0,.5,1].map(color)})"></div><div class="li"><span>−${M}% o más</span><span>0</span><span>+${M}% o más</span></div>`+(med==='pct'?'':`<div class="ci"><i style="background:#F66C89"></i>Puestos perdidos en la provincia</div><div class="ci"><i style="background:#5B93BF"></i>Puestos ganados</div>`);
+  if(armar()){const R=Math.min(T.W*.13,T.H*.085),mx=Math.max(...np.map(k=>Math.abs(P[k].d)));
+   np.forEach(k=>{sv.querySelector(`[data-p="${k}"]`).style.fill=med==='pct'?color(P[k].p/M):'#E4E0DA';const c=sv.querySelector(`[data-c="${k}"]`);c.style.r=(med==='pct'?0:Math.sqrt(Math.abs(P[k].d)/mx)*R)+'px';c.style.fill=P[k].d<0?'#F66C89':'#5B93BF'});rotulos(P)}
+  mosaico(S,M);if(modo==='entra')Mov.aparecer([...sv.querySelectorAll('.pv')],[...mos.querySelectorAll('.tl2')])};
+ segs('eMed',[['%','pct'],['Puestos','abs']],0,v=>{med=v;dibujar()});
+ /* detalle al pasar o tocar, con la serie desde 2017 */
+ const chispa=s=>{const a=Math.min(...s),b=Math.max(...s),x=i=>(i/(s.length-1)*150).toFixed(1),y=v=>(30-(v-a)/(b-a||1)*26).toFixed(1);return `<svg width="156" height="34" style="position:static;display:block;margin-top:6px;overflow:visible"><rect x="${x(per.a)}" y="0" width="${(x(per.b)-x(per.a)).toFixed(1)}" height="33" fill="${css('--plane')}"/><path d="M${s.map((v,i)=>x(i)+','+y(v)).join('L')}" fill="none" stroke="${css('--ink')}" stroke-width="1.5"/></svg><div style="color:var(--mute);font-size:11px;display:flex;justify-content:space-between;width:150px"><i style="font-style:normal">2017</i><i style="font-style:normal">${E.d[E.d.length-1].slice(0,4)}</i></div>`};
+ const mostrar=(box,tip,k,s,ev)=>{const x=dif(s);tip.innerHTML=`<b>${k}</b><div>${nf(x.b,x.b<100?1:0)} mil puestos</div><div style="font-weight:600;color:${x.d<0?'#C4122F':'#0A7A3E'}">${mil(x.d)} (${pc(x.p)})</div>${chispa(s)}`;tip.style.display='block';const r=box.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+  let l=ev.clientX-r.left+14,t=ev.clientY-r.top+14;if(l+w>r.width)l=Math.max(0,ev.clientX-r.left-w-14);if(t+h>r.height)t=Math.max(0,r.height-h);tip.style.left=l+'px';tip.style.top=t+'px'};
+ const oir=(box,tip,sel,attr,datos)=>{const f=ev=>{const el=ev.target.closest(sel);box.querySelectorAll('.on').forEach(x=>x!==el&&x.classList.remove('on'));if(!el){tip().style.display='none';return}el.classList.add('on');mostrar(box,tip(),el.dataset[attr],datos[el.dataset[attr]],ev)};
+  box.addEventListener('pointermove',f);box.addEventListener('pointerdown',f);box.addEventListener('pointerleave',()=>{tip().style.display='none';box.querySelectorAll('.on').forEach(x=>x.classList.remove('on'))})};
+ oir($('figM'),()=>tipM,'.pv','p',PR);oir(mos,()=>mos.querySelector('.tip'),'.tl2','s',RA);
+ let m0=0,m1=0;new ResizeObserver(()=>{if(mos.clientWidth&&(mos.clientWidth!==m0||mos.clientHeight!==m1||!T||sv.clientWidth!==T.W||sv.clientHeight!==T.H)){m0=mos.clientWidth;m1=mos.clientHeight;dibujar('fijo')}}).observe(mos);
+ oyentes.push(()=>dibujar());Mov.alEntrar($('figM'),()=>dibujar('entra'));}
+/* entradas y salidas de trabajadores, desde 2005 */
+{const F=D.flujos,N=F.d.length-1,box=$('figH'),s=box.querySelector('svg'),tip=box.querySelector('.tip');let st={};
+ const pico=F.entra.reduce((m,v,i)=>v>F.entra[m]?i:m,0);
+ $('tH').textContent=`En ${F.d[pico].slice(0,4)} las empresas tomaban ${nf(F.entra[pico],1)} trabajadores por mes cada 100; hoy, ${nf(F.entra[N],1)}`;
+ $('legH').innerHTML='<span><i style="background:var(--s2)"></i>Entran</span><span><i style="background:var(--s1)"></i>Salen</span>';
+ const draw=modo=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const m={l:34,r:12,t:12,b:28},v=[...F.entra,...F.sale],ty=nice(0,Math.max(...v)*1.05,4),hi=Math.max(Math.max(...v)*1.05,ty[ty.length-1]),X=i=>m.l+i/N*(W-m.l-m.r),Y=q=>m.t+(hi-q)/hi*(H-m.t-m.b),L=a=>a.map((q,i)=>X(i).toFixed(1)+','+Y(q).toFixed(1));
+  let g=ty.map(q=>`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(q)}" y2="${Y(q)}" stroke="${css('--rule')}"/><text x="${m.l-8}" y="${Y(q)+4}" text-anchor="end" font-size="12" fill="${css('--mute')}">${nf(q,Number.isInteger(q)?0:1)}</text>`).join('');
+  const cada=W<420?6:4;F.d.forEach((d,i)=>{if(d.endsWith('-01')&&(+d.slice(0,4)-2006)%cada===0)g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="${css('--mute')}">${d.slice(0,4)}</text>`});
+  /* la franja entre las dos líneas: coral donde salen más de los que entran */
+  const tr=[];for(let i=0;i<N;i++){const c=F.entra[i]+F.entra[i+1]>=F.sale[i]+F.sale[i+1]?'--s2':'--s1';if(tr.length&&tr[tr.length-1].c===c)tr[tr.length-1].b=i+1;else tr.push({c,a:i,b:i+1})}
+  tr.forEach((t,j)=>{const a=L(F.entra).slice(t.a,t.b+1),b=L(F.sale).slice(t.a,t.b+1).reverse();g+=`<path data-n="f${j}" d="M${a.join('L')}L${b.join('L')}Z" fill="${css(t.c)}" fill-opacity=".28"/>`});
+  g+=`<path data-n="Salen" d="M${L(F.sale).join('L')}" fill="none" stroke="${css('--s1')}" stroke-width="2"/><path data-n="Entran" d="M${L(F.entra).join('L')}" fill="none" stroke="${css('--s2')}" stroke-width="2"/><g class="hl"></g><rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" fill="transparent"/>`;
+  s.innerHTML=g;st={W,H,m,X,Y};Mov.lineas(s,{caja:[m.l,W-m.l-m.r,H],series:[],fines:[]},modo)};
+ s.addEventListener('pointermove',ev=>{const {W,H,m,X,Y}=st;if(!W)return;const x=ev.clientX-s.getBoundingClientRect().left,i=Math.max(0,Math.min(N,Math.round((x-m.l)/(W-m.l-m.r)*N)));
+  s.querySelector('.hl').innerHTML=`<line x1="${X(i)}" x2="${X(i)}" y1="${m.t}" y2="${H-m.b}" stroke="${css('--ink2')}"/>`+[['entra','--s2'],['sale','--s1']].map(([k,c])=>`<circle cx="${X(i)}" cy="${Y(F[k][i])}" r="4.5" fill="${css(c)}" stroke="#fff" stroke-width="2"/>`).join('');
+  tip.innerHTML=`<b>12 meses hasta ${lab(F.d[i])}</b><div>Entran ${nf(F.entra[i],1)} cada 100 por mes</div><div>Salen ${nf(F.sale[i],1)}</div>`;tip.style.display='block';const w=tip.offsetWidth;let l=X(i)+14;if(l+w>W)l=X(i)-w-14;tip.style.left=Math.max(0,l)+'px';tip.style.top=m.t+'px'});
+ s.addEventListener('pointerleave',()=>{tip.style.display='none';const h=s.querySelector('.hl');if(h)h.innerHTML=''});
+ new ResizeObserver(()=>{if(s.clientWidth!==st.W||s.clientHeight!==st.H)draw('fijo')}).observe(s);Mov.alEntrar(box,()=>draw('entra'));}
 /* flujos EIL */
 {const EIL=D.eil;
  let corte='rama',col=2;const box=$('figF'),sub=$('subF');
@@ -221,11 +297,11 @@ const ea=yrs.map(y=>{const v=R.d.map((d,k)=>d.slice(0,4)===y&&+d.slice(5)<=MB?br
  <span class="dd">${sig(r.e-r.s,1)} pp</span></button>`).join('').replace(/<(\/?)div/g,'<$1span');
  Mov.alEntrar($('perB'),()=>Mov.piezas($('perB'),()=>{},'entra'));
  const pinta=()=>{const r=F[sel],t=`de ${lab(r.a)} a ${lab(r.b)}`;$('perSel').value=sel;$('perB').querySelectorAll('.r').forEach((x,i)=>x.setAttribute('aria-pressed',i===sel));
-  kpis('kB',[['Sueldo mediano real',pct(r.m),t],['Sueldo promedio real',pct(r.p),t],[`Brecha en ${lab(r.b)}`,nf(r.e,1)+'%',`${nf(r.s,1)}% en ${lab(r.a)}`],['La brecha se movió',sig(r.e-r.s,1)+'<span class="u"> puntos</span>',t]])};
+  kpis('kB',[['Sueldo mediano real',pct(r.m),t],['Sueldo promedio real',pct(r.p),t],[`Brecha en ${lab(r.b)}`,nf(r.e,1)+'%',`${nf(r.s,1)}% en ${lab(r.a)}`],['La brecha se movió',sig(r.e-r.s,1)+'<span class="u"> puntos</span>',t,true]])};
  $('perSel').onchange=ev=>{sel=+ev.target.value;pinta()};$('perB').onclick=ev=>{const x=ev.target.closest('.r');if(x){sel=+x.dataset.i;pinta()}};pinta();}
 iniciar();
 /* pestañas: un solo panel de controles que pasa de una a otra */
-const FUENTE={empleo:'Fuente: SIPA. Serie original, sin desestacionalizar.',contrata:'Fuente: Encuesta de Indicadores Laborales, '+D.eil.mes.toLowerCase()+'. Empresas privadas de 10 o más trabajadores en 11 aglomerados.',
+const FUENTE={empleo:'Fuente: SIPA. Mapa y sectores, sin estacionalidad; las tarjetas de totales, serie original.',evolucion:'Fuente: SIPA, serie original. Entradas y salidas: EIL, empresas privadas de 10 o más trabajadores.',contrata:'Fuente: Encuesta de Indicadores Laborales, '+D.eil.mes.toLowerCase()+'. Empresas privadas de 10 o más trabajadores en 11 aglomerados.',
  sueldos:'Fuente: SIPA e IPC-INDEC. Asalariados privados registrados.',canasta:'Fuente: SIPA y canastas del INDEC. Neto estimado, 83% del bruto.',brecha:'Fuente: SIPA e IPC-INDEC. Se comparan meses sin aguinaldo ni bonos: quedan afuera junio, diciembre y de enero a abril.'};
 {const VS=Object.keys(FUENTE),ctl=$('ctl'),hh=()=>$('tablero').style.setProperty('--hh',$('dbtop').offsetHeight+'px');
  const ver=h=>{VS.forEach(k=>{$('v-'+k).hidden=k!==h;document.querySelector(`.db .tl a[data-v="${k}"]`).setAttribute('aria-current',k===h?'page':'false')});
