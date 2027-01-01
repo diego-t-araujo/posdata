@@ -59,6 +59,8 @@ Regla: una sola cosa en rosa por pieza, el dato.
 ## Página de inicio
 
 - La animación es una multitud que pasa de una figura a otra. Cada unidad son los dos puntos del logo hechos personita. Cuando la figura está armada, saludan en ola. `assets/puntos.js` es el motor, `assets/figuras.js` tiene las figuras y `assets/inicio.js`, los datos (`DATOS`) y el recorrido.
+- La portada abre y cierra con "Pd:" y la personita que saluda. En el medio muestra solo los tres informes que se actualizan, con la misma figura de su nota.
+- Las figuras de los informes técnicos cuentan el método: `bosque` (un random forest contra la regla más simple) y `dosModelos` (el precio separado en partes y el ingreso estimado por zona, en tres pasos).
 - Las secciones alternan abismo y blanco, para que se note dónde empieza cada una.
 - El mapa con la lupa de servicios está en `servicios()` de `assets/inicio.js`. Es un dibujo de la Argentina, no un dato: cada personita ocupa un pedazo de territorio.
 - El dato del N° 01 lo escribe `informes/fuentes/01/armar.py` en `index.html` con cada actualización mensual. Los demás se cambian en `DATOS` y en la frase de `index.html`.

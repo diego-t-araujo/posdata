@@ -5,7 +5,7 @@
 <style>
 /* VOICE: Posdata: técnica — didáctico, sobrio, el proceso antes que el código.
    IDEA: un cuaderno de obra: cada paso de un modelo predictivo contado como una decisión, con su porqué.
-   PICTURE: 429 condados; los 29 que cambiaron de partido en rosa: lo que la regla simple no ve y un modelo tendría que encontrar.
+   PICTURE: un bosque de árboles de decisión hechos de personitas y, abajo, una sola en rosa: la regla más simple, que acertó más.
    COLOUR and TYPE: Abismo, Petróleo, Pizarra, Papel; Rosa solo para el dato. Instrument Serif, Instrument Sans.
    LAYOUT: cabecera sobre Abismo, índice de pasos, diez apartados con "la idea" y "en este trabajo", bloque P.D. al cierre. */
 :root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#013440);--card:light-dark(#F5F3F0,#0A3F4C);--ink:light-dark(#013440,#F5F3F0);--ink2:light-dark(#33444F,#D5DCE1);--mute:light-dark(#5E6266,#A9B2B8);--plane:light-dark(#E7E3DD,#1E4F5D);--rule:light-dark(#E9E6E1,#1E4F5D);--pk:#F66C89;--pkt:light-dark(#C7375A,#F66C89);
@@ -261,7 +261,7 @@ footer.ps::before{content:"";position:absolute;z-index:0;width:min(70vw,620px);a
 <p class="h1sub">Un modelo predictivo, paso a paso</p>
 <p class="lead"><b>El principio de parsimonia dice que, entre dos explicaciones que funcionan igual, conviene la más simple.</b> Este informe lo pone a prueba con un caso: anticipar qué partido gana en cada condado de Estados Unidos. De un lado, una regla de una línea, que gana el mismo que la vez anterior. Del otro, dos modelos con 25 variables del censo.</p>
 <p class="lead"><b>La regla acertó más.</b> Lo que importa acá no son los condados, sino el camino: qué datos sirven, contra qué se compara un modelo y cómo se lo evalúa sin hacerse trampa.</p><a class="irtab" href="#tablero">Ir al tablero ↓</a></div>
-<figure class="hero" aria-label="429 condados de la prueba; 29 cambiaron de partido"><div class="marco-f"></div><figcaption class="hcap">Los 429 condados de la prueba de 2020. Repetir el resultado de 2016 acierta en 400. Los <b>29 que levantan la mano</b> cambiaron de partido: son los que un modelo tendría que encontrar.</figcaption></figure></div>
+<figure class="hero" aria-label="Un bosque de árboles de decisión hechos de personitas y, abajo, una sola personita: la regla más simple"><div class="marco-f"></div><figcaption class="hcap">Un <b>random forest</b> hace crecer 500 árboles de decisión y los promedia. La regla más simple repite el resultado de 2016. En 2020 acertó más la regla. <span class="pista">Tocá la figura para verlo crecer de nuevo.</span></figcaption></figure></div>
 </div></header>
 
 <section class="db" id="tablero" aria-label="Tablero">
@@ -471,8 +471,8 @@ footer.ps::before{content:"";position:absolute;z-index:0;width:min(70vw,620px);a
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const nf=(v,d=1)=>v.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d});
 /* figuras de la cabecera y de la P.D. (assets/figuras.js) */
-{const F=figuras({condados:{total:429,cambian:29,encontro:22}});
- animarFigura({caja:'header .marco-f',n:429,figura:F.condados});animarFigura({caja:'.pdn .marco-f',n:29,figura:F.encontrados});}
+{const F=figuras({condados:{cambian:29,encontro:22},modelo:[['Repetir el ganador',93.2],['Random forest',89.5]]});
+ animarFigura({caja:'header .marco-f',n:60,figura:F.bosque});animarFigura({caja:'.pdn .marco-f',n:29,figura:F.encontrados});}
 /* tablero */
 {const $=id=>document.getElementById(id),AZ='#5B93BF',CO='#F66C89',NE='#C9C4BB';
  const kpis=(id,f)=>{$(id).innerHTML=f.map(k=>`<div class="kpi"><h3>${k[0]}</h3><div class="v">${k[1]}</div><div class="c">${Mos.va(k[2])}</div></div>`).join('');Mov.cifras($(id))};

@@ -7,6 +7,7 @@
    Cuando la figura está armada, la gente hace la ola: saludan una detrás de la otra. También saludan al cursor.
    Con ola: false no la hace, para las figuras donde la mano levantada es el dato.
    trazos: [{pts, c, w}] son líneas que se dibujan detrás de la gente y se mueven con ella.
+   espera: milisegundos que una persona o una línea aguarda antes de pasar al paso siguiente, para que algo crezca por partes.
    Con balancea: true todo pasa de un paso a otro a la vez y oscila antes de quedarse quieto, como una balanza. */
 const CABEZA = .7, CUELLO = .24, TORSO = 2.05; // en radios del cuerpo
 const ROSA = [246,108,137], PAPEL = [245,243,240], NIEBLA = [143,179,209], VIOLETA = [166,149,242],
@@ -65,12 +66,12 @@ class Puntos {
     for (const q of p) {
       const d = t[q.i], u = (d.x - m.x) / m.w;
       q.o = { x: q.x, y: q.y, r: q.r, g: q.g, h: q.h, c: [...q.c] }; q.t = d; q.f = d.cae && mismo ? caida : balancea && mismo ? vaiven : suave; q.rigido = balancea && mismo && !d.cae;
-      q.t0 = ahora + (mismo ? (d.cae ? q.a * 420 : balancea ? 0 : u * 260) : u * 300 + q.a * 160);
+      q.t0 = ahora + (mismo && d.espera || 0) + (mismo ? (d.cae ? q.a * 420 : balancea ? 0 : u * 260) : u * 300 + q.a * 160);
       q.dur = salto ? 0 : mismo ? (d.cae ? 760 : balancea ? 2200 : 900) : 1050 + q.b * 250;
       q.arco = mismo ? 0 : (q.b - .5) * .35;
       if (salto) { q.x = d.x; q.y = d.y; q.r = d.r; q.g = d.g || 0; q.h = d.h ?? 1; q.c = [...d.c]; q.t0 = 0; }
     }
-    this.trazos = trazos.map((r, i) => ({ ...r, a: r.pts, de: mismo && !salto && this.trazos[i] ? this.trazos[i].pts : r.pts, o: mismo || salto ? 1 : 0, t0: ahora + (mismo ? 0 : 800), f: balancea ? vaiven : suave, dur: balancea ? 2200 : 900 }));
+    this.trazos = trazos.map((r, i) => ({ ...r, a: r.pts, de: mismo && !salto && this.trazos[i] ? this.trazos[i].pts : r.pts, o: mismo || salto ? 1 : 0, t0: ahora + (mismo ? r.espera || 0 : 800), f: balancea ? vaiven : suave, dur: balancea ? 2200 : 900 }));
     const viejos = new Set(this.rotulos.filter(r => r.o > .5).map(r => r.s));
     this.rotulos = rot.map(r => ({ ...r, o: salto || (mismo && viejos.has(r.s)) ? 1 : 0, t0: ahora + (mismo ? 520 : 900) }));
     this.figura = figura; this.paso = paso; this.armada = ahora + 1800;
@@ -123,6 +124,8 @@ class Puntos {
       if (u < 1) vivo = true;
       if (r.o < 1 && ahora > r.t0) r.o = Math.min(1, r.o + .05);
       r.pts = r.a.map(([x, y], i) => [r.de[i][0] + (x - r.de[i][0]) * e, r.de[i][1] + (y - r.de[i][1]) * e]);
+      // Una línea que todavía no creció no se dibuja
+      if (r.pts.every(([x, y]) => Math.hypot(x - r.pts[0][0], y - r.pts[0][1]) < 1)) continue;
       ctx.globalAlpha = r.o; ctx.strokeStyle = `rgb(${r.c})`; ctx.lineWidth = r.w; ctx.lineCap = ctx.lineJoin = 'round';
       ctx.beginPath(); for (const [x, y] of r.pts) ctx.lineTo(x, y); ctx.stroke();
     }

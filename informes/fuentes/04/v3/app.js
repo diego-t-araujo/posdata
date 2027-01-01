@@ -145,10 +145,11 @@ run();ofertaPinta();
   ['Pareja con hijos','Personas solas',g('Tipo de hogar','Pareja con hijos'),g('Tipo de hogar','Unipersonal')]]
  .map(([a,b,x,y])=>`<div class="par">`+[[a,x,1],[b,y,0]].map(([n,v,h])=>`<div class="r"><span>${n}</span><div class="t"><div class="f${h?' a':''}" style="width:${v/40*100}%"></div></div><span class="n">${pct(v)}</span></div>`).join('')+'</div>').join('');}
 // figuras de la cabecera y de la P.D. (assets/figuras.js), con el plan original
-{const pl=plan(DEF.precio,DEF.anticipo),S=H.map(r=>needed(r[2],r[3],pl,DEF)),xs=curva(S,DEF),total=H.reduce((s,r)=>s+(inU(r[1],DEF.universo)?r[4]:0),0);
- const V={hogares:total,pagan:0},F=figuras({vivienda:V,meses:35}),pagan=a=>xs[a/1000][1];
- animarFigura({caja:'header .marco-f',n:200,pasos:[0,10000,20000,30000],figura:(m,a)=>{V.pagan=pagan(a);return F.casa(m,1)},
-  alPaso:a=>{const p=Math.round(pagan(a));$('ahorroH').textContent=`${a?`Con USD ${fmt(a)} ahorrados`:'Sin ahorros'} ${p?`pueden pagar el lote ${fmt(p)}`:'no puede pagar el lote ninguno'} de los ${fmt(total)} hogares sin casa propia.`}});
+{const suma=T.shap.reduce((s,x)=>s+x.v,0),parte=i=>Math.round(T.shap[i].v/suma*100),p=[parte(0),parte(1),parte(2)];
+ const rico=z=>{let a=0,b=0;H.forEach(r=>{if(C.zonas[r[0]]===z){b+=r[4];if(r[2]>=3.5e6)a+=r[4]}});return Math.round(20*a/b)};
+ const F=figuras({precio:[['Tamaño',p[0]],['Zona',p[1]],['Lote o campo',p[2]],['Lo demás',100-p[0]-p[1]-p[2]]],ingreso:[['Casco','Casco central'],['Anillo','Primer anillo'],['Este','Expansión Este'],['Sur','Expansión Sur'],['Oeste','Expansión Oeste']].map(([n,z])=>[n,rico(z)]),meses:35});
+ animarFigura({caja:'header .marco-f',n:100,pasos:[0,1,2],llega:2,pausa:5200,figura:F.dosModelos,
+  alPaso:k=>{$('figH').textContent=['Un terreno o una casa llegan al aviso con un solo precio.','El modelo hedónico separa ese precio en partes. El tamaño es la que más pesa.','SAE estima cuánto ganan los hogares de cada zona, en una ciudad que la EPH no encuesta.'][k]}});
  animarFigura({caja:'.pdn .marco-f',n:35,figura:F.meses});}
 // pestañas del tablero
 const VS=['oferta','demanda','cruce'],form=$('f');
