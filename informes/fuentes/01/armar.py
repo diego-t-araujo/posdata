@@ -149,7 +149,6 @@ def armar(salida=None, igual=False):
             sys.exit("No se escribió nada. Reescribí esas frases en piezas/cuerpo.html y ajustá textos.py.")
     c = textos.cifras(v)
     datos["mes"], datos["eil"] = c["mes"], textos.para_graficos(eil)
-    datos["cubre"] = round(v["cob"])
     datos.update(desgloses(datos["emp"]["d"]), mapa=json.loads((DATOS / "mapa_provincias.json").read_text(encoding="utf-8")), flujos=flujos(eil))
     pieza = lambda nombre: (PIEZAS / nombre).read_text(encoding="utf-8")
     portada = dato_portada(datos["rem"], c["mes"], v["asal"], v["mono"])

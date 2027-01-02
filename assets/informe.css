@@ -35,12 +35,14 @@ header .kpi.hot .v{color:#F66C89}
 .kpi.hot:not(.db *){background:var(--card);color:var(--ink)}.kpi.hot :is(h3,.c):not(.db *){color:var(--ink2)}.kpi.hot .v:not(.db *){color:var(--pk)}
 /* Todo el informe sobre abismo: los apartados usan los valores oscuros de la paleta */
 section.band:nth-of-type(n){color-scheme:dark;background:#013440;color:var(--ink)}
-/* P.D.: el número, la lectura y la gente */
+/* P.D.: el número, la lectura y el logo que saluda (assets/informe.js) */
 .ps .pd{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px)}
 .ps .pdl{font-size:clamp(28px,3vw,38px);font-style:italic}
 .ps .fig2{font-size:clamp(72px,9vw,128px);margin:0 0 20px}
-.ps .pdn{margin:0}.ps .pdn .marco-f{height:min(360px,80vw)}
-@media(max-width:860px){header .herogrid{grid-template-columns:minmax(0,1fr);margin-top:28px}.marco-f{height:min(84vw,420px)}.ps .pd{grid-template-columns:minmax(0,1fr)}}
+.ps .pdn{margin:0;justify-self:center;text-align:center}.ps .pdn .logo{font-size:clamp(84px,10.5vw,150px);line-height:1}
+.ps .pdn figcaption{font:italic 400 clamp(21px,2vw,27px)/1.2 "Instrument Serif",Georgia,serif;color:#C9D3DC;margin-top:18px}
+.pdn.falta .dp{opacity:0}.pdn.llega .dp{animation:cae .6s var(--sale) .15s both}@keyframes cae{from{opacity:0;transform:translateY(-.7em)}35%{opacity:1}}
+@media(max-width:860px){header .herogrid{grid-template-columns:minmax(0,1fr);margin-top:28px}.marco-f{height:min(84vw,420px)}.ps .pd{grid-template-columns:minmax(0,1fr)}.ps .pdn{justify-self:start;text-align:left;margin-top:16px}}
 /* En el celular el título sube: arriba quedan solo el logo, la vuelta a los informes y la bajada. La firma y la fecha van al pie de la cabecera */
 @media(max-width:760px){
 header.band{padding-top:16px}

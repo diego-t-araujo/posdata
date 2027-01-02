@@ -95,8 +95,7 @@ const rI=k=>Math.max(0,R.d.indexOf(E.d[k])),rem=()=>{let a=rI(per.a),b=rI(per.b)
   {caja:'#r-empleo',...em,ref:{v:0,s:'Igual que en nov-23'},lee:v=>sig(Math.round(v))+' mil',fin:[sig(Math.round(z(em.v))),'mil asalariados'],otros:[{v:em.otro,fin:[sig(Math.round(z(em.otro)))+' mil','monotributo']}]},
   {caja:'#r-entran',...en,lee:v=>'entran '+nf(v,1),fin:[nf(z(en.v),1),'entran'],otros:[{v:en.otro,fin:['salen '+nf(z(en.otro),1)]}],notas:[{i:iMax(en.v),s:`entraban ${nf(Math.max(...en.v),1)}`}]},
   {caja:'#r-canasta',...ca,ref:{v:100,s:'La canasta completa'},lee:v=>nf(v)+'%',fin:[nf(z(ca.v))+'%','de la canasta'],notas:[{i:cx,s:nf(ca.v[cx])+'%'},{i:cn,s:`${nf(ca.v[cn])}% en ${lab(ca.d[cn])}`,abajo:true}]},
-  {caja:'#r-brecha',...bre,lee:v=>nf(v,1)+'%',fin:[nf(z(bre.v),1)+'%','de brecha'],notas:[{i:iMin(bre.v),s:`${nf(Math.min(...bre.v),1)}% en ${lab(bre.d[iMin(bre.v)])}`,abajo:true}]}]});
- animarFigura({caja:'.pdn .marco-f',n:100,figura:figuras({cubre:D.cubre}).cobertura});}
+  {caja:'#r-brecha',...bre,lee:v=>nf(v,1)+'%',fin:[nf(z(bre.v),1)+'%','de brecha'],notas:[{i:iMin(bre.v),s:`${nf(Math.min(...bre.v),1)}% en ${lab(bre.d[iMin(bre.v)])}`,abajo:true}]}]});}
 /* empleo */
 const serE=[{n:'Total registrado',s:'Total',c:'--ink',v:E.total.map(v=>+(v/E.total[E.d.indexOf('2023-11')]*100).toFixed(2)),w:2.75},{n:'Asalariados privados',s:'Privados',c:'--s1',v:E.priv_i},{n:'Asalariados públicos',s:'Públicos',c:'--s2',v:E.pub_i,off:true,dash:'7 4'},{n:'Casas particulares',s:'Casas part.',c:'--s3',v:E.casas_i,off:true,dash:'2 4',w:2.5},{n:'Monotributo',s:'Monotributo',c:'--s4',v:E.mono_i},{n:'Autónomos',s:'Autónomos',c:'--s5',v:E.auto_i,off:true,dash:'10 4'}];
 const keyE=['total','priv','pub','casas','mono','auto'];

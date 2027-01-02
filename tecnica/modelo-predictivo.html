@@ -472,17 +472,17 @@ footer.ps::before{content:"";position:absolute;z-index:0;width:min(70vw,620px);a
 <footer class="band ps"><div class="wrap"><div class="pd"><div><div class="pdl">P.D.</div><div class="fig2">93,2%</div>
 <p class="pdh">La mejor predicción fue la más simple. Un modelo sofisticado tiene que ganarse su lugar.</p>
 <p class="pdt">Repetir el ganador de 2016 acertó 93,2% de los condados en 2020. Ningún modelo con datos del censo le ganó. Pero donde el modelo contradijo a la regla, encontró 22 de los 29 condados que cambiaron de partido.</p></div>
-<figure class="pdn"><div class="marco-f"></div><figcaption class="hcap">Los 29 condados que cambiaron de partido en 2020. Los 22 que levantan la mano son los que el modelo marcó.</figcaption></figure></div>
-<small>Posdata: · Ah, y una cosa más: el dato. · Datos: US Census for Election Predictions 2000‑2020 (Kaggle). Elaboración propia en Python.</small></div></footer>
+<figure class="pdn" aria-hidden="true"><div class="logo"><span class="pk">P</span>os<span class="pk">d</span>ata<span class="dp"></span></div><figcaption>Ah, y una cosa más: el dato.</figcaption></figure></div>
+<small>Datos: US Census for Election Predictions 2000‑2020 (Kaggle). Elaboración propia en Python.</small></div></footer>
 
 <script src="../assets/puntos.js"></script><script src="../assets/figuras.js"></script><script src="../assets/informe.js"></script><script src="../assets/tablero.js"></script><script src="../assets/mosaico.js"></script><script src="../assets/recorrido.js"></script>
 <script>
 {
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const nf=(v,d=1)=>v.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d});
-/* figuras de la cabecera y de la P.D. (assets/figuras.js) */
-{const F=figuras({condados:{cambian:29,encontro:22},modelo:[['Repetir el ganador',93.2],['Random forest',89.5]]});
- animarFigura({caja:'header .marco-f',n:60,figura:F.bosque});animarFigura({caja:'.pdn .marco-f',n:29,figura:F.encontrados});}
+/* figuras de la cabecera (assets/figuras.js) */
+{const F=figuras({modelo:[['Repetir el ganador',93.2],['Random forest',89.5]]});
+ animarFigura({caja:'header .marco-f',n:60,figura:F.bosque});}
 /* recorrido: la línea que baja por la página y arma un gráfico en cada paso (assets/recorrido.js) */
 {const CO='#F66C89',rep=[[2008,156,375],[2012,213,429],[2016,236,429],[2020,209,429]].map(q=>q[1]/q[2]*100),pc=v=>nf(v)+'%';
  const E=(caja,filas,mas)=>({caja,tipo:'escalones',filas:filas.map(([n,v,s,c])=>({n,v,s,c})),...mas});

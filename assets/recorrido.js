@@ -21,6 +21,8 @@ function recorrido({ desde = esperando, alSalir = () => {}, hasta, escenas }) {
   hilo.innerHTML = '<path class="falta"/><path class="hecho"/><g class="guia"><text text-anchor="middle"><tspan class="m"></tspan> <tspan class="n"></tspan></text>'
     + `<g class="pj"><path d="M${-R} ${-R * 1.05}a${R} ${R} 0 0 1 ${2 * R} 0v${R * .67}a${R * .38} ${R * .38} 0 0 1 ${-R * .38} ${R * .38}h${-R * 1.24}a${R * .38} ${R * .38} 0 0 1 ${-R * .38} ${-R * .38}z"/><circle cy="${-R * 2.99}" r="${R * .7}"/><line class="mano" x1="${R * .72}" y1="${-R * 1.33}" x2="${R * .72}" y2="${-R * 3.08}"/></g></g>`;
   document.body.append(hilo);
+  // Marca de agua sobre cada gráfico, apenas visible
+  escenas.forEach(e => document.querySelector(e.caja).insertAdjacentHTML('afterend', '<span class="logo agua" aria-hidden="true">Posdata<span class="dp"></span></span>'));
   const [falta, hecho, guia, rotulo] = ['.falta', '.hecho', '.guia', 'text'].map(s => hilo.querySelector(s)), [rm, rn] = rotulo.children;
   let tramos = [], u = 0, cuadro = 0, fuera = null, espera = false, todo = menos.matches;
 
