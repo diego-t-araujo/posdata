@@ -287,4 +287,12 @@ function panel(){const q=cuentas();$('paisH').textContent=`${lugar||'El país'} 
 /* figuras de la cabecera y de la P.D. (assets/figuras.js) */
 {const F=figuras({votos:{antes:{anio:'2023',a:D.pais.m23,na:'Milei',nb:'Massa'},ahora:{anio:'2027',nota:'pronóstico',a:D.pais.m27,na:'Milei',nb:'Kicillof'}},provincias:D.prov.map(p=>p[2]).sort((a,b)=>b-a)});
  animarFigura({caja:'header .marco-f',n:100,figura:F.votos});animarFigura({caja:'.pdn .marco-f',n:24,figura:F.provincias});}
+/* recorrido: la línea que baja por la página y arma un gráfico en cada apartado (assets/recorrido.js) */
+{const nube=Object.values(P).filter(r=>r[7]!=null&&r[8]!=null).map(r=>[r[7],r[8]]),me=k=>nube.reduce((a,p)=>a+p[k],0)/nube.length,mx=me(0),my=me(1),co=(a,b)=>nube.reduce((t,p)=>t+(p[a]-[mx,my][a])*(p[b]-[mx,my][b]),0),b1=co(0,1)/co(0,0);
+ const filas=D.prov.map(p=>{const cerca=p[2]>=47&&p[2]<=51;return {v:p[2],c:p[2]>50?'#A695F2':KICILLOF,tenue:!cerca,dice:[p[0],nf(p[2],1)+'%']}});
+ recorrido({hasta:$('cierre'),escenas:[
+  /* errores en el total del país en 2023; los mismos que da el texto y la metodología */
+  {caja:'#r-confiar',tipo:'escalones',filas:[{n:['última','encuesta'],v:5.6,s:'5,6'},{n:['regla más','simple'],v:4.6,s:'4,6'},{n:['nuestro','modelo'],v:1.2,s:'1,2',c:KICILLOF}]},
+  {caja:'#r-bolsillo',tipo:'nube',puntos:nube,recta:[my-b1*mx,b1],arriba:'↑ al oficialismo le fue mejor',pies:['← cayó más','cayó menos →'],fin:[nf(co(0,1)/Math.sqrt(co(0,0)*co(1,1)),2),'correlación']},
+  {caja:'#r-define',tipo:'escalones',filas,ref:{v:50,s:'50%'},pies:[D.prov[0][0],D.prov[D.prov.length-1][0]]}]});}
 }

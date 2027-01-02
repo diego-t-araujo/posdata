@@ -57,6 +57,15 @@ const ser=src=>SEC.map(([k,n,s,c,d])=>({n,s,c,v:src[k],dash:!!d}));
 {const cae=k=>Math.round(100-idx(D.med[k])[9]),pub=i=>Math.round(D.med.p[i]/D.med.f[i]*100);
  const F=figuras({sueldos:[['Público',cae('p')],['Privado registrado',cae('f')],['Informal',cae('i')]],publico:[pub(0),pub(9)]});
  animarFigura({caja:'header .marco-f',n:42,figura:F.balanza});animarFigura({caja:'.pdn .marco-f',n:300,figura:F.sueldos});}
+/* recorrido: la línea que baja por la página y arma un gráfico en cada apartado (assets/recorrido.js) */
+{const d=Y.map(String),z=v=>v[v.length-1],real=k=>idx(D.med[k]).map(v=>v-100),pct=(v,n=0)=>(v>0?'+':v<0?'−':'')+nf(Math.abs(v),n)+'%',frente=D.pf.map(v=>(v-1)*100),m0=D.smvm.map((v,i)=>v/D.cbt[i]);
+ const dos=(f,g)=>[{v:f('f'),fin:[g(z(f('f'))),'privado']},{v:f('i'),fin:[g(z(f('i'))),'informal']}],can=v=>nf(v,2);
+ recorrido({hasta:$('cierre'),escenas:[
+  {caja:'#r-perdio',d,v:real('p'),otros:dos(real,v=>pct(v)),ref:{v:0,s:'Igual que en 2017'},lee:v=>pct(v),fin:[pct(z(real('p'))),'el Estado']},
+  {caja:'#r-canasta',d,v:D.raz.p,otros:dos(k=>D.raz[k],can),ref:{v:1,s:'Una canasta'},lee:v=>can(v)+' canastas',fin:[can(z(D.raz.p)),'el Estado']},
+  {caja:'#r-frente',d,v:frente,ref:{v:0,s:'Igual que el privado'},lee:v=>pct(v),fin:[pct(z(frente)),'de diferencia']},
+  {caja:'#r-minimo',d,v:idx(D.pf),otros:[{v:idx(m0),fin:[nf(z(idx(m0))),'mínimo']}],lee:v=>nf(v),fin:[nf(z(idx(D.pf))),'sueldo público']},
+  {caja:'#r-iguales',d,v:D.prima.p,otros:[{v:D.prima.i,fin:[pct(z(D.prima.i),1),'informal']}],ref:{v:0,s:'Igual que el privado'},lee:v=>pct(v,1),fin:[pct(z(D.prima.p),1),'el Estado']}]});}
 const pesos=v=>'$'+nf(v),veces=v=>nf(v,2)+'<span class="u"> veces</span>',ult=()=>k0===Y.length-1,es0=()=>k0===0;
 /* cuánto cambió contra 2017, para las tarjetas */
 const contra=(v,d=2)=>es0()?'en 2017, el punto de partida':`${sg(Math.round((v[k0]/v[0]-1)*100))} (${nf(v[0],d)} en 2017)`;
