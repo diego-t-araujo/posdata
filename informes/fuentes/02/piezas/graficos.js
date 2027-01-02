@@ -53,10 +53,10 @@ function chart(id,get){
 }
 const SEC=[['p','Público','Público','--s1'],['f','Privado registrado','Registrado','--s2'],['i','Privado informal','Informal','--s3',1]];
 const ser=src=>SEC.map(([k,n,s,c,d])=>({n,s,c,v:src[k],dash:!!d}));
-/* figuras de la cabecera y de la P.D. (assets/figuras.js) */
-{const cae=k=>Math.round(100-idx(D.med[k])[9]),pub=i=>Math.round(D.med.p[i]/D.med.f[i]*100);
- const F=figuras({sueldos:[['Público',cae('p')],['Privado registrado',cae('f')],['Informal',cae('i')]],publico:[pub(0),pub(9)]});
- animarFigura({caja:'header .marco-f',n:42,figura:F.balanza});animarFigura({caja:'.pdn .marco-f',n:300,figura:F.sueldos});}
+/* figuras de la cabecera (assets/figuras.js) */
+{const pub=i=>Math.round(D.med.p[i]/D.med.f[i]*100);
+ const F=figuras({publico:[pub(0),pub(9)]});
+ animarFigura({caja:'header .marco-f',n:42,figura:F.balanza});}
 /* recorrido: la línea que baja por la página y arma un gráfico en cada apartado (assets/recorrido.js) */
 {const d=Y.map(String),z=v=>v[v.length-1],real=k=>idx(D.med[k]).map(v=>v-100),pct=(v,n=0)=>(v>0?'+':v<0?'−':'')+nf(Math.abs(v),n)+'%',frente=D.pf.map(v=>(v-1)*100),m0=D.smvm.map((v,i)=>v/D.cbt[i]);
  const dos=(f,g)=>[{v:f('f'),fin:[g(z(f('f'))),'privado']},{v:f('i'),fin:[g(z(f('i'))),'informal']}],can=v=>nf(v,2);

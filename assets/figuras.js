@@ -28,23 +28,6 @@ function votos(m, k) {
     { s: `${d.nb} ${f(100 - d.a)}%`, x: cx + R, y, c: ROSA, al: 'right' } ] };
 }
 
-function sueldos(m, k) {
-  const s = escala(m), gx = 14.4 * s, gy = 23 * s, bloque = gx * 9, sep = 52 * s, tot = bloque * 3 + sep * 2;
-  const x0 = m.x + (m.w - tot) / 2, y0 = m.y + (m.h - 400 * s) / 2 + 12 * s, piso = y0 + 296 * s, t = [], rot = [];
-  DATOS.sueldos.forEach(([nombre, cae], b) => {
-    const bx = x0 + b * (bloque + sep), cx = bx + bloque / 2;
-    for (let i = 0; i < 100; i++) {
-      const cayo = i >= 100 - cae, j = i - (100 - cae), q = { x: bx + (i % 10) * gx, y: y0 + Math.floor(i / 10) * gy, r: 4.8 * s, c: cayo ? (b ? NIEBLA : ROSA) : PAPEL };
-      // Lo perdido cae y se apila en el piso
-      if (cayo && k) { q.x = bx + (j % 10) * gx; q.y = piso - Math.floor(j / 10) * gy; q.cae = 1; }
-      t.push(q);
-    }
-    rot.push({ s: nombre, x: cx, y: piso + 38 * s, c: PAPEL, al: 'center', w: bloque + sep * .8 });
-    if (k) rot.push({ s: `−${cae}%`, x: cx, y: piso + 76 * s, c: b ? NIEBLA : ROSA, z: 36 * s, al: 'center' });
-  });
-  return { t, rot };
-}
-
 // Dos modelos: una casa de cien personitas. Primero el hedónico la desarma en lo que forma su precio; después SAE muestra cuánto ganan los hogares de cada zona
 function dosModelos(m, k) {
   const cx = m.x + m.w / 2;
@@ -118,22 +101,7 @@ function balanza(m, k) {
       { s: `${d > 0 ? '+' : '−'}${Math.abs(d)}%`, x: cx - L, y: piso + 34 + z * .85, c: ROSA, z, al: 'center' }] };
 }
 
-/* ---------- Figuras de la P.D. ---------- */
-// Filas de gente centradas en la caja. quien(i) da el color y lo demás de cada una
-const filas = (m, n, col, quien, tope = 40) => {
-  const f = Math.ceil(n / col), g = Math.min(tope, m.w / col, m.h / (f * FILA)), ox = m.x + (m.w - col * g) / 2, oy = m.y + (m.h - f * g * FILA) / 2;
-  return Array.from({ length: n }, (_, i) => { const { c, ...mas } = quien(i, g); return punto(ox + (i % col + .5) * g, oy + (Math.floor(i / col) + .5) * g * FILA, g * RADIO, c, mas); });
-};
-// N° 01: de cada 100 pesos de la canasta, los que cubre un sueldo; los que faltan se apagan
-const cobertura = (m, k) => ({ t: filas(m, 100, 10, i => ({ c: k && i >= DATOS.cubre ? APAGADO : ROSA })) });
-// N° 03: las 24 provincias, con el color de quien ganaría; las parejas levantan la mano
-const provincias = (m, k) => ({ t: filas(m, DATOS.provincias.length, 6, i => { const v = DATOS.provincias[i]; return { c: v > 50 ? VIOLETA : ROSA, saluda: !!k && v >= 47 && v <= 51 }; }, 54), ola: false });
-// Vivienda: los meses de ahorro que lleva el anticipo, un año por fila
-const meses = (m, k) => ({ t: filas(m, DATOS.meses, 12, (i, g) => ({ c: ROSA, ...(k ? { cae: 1 } : {}) })).map(q => k ? q : { ...q, y: q.y - 60, r: 0 }) });
-// Técnica: los condados que cambiaron; los que el modelo encontró levantan la mano
-const encontrados = (m, k) => ({ t: filas(m, DATOS.condados.cambian, 6, i => { const si = i < DATOS.condados.encontro; return { c: k && si ? ROSA : APAGADO, saluda: !!k && si }; }), ola: false });
-
-return { escala, punto, RADIO, FILA, votos, sueldos, dosModelos, bosque, balanza, cobertura, provincias, meses, encontrados };
+return { escala, punto, RADIO, FILA, votos, dosModelos, bosque, balanza };
 }
 
 /* N° 01: el gráfico del salario mediano con la gente parada sobre la línea. Lo usan la apertura del informe y su nota en la página de inicio.
