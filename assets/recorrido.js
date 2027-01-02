@@ -156,7 +156,7 @@ function recorrido({ desde = esperando, alSalir = () => {}, hasta, escenas }) {
   const pedir = () => { if (!cuadro && !todo) cuadro = requestAnimationFrame(paso); };
   addEventListener('scroll', pedir, { passive: true });
   let an = 0; const remedir = () => { cancelAnimationFrame(an); an = requestAnimationFrame(medir); };
-  new ResizeObserver(remedir).observe(hasta.parentElement); addEventListener('resize', remedir); document.fonts.ready.then(remedir);
+  const tam = new ResizeObserver(remedir); tam.observe(hasta.parentElement); tam.observe(document.querySelector('header')); addEventListener('resize', remedir); document.fonts.ready.then(remedir);
   menos.addEventListener('change', () => { todo = menos.matches; remedir(); });
   addEventListener('beforeprint', () => { todo = true; pintar(); }); addEventListener('afterprint', () => { todo = menos.matches; pintar(); });
   medir();
