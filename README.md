@@ -9,6 +9,7 @@ Sitio de Posdata:, informes mensuales de sociología con datos, por Diego Tomás
 - `index.html`: la página principal (presentación, informes, servicios, sobre mí, contacto).
 - `assets/posdata.css`: colores, tipografías y estilos de la marca. Todas las páginas lo usan.
 - `assets/puntos.js`, `figuras.js` e `informe.js`: el motor de las personitas, las figuras que comparten el inicio y los informes, y el que las anima en cada informe.
+- `assets/recorrido.js`: la línea que baja por el informe y arma los gráficos con el scroll.
 - `assets/informe.css`: la identidad de los informes (letra, logo, colores, cabecera y P.D.). Se carga después de los estilos propios de cada uno.
 - `informes/plantilla.html`: la plantilla de un informe. No se publica en el menú.
 - `informes/01.html`, `02.html`…: un archivo por informe.
@@ -50,7 +51,8 @@ Regla: una sola cosa en rosa por pieza, el dato.
 - Los mapas y mosaicos del N° 01 y el N° 02 (`assets/mosaico.js`) usan una misma escala: coral si baja, gris si no se mueve, azul si sube. El título dice el dato y se recalcula con el período.
 - Cada pestaña del tablero lleva "Posdata:" como marca de agua, detrás del gráfico y sin tapar rótulos. El lugar se elige en `assets/informe.js`.
 - En la computadora el tablero entra entero en la pantalla y mide lo mismo en todas las pestañas (probar desde 1024 × 640 y 1280 × 600). Si algo no entra, se acorta el texto o se saca contenido antes de achicar la letra. En el celular sigue el scroll normal.
-- Después del tablero, pocos apartados plegables, sin anidar, y el P.D. Todo el informe va sobre Abismo. El método va en un documento aparte.
+- **Recorrido (prueba en el de empleo y salario, `assets/recorrido.js`).** El informe cuenta primero una historia que se arma al bajar y deja el tablero al final, para jugar con los datos. Una línea sale del gráfico de la cabecera y la personita del logo la sigue: llena es el dato, punteada es el camino al gráfico siguiente. Depende solo del scroll, no lo frena ni lo cambia, y con «menos movimiento» queda todo dibujado. La explicación larga de cada apartado va plegada al lado de su gráfico.
+- En los informes sin recorrido, después del tablero van pocos apartados plegables, sin anidar, y el P.D. Todo el informe va sobre Abismo. El método va en un documento aparte.
 - Pocas etiquetas sobre los títulos, solo las que informan.
 - Las negritas, leídas solas, forman un texto que se entiende de corrido.
 - En temas electorales, violeta para La Libertad Avanza.
