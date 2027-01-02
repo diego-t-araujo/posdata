@@ -139,9 +139,10 @@ return { escala, punto, RADIO, FILA, votos, sueldos, dosModelos, bosque, balanza
 /* N° 01: el gráfico del salario mediano con la gente parada sobre la línea. Lo usan la apertura del informe y su nota en la página de inicio.
    v: mediana y p: promedio, mes a mes y en la misma unidad. cambio, desde y anios son los textos.
    Devuelve la figura de personitas (gente) y la función que mueve la línea con ella (baja). */
-function lineaSalario(sv, { v, p, cambio, desde, anios }) {
+function lineaSalario(sv, { v, p, cambio, desde, anios, aire = 0 }) {
   const N = v.length, ult = N - 1, series = { v, p }, todos = [...v, ...p], lo = Math.min(...todos) * .93, hi = Math.max(...todos) * 1.03;
   const geo = (W, H) => { const m = { l: 12, r: W < 420 ? 92 : 104, t: 12, b: 24 }; return { m, X: i => m.l + i / ult * (W - m.l - m.r), Y: q => m.t + (hi - q) / (hi - lo) * (H - m.t - m.b) }; };
+  // aire: lugar libre a la derecha del último año, para la línea que sigue hacia abajo (recorrido.js)
   // e: cuánto bajó cada punto, de 0 (todos como en el primer mes) a 1 (el valor real). Baja con el mismo ritmo que la gente (puntos.js)
   let e = v.map(() => 0), paso = 0, id = 0;
   const dibujar = () => {
@@ -151,14 +152,14 @@ function lineaSalario(sv, { v, p, cambio, desde, anios }) {
     let g = '<defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F66C89" stop-opacity=".28"/><stop offset="1" stop-color="#F66C89" stop-opacity="0"/></linearGradient></defs>';
     for (const q of [.25, .5, .75]) { const yy = m.t + q * (H - m.t - m.b); g += `<line x1="${m.l}" x2="${W - m.r}" y1="${yy}" y2="${yy}" stroke="#2A5A68" stroke-dasharray="2 5"/>`; }
     g += `<path d="${traza('p')}" fill="none" stroke="#C9D3DC" stroke-opacity=".45" stroke-width="1.5"/><path d="${traza('v')}L${X(ult)},${H - m.b}L${X(0)},${H - m.b}Z" fill="url(#hg)"/><path d="${traza('v')}" fill="none" stroke="#F66C89" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
-    g += `<g font-family='"Instrument Sans",system-ui,sans-serif' font-size="13" fill="#C9D3DC"><g opacity="${Math.max(0, e[ult] * 2 - 1)}"><text x="${x}" y="${ye - 2}" font-family='"Instrument Serif",serif' font-size="${angosto ? 34 : 42}" fill="#F66C89">${cambio}</text><text x="${x}" y="${ye + 17}">desde ${desde}</text></g><text x="${x}" y="${y('p', ult) + 4}" fill="#9FB0C0">promedio</text><text x="${m.l}" y="${H - 4}" fill="#9FB0C0">${anios[0]}</text><text x="${W - m.r}" y="${H - 4}" text-anchor="end" fill="#9FB0C0">${anios[1]}</text></g>`;
+    g += `<g font-family='"Instrument Sans",system-ui,sans-serif' font-size="13" fill="#C9D3DC"><g opacity="${Math.max(0, e[ult] * 2 - 1)}"><text x="${x}" y="${ye - 2}" font-family='"Instrument Serif",serif' font-size="${angosto ? 34 : 42}" fill="#F66C89">${cambio}</text><text x="${x}" y="${ye + 17}">desde ${desde}</text></g><text x="${x}" y="${y('p', ult) + 4}" fill="#9FB0C0">promedio</text><text x="${m.l}" y="${H - 4}" fill="#9FB0C0">${anios[0]}</text><text x="${W - m.r - aire}" y="${H - 4}" text-anchor="end" fill="#9FB0C0">${anios[1]}</text></g>`;
     sv.innerHTML = g;
   };
   const gente = (m, k) => {
     const { m: mm, X, Y } = geo(m.w, m.h), an = m.w - mm.l - mm.r, cada = Math.max(3, Math.ceil(13 * ult / an)), r = Math.min(5.4, an * cada / ult * .36), t = [];
     const pone = (i, r, c, mas) => t.push({ x: m.x + X(i), y: m.y + Y(k ? v[i] : v[0]) - 1.845 * r - 1, r, c, ...mas });
     for (let i = cada; i < N - 2; i += cada) pone(i, r, PAPEL);
-    pone(0, r * 1.5, PAPEL); pone(ult, r * 2, ROSA, { saluda: !!k });
+    pone(0, r * 1.5, PAPEL); pone(ult, r * 2, ROSA, { saluda: !!k, oculta: () => api.fuera });
     return { t };
   };
   const baja = k => {
@@ -174,5 +175,7 @@ function lineaSalario(sv, { v, p, cambio, desde, anios }) {
     id = requestAnimationFrame(cuadro);
   };
   new ResizeObserver(dibujar).observe(sv);
-  return { gente, baja };
+  // fuera: la personita rosa se fue de la figura. fin(): punto donde está parada, en la pantalla
+  const api = { gente, baja, fuera: false, fin: () => { const r = sv.getBoundingClientRect(), { X, Y } = geo(r.width, r.height); return { x: r.left + X(ult), y: r.top + Y(v[ult]), caja: sv }; } };
+  return api;
 }

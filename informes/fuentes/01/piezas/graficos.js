@@ -83,8 +83,19 @@ const oyentes=[];
 const rI=k=>Math.max(0,R.d.indexOf(E.d[k])),rem=()=>{let a=rI(per.a),b=rI(per.b);const a0=a,b0=b;while(isSac(a))a++;while(isSac(b))b--;return {a,b,a0,b0}};
 /* cabecera: el gráfico del salario mediano, con la gente parada sobre la línea */
 {const pts=R.d.map((d,i)=>({d,v:R.med[i],p:R.prom[i]})).filter(o=>!/-(06|12)$/.test(o.d)&&o.d>='2017-08'),f=pts[0],l=pts[pts.length-1];
- const linea=lineaSalario(document.querySelector('header .marco-f svg'),{v:pts.map(o=>o.v),p:pts.map(o=>o.p),cambio:`${sig(Math.round((l.v/f.v-1)*100))}%`,desde:lab(f.d),anios:[f.d.slice(0,4),l.d.slice(0,4)]});
+ const linea=lineaSalario(document.querySelector('header .marco-f svg'),{v:pts.map(o=>o.v),p:pts.map(o=>o.p),cambio:`${sig(Math.round((l.v/f.v-1)*100))}%`,desde:lab(f.d),anios:[f.d.slice(0,4),l.d.slice(0,4)],aire:10});
  animarFigura({caja:'header .marco-f',n:48,figura:linea.gente,alPaso:linea.baja});
+ /* recorrido: la línea que baja por la página y arma un gráfico en cada apartado (assets/recorrido.js). Todo sale de los datos */
+ const serie=(d,ok,...vs)=>{const k=d.map((_,i)=>i).filter(ok);return {d:k.map(i=>d[i]),v:k.map(i=>vs[0](i)),otro:vs[1]&&k.map(i=>vs[1](i))}},iMax=v=>v.indexOf(Math.max(...v)),iMin=v=>v.indexOf(Math.min(...v));
+ const n23=E.d.indexOf('2023-11'),asal=i=>E.priv[i]+E.pub[i],em=serie(E.d,i=>i>=n23,i=>asal(i)-asal(n23),i=>E.mono[i]-E.mono[n23]);
+ const en=serie(D.flujos.d,()=>true,i=>D.flujos.entra[i],i=>D.flujos.sale[i]);
+ const ca=serie(R.d,i=>!isSac(i),i=>R.med_n[i]*.83/(R.cbt[i]*3.09)*100),cx=iMax(ca.v),cn=iMin(ca.v);
+ const bre=serie(R.d,i=>R.d[i]>='2017'&&!/-(01|02|03|04|06|12)$/.test(R.d[i]),i=>(R.ratio[i]-1)*100),z=v=>v[v.length-1];
+ recorrido({desde:linea.fin,alSalir:f=>{linea.fuera=f},hasta:$('cierre'),escenas:[
+  {caja:'#r-empleo',...em,ref:{v:0,s:'Igual que en nov-23'},lee:v=>sig(Math.round(v))+' mil',fin:[sig(Math.round(z(em.v))),'mil asalariados'],otros:[{v:em.otro,fin:[sig(Math.round(z(em.otro)))+' mil','monotributo']}]},
+  {caja:'#r-entran',...en,lee:v=>'entran '+nf(v,1),fin:[nf(z(en.v),1),'entran'],otros:[{v:en.otro,fin:['salen '+nf(z(en.otro),1)]}],notas:[{i:iMax(en.v),s:`entraban ${nf(Math.max(...en.v),1)}`}]},
+  {caja:'#r-canasta',...ca,ref:{v:100,s:'La canasta completa'},lee:v=>nf(v)+'%',fin:[nf(z(ca.v))+'%','de la canasta'],notas:[{i:cx,s:nf(ca.v[cx])+'%'},{i:cn,s:`${nf(ca.v[cn])}% en ${lab(ca.d[cn])}`,abajo:true}]},
+  {caja:'#r-brecha',...bre,lee:v=>nf(v,1)+'%',fin:[nf(z(bre.v),1)+'%','de brecha'],notas:[{i:iMin(bre.v),s:`${nf(Math.min(...bre.v),1)}% en ${lab(bre.d[iMin(bre.v)])}`,abajo:true}]}]});
  animarFigura({caja:'.pdn .marco-f',n:100,figura:figuras({cubre:D.cubre}).cobertura});}
 /* empleo */
 const serE=[{n:'Total registrado',s:'Total',c:'--ink',v:E.total.map(v=>+(v/E.total[E.d.indexOf('2023-11')]*100).toFixed(2)),w:2.75},{n:'Asalariados privados',s:'Privados',c:'--s1',v:E.priv_i},{n:'Asalariados públicos',s:'Públicos',c:'--s2',v:E.pub_i,off:true,dash:'7 4'},{n:'Casas particulares',s:'Casas part.',c:'--s3',v:E.casas_i,off:true,dash:'2 4',w:2.5},{n:'Monotributo',s:'Monotributo',c:'--s4',v:E.mono_i},{n:'Autónomos',s:'Autónomos',c:'--s5',v:E.auto_i,off:true,dash:'10 4'}];

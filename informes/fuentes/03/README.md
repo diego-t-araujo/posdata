@@ -8,7 +8,7 @@ Todo lo necesario para volver a armar `informes/03.html`.
 | --- | --- |
 | `armar.py` | Arma el informe. Lee los datos, calcula los totales por provincia y une las piezas en un solo HTML. |
 | `piezas/cabeza.html` | Estilos: identidad Posdata: y la estética del informe de Mercedes (`../04/v3/cabeza.html`): tablero claro sobre Abismo, KPI alternados y apartados sobre Abismo. Violeta para Milei (el color de La Libertad Avanza), coral para Kicillof. |
-| `piezas/cuerpo.html` | Textos: cabecera, tablero de una pantalla (pestañas mapa, quiénes cambian de lado, provincias), tres apartados plegables, enlace a la metodología y P.D. |
+| `piezas/cuerpo.html` | Textos: cabecera, recorrido de tres gráficos con su explicación plegada, tablero de una pantalla (pestañas mapa, quiénes cambian de lado, provincias), enlace a la metodología y P.D. |
 | `piezas/graficos.js` | Gráficos y tablero. El lugar elegido (país o provincia) mueve los KPI, el mapa, los flujos 2023 → 2027 y las provincias; todo se calcula desde los datos por departamento. |
 | `../../metodologia-balotaje-2027.md` | El método completo (modelo, validación, escenarios, falacia ecológica, límites y fuentes). El informe lo enlaza. |
 | `datos/proyeccion_2027_departamento.csv` | Por departamento: electores, % Milei 2023 (real) y 2027 (proyectado), % Unión por la Patria 2023 real y predicho por el modelo entrenado con 2015 y 2019. |

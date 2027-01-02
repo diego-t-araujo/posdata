@@ -32,7 +32,7 @@ AQUI = Path(__file__).resolve().parent
 DATOS = AQUI / "datos"
 PIEZAS = AQUI / "piezas"
 INFORMES = AQUI.parent.parent
-ANIMACION = """<script src="../assets/puntos.js"></script><script src="../assets/figuras.js"></script><script src="../assets/informe.js"></script><script src="../assets/tablero.js"></script><script src="../assets/mosaico.js"></script>
+ANIMACION = """<script src="../assets/puntos.js"></script><script src="../assets/figuras.js"></script><script src="../assets/informe.js"></script><script src="../assets/tablero.js"></script><script src="../assets/mosaico.js"></script><script src="../assets/recorrido.js"></script>
 """
 
 # Parámetros del informe. MES_PRECIOS es el último mes con salario: lo cambia actualizar.py --fijar-mes.

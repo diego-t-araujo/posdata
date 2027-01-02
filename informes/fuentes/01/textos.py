@@ -134,6 +134,8 @@ def calcular(ipc, emp, rem, smvm, can, eil):
     v["eil_mes"] = pd.Timestamp(eil["mes"] + "-01")
     v["ent"], v["sale"] = (round(x, 1) for x in t[eil["mes"]][2:])
     v["ent_mismo_mes"] = [t[f"{a}{eil['mes'][4:]}"][2] for a in range(2005, 2013) if f"{a}{eil['mes'][4:]}" in t]
+    anual = lambda k: [t[m][k] for m in sorted(t)]
+    v["flujo"] = [sum(anual(k)[-12:]) / sum(anual(k)[:12]) for k in (2, 3)]  # último año contra el primero: entradas y salidas
     v["eil_racha"] = 0
     for k in sorted(t, reverse=True):
         if round(t[k][0], 1) > 0:
@@ -223,6 +225,7 @@ def afirmaciones(v):
         ("EIL: hay menos puestos que hace un año y van varios meses sin crecer", eil["rama"][0][2] < 0 and v["eil_racha"] >= 2),
         ("EIL: entra casi la misma gente que sale (hasta 0,2)", round(abs(v["ent"] - v["sale"]), 1) <= 0.2),
         ("EIL: se contrata menos que en el mismo mes de 2005 a 2012", v["ent"] < min(v["ent_mismo_mes"])),
+        ("Recorrido: entra y sale mucha menos gente que al comienzo de la serie (2005)", v["flujo"][0] < .75 and v["flujo"][1] < .75),
         ("EIL: se despide poco (hasta 0,8 cada 100 y no más que hace un año)", eil["despidos"] <= min(0.8, eil["despidos_hace_un_anio"])),
         ("EIL: «la caída no es pareja»: hay ramas que caen", any(f[2] < 0 for f in eil["rama"][1:])),
         ("EIL: ocho o nueve de cada diez empresas no esperan cambios", 80 <= x["igual"] < 100),

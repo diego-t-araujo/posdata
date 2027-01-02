@@ -3,6 +3,7 @@
    Mientras viaja es una bolita. Al llegar, se para.
    Una figura es una función (caja, paso) que devuelve { t: [{x, y, r, c, g, h}], rot: [rótulos] }:
    r es el radio del cuerpo, g la inclinación, h: 0 deja un punto solo y saluda: true la deja saludando siempre.
+   oculta: función que dice si en este momento no se dibuja, por ejemplo porque salió a recorrer la página (recorrido.js).
    gira: {x, y} hace que gire alrededor de ese hombro, para que un brazo hecho de gente también salude.
    Cuando la figura está armada, la gente hace la ola: saludan una detrás de la otra. También saludan al cursor.
    Con ola: false no la hace, para las figuras donde la mano levantada es el dato.
@@ -153,7 +154,7 @@ class Puntos {
       }
       q.vx = (q.vx + fx) * .8; q.vy = (q.vy + fy) * .8; q.dx += q.vx; q.dy += q.vy;
       if (Math.abs(q.vx) + Math.abs(q.vy) > .02) vivo = true;
-      if (q.r < .1) continue;
+      if (q.r < .1 || q.t?.oculta?.()) continue;
       ctx.fillStyle = `rgb(${q.c[0] | 0},${q.c[1] | 0},${q.c[2] | 0})`;
       if (this.persona(q, ahora)) vivo = true;
     }
