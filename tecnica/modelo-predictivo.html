@@ -252,15 +252,15 @@ footer.ps::before{content:"";position:absolute;z-index:0;width:min(70vw,620px);a
 <div class="herogrid"><div>
 <h1>Parsimonia: cuando la regla más simple le gana al modelo</h1>
 <p class="h1sub">Un modelo predictivo, paso a paso</p>
-<p class="lead"><b>El principio de parsimonia dice que, entre dos explicaciones que funcionan igual, conviene la más simple.</b> Este informe lo pone a prueba con un caso: anticipar qué partido gana en cada condado de Estados Unidos. De un lado, una regla de una línea, que gana el mismo que la vez anterior. Del otro, dos modelos con 25 variables del censo.</p>
-<p class="lead"><b>La regla acertó más.</b> Lo que importa acá no son los condados, sino el camino: qué datos sirven, contra qué se compara un modelo y cómo se lo evalúa sin hacerse trampa.</p><div class="ira"><a class="irtab" href="#recorrido">Seguí la línea ↓</a><a class="irtab otra" href="#tablero">Ir directo al tablero</a></div></div>
-<figure class="hero" aria-label="Un bosque de árboles de decisión hechos de personitas y, abajo, una sola personita: la regla más simple"><div class="marco-f"></div><figcaption class="hcap">Un <b>random forest</b> hace crecer 500 árboles de decisión y los promedia. La regla más simple repite el resultado de 2016. En 2020 acertó más la regla. <span class="pista">Tocá la figura para verlo crecer de nuevo.</span></figcaption></figure></div>
+<p class="lead"><b>El principio de parsimonia dice que, entre dos explicaciones que funcionan igual, conviene la más simple.</b> Lo probamos con un caso: anticipar qué partido gana en cada condado de Estados Unidos, que son las partes en que se divide cada estado. De un lado, una regla de una línea: gana el mismo que la vez anterior. Del otro, dos modelos, es decir, cálculos que usan 25 datos del censo sobre cada lugar.</p>
+<p class="lead"><b>La regla acertó más.</b> Lo que importa no son los condados, sino el camino: qué datos sirven, contra qué se compara un modelo y cómo se lo pone a prueba sin hacerse trampa.</p><div class="ira"><a class="irtab" href="#recorrido">Empezar a leer ↓</a><a class="irtab otra" href="#tablero">Explorar los datos</a></div></div>
+<figure class="hero" aria-label="Un bosque de árboles de decisión hechos de personitas y, abajo, una sola personita: la regla más simple"><div class="marco-f"></div><figcaption class="hcap">El bosque es uno de los modelos, el <b>random forest</b>: 500 árboles que hacen preguntas y votan. La personita sola es la regla más simple, repetir lo que pasó en 2016. En 2020 acertó más la regla. <span class="pista">Tocá la figura para verlo crecer de nuevo.</span></figcaption></figure></div>
 </div></header>
 
 <section class="band recorrido" id="recorrido" aria-label="La historia en siete gráficos"><div class="wrap">
 <article class="escena ancha" aria-labelledby="h-limpieza">
-<div class="dice"><p class="q">¿Todas las filas sirven?</p><h2 id="h-limpieza">De 7.526 filas, solo 1.662 responden a la pregunta. Y casi nada de eso es información perdida</h2><p class="lead">Cada fila es un condado de Estados Unidos en un año. <b>Casi todo lo que se descarta son años sin elección:</b> ahí el dato no falta, no existe.</p></div>
-<figure><svg id="r-limpieza" role="img" aria-label="De 7.526 filas quedan 1.858 con elección y 1.662 que sirven"></svg><figcaption class="hcap">Filas de la base que quedan después de cada descarte.</figcaption></figure>
+<div class="dice"><p class="q">¿Todas las filas sirven?</p><h2 id="h-limpieza">De 7.526 filas, solo 1.662 responden a la pregunta. Y casi nada de eso es información perdida</h2><p class="lead">Pensá en una planilla donde cada fila es un condado en un año. <b>Casi todo lo que se saca son años sin elección:</b> ahí el dato no falta, no existe.</p></div>
+<figure><svg id="r-limpieza" role="img" aria-label="De 7.526 filas quedan 1.858 con elección y 1.662 que sirven"></svg><figcaption class="hcap">Cuántas filas de la planilla quedan después de cada paso.</figcaption></figure>
 <details class="sec"><summary><span class="abrir"><span class="a">Ver el paso completo</span><span class="c">Cerrar</span></span></summary><div class="secb">
 <div id="limpieza">
 <div class="two"><div class="idea"><h4>La idea</h4><p>Antes de modelar se explora (EDA). No para "limpiar" a ciegas, sino para entender por qué falta lo que falta. Un dato faltante puede ser una pérdida, o puede no existir: no hay resultado electoral en un año sin elección.</p><p>Esa diferencia decide qué se hace. A un dato que no puede existir no se lo imputa.</p></div>
@@ -288,7 +288,7 @@ footer.ps::before{content:"";position:absolute;z-index:0;width:min(70vw,620px);a
 </div></details>
 </article>
 <article class="escena ancha" aria-labelledby="h-objetivo">
-<div class="dice"><p class="q">¿Qué tan repartido está lo que queremos predecir?</p><h2 id="h-objetivo">Republicanos y demócratas están casi parejos, pero la proporción se mueve de una elección a otra</h2><p class="lead">Cerca de la mitad de cada lado: está balanceado. <b>Pero la proporción sube y baja con cada elección,</b> y ese clima no está en el censo.</p></div>
+<div class="dice"><p class="q">¿Qué tan repartido está lo que queremos predecir?</p><h2 id="h-objetivo">Republicanos y demócratas están casi parejos, pero la proporción se mueve de una elección a otra</h2><p class="lead">Más o menos la mitad de los condados queda de cada lado. <b>Pero eso sube y baja con cada elección,</b> y el clima de cada una no está en el censo.</p></div>
 <figure><svg id="r-objetivo" role="img" aria-label="Porcentaje de condados republicanos en 2008, 2012, 2016 y 2020"></svg><figcaption class="hcap">Condados donde ganó el Partido Republicano, en %.</figcaption></figure>
 <details class="sec"><summary><span class="abrir"><span class="a">Ver el paso completo</span><span class="c">Cerrar</span></span></summary><div class="secb">
 <div id="objetivo">
@@ -305,8 +305,8 @@ footer.ps::before{content:"";position:absolute;z-index:0;width:min(70vw,620px);a
 </div></details>
 </article>
 <article class="escena ancha" aria-labelledby="h-variables">
-<div class="dice"><p class="q">¿Qué información le damos al modelo?</p><h2 id="h-variables">De 35 variables quedaron 25: se sacó lo que repetía información o dependía del resultado</h2><p class="lead">Más variables no es mejor. <b>Ninguna puede salir del resultado ni repetir lo que ya dice otra.</b></p></div>
-<figure><svg id="r-variables" role="img" aria-label="De 35 variables quedan 27 y después 25"></svg><figcaption class="hcap">Variables del censo que quedan después de cada regla de descarte.</figcaption></figure>
+<div class="dice"><p class="q">¿Qué información le damos al modelo?</p><h2 id="h-variables">De 35 datos por condado quedaron 25: se sacó lo que estaba repetido</h2><p class="lead">Cada dato del censo, como la edad o el ingreso, es una variable. Más variables no es mejor. <b>Ninguna puede repetir lo que ya dice otra ni salir del resultado que se quiere adivinar.</b></p></div>
+<figure><svg id="r-variables" role="img" aria-label="De 35 variables quedan 27 y después 25"></svg><figcaption class="hcap">Cuántos datos del censo quedan después de cada paso.</figcaption></figure>
 <details class="sec"><summary><span class="abrir"><span class="a">Ver el paso completo</span><span class="c">Cerrar</span></span></summary><div class="secb">
 <div id="variables">
 <div class="two"><div class="idea"><h4>La idea</h4><p>Más variables no es mejor. Tres reglas ordenan la elección. No usar nada que no se sepa <b>antes</b> de lo que se quiere predecir (si no, el modelo "hace trampa": se llama filtración). No repetir información. Y fijar las reglas de descarte antes de ver resultados.</p></div>
@@ -325,8 +325,8 @@ footer.ps::before{content:"";position:absolute;z-index:0;width:min(70vw,620px);a
 </div></details>
 </article>
 <article class="escena ancha" aria-labelledby="h-vara">
-<div class="dice"><p class="q">¿Contra qué se compara un modelo?</p><h2 id="h-vara">Antes de modelar se fija la vara: una regla sin estadística que ya acierta 9 de cada 10</h2><p class="lead">Si un modelo no le gana a la predicción más simple, no se justifica. <b>Acá la vara es que cada condado vote igual que la vez anterior.</b></p></div>
-<figure><svg id="r-vara" role="img" aria-label="En 2016, predecir la clase más frecuente acertó 45% y repetir la elección anterior, 90%"></svg><figcaption class="hcap">% de aciertos en 2016, sin ningún modelo.</figcaption></figure>
+<div class="dice"><p class="q">¿Contra qué se compara un modelo?</p><h2 id="h-vara">Contra lo más simple que se te ocurra. Acá, una regla sin ninguna cuenta ya acierta 9 de cada 10</h2><p class="lead">Si un modelo no le gana a la respuesta más simple, no se justifica. <b>La vara a superar es decir que cada condado vota igual que la vez anterior.</b></p></div>
+<figure><svg id="r-vara" role="img" aria-label="En 2016, predecir la clase más frecuente acertó 45% y repetir la elección anterior, 90%"></svg><figcaption class="hcap">De cada 100 condados, cuántos se aciertan en 2016 sin ningún modelo.</figcaption></figure>
 <details class="sec"><summary><span class="abrir"><span class="a">Ver el paso completo</span><span class="c">Cerrar</span></span></summary><div class="secb">
 <div id="vara">
 <div class="two"><div class="idea"><h4>La idea</h4><p>Una <b>línea de base</b> es la predicción más simple que se le ocurriría a cualquiera. Si el modelo no le gana, no se justifica: es más caro, más opaco y no mejora nada.</p><p>Elegir una línea de base exigente es una forma de honestidad. Ganarle a "tirar una moneda" no dice mucho.</p></div>
@@ -358,7 +358,7 @@ footer.ps::before{content:"";position:absolute;z-index:0;width:min(70vw,620px);a
 </article>
 <article class="escena ancha" aria-labelledby="h-prueba">
 <div class="dice"><p class="q">¿Le ganó el modelo a la regla en 2020?</p><h2 id="h-prueba">No. Repetir el resultado de 2016 acertó 93,2% de los condados; el mejor modelo, 89,5%</h2><p class="lead">Los modelos aprendieron con 2008, 2012 y 2016, y se probaron una sola vez, con 2020. <b>Ninguno superó a la regla.</b></p></div>
-<figure><svg id="r-prueba" role="img" aria-label="Aciertos en 2020: siempre demócrata 51,3%, regresión logística 82,3%, random forest 89,5% e igual que 2016, 93,2%"></svg><figcaption class="hcap">% de aciertos en los 429 condados de 2020.</figcaption></figure>
+<figure><svg id="r-prueba" role="img" aria-label="Aciertos en 2020: siempre demócrata 51,3%, regresión logística 82,3%, random forest 89,5% e igual que 2016, 93,2%"></svg><figcaption class="hcap">De cada 100 condados, en cuántos acertó cada uno en 2020. Son 429 en total.</figcaption></figure>
 <details class="sec"><summary><span class="abrir"><span class="a">Ver el paso completo</span><span class="c">Cerrar</span></span></summary><div class="secb">
 <div id="prueba">
 <div class="two"><div class="idea"><h4>La idea</h4><p>Un porcentaje solo no alcanza: con 429 condados hay azar. Por eso cada resultado va con un <b>intervalo</b> (el rango razonable si se repitiera la muestra).</p><p>Y para comparar dos predicciones sobre los mismos casos se usa un test que mira solo donde difieren (McNemar): ¿cuántas veces acierta uno y falla el otro?</p></div>
@@ -375,8 +375,8 @@ footer.ps::before{content:"";position:absolute;z-index:0;width:min(70vw,620px);a
 </div></details>
 </article>
 <article class="escena ancha" aria-labelledby="h-alertas">
-<div class="dice"><p class="q">Entonces, ¿el modelo no sirve?</p><h2 id="h-alertas">Sirve para otra cosa: avisar qué condados pueden cambiar de partido</h2><p class="lead">La regla nunca anticipa un cambio. <b>Cuando el random forest la contradijo, acertó una de cada tres veces.</b> Al azar habría sido una de cada quince.</p></div>
-<figure><svg id="r-alertas" role="img" aria-label="Eligiendo al azar se acierta 6,8% y con las alertas del modelo, 36,7%"></svg><figcaption class="hcap">% de condados señalados que cambiaron de partido en 2020.</figcaption></figure>
+<div class="dice"><p class="q">Entonces, ¿el modelo no sirve?</p><h2 id="h-alertas">Sirve para otra cosa: avisar qué condados pueden cambiar de partido</h2><p class="lead">La regla siempre dice que todo sigue igual. <b>Cuando el modelo avisó que un condado iba a cambiar, acertó una de cada tres veces.</b> Eligiendo al azar habría sido una de cada quince.</p></div>
+<figure><svg id="r-alertas" role="img" aria-label="Eligiendo al azar se acierta 6,8% y con las alertas del modelo, 36,7%"></svg><figcaption class="hcap">De cada 100 condados señalados, cuántos cambiaron de partido en 2020.</figcaption></figure>
 <details class="sec"><summary><span class="abrir"><span class="a">Ver el paso completo</span><span class="c">Cerrar</span></span></summary><div class="secb">
 <div id="alertas">
 <div class="two"><div class="idea"><h4>La idea</h4><p>Cuando un modelo no le gana a la regla, a veces sus <b>desacuerdos</b> con la regla son útiles. La regla nunca anticipa un cambio, por definición. El modelo sí puede.</p><p>Una alerta es un caso donde el modelo contradice a la regla. Lo que importa es cuántas alertas aciertan.</p></div>
@@ -393,8 +393,8 @@ footer.ps::before{content:"";position:absolute;z-index:0;width:min(70vw,620px);a
 </div></details>
 </article>
 <article class="escena ancha" aria-labelledby="h-pesa">
-<div class="dice"><p class="q">¿Qué características pesan más?</p><h2 id="h-pesa">El estado civil y el empleo se sostienen; el ingreso, no</h2><p class="lead">Hacia arriba, la característica va con condados republicanos. Hacia abajo, con demócratas. <b>En gris, la que puede ser azar.</b></p></div>
-<figure><svg id="r-pesa" role="img" aria-label="Nunca casados 0,21, viudos 0,56, ingreso individual 2,47 y fuera de la fuerza laboral 4,30"></svg><figcaption class="hcap">Por cuánto se multiplican las chances del republicano cuando la característica sube un desvío estándar. Escala logarítmica.</figcaption></figure>
+<div class="dice"><p class="q">¿En qué se parecen los condados que votan igual?</p><h2 id="h-pesa">En el estado civil y el empleo. Con el ingreso no se puede asegurar</h2><p class="lead">Las barras hacia arriba son cosas que abundan en los condados republicanos. Hacia abajo, en los demócratas. <b>La gris puede ser casualidad.</b></p></div>
+<figure><svg id="r-pesa" role="img" aria-label="Nunca casados 0,21, viudos 0,56, ingreso individual 2,47 y fuera de la fuerza laboral 4,30"></svg><figcaption class="hcap">Por cuánto se multiplican las chances del republicano donde hay bastante más de eso que lo habitual (un desvío estándar más). Un 2 es el doble, un 0,50 es la mitad. Inactivos son quienes no trabajan ni buscan trabajo.</figcaption></figure>
 <details class="sec"><summary><span class="abrir"><span class="a">Ver el paso completo</span><span class="c">Cerrar</span></span></summary><div class="secb">
 <div id="pesa">
 <div class="two"><div class="idea"><h4>La idea</h4><p>Para interpretar se usa un modelo aparte, una logística sin penalización, que da <b>odds ratios</b>: cuánto se multiplican las chances de un resultado cuando una variable sube un desvío estándar. Arriba de 1, empuja hacia republicano. Abajo de 1, hacia demócrata.</p><p>Con 25 pruebas a la vez, se corrige por comparaciones múltiples (Holm) para no celebrar casualidades.</p></div>
@@ -433,18 +433,18 @@ footer.ps::before{content:"";position:absolute;z-index:0;width:min(70vw,620px);a
 </div></section>
 
 <section class="db" id="tablero" aria-label="Tablero">
-<div class="top" id="dbtop"><div class="row1"><div class="dbt">El tablero<span>El modelo entero en una pantalla.</span></div></div>
+<div class="top" id="dbtop"><div class="row1"><div class="dbt">El tablero<span>Elegí un modelo y mirá dónde acertó y dónde no.</span></div></div>
 <nav class="tl" aria-label="Pestañas del tablero"><a href="#tablero" data-v="aciertos">La prueba</a><a href="#tablero" data-v="datos">Los datos</a><a href="#tablero" data-v="factores">Qué pesa</a></nav></div>
 
 <section class="vista" id="v-aciertos" aria-label="La prueba"><div class="grid L-pr">
  <div class="slot" id="slot-aciertos"><div class="ctl" id="ctl">
   <div data-solo="aciertos"><h3>Modelo</h3><div class="seg col" id="sMod" role="group" aria-label="Modelo"></div><p class="pt" style="margin-top:12px">La regla es la predicción más simple: cada condado vota igual que en 2016.</p></div>
   <div data-solo="datos"><h3>La base</h3><p class="pt">Cada fila es un condado de Estados Unidos en un año. Casi todo lo que se descarta son años sin elección presidencial.</p></div>
-  <div data-solo="factores"><h3>Cómo leerlo</h3><p class="pt">A la derecha del 1, la característica va con condados republicanos. A la izquierda, con demócratas.</p><p class="pt">Punto lleno: se sostiene tras corregir por 25 pruebas a la vez. Punto vacío: puede ser azar.</p></div>
+  <div data-solo="factores"><h3>Cómo leerlo</h3><p class="pt">A la derecha del 1, la característica va con condados republicanos. A la izquierda, con demócratas.</p><p class="pt">Punto lleno: es difícil que sea casualidad. Punto vacío: puede serlo.</p></div>
   <p class="pt fuente" id="fuente"></p></div></div>
  <div class="kpis" aria-live="polite" id="kA"></div>
  <div class="card"><h2 id="tA"></h2><p class="cap">Los 429 condados de la prueba de 2020: qué pasó y qué dijo el modelo.</p><div class="fill"><div class="fig flu" id="figA"><svg role="img" aria-label="De 429 condados, 400 votaron igual que en 2016 y 29 cambiaron de partido, y qué dijo el modelo de cada grupo"></svg></div></div></div>
- <div class="card"><h2>Nadie le ganó a la regla más simple</h2><p class="cap">% de aciertos en 2020, con intervalo del 95%. La línea marca el 50%.</p><div class="barras" id="bA"></div></div>
+ <div class="card"><h2>Nadie le ganó a la regla más simple</h2><p class="cap">De cada 100 condados, cuántos acertó en 2020. La rayita negra es el margen de error y la línea marca la mitad.</p><div class="barras" id="bA"></div></div>
 </div></section>
 
 <section class="vista" id="v-datos" aria-label="Los datos" hidden><div class="grid L-pr">
@@ -457,8 +457,8 @@ footer.ps::before{content:"";position:absolute;z-index:0;width:min(70vw,620px);a
 <section class="vista" id="v-factores" aria-label="Qué pesa" hidden><div class="grid L-pr">
  <div class="slot" id="slot-factores"></div>
  <div class="kpis" id="kF"></div>
- <div class="card"><h2>El estado civil y el empleo se sostienen; el ingreso, no</h2><p class="cap">Por cuánto se multiplican las chances del republicano cuando la característica sube un desvío estándar (intervalo del 95%).</p><div class="odds" id="oF"></div></div>
- <div class="card"><h2>Los dos modelos quedaron parejos</h2><p class="cap">Log-loss en validación cruzada. Más bajo es mejor.</p><div class="barras" id="bF"></div></div>
+ <div class="card"><h2>El estado civil y el empleo se sostienen; el ingreso, no</h2><p class="cap">Por cuánto se multiplican las chances del republicano donde hay bastante más de eso. La línea de cada punto es su margen de error.</p><div class="odds" id="oF"></div></div>
+ <div class="card"><h2>Los dos modelos quedaron parejos</h2><p class="cap">Cuánto se equivocan, castigando más al que erra muy seguro (log-loss). Más bajo es mejor.</p><div class="barras" id="bF"></div></div>
 </div></section>
 </section>
 

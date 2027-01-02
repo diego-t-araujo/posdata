@@ -177,7 +177,7 @@ section.band.plega:nth-of-type(n),section.band.metodo:nth-of-type(n){color-schem
 .db{scroll-margin-top:0}
 .db .bars .r{margin:0}.db .bars .n{font-size:12.5px}
 .db .kpis{background:none;border:0;margin:0}.db .kpi h3{min-height:0}
-.db .seg{max-width:none;flex:none}.db .seg button{padding:0}
+.db .seg{max-width:none;flex:none}.db .seg button{padding:0}.db .ctl .seg.col{flex-direction:column;flex-wrap:nowrap}.db .ctl .seg.col button{min-height:36px;text-align:left;padding:0 12px;flex:none}.db .ctl .que{margin-top:14px}@media(min-width:1000px) and (max-height:720px){.db .ctl .seg.col button{min-height:26px}.db .ctl .que{display:none}}@media(min-width:1000px) and (max-height:620px){.db .ctl .seg.col button{min-height:24px}}
 .db .card h2{max-width:none}
 .db .top{position:sticky;top:0;padding-top:10px}
 .db .dbt{font:400 26px/1 "Instrument Serif",serif;color:#fff}.db .dbt span{font:12px "IBM Plex Mono",monospace;color:#9FB0C0;margin-left:12px}
@@ -267,59 +267,59 @@ details.sec[open]>.secb{transition:opacity .22s var(--sale),transform .22s var(-
 <div class="brandrow"><div><a class="logo" href="../index.html" aria-label="Posdata: volver al inicio" style="text-decoration:none"><span class="pk">P</span>os<span class="pk">d</span>ata<span class="dp" aria-hidden="true"></span></a><div class="slogan">Ah, y una cosa más: ¿qué pasaría en 2027?</div></div><div class="meta"><a href="../index.html#informes" style="color:inherit">← Todos los informes</a><span class="firma"><span class="sep"> · </span>Primer pronóstico · Diciembre de 2026 · Por <a href="https://www.linkedin.com/in/araujo-poume-tomas/" target="_blank" rel="noopener" style="color:inherit">Diego Tomás Araujo Poumé</a></span></div></div>
 <div class="herogrid"><div>
 <h1>Pronóstico electoral: el balotaje de 2027</h1>
-<p class="h1sub">Probado con 2023, nuestro modelo erró por un punto. Para 2027 pronostica un empate: Milei 50,1%, Kicillof 49,9%</p>
-<p class="lead"><b>Posdata: empieza a seguir la elección presidencial de 2027 con un modelo propio.</b> Aprendió cómo votaron los departamentos del país en 2015, 2019 y 2023. <b>Para probarlo, le escondimos el resultado de 2023: erró por 1,2 puntos</b> en el total del país, menos que la regla más simple (4,6) y que la última encuesta de Zuban Córdoba (5,6). <b>Ahora pronostica 50,1% para Milei y 49,9% para Kicillof.</b> Con ese margen, es un empate técnico.</p>
-<p class="lead" style="margin-top:14px">Las encuestas ya miden ese balotaje y no coinciden: <a href="https://www.eldestapeweb.com/politica/encuestas-milei-vs-kicillof-massa-quien-gana-balotaje-2027-20261219110028" target="_blank" rel="noopener" style="color:inherit">Hugo Haime</a> pone arriba a Kicillof por casi 5 puntos y <a href="https://www.eldia.com/politica-y-economia/que-dice-la-nueva-encuesta-sobre-un-posible-balotaje-entre-milei-y-kicillof-politica-y-economia_1798808207" target="_blank" rel="noopener" style="color:inherit">Opinaia</a>, a Milei por 5. <b>Nuestro pronóstico no pregunta a quién votarías: calcula el resultado con lo que cada lugar ya votó.</b></p><div class="ira"><a class="irtab" href="#recorrido">Seguí la línea ↓</a><a class="irtab otra" href="#tablero">Ir directo al tablero</a></div></div>
-<figure class="hero" aria-label="Pronóstico del balotaje 2027. De cada 100 votos, 50,1 para Milei y 49,9 para Kicillof"><div class="marco-f"></div><figcaption class="hcap">De cada 100 votos afirmativos. <span class="pista">Tocá la figura para comparar 2023 y 2027.</span></figcaption></figure></div>
+<p class="h1sub">Nuestro modelo da un empate: 50,1% para Milei y 49,9% para Kicillof</p>
+<p class="lead"><b>¿Qué pasaría si Milei y Kicillof llegaran al balotaje de 2027?</b> Para responder armamos un modelo, que es una cuenta: mira cómo votó cada lugar del país en 2015, 2019 y 2023, y busca qué se repite. <b>Según esa cuenta, puede ganar cualquiera de los dos.</b></p>
+<p class="lead" style="margin-top:14px"><b>Antes de usarlo, lo pusimos a prueba.</b> Le pedimos que calculara la elección de 2023 sin mostrarle el resultado, y le erró por 1,2 puntos. <b>No es una encuesta: no pregunta a quién vas a votar.</b> Las encuestas de hoy no se ponen de acuerdo: <a href="https://www.eldestapeweb.com/politica/encuestas-milei-vs-kicillof-massa-quien-gana-balotaje-2027-20261219110028" target="_blank" rel="noopener" style="color:inherit">Hugo Haime</a> pone arriba a Kicillof por casi 5 puntos y <a href="https://www.eldia.com/politica-y-economia/que-dice-la-nueva-encuesta-sobre-un-posible-balotaje-entre-milei-y-kicillof-politica-y-economia_1798808207" target="_blank" rel="noopener" style="color:inherit">Opinaia</a>, a Milei por 5.</p><div class="ira"><a class="irtab" href="#recorrido">Empezar a leer ↓</a><a class="irtab otra" href="#tablero">Explorar los datos</a></div></div>
+<figure class="hero" aria-label="Pronóstico del balotaje 2027. De cada 100 votos, 50,1 para Milei y 49,9 para Kicillof"><div class="marco-f"></div><figcaption class="hcap">Cada personita es 1 de cada 100 votos, sin contar blancos ni nulos. <span class="pista">Tocá la figura para comparar 2023 y 2027.</span></figcaption></figure></div>
 </div></header>
 
 <section class="band recorrido" id="recorrido" aria-label="La historia en tres gráficos"><div class="wrap">
 <article class="escena ancha" aria-labelledby="h-confiar">
-<div class="dice"><p class="q">¿Se puede confiar en nuestro modelo?</p><h2 id="h-confiar">Predijo 2023 mejor que la regla más simple y que la última encuesta, y con otros métodos el empate se mantiene</h2><p class="lead">Aprendió solo con 2015 y 2019, y le pedimos 2023 sin mostrarle el resultado. <b>Erró por 1,2 puntos en el total del país.</b></p></div>
-<figure><svg id="r-confiar" role="img" aria-label="Error al anticipar 2023: la última encuesta 5,6 puntos, la regla más simple 4,6 y nuestro modelo 1,2"></svg><figcaption class="hcap">Puntos de error al anticipar el balotaje de 2023 en el total del país. La encuesta es la última de Zuban Córdoba.</figcaption></figure>
+<div class="dice"><p class="q">¿Se puede confiar en nuestro modelo?</p><h2 id="h-confiar">Le tapamos el resultado de 2023 y le erró por 1,2 puntos</h2><p class="lead">El modelo estudió las elecciones de 2015 y 2019. Después le pedimos que calculara la de 2023. Dijo que Massa iba a sacar 43 de cada 100 votos, y sacó 44. <b>Cuanto más baja es la barra, menos se equivocó.</b></p></div>
+<figure><svg id="r-confiar" role="img" aria-label="Error al anticipar 2023: la última encuesta 5,6 puntos, la regla más simple 4,6 y nuestro modelo 1,2"></svg><figcaption class="hcap">Por cuántos puntos se equivocó cada uno con el balotaje de 2023. La encuesta es la última de Zuban Córdoba. El cálculo simple repite el voto anterior y le resta lo que suelen perder los gobiernos.</figcaption></figure>
 <details class="sec"><summary><span class="abrir"><span class="a">Leer la explicación</span><span class="c">Cerrar</span></span></summary><div class="secb">
 <div class="twocol"><div class="ant">
-<p><b>Entrenado solo con 2015 y 2019, nuestro modelo erró por 1,2 puntos en el total del país en 2023.</b> Por departamento, el error típico fue de 5,4 puntos, y explica el 81% de las diferencias entre departamentos.</p>
-<p><b>La regla más simple erró por 4,6 puntos</b> y la última encuesta de Zuban Córdoba, por 5,6. Esa regla toma el voto anterior de cada departamento y le resta lo que perdieron en promedio los oficialismos.</p>
-<p><b>Lo que más le cuesta anticipar es lo que pasa en cada provincia.</b> En las siete donde el peronismo perdió la gobernación en 2023, sobrestimó a Massa.</p></div>
-<div><p class="sub">Voto a Unión por la Patria en 2023, lo que predijo el modelo y lo que pasó. Cada punto es un departamento. En rosa, las provincias donde el peronismo perdió la gobernación ese año.</p>
+<p><b>En el total del país, el modelo le erró por 1,2 puntos.</b> Lugar por lugar es más difícil, y ahí el error típico fue de 5,4 puntos. Aun así explica el 81% de las diferencias: en general, sabe dónde a Massa le iba a ir mejor y dónde peor.</p>
+<p><b>El cálculo más simple le erró por 4,6 puntos</b> y la última encuesta de Zuban Córdoba, por 5,6. Con una sola elección de prueba no alcanza para decir que el modelo siempre les va a ganar a las encuestas.</p>
+<p><b>Lo que más le cuesta es lo propio de cada provincia.</b> En 2023 el peronismo perdió la gobernación en siete, y en las siete el modelo le calculó a Massa más votos de los que sacó.</p></div>
+<div><p class="sub">Cada punto es un departamento (en Buenos Aires, un partido). Si cae sobre la línea punteada, el modelo acertó justo. Cuanto más lejos, más se equivocó. En rosa, las siete provincias donde el peronismo perdió la gobernación ese año.</p>
 <div class="fig" id="disp"><svg role="img" aria-label="Predicción contra resultado de 2023 por departamento"></svg><div class="tip"></div></div></div></div>
 <div class="twocol" style="margin-top:34px"><div class="ant">
-<p><b>Para 2027, los tres métodos dan entre 48,6% y 50,1%, y el ingreso de los hogares casi no mueve el resultado.</b> En 11 de 12 combinaciones, Milei queda entre 48,6% y 51,1%. La que se despega (53,2%) usa el ingreso promedio, empujado por los ingresos más altos.</p>
-<p><b>Lo que el modelo no sabe puede pesar más que todo eso.</b> No sabe quiénes serán los candidatos, cómo será la campaña ni qué pase con la economía de acá a octubre de 2027. Tampoco vio nunca un balotaje que viene de otro balotaje.</p></div>
-<div><p class="sub">Milei en el balotaje 2027, según el método y el supuesto sobre el ingreso.</p>
+<p><b>¿Y si hubiéramos hecho la cuenta de otra manera?</b> Probamos tres métodos y, con cada uno, cuatro ideas distintas sobre cómo viene el ingreso de los hogares. <b>De las 12 combinaciones, 11 le dan a Milei entre 48,6% y 51,1%.</b> La que se despega da 53,2% y usa el ingreso promedio, que unos pocos ingresos muy altos empujan para arriba.</p>
+<p><b>Lo que el modelo no sabe puede pesar más que todo eso.</b> No sabe quiénes serán los candidatos, cómo será la campaña ni qué pase con la economía de acá a octubre de 2027. Tampoco vio nunca dos elecciones seguidas que se definan en balotaje.</p></div>
+<div><p class="sub">Cuánto sacaría Milei en 2027 según cada método. Cada punto es una idea distinta sobre el ingreso de los hogares.</p>
 <div class="legend" id="legEsc"></div>
 <div class="fig sm" id="esc"><svg role="img" aria-label="Pronóstico según método y supuesto de ingreso"></svg><div class="tip"></div></div></div></div>
 </div></details>
 </article>
 <article class="escena ancha" aria-labelledby="h-bolsillo">
-<div class="dice"><p class="q">¿Se vota con el bolsillo propio o con el del país?</p><h2 id="h-bolsillo">El voto no siguió al ingreso de cada departamento, y eso apunta a la economía del país en su conjunto</h2><p class="lead">Cada punto es un departamento. Si se votara con el bolsillo propio, la línea subiría: el oficialismo perdería más donde más cayó el ingreso. <b>La línea salió casi plana.</b></p></div>
-<figure><svg id="r-bolsillo" role="img" aria-label="Nube de departamentos: el cambio del ingreso casi no se asocia con el cambio del voto al oficialismo"></svg><figcaption class="hcap">De izquierda a derecha, el cambio del ingreso real entre 2019 y 2023. De abajo hacia arriba, el del voto al oficialismo. Frente al promedio del país.</figcaption></figure>
+<div class="dice"><p class="q">¿La gente vota según cómo le fue a su bolsillo?</p><h2 id="h-bolsillo">No parece. Donde más cayó el ingreso, el gobierno no perdió más votos</h2><p class="lead">Cada punto es un departamento, que es cada parte en que se divide una provincia (en Buenos Aires, un partido). Si cada lugar votara según su bolsillo, la línea subiría. <b>Salió casi plana. Lo que parece pesar es cómo viene el país entero.</b></p></div>
+<figure><svg id="r-bolsillo" role="img" aria-label="Nube de departamentos: el cambio del ingreso casi no se asocia con el cambio del voto al oficialismo"></svg><figcaption class="hcap">Más a la izquierda, los lugares donde más cayó el ingreso entre 2019 y 2023. Más arriba, donde mejor le fue al partido que gobernaba. Todo comparado con el promedio.</figcaption></figure>
 <details class="sec"><summary><span class="abrir"><span class="a">Leer la explicación</span><span class="c">Cerrar</span></span></summary><div class="secb">
 <div class="concepto">
-<div><h3>Voto egotrópico</h3><p>También llamado "de bolsillo". Se vota según cómo le fue a uno. Si mi ingreso cae, castigo al gobierno.</p><p class="pred">Si fuera así, el oficialismo perdería más votos donde el ingreso cayó más.</p></div>
-<div><h3>Voto sociotrópico</h3><p>Se vota según cómo se evalúa la economía del país, aunque a uno no le haya ido tan mal.</p><p class="pred">Si fuera así, el oficialismo perdería cuando la economía general empeora, sin importar cuánto cayó el ingreso en cada lugar.</p></div>
+<div><h3>Votar con el bolsillo propio</h3><p>Cada uno vota según cómo le fue. Si gano menos, castigo al gobierno. En sociología se llama voto egotrópico.</p><p class="pred">Si fuera así, el gobierno perdería más votos en los lugares donde más cayó el ingreso.</p></div>
+<div><h3>Votar mirando al país</h3><p>Cada uno vota según cómo ve la economía de todos, aunque a uno no le haya ido tan mal. Se llama voto sociotrópico.</p><p class="pred">Si fuera así, el gobierno perdería cuando la economía del país empeora, sin importar cuánto cayó el ingreso en cada lugar.</p></div>
 </div>
 <div class="twocol"><div class="ant">
-<p><b>En 2023, los departamentos donde el ingreso cayó más no castigaron más al oficialismo.</b> La nube del gráfico es plana, con una correlación de 0,04, y lo mismo pasa en 2015 y en 2019.</p>
-<p><b>En cambio, el oficialismo perdió votos en las tres elecciones, y en las tres había caído el ingreso promedio del país</b> (9,1% hacia 2015, 4,8% hacia 2019 y 9,7% hacia 2023). La caída del salario real pesa como evaluación del rumbo general, no como cuenta propia. Es lo que encontraron Kinder y Kiewiet en Estados Unidos (1979 y 1981).</p>
-<p><b>Con personas pasa lo mismo.</b> En siete olas del Latinobarómetro en Argentina, entre 2011 y 2024 y con cuatro gobiernos, <b>la mirada sobre el país pesa dos veces y media lo que pesa la situación personal</b> a la hora de aprobar o no al gobierno.</p>
-<p><b>Es la explicación más consistente, no una prueba.</b> Los departamentos son lugares, no personas (es la falacia ecológica), tres elecciones son pocas y aprobar a un gobierno no es votarlo.</p>
-<p>Para 2027, el escenario principal supone un ingreso mediano real 2% por debajo de 2023. Si el voto es sociotrópico, importará menos esa cifra que cómo se perciba la economía del país en octubre de 2027.</p></div>
-<div><p class="sub">Cambio del ingreso real entre 2019 y 2023 y cambio del voto al oficialismo, por departamento. Ambos en puntos frente al promedio.</p>
+<p><b>En 2023, los lugares donde el ingreso cayó más no castigaron más al gobierno.</b> Hay un número que mide cuánto van juntas dos cosas, la correlación: 0 es nada y 1 es todo. Acá da 0,04. En 2015 y en 2019 pasó lo mismo.</p>
+<p><b>En cambio, los gobiernos perdieron votos las tres veces, y las tres veces había caído el ingreso promedio del país</b> (9,1% hacia 2015, 4,8% hacia 2019 y 9,7% hacia 2023). Parece que pesa más el rumbo general que la cuenta propia. Es lo que encontraron Kinder y Kiewiet en Estados Unidos (1979 y 1981).</p>
+<p><b>Cuando se le pregunta a la gente aparece lo mismo.</b> En siete encuestas del Latinobarómetro en la Argentina, entre 2011 y 2024 y con cuatro gobiernos, <b>cómo ve cada uno al país pesa dos veces y media lo que pesa su situación personal</b> a la hora de aprobar o no al gobierno.</p>
+<p><b>Es la explicación que mejor cierra, no una prueba.</b> Miramos lugares, no personas, y en un mismo lugar hay gente a la que le fue bien y gente a la que le fue mal. Confundir una cosa con la otra se llama falacia ecológica. Además, tres elecciones son pocas y aprobar a un gobierno no es votarlo.</p>
+<p>Para 2027 suponemos que el ingreso del hogar típico, descontada la inflación, queda 2% por debajo de 2023. Si se vota mirando al país, importará menos esa cifra que cómo se vea la economía en octubre de 2027.</p></div>
+<div><p class="sub">El mismo gráfico, con sus números. Pasá por un punto para ver qué lugar es, cuánto cambió su ingreso y cuánto cambió su voto, en puntos por encima o por debajo del promedio.</p>
 <div class="fig" id="bols"><svg role="img" aria-label="Cambio del ingreso y cambio del voto al oficialismo por departamento, 2023"></svg><div class="tip"></div></div>
-<p class="note">El ingreso por departamento es una estimación que combina la EPH con el censo. El voto compara a Unión por la Patria en el balotaje de 2023 con el Frente de Todos en 2019.</p></div></div>
+<p class="note">El ingreso de cada lugar es una estimación que combina el censo con la encuesta de hogares del INDEC (EPH). El voto compara lo que sacó Unión por la Patria en el balotaje de 2023 con lo que había sacado el Frente de Todos en 2019.</p></div></div>
 </div></details>
 </article>
 <article class="escena ancha" aria-labelledby="h-define">
-<div class="dice"><p class="q">¿Dónde se define?</p><h2 id="h-define">103 departamentos pasarían de Milei a Kicillof, y ocho provincias quedan entre 47% y 51%</h2><p class="lead">Cada escalón es una provincia, de la que menos votaría a Milei a la que más. <b>Las ocho más vivas quedan pegadas a la mitad, y ahí se define.</b></p></div>
-<figure><svg id="r-define" role="img" aria-label="Las 24 provincias ordenadas por su voto a Milei en 2027; ocho quedan entre 47% y 51%"></svg><figcaption class="hcap">% de votos para Milei en 2027, según el pronóstico. En rosa, las provincias que ganaría Kicillof. En violeta, las de Milei.</figcaption></figure>
+<div class="dice"><p class="q">¿Dónde se define?</p><h2 id="h-define">En ocho provincias que están casi empatadas</h2><p class="lead">Cada barra es una provincia, de la que menos votaría a Milei a la que más. <b>Las ocho de color más fuerte quedan pegadas a la mitad. Ahí, pocos votos cambian al ganador.</b></p></div>
+<figure><svg id="r-define" role="img" aria-label="Las 24 provincias ordenadas por su voto a Milei en 2027; ocho quedan entre 47% y 51%"></svg><figcaption class="hcap">De cada 100 votos, cuántos serían para Milei en 2027. En rosa, las provincias que ganaría Kicillof. En violeta, las que ganaría Milei.</figcaption></figure>
 <details class="sec"><summary><span class="abrir"><span class="a">Leer la explicación</span><span class="c">Cerrar</span></span></summary><div class="secb">
 <div class="twocol"><div class="ant">
-<p><b>Milei ganó en 351 de los 519 departamentos en 2023 y en 2027 ganaría en 248.</b> Los que conserva están, sobre todo, en Córdoba, Mendoza, San Luis, Santa Fe y Entre Ríos, donde en 2023 había sacado más de 60%, y en la Ciudad de Buenos Aires.</p>
-<p><b>Los otros 103 pasarían a Kicillof</b>, y ninguno hace el camino inverso. Ahí viven 5,2 millones de electores y Milei había ganado por poco, con una mediana de 53,1%. Hay al menos uno en cada provincia.</p>
-<p><b>La caída es más fuerte donde Milei había sacado más</b>, porque los oficialismos que arrancan muy arriba suelen bajar más. El departamento mediano pierde 5,8 puntos.</p>
-<p><b>En votos, la mayor diferencia está en la provincia de Buenos Aires</b>, donde baja de 49,4% a 44,6%. <b>El resultado queda en manos de ocho provincias que Milei había ganado</b> y que ahora están entre 47% y 51%. Son Misiones, La Pampa, Chubut, Catamarca, La Rioja, Río Negro, Santa Cruz y Corrientes.</p>
+<p><b>En 2023 Milei ganó en 351 de los 519 departamentos del país. En 2027 ganaría en 248.</b> Los que conserva están, sobre todo, en Córdoba, Mendoza, San Luis, Santa Fe y Entre Ríos, donde en 2023 había sacado más de 60%, y en la Ciudad de Buenos Aires.</p>
+<p><b>Los otros 103 pasarían a Kicillof</b>, y ninguno hace el camino inverso. Ahí pueden votar 5,2 millones de personas. Milei había ganado por poco: en la mitad de esos lugares sacó 53,1% o menos. Hay al menos uno en cada provincia.</p>
+<p><b>Milei baja más donde más había sacado.</b> Los gobiernos que arrancan muy arriba suelen bajar más. En el departamento típico baja 5,8 puntos.</p>
+<p><b>Donde más votos se mueven es en la provincia de Buenos Aires</b>, donde baja de 49,4% a 44,6%. <b>El resultado queda en manos de ocho provincias que Milei había ganado</b> y que ahora están entre 47% y 51%. Son Misiones, La Pampa, Chubut, Catamarca, La Rioja, Río Negro, Santa Cruz y Corrientes.</p>
 <a class="irtab" href="#tablero" data-ir="cambios">Ver quiénes cambian de lado ↓</a></div>
 <div><p class="sub">Departamentos que pasarían de Milei a Kicillof, en las provincias que tienen más.</p>
 <div class="bars" id="flipProv"></div></div></div>
@@ -329,18 +329,19 @@ details.sec[open]>.secb{transition:opacity .22s var(--sale),transform .22s var(-
 </div></section>
 
 <section class="db" id="tablero" aria-label="Tablero">
-<div class="top" id="dbtop"><div class="row1"><div class="dbt">El tablero<span>Todo el país o una provincia, en una pantalla. Mové los controles.</span></div></div>
+<div class="top" id="dbtop"><div class="row1"><div class="dbt">El tablero<span>Elegí una provincia y mirá qué pasaría ahí.</span></div></div>
 <nav class="tl" aria-label="Pestañas del tablero"><a href="#tablero" data-v="mapa">Mapa</a><a href="#tablero" data-v="cambios">Quiénes cambian de lado</a><a href="#tablero" data-v="prov">Provincias</a></nav></div>
 
 <section class="vista" id="v-mapa" aria-label="Mapa"><div class="grid L-ma">
  <div class="slot" id="slot-mapa"><div class="ctl" id="ctl">
   <h3><label for="lugar" style="all:unset">Lugar</label></h3><select id="lugar"><option value="">Todo el país</option></select>
   <div class="pais"><h3 id="paisH"></h3><div class="pbar"><span class="mi" id="pbMi"></span><span class="ki" id="pbKi"></span></div><div class="plab"><span>Milei</span><span>Kicillof</span></div></div>
-  <div data-solo="mapa"><h3>Mostrar</h3><div class="seg" id="segMapa" role="group" aria-label="Qué mostrar en el mapa"><button type="button" data-m="m27" aria-pressed="true">2027</button><button type="button" data-m="m23" aria-pressed="false">2023 real</button><button type="button" data-m="dif" aria-pressed="false">Cambio</button></div>
+  <div data-solo="mapa"><h3>Mostrar</h3><div class="seg col" id="segMapa" role="group" aria-label="Qué mostrar en el mapa"><button type="button" data-m="m27" aria-pressed="true">2027, el pronóstico</button><button type="button" data-m="m23" aria-pressed="false">2023, lo que pasó</button><button type="button" data-m="dif" aria-pressed="false">Cuánto cambia</button></div>
    <h3 style="margin-top:14px">Referencias</h3><div class="scale" id="escala"></div></div>
-  <div data-solo="cambios"><h3>Medir por</h3><div class="seg" id="segSk" role="group" aria-label="Unidad del gráfico"><button type="button" data-m="el" aria-pressed="true">Electores</button><button type="button" data-m="n" aria-pressed="false">Departamentos</button></div>
+  <div data-solo="cambios"><h3>Contar</h3><div class="seg" id="segSk" role="group" aria-label="Unidad del gráfico"><button type="button" data-m="el" aria-pressed="true">Votantes</button><button type="button" data-m="n" aria-pressed="false">Departamentos</button></div>
    <h3 style="margin-top:14px">Referencias</h3><div class="clave"><span><i style="background:var(--mi);opacity:.55"></i>Sigue ganando Milei</span><span><i style="background:var(--ki);opacity:.55"></i>Sigue ganando el peronismo</span><span><i style="background:linear-gradient(90deg,var(--mi),var(--ki))"></i>Pasaría de Milei a Kicillof</span></div></div>
-  <div data-solo="prov"><h3>Referencias</h3><div class="clave"><span><i style="width:12px;height:12px;border-radius:50%;border:2px solid #F5F3F0"></i>2023, resultado real</span><span><i style="width:12px;height:12px;border-radius:50%;background:var(--mi)"></i>2027, ganaría Milei</span><span><i style="width:12px;height:12px;border-radius:50%;background:var(--ki)"></i>2027, ganaría Kicillof</span></div></div>
+  <div data-solo="prov"><h3>Referencias</h3><div class="clave"><span><i style="width:12px;height:12px;border-radius:50%;border:2px solid #F5F3F0"></i>2023, lo que pasó</span><span><i style="width:12px;height:12px;border-radius:50%;background:var(--mi)"></i>2027, ganaría Milei</span><span><i style="width:12px;height:12px;border-radius:50%;background:var(--ki)"></i>2027, ganaría Kicillof</span></div></div>
+  <p class="pt que" data-solo="mapa">Un departamento es cada parte en que se divide una provincia. En Buenos Aires se llama partido y en la Ciudad, comuna.</p>
   <p class="pt fuente" id="fuente"></p></div></div>
  <div class="kpis" aria-live="polite"><div class="kpi"><h3 id="m1h"></h3><div class="v" id="m1">–</div><div class="c" id="m1c"></div></div><div class="kpi"><h3 id="m2h"></h3><div class="v" id="m2">–</div><div class="c" id="m2c"></div></div><div class="kpi"><h3 id="m3h"></h3><div class="v" id="m3">–</div><div class="c" id="m3c"></div></div><div class="kpi"><h3 id="m4h"></h3><div class="v" id="m4">–</div><div class="c" id="m4c"></div></div></div>
  <div class="card"><h2 id="tMapa"></h2><p class="cap" id="subMapa"></p><div class="fill"><div class="fig mapc" id="mapa"><svg role="img" aria-label="Mapa por departamento del voto a Milei"></svg><div class="tip"></div></div></div></div>
@@ -356,17 +357,17 @@ details.sec[open]>.secb{transition:opacity .22s var(--sale),transform .22s var(-
 <section class="vista" id="v-prov" aria-label="Provincias" hidden><div class="grid L-pr">
  <div class="slot" id="slot-prov"></div>
  <div class="kpis" aria-live="polite"><div class="kpi"><h3 id="p1h"></h3><div class="v" id="p1">–</div><div class="c" id="p1c"></div></div><div class="kpi"><h3 id="p2h"></h3><div class="v" id="p2">–</div><div class="c" id="p2c"></div></div><div class="kpi"><h3 id="p3h"></h3><div class="v" id="p3">–</div><div class="c" id="p3c"></div></div><div class="kpi"><h3 id="p4h"></h3><div class="v" id="p4">–</div><div class="c" id="p4c"></div></div></div>
- <div class="card"><h2>Milei baja en las 24 provincias, pero ganaría en 12</h2><p class="cap">% de votos para Milei en el balotaje, 2023 y 2027. A la derecha de la línea, gana Milei. Tocá una provincia.</p><div class="fill"><div class="fig tall" id="prov"><svg role="img" aria-label="Voto a Milei por provincia, 2023 y pronóstico 2027"></svg><div class="tip"></div></div></div></div>
- <div class="card"><h2>La pelea se define en ocho provincias</h2><p class="cap">Quedan entre 47% y 51%. En todas había ganado Milei en 2023.</p><div class="filo" id="filo"></div>
+ <div class="card"><h2>Milei baja en las 24 provincias, pero ganaría en 12</h2><p class="cap">De cada 100 votos, cuántos son para Milei. El círculo vacío es 2023 y el lleno, 2027. A la derecha de la línea punteada gana Milei.</p><div class="fill"><div class="fig tall" id="prov"><svg role="img" aria-label="Voto a Milei por provincia, 2023 y pronóstico 2027"></svg><div class="tip"></div></div></div></div>
+ <div class="card"><h2>La pelea se define en ocho provincias</h2><p class="cap">Milei sacaría entre 47% y 51%. En 2023 había ganado en todas.</p><div class="filo" id="filo"></div>
   <p class="pie">Las que ganaría Kicillof con más margen son Santiago del Estero (70%) y Formosa (60%), donde Massa ya había ganado.</p></div>
 </div></section>
 </section>
 
-<section class="band metodo"><div class="wrap"><p>¿Cómo se hizo? Fuentes, modelo, validación y límites.</p><a class="irtab" href="https://github.com/diego-t-araujo/posdata/blob/main/informes/metodologia-balotaje-2027.md">Ver la metodología en GitHub →</a></div></section>
+<section class="band metodo"><div class="wrap"><p>¿Querés saber cómo se hizo? Acá están las fuentes, las cuentas y los límites.</p><a class="irtab" href="https://github.com/diego-t-araujo/posdata/blob/main/informes/metodologia-balotaje-2027.md">Ver la metodología →</a></div></section>
 
 <footer class="band ps"><div class="wrap"><div class="pd"><div><div class="pdl">P.D.</div><div class="fig2">50,1</div>
 <p class="pdh">Lo que pronostica nuestro modelo no es una derrota de Milei, sino el fin de su ventaja.</p>
-<p class="pdt">En 2023 le sacó once puntos a Massa. Si cada departamento repite lo que hizo en las últimas tres elecciones, llega al balotaje empatado: 50,1% contra 49,9%. La pelea se define en el conurbano y en ocho provincias que hoy quedan entre 47% y 51%.</p></div>
+<p class="pdt">En 2023 le sacó once puntos a Massa. Si cada lugar se comporta como en las últimas tres elecciones, en 2027 llega empatado: 50,1% contra 49,9%. La pelea se define en el conurbano y en ocho provincias donde la diferencia es mínima.</p></div>
 <figure class="pdn" aria-hidden="true"><div class="logo"><span class="pk">P</span>os<span class="pk">d</span>ata<span class="dp"></span></div><figcaption>Ah, y una cosa más: el dato.</figcaption></figure></div></div></footer>
 <script src="../assets/puntos.js"></script><script src="../assets/figuras.js"></script><script src="../assets/informe.js"></script><script src="../assets/recorrido.js"></script>
 <script type="application/json" id="data">
@@ -432,7 +433,7 @@ function mapa(id,paths,H,W,acerca){
     encuadrar([x0-pad,y0-pad,w+2*pad,h+2*pad])};
   sv.addEventListener('pointermove',ev=>{const p=ev.target.closest('path');if(!p){tip.style.display='none';return}
     const r=P[p.dataset.c],b=box.getBoundingClientRect();
-    const html=r?`<b>${r[0]} · ${r[1]}</b><div>Milei 2023: ${nf(r[3],1)}%</div><div>Milei 2027: ${nf(r[4],1)}% (${sg(r[4]-r[3])})</div><div style="color:var(--ink2)">${nf(r[2])} electores</div>${flip(r)?'<div><b style="display:inline">Pasaría a Kicillof</b></div>':''}`
+    const html=r?`<b>${r[0]} · ${r[1]}</b><div>Milei 2023: ${nf(r[3],1)}%</div><div>Milei 2027: ${nf(r[4],1)}% (${sg(r[4]-r[3])})</div><div style="color:var(--ink2)">${nf(r[2])} votantes</div>${flip(r)?'<div><b style="display:inline">Pasaría a Kicillof</b></div>':''}`
       :p.dataset.c==='94999'?'<b>Islas Malvinas</b><div style="color:var(--ink2)">sin dato electoral</div>'
       :'<b>Sin dato</b><div style="color:var(--ink2)">datos incompletos en alguna elección</div>';
     tipAt(box,tip,html,ev.clientX-b.left,ev.clientY-b.top)});
@@ -451,8 +452,8 @@ const pintores=[mapa('mapa',G.main,G.H,420,true)];
   if(corta)filas.push({n:`${cosa[1]} ${resto.length}`,x:resto.reduce((t,o)=>t+o.x,0),otros:true});
   const la=n=>n.replace(/^Comuna/,'la Comuna'),M=T.filter(o=>o.x>0)[0],K=T.filter(o=>o.x<0)[0],gana=q.m27>50?['Milei',M]:['Kicillof',K],gano=q.m23>50?['Milei',M]:['Massa',K];
   $('tPeso').textContent=lugar?(modo==='dif'?(K?`Milei pierde más ventaja en ${la(K.n)}`:'Milei no pierde ventaja en ningún lugar'):modo==='m27'?`${gana[0]} saca más ventaja en ${la(gana[1].n)}`:`${gano[0]} sacó más ventaja en ${la(gano[1].n)}`)
-   :{m27:'Córdoba, Mendoza y Santa Fe compensan la ventaja de Kicillof en Buenos Aires',m23:'Córdoba y Santa Fe le dieron a Milei más de la mitad de su ventaja',dif:'Casi un tercio de la ventaja que pierde Milei está en la provincia de Buenos Aires'}[modo];
-  $('subPeso').textContent=(modo==='dif'?`Cuántos puntos de ventaja pierde o gana Milei por cada ${cosa[0]} en el resultado ${lugar?'de '+lugar:'del país'}.`:`Cuántos puntos suma cada ${cosa[0]} en el resultado ${lugar?'de '+lugar:'del país'}. Cuenta cómo vota y cuántos electores tiene.`);
+   :{m27:'La ventaja de Milei en Córdoba, Mendoza y Santa Fe compensa la de Kicillof en Buenos Aires',m23:'Córdoba y Santa Fe le dieron a Milei más de la mitad de su ventaja',dif:'Casi un tercio de la ventaja que pierde Milei está en la provincia de Buenos Aires'}[modo];
+  $('subPeso').textContent=(modo==='dif'?`Cuántos puntos de ventaja pierde o gana Milei por cada ${cosa[0]} en el resultado ${lugar?'de '+lugar:'del país'}.`:`Cuántos puntos suma cada ${cosa[0]} en el resultado ${lugar?'de '+lugar:'del país'}. Pesa cómo vota y cuánta gente vota ahí.`);
   const r1=v=>Math.round(v*10)/10,f27=r1(2*r1(q.m27)-100),f23=r1(2*r1(q.m23)-100),por=(v,g,p)=>v===0?'empatan':`${v>0?'Milei':riv} ${g} por ${nf(Math.abs(v),1)} ${p}`;
   $('pePeso').textContent=modo==='dif'?`Todo sumado, la diferencia de Milei pasa de ${nf(f23,1)} a ${nf(f27,1)} puntos.`:`Todo sumado, ${por(modo==='m27'?f27:f23,modo==='m27'?'gana':'ganó','puntos')}.`;
   const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;
@@ -469,27 +470,27 @@ const pintores=[mapa('mapa',G.main,G.H,420,true)];
  let ult=null;const fuera=()=>{tip.style.display='none';if(ult!==null){ult=null;marcar(null);sv.querySelectorAll('.fd').forEach(f=>f.setAttribute('fill','transparent'))}};
  sv.addEventListener('pointermove',ev=>{const g=ev.target.closest('g[data-i]'),o=g&&filas[+g.dataset.i];if(!o||o.otros)return fuera();
   if(ult!==o){fuera();ult=o;marcar(o);g.querySelector('.fd').setAttribute('fill',css('--sel'))}
-  const b=box.getBoundingClientRect();tipAt(box,tip,`<b>${o.n}</b><div>Milei 2023: ${nf(o.a,1)}%</div><div>Milei 2027: ${nf(o.b,1)}%</div><div style="color:var(--ink2)">${nf(o.el)} electores</div>`,ev.clientX-b.left,ev.clientY-b.top)});
+  const b=box.getBoundingClientRect();tipAt(box,tip,`<b>${o.n}</b><div>Milei 2023: ${nf(o.a,1)}%</div><div>Milei 2027: ${nf(o.b,1)}%</div><div style="color:var(--ink2)">${nf(o.el)} votantes</div>`,ev.clientX-b.left,ev.clientY-b.top)});
  sv.addEventListener('pointerleave',fuera);
  sv.addEventListener('click',ev=>{const g=ev.target.closest('g[data-i]'),o=g&&filas[+g.dataset.i];if(!o||o.otros||lugar)return;fuera();elegir(o.n)});
  pintores.push(dibujar);new ResizeObserver(dibujar).observe(sv);}
 const escala=()=>{const k=modo==='dif'?'d':'m';
   $('escala').innerHTML=`<span>${modo==='dif'?'Cambio de Milei, en puntos':'% de votos para Milei'}</span><span class="bar">${BINS[k].map((b,i)=>`<i style="background:var(${b[1]})" title="${LAB[k][i]}"></i>`).join('')}</span><span class="ext">${modo==='dif'?`<span>${LAB.d[0]}</span><span>${LAB.d[4]}</span>`:'<span>Kicillof</span><span>50</span><span>Milei</span>'.replace('Kicillof',modo==='m23'?'Massa':'Kicillof')}</span>${modo!=='m23'?'<span class="flipkey"><b></b>Pasaría de Milei a Kicillof</span>':''}<span class="flipkey"><b style="border:0;background:var(--na)"></b>Sin dato</span>`;
   const q=cuentas(),en=lugar?`En ${lugar}, `:'';
-  $('tMapa').textContent=modo==='m27'?(lugar?`${en}Milei ganaría en ${q.g27} de ${dep(q.n)}`:'Milei conserva el centro del país y Cuyo; Kicillof gana la provincia de Buenos Aires, el noreste y casi todo el noroeste')
+  $('tMapa').textContent=modo==='m27'?(lugar?`${en}Milei ganaría en ${q.g27} de ${dep(q.n)}`:'Milei seguiría ganando en el centro del país y Cuyo. Kicillof, en Buenos Aires, el noreste y casi todo el noroeste')
     :modo==='m23'?`${lugar?en+'Milei':'Milei'} ganó en ${q.g23} de ${dep(q.n)} en 2023`
-    :lugar?`${en}Milei pasaría de ${nf(q.m23,1)}% a ${nf(q.m27,1)}%`:'El modelo le resta votos a Milei casi en todas partes';
-  $('subMapa').textContent=(modo==='m27'?'% de votos para Milei en el balotaje 2027, según el pronóstico. Con borde oscuro, los departamentos que pasarían a Kicillof.'
-    :modo==='m23'?'% de votos para Milei en el balotaje de 2023, resultado real.'
-    :'Pronóstico de 2027 menos resultado de 2023, en puntos. Con borde oscuro, los departamentos que pasarían a Kicillof.')+(lugar?' Tocá la provincia para volver al país.':' Tocá una provincia para acercarte.');
+    :lugar?`${en}Milei pasaría de ${nf(q.m23,1)}% a ${nf(q.m27,1)}%`:'Milei bajaría casi en todas partes';
+  $('subMapa').textContent=(modo==='m27'?'Más violeta, más votos para Milei. Más rosa, más para Kicillof. Con borde oscuro, los departamentos que cambiarían de ganador.'
+    :modo==='m23'?'Lo que pasó en el balotaje de 2023. Más violeta, más votos para Milei. Más rosa, más para Massa.'
+    :'Cuántos puntos sube o baja Milei entre 2023 y 2027. Con borde oscuro, los departamentos que pasarían a Kicillof.')+(lugar?' Tocá la provincia para volver al país.':' Tocá una provincia para acercarte.');
   const e=gente(q.elF);
   const d=lugar||'el país',real=modo==='m23';
   if(real)kpi('m1','Departamentos donde ganó Massa',un(q.n-q.g23,'de '+q.n),`Milei ganó en ${q.g23}`);
   else kpi('m1','Departamentos donde ganaría Kicillof',un(q.n-q.g27,'de '+q.n),`Milei, en ${q.g27}, y en 2023 en ${q.g23}`);
   if(real)kpi('m2',`Voto a Milei en ${d}, 2023`,nf(q.m23,1)+'%',`${nf(q.m27,1)}% en 2027, según el modelo`);
   else kpi('m2',`Voto a Milei en ${d}, 2027`,nf(q.m27,1)+'%',`${nf(q.m23,1)}% en 2023`);
-  kpi('m3','Pasarían de Milei a Kicillof',nf(q.F.length),`${e.filter(Boolean).join(' ')}${e[1]==='millones'?' de':''} electores`);
-  kpi('m4','Cambio de Milei en el departamento mediano',un(sg(q.med),'puntos'),'2027 frente a 2023')};
+  kpi('m3','Pasarían de Milei a Kicillof',nf(q.F.length),`departamentos, con ${e.filter(Boolean).join(' ')}${e[1]==='millones'?' de':''} votantes`);
+  kpi('m4','Cuánto cambia Milei en un departamento típico',un(sg(q.med),'puntos'),'2027 frente a 2023')};
 const pintar=()=>{escala();pintores.forEach(f=>f())};
 $('segMapa').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;modo=b.dataset.m;
   [...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));pintar()};
@@ -502,10 +503,10 @@ redibujar.push(pintar);vivo($('mapa'),pintar);
      const x=q.R.filter(r=>(r[3]>50)==a&&(r[4]>50)==b);if(x.length)F.push({de,a:a27,n:x.length,el:x.reduce((t,r)=>t+r[2],0)})}));
    const e=gente(q.elF),nF=q.F.length,vuelta=q.R.filter(r=>r[3]<=50&&r[4]>50).length;
    $('tSk').textContent=lugar?`En ${lugar}, ${dep(nF)} ${nF===1?'pasaría':'pasarían'} de Milei a Kicillof`:'103 departamentos donde ganó Milei en 2023 pasarían a Kicillof, y ninguno hace el camino inverso';
-   $('subSk').textContent=`Cada franja junta departamentos, no votantes, según quién ganó en 2023 y quién ganaría en 2027. El ancho es la cantidad de ${u==='el'?'electores que viven ahí':'departamentos'}.`;
+   $('subSk').textContent=`Cada franja junta departamentos, no votantes, según quién ganó en 2023 y quién ganaría en 2027. Cuanto más ancha, más ${u==='el'?'votantes viven ahí':'departamentos junta'}.`;
    kpi('c1','Pasarían de Milei a Kicillof',un(nf(nF),nF===1?'departamento':'departamentos'),vuelta?`y ${vuelta} al revés`:'ninguno al revés');
-   kpi('c3','Electores que viven en ellos',un(...e),`el ${nf(q.elF/q.el*100,1)}% del padrón ${lugar?'provincial':'del país'}`);
-   kpi('c4','Milei en 2023, en el mediano del grupo',nF?nf(q.f23,1)+'%':'–',nF?`en 2027 bajaría a ${nf(q.f27,1)}%`:'');
+   kpi('c3','Votantes que viven ahí',un(...e),`el ${nf(q.elF/q.el*100,1)}% del padrón ${lugar?'provincial':'del país'}`);
+   kpi('c4','Lo que sacó Milei en 2023 en el típico de ese grupo',nF?nf(q.f23,1)+'%':'–',nF?`en 2027 bajaría a ${nf(q.f27,1)}%`:'');
    kpi('c2','Milei seguiría ganando en',un(nf(q.g27),q.g27===1?'departamento':'departamentos'),q.g23===1?'del único que ganó en 2023':`de los ${q.g23} que ganó en 2023`);
    const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;const narrow=W<560;
    const nw=14,gap=26,m={t:28,b:24,l:narrow?62:150,r:narrow?66:150};
@@ -515,7 +516,7 @@ redibujar.push(pintar);vivo($('mapa'),pintar);
    const nodos=(lista,lado)=>{let y=m.t;return lista.map(n=>{const v=F.filter(f=>f[lado]===n).reduce((a,f)=>a+f[u],0);const o={n,v,y,h:v*k};if(v)y+=v*k+gap;return o}).filter(o=>o.v)};
    const L=nodos(izq,'de'),R=nodos(der,'a');const x0=m.l,x1=W-m.r;
    const oy={};L.forEach(n=>oy['L'+n.n]=n.y);R.forEach(n=>oy['R'+n.n]=n.y);
-   let g=`<defs><linearGradient id="skG" gradientUnits="userSpaceOnUse" x1="${x0+nw}" x2="${x1-nw}" y1="0" y2="0"><stop offset="0" stop-color="${MILEI}"/><stop offset="1" stop-color="${KICILLOF}"/></linearGradient></defs><text x="${x0+nw/2}" y="14" text-anchor="middle" font-size="12" fill="${css('--mute')}">2023 (real)</text><text x="${x1-nw/2}" y="14" text-anchor="middle" font-size="12" fill="${css('--mute')}">2027 (pronóstico)</text>`;
+   let g=`<defs><linearGradient id="skG" gradientUnits="userSpaceOnUse" x1="${x0+nw}" x2="${x1-nw}" y1="0" y2="0"><stop offset="0" stop-color="${MILEI}"/><stop offset="1" stop-color="${KICILLOF}"/></linearGradient></defs><text x="${x0+nw/2}" y="14" text-anchor="middle" font-size="12" fill="${css('--mute')}">2023 (lo que pasó)</text><text x="${x1-nw/2}" y="14" text-anchor="middle" font-size="12" fill="${css('--mute')}">2027 (pronóstico)</text>`;
    const orden=[...F].sort((a,b)=>(a.de===b.de?der.indexOf(a.a)-der.indexOf(b.a):izq.indexOf(a.de)-izq.indexOf(b.de)));
    const cintas=orden.map(f=>{const h=f[u]*k,ya=oy['L'+f.de],yb=oy['R'+f.a];oy['L'+f.de]+=h;oy['R'+f.a]+=h;return {f,h,ya,yb}});
    cintas.forEach((c,i)=>{const xa=x0+nw,xb=x1-nw,xm=(xa+xb)/2,hot=c.f.de!==c.f.a&&c.f.de==='Milei';
@@ -524,11 +525,11 @@ redibujar.push(pintar);vivo($('mapa'),pintar);
      if(c.h>22)g+=`<text x="${xm}" y="${(c.ya+c.yb)/2+c.h/2+4}" text-anchor="middle" font-size="12" font-weight="600" fill="${css('--ink')}" pointer-events="none">${u==='el'?mill(c.f.el):c.f.n}</text>`});
    const nodo=(n,x,lado)=>{g+=`<rect x="${x}" y="${n.y}" width="${nw}" height="${Math.max(n.h,1)}" rx="2" fill="${css(col[n.n])}"/>`;
      const tx=lado==='L'?x-8:x+nw+8,an=lado==='L'?'end':'start';
-     g+=`<text x="${tx}" y="${n.y+n.h/2-2}" text-anchor="${an}" font-size="13" font-weight="600" fill="${css('--ink')}">${n.n}</text><text x="${tx}" y="${n.y+n.h/2+14}" text-anchor="${an}" font-size="12" fill="${css('--ink2')}">${u==='el'?mill(n.v)+(narrow?'':' electores'):n.v+(narrow?'':' deptos.')}</text>`};
+     g+=`<text x="${tx}" y="${n.y+n.h/2-2}" text-anchor="${an}" font-size="13" font-weight="600" fill="${css('--ink')}">${n.n}</text><text x="${tx}" y="${n.y+n.h/2+14}" text-anchor="${an}" font-size="12" fill="${css('--ink2')}">${u==='el'?mill(n.v)+(narrow?'':' votantes'):n.v+(narrow?'':' deptos.')}</text>`};
    L.forEach(n=>nodo(n,x0,'L'));R.forEach(n=>nodo(n,x1-nw,'R'));
    sv.innerHTML=g;
    sv.onpointermove=ev=>{const p=ev.target.closest('path[data-i]');if(!p){tip.style.display='none';return}const c=cintas[+p.dataset.i],b=box.getBoundingClientRect();
-     tipAt(box,tip,`<b>${c.f.de} en 2023 → ${c.f.a} en 2027</b><div>${c.f.n} departamentos</div><div>${nf(c.f.el)} electores</div>`,ev.clientX-b.left,ev.clientY-b.top)};
+     tipAt(box,tip,`<b>${c.f.de} en 2023 → ${c.f.a} en 2027</b><div>${c.f.n} departamentos</div><div>${nf(c.f.el)} votantes</div>`,ev.clientX-b.left,ev.clientY-b.top)};
    sv.onpointerleave=()=>tip.style.display='none'};
  document.getElementById('segSk').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;u=b.dataset.m;[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
  redibujar.push(draw);vivo(sv,draw);}
@@ -540,7 +541,7 @@ redibujar.push(pintar);vivo($('mapa'),pintar);
    if(lugar){const e=gente(q.el);
      kpi('p1',`Kicillof en ${lugar}, 2027`,nf(100-q.m27,1)+'%',`Massa, ${nf(100-q.m23,1)}% en 2023`);
      kpi('p2',`Milei en ${lugar}, 2027`,nf(q.m27,1)+'%',`${nf(q.m23,1)}% en 2023`);
-     kpi('p3','Peso en el padrón',nf(q.el/D.pais.el*100,1)+'%',`${e.filter(Boolean).join(' ')}${e[1]==='millones'?' de':''} electores`);
+     kpi('p3','De los votantes del país, viven ahí',nf(q.el/D.pais.el*100,1)+'%',`${e.filter(Boolean).join(' ')}${e[1]==='millones'?' de':''} votantes`);
      kpi('p4','Cambio de Milei',un(sg(resta(q)),'puntos'),`en el país, ${sg(resta(D.pais))}`)}
    else{
      kpi('p1','Provincias donde ganaría Kicillof',un(T.filter(r=>r[2]<=50).length,'de 24'),'con más margen, Santiago del Estero');
@@ -560,7 +561,7 @@ redibujar.push(pintar);vivo($('mapa'),pintar);
      const izq=r[2]<r[1]&&X(r[2])-48>m.l;g+=`<text x="${izq?X(r[2])-12:X(Math.max(r[1],r[2]))+12}" y="${y+4}" text-anchor="${izq?'end':'start'}" font-size="12" fill="${css('--ink2')}" stroke="${r[0]===lugar?css('--sel'):css('--bg')}" stroke-width="4" paint-order="stroke">${nf(r[2],1)}</text></g>`});
    sv.innerHTML=g;
    sv.onpointermove=ev=>{const gg=ev.target.closest('g[data-i]');if(!gg){tip.style.display='none';return}const r=rows[+gg.dataset.i],b=box.getBoundingClientRect();
-     tipAt(box,tip,`<b>${r[0]}</b><div>Milei 2023: ${nf(r[1],1)}%</div><div>Milei 2027: ${nf(r[2],1)}% (${sg(r[2]-r[1])})</div><div style="color:var(--ink2)">${r[4]} deptos. · ${nf(r[3])} electores</div>`,ev.clientX-b.left,ev.clientY-b.top)};
+     tipAt(box,tip,`<b>${r[0]}</b><div>Milei 2023: ${nf(r[1],1)}%</div><div>Milei 2027: ${nf(r[2],1)}% (${sg(r[2]-r[1])})</div><div style="color:var(--ink2)">${r[4]} deptos. · ${nf(r[3])} votantes</div>`,ev.clientX-b.left,ev.clientY-b.top)};
    sv.onpointerleave=()=>tip.style.display='none'};
  sv.style.cursor='pointer';sv.onclick=ev=>{const x=ev.target.closest('g[data-i]');if(x){const n=rows[+x.dataset.i][0];elegir(n===lugar?'':n)}};
  redibujar.push(draw);vivo(sv,draw);}
@@ -576,7 +577,7 @@ redibujar.push(pintar);vivo($('mapa'),pintar);
    [-15,-10,-5,0,5,10,15,20].forEach(v=>{g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}" stroke="${css(v?'--rule':'--ink2')}" ${v?'':'stroke-dasharray="3 3"'}/><text x="${X(v)}" y="${H-m.b+16}" text-anchor="middle" font-size="12" fill="${css('--mute')}">${v>0?'+':''}${nf(v)}</text>`});
    [-20,-10,0,10,20].forEach(v=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css(v?'--rule':'--ink2')}" ${v?'':'stroke-dasharray="3 3"'}/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="${css('--mute')}">${v>0?'+':''}${nf(v)}</text>`});
    g+=`<text x="${X(xl)}" y="${H-6}" font-size="12" fill="${css('--ink2')}">← el ingreso cayó más</text><text x="${X(xh)}" y="${H-6}" text-anchor="end" font-size="12" fill="${css('--ink2')}">cayó menos →</text>`;
-   g+=`<text x="${m.l+6}" y="${m.t+12}" font-size="12" fill="${css('--ink2')}">el oficialismo ganó más ↑</text><text x="${m.l+6}" y="${Y(yl)-6}" font-size="12" fill="${css('--ink2')}">perdió más ↓</text>`;
+   g+=`<text x="${m.l+6}" y="${m.t+12}" font-size="12" fill="${css('--ink2')}">al gobierno le fue mejor ↑</text><text x="${m.l+6}" y="${Y(yl)-6}" font-size="12" fill="${css('--ink2')}">le fue peor ↓</text>`;
    pts.forEach((p,i)=>{g+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="3.2" fill="${css('--s2')}" fill-opacity=".35" stroke="${css('--bg')}" stroke-width="1"/>`});
    g+=`<line x1="${X(xl)}" y1="${Y(b0+b1*xl)}" x2="${X(xh)}" y2="${Y(b0+b1*xh)}" stroke="${css('--ink')}" stroke-width="2.5"/>`;
    g+=`<text x="${X(xh)-4}" y="${Y(b0+b1*xh)-10}" text-anchor="end" font-size="12" font-weight="600" fill="${css('--ink')}">tendencia: casi plana</text>`;
@@ -584,7 +585,7 @@ redibujar.push(pintar);vivo($('mapa'),pintar);
    sv.onpointermove=ev=>{const bb=box.getBoundingClientRect(),x=ev.clientX-bb.left,y=ev.clientY-bb.top;let best=null,bd=144;
      pts.forEach(p=>{const d=(X(p.x)-x)**2+(Y(p.y)-y)**2;if(d<bd){bd=d;best=p}});
      if(!best){tip.style.display='none';return}const r=best.r;
-     tipAt(box,tip,`<b>${r[0]} · ${r[1]}</b><div>Ingreso: ${sg(r[7])} puntos frente al promedio</div><div>Voto al oficialismo: ${sg(r[8])} puntos frente al promedio</div>`,x,y)};
+     tipAt(box,tip,`<b>${r[0]} · ${r[1]}</b><div>Ingreso: ${sg(r[7])} puntos frente al promedio</div><div>Voto al gobierno: ${sg(r[8])} puntos frente al promedio</div>`,x,y)};
    sv.onpointerleave=()=>tip.style.display='none'};
  vivo(sv,draw);}
 /* 5. predicción vs. resultado 2023 */
@@ -596,8 +597,8 @@ redibujar.push(pintar);vivo($('mapa'),pintar);
    const w=Math.min(W-m.l-m.r,H-m.t-m.b),X=v=>m.l+(v-lo)/(hi-lo)*w,Y=v=>m.t+(hi-v)/(hi-lo)*w;
    let g='';[0,15,30,45,60,75,90].forEach(v=>{g+=`<line x1="${X(lo)}" x2="${X(hi)}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css('--rule')}"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="${css('--mute')}">${v}</text><text x="${X(v)}" y="${Y(lo)+18}" text-anchor="middle" font-size="12" fill="${css('--mute')}">${v}</text>`});
    g+=`<line x1="${X(lo)}" y1="${Y(lo)}" x2="${X(hi)}" y2="${Y(hi)}" stroke="${css('--ink2')}" stroke-dasharray="3 3"/>`;
-   g+=`<text x="${X(lo)+w/2}" y="${Y(lo)+36}" text-anchor="middle" font-size="12" fill="${css('--ink2')}">Predicción para Massa (%)</text>`;
-   g+=`<text transform="translate(12,${Y(hi/2)}) rotate(-90)" text-anchor="middle" font-size="12" fill="${css('--ink2')}">Resultado real (%)</text>`;
+   g+=`<text x="${X(lo)+w/2}" y="${Y(lo)+36}" text-anchor="middle" font-size="12" fill="${css('--ink2')}">Lo que calculó el modelo para Massa (%)</text>`;
+   g+=`<text transform="translate(12,${Y(hi/2)}) rotate(-90)" text-anchor="middle" font-size="12" fill="${css('--ink2')}">Lo que sacó (%)</text>`;
    pts.forEach((p,i)=>{g+=`<circle data-i="${i}" cx="${X(p.x)}" cy="${Y(p.y)}" r="${p.hot?4:3.2}" fill="${css(p.hot?'--pk':'--s2')}" fill-opacity="${p.hot?.9:.35}" stroke="${css('--bg')}" stroke-width="1"/>`});
    const lx=X(lo)+w+16;if(W-lx>150){g+=`<circle cx="${lx+5}" cy="${m.t+10}" r="4" fill="${css('--pk')}"/><text x="${lx+16}" y="${m.t+14}" font-size="12" fill="${css('--ink')}">Provincias donde el</text><text x="${lx+16}" y="${m.t+30}" font-size="12" fill="${css('--ink')}">peronismo perdió la</text><text x="${lx+16}" y="${m.t+46}" font-size="12" fill="${css('--ink')}">gobernación en 2023</text>`;
      g+=`<circle cx="${lx+5}" cy="${m.t+70}" r="3.2" fill="${css('--s2')}" fill-opacity=".35"/><text x="${lx+16}" y="${m.t+74}" font-size="12" fill="${css('--ink')}">Resto</text>`;
@@ -606,16 +607,16 @@ redibujar.push(pintar);vivo($('mapa'),pintar);
    sv.onpointermove=ev=>{const b=box.getBoundingClientRect(),x=ev.clientX-b.left,y=ev.clientY-b.top;let best=null,bd=144;
      pts.forEach(p=>{const d=(X(p.x)-x)**2+(Y(p.y)-y)**2;if(d<bd){bd=d;best=p}});
      if(!best){tip.style.display='none';return}const r=best.r;
-     tipAt(box,tip,`<b>${r[0]} · ${r[1]}</b><div>Predicción: ${nf(r[6],1)}%</div><div>Real: ${nf(r[5],1)}%</div><div style="color:var(--ink2)">Error: ${sg(r[6]-r[5])} puntos</div>`,x,y)};
+     tipAt(box,tip,`<b>${r[0]} · ${r[1]}</b><div>El modelo dijo: ${nf(r[6],1)}%</div><div>Massa sacó: ${nf(r[5],1)}%</div><div style="color:var(--ink2)">Error: ${sg(r[6]-r[5])} puntos</div>`,x,y)};
    sv.onpointerleave=()=>tip.style.display='none'};
  vivo(sv,draw);}
 
 /* 6. escenarios */
 {const box=document.getElementById('esc'),sv=box.querySelector('svg'),tip=box.querySelector('.tip');
  const met=[...new Set(D.esc.map(r=>r[0]))],ESC=[...new Set(D.esc.map(r=>r[1]))];
- const corto={'Regresión (modelo predictivo)':'Regresión','Random forest':'Random forest','Regla simple (voto anterior − pérdida media)':'Regla simple'};
+ const corto={'Regresión (modelo predictivo)':'Nuestro modelo','Random forest':'Random forest','Regla simple (voto anterior − pérdida media)':'Cálculo simple'},ING={'Mediana del ingreso (principal)':'El del hogar típico (el que usamos)','Promedio':'El promedio','Promedio con rezago':'El promedio, con demora','Ingreso igual a 2023':'Igual que en 2023'};
  const sty=[{c:'--mi',f:1},{c:'--s2',f:1},{c:'--s3',f:1},{c:'--s2',f:0}];
- document.getElementById('legEsc').innerHTML=ESC.map((e,i)=>`<span><i style="width:10px;height:10px;border-radius:50%;${sty[i].f?`background:var(${sty[i].c})`:`border:2px solid var(${sty[i].c});box-sizing:border-box`}"></i>${e}</span>`).join('');
+ document.getElementById('legEsc').innerHTML=ESC.map((e,i)=>`<span><i style="width:10px;height:10px;border-radius:50%;${sty[i].f?`background:var(${sty[i].c})`:`border:2px solid var(${sty[i].c});box-sizing:border-box`}"></i>${ING[e]}</span>`).join('');
  const draw=()=>{const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;const narrow=W<560;
    const m={l:narrow?104:150,r:24,t:20,b:30},lo=47,hi=54,X=v=>m.l+(v-lo)/(hi-lo)*(W-m.l-m.r),rh=(H-m.t-m.b)/met.length;let g='';
    for(let v=lo;v<=hi;v++)g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}" stroke="${css(v===50?'--ink2':'--rule')}" ${v===50?'stroke-dasharray="3 3"':''}/><text x="${X(v)}" y="${H-8}" text-anchor="middle" font-size="12" fill="${css('--mute')}">${v}%</text>`;
@@ -628,7 +629,7 @@ redibujar.push(pintar);vivo($('mapa'),pintar);
    sv.innerHTML=g;
    sv.onpointermove=ev=>{const b=box.getBoundingClientRect(),x=ev.clientX-b.left,y=ev.clientY-b.top;const near=pts.filter(p=>Math.abs(p.y-y)<rh/2&&Math.abs(p.x-x)<12);
      if(!near.length){tip.style.display='none';return}
-     tipAt(box,tip,`<b>${corto[near[0].r[0]]||near[0].r[0]}</b>`+near.map(p=>`<div>${p.r[1]}: ${nf(p.r[2],1)}%</div>`).join(''),x,y)};
+     tipAt(box,tip,`<b>${corto[near[0].r[0]]||near[0].r[0]}</b>`+near.map(p=>`<div>${ING[p.r[1]]}: ${nf(p.r[2],1)}%</div>`).join(''),x,y)};
    sv.onpointerleave=()=>tip.style.display='none'};
  vivo(sv,draw);}
 
@@ -643,8 +644,8 @@ redibujar.push(pintar);vivo($('mapa'),pintar);
  const F=Object.entries(n).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'es')),corte=F[7][1],T=F.filter(f=>f[1]>=corte);
  $('flipProv').innerHTML=T.map(f=>`<div class="r"><span>${f[0]}</span><div class="t"><div class="f" style="width:${f[1]/F[0][1]*100}%"></div></div><span class="n">${f[1]}</span></div>`).join('')}
 /* controles y pestañas del tablero: un solo panel que pasa de pestaña en pestaña */
-const FUENTE={mapa:'Fuente: elaboración propia en base al escrutinio oficial, los censos 2010 y 2022 y la EPH (INDEC). Escenario principal de ingreso.',
-  cambios:'El gráfico no sigue a votantes, sigue a lugares.',prov:'Totales provinciales ponderados por electores.'};
+const FUENTE={mapa:'Fuente: elaboración propia con el escrutinio oficial, los censos y la EPH (INDEC).',
+  cambios:'El gráfico sigue a lugares, no a personas.',prov:'En cada provincia, los lugares con más votantes pesan más.'};
 function panel(){const q=cuentas();$('paisH').textContent=`${lugar||'El país'} en 2027, según el modelo`;
   $('pbMi').style.width=q.m27+'%';$('pbMi').textContent=nf(q.m27,1);$('pbKi').textContent=nf(100-q.m27,1)}
 {const VS=['mapa','cambios','prov'],ctl=$('ctl');
@@ -665,8 +666,8 @@ function panel(){const q=cuentas();$('paisH').textContent=`${lugar||'El país'} 
  const filas=D.prov.map(p=>{const cerca=p[2]>=47&&p[2]<=51;return {v:p[2],c:p[2]>50?'#A695F2':KICILLOF,tenue:!cerca,dice:[p[0],nf(p[2],1)+'%']}});
  recorrido({hasta:$('cierre'),escenas:[
   /* errores en el total del país en 2023; los mismos que da el texto y la metodología */
-  {caja:'#r-confiar',tipo:'escalones',filas:[{n:['última','encuesta'],v:5.6,s:'5,6'},{n:['regla más','simple'],v:4.6,s:'4,6'},{n:['nuestro','modelo'],v:1.2,s:'1,2',c:KICILLOF}]},
-  {caja:'#r-bolsillo',tipo:'nube',puntos:nube,recta:[my-b1*mx,b1],arriba:'↑ al oficialismo le fue mejor',pies:['← cayó más','cayó menos →'],fin:[nf(co(0,1)/Math.sqrt(co(0,0)*co(1,1)),2),'correlación']},
+  {caja:'#r-confiar',tipo:'escalones',filas:[{n:['última','encuesta'],v:5.6,s:'5,6'},{n:['cálculo','simple'],v:4.6,s:'4,6'},{n:['nuestro','modelo'],v:1.2,s:'1,2',c:KICILLOF}]},
+  {caja:'#r-bolsillo',tipo:'nube',puntos:nube,recta:[my-b1*mx,b1],arriba:'↑ al gobierno le fue mejor',pies:['← ingreso cayó más','menos →'],fin:['Plana',['no van','juntos']]},
   {caja:'#r-define',tipo:'escalones',filas,ref:{v:50,s:'50%'},pies:[D.prov[0][0],D.prov[D.prov.length-1][0]]}]});}
 }
 
