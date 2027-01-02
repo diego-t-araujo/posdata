@@ -39,6 +39,7 @@ Los informes interactivos (desde el N° 01) se arman con `informes/fuentes/NN/ar
 Los informes los lee gente que no sabe estadística. El rigor no se pierde: pasa a la explicación plegada y a la metodología.
 
 - **Dos capas.** Cabecera, título, bajada y epígrafe de cada gráfico se entienden solos, sin ningún término técnico. El nombre técnico aparece una vez, adentro de la explicación y después de decirlo en criollo ("se llama voto egotrópico").
+- **La explicación plegada suma, no repite.** Quien la abre ya leyó el título, la bajada y el epígrafe. Contesta lo que viene después: por qué pasó, cómo se sabe, a quién le toca y qué no se puede afirmar. Cuatro o cinco párrafos cortos, uno por idea. La negrita del comienzo es la respuesta y el resto la justifica. Una cifra que no ayuda a entender va a la metodología o al tablero.
 - **El título responde la pregunta** que tiene arriba. La bajada enseña a leer el gráfico: qué es cada punto o barra y qué quiere decir que suba o baje.
 - **Una palabra por cosa**, igual en el texto y en el tablero: sueldo típico (mediana; se explica la primera vez: la mitad cobra más y la mitad, menos), en blanco (registrado), informal (sin aportes), Estado (sector público), de bolsillo (neto), canasta (lo que una familia necesita gastar para no ser pobre), compra menos (en términos reales), gobierno (oficialismo), "2023, lo que pasó" y "2027, el pronóstico" (real y proyectado), rubro o actividad (rama).
 - **Departamento** se explica siempre: cada parte en que se divide una provincia, partido en Buenos Aires y comuna en la Ciudad.

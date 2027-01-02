@@ -56,6 +56,8 @@ class Puntos {
   }
   /* Sale siempre desde donde está cada punto, así que se puede interrumpir en cualquier momento */
   ir(figura, paso = 1, salto = quieto.matches) {
+    // Con el marco todavía sin tamaño no hay dónde armarla: queda anotada y la arma el ResizeObserver
+    if (!this.m.w || !this.m.h) { this.figura = figura; this.paso = paso; return; }
     const { t, rot = [], ola = true, trazos = [], balancea = false } = figura(this.m, paso), ahora = performance.now(), mismo = figura === this.figura && this.p[0].t, libres = this.n - this.fijos, { p, m } = this;
     // Los puntos que sobran se esconden detrás de otro
     for (let i = 0, k = t.length - this.fijos; t.length < this.n; i++) t.splice(k, 0, { ...t[i % k], r: 0 });

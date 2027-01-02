@@ -25,6 +25,9 @@ Documento metodológico del informe de Posdata: [Brecha salarial en la Argentina
 
 - Es el ingreso declarado en la encuesta, no el que figura en un recibo.
 - Las respuestas se concentran en números redondos, y a veces la mediana de dos sectores cae en el mismo valor. Con promedios el resultado es parecido.
+- Con el sueldo promedio, la diferencia entre el Estado y el privado en blanco es nula hasta 2020 y después queda 6%, 15% y 20% abajo en cada etapa.
+- En 2017, la mitad de lo que el Estado pagaba de más por hora se explicaba por quiénes trabajaban ahí. Hoy sigue teniendo gente con más estudios y más edad, pero paga menos por eso.
+- Diez años no alcanzan para afirmar que con más inflación el informal quede más lejos del que está en blanco. Los datos lo apoyan solo en parte.
 - La EPH junta en una sola categoría a la Nación, las provincias y los municipios.
 - La diferencia a iguales características no es el precio puro de trabajar en un sector. También recoge lo que la encuesta no mide, como la estabilidad del puesto.
 - La vista por hogares usa la canasta de una familia de cuatro, no la composición real de cada hogar.
