@@ -10,6 +10,7 @@ Documento metodológico del informe de Posdata: [Brecha salarial en la Argentina
 
 ## 2. Cálculos
 
+- **Palabras del informe.** El texto dice «sueldo típico» por la mediana, «en blanco» por registrado, «Estado» por sector público y «personas parecidas» por la comparación a igual educación, edad, sexo y región.
 - **Sueldo.** Ingreso mensual mediano de la ocupación principal, en pesos de comienzos de 2026, deflactado por IPC. Es lo que la persona cobra, así que no hace falta pasar de bruto a neto como en el informe de empleo y salario registrado.
 - **Brechas.** Cociente entre los sueldos medianos de dos sectores.
 - **A iguales características.** Diferencia en el sueldo por hora frente al privado registrado entre trabajadores con la misma educación, edad, sexo y región. En 2026, para el sector público, el rango de error va de −11% a −2%.

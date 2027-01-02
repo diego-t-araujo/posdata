@@ -111,6 +111,7 @@ def calcular(ipc, emp, rem, smvm, can, eil):
 
     cob = (r.med * NETO / (can.cbt_ae.reindex(r.index) * HOGAR) * 100)[lambda c: ~c.index.month.isin([6, 12])]
     v["cob"], v["cob_antes"], v["cob_bruto"] = cob[s], cob[s - anio], cob[s] / NETO
+    v["sueldo"], v["canasta"] = r.med[s] * NETO, can.cbt_ae[s] * HOGAR
     v["mal"], v["meses"] = int((cob < 100).sum()), len(cob)
     v["bien"], v["cob_max"], v["cob_min"] = cob[cob >= 100].index, cob.idxmax(), cob.idxmin()
     v["cbt_ia"], v["ipc_ia"] = ((z[s] / z[s - anio] - 1) * 100 for z in (can.cbt_ae, ipc))
@@ -168,6 +169,7 @@ def cifras(v):
         "med_ia": n(v["med_ia"], 1), "med_nov": n(v["med_nov"], 1), "prom_nov": n(v["prom_nov"], 1),
         "med_2017": n(v["med_2017"]), "prom_2017": n(v["prom_2017"]), "racha": str(v["racha"]),
         "cob": n(v["cob"]), "cob_antes": n(v["cob_antes"]), "cob_bruto": n(v["cob_bruto"]), "cob_can": n(v["cob"] / 100, 2),
+        "sueldo": n(round(v["sueldo"], -3)), "canasta": n(round(v["canasta"], -3)),
         "mal": str(v["mal"]), "meses": str(v["meses"]), "anios_sin": str(((v["sal"].year - 2018) * 12 + v["sal"].month - 8) // 12),
         "cbt_ia": n(v["cbt_ia"], 1), "ipc_ia": n(v["ipc_ia"], 1),
         "smvm": n(v["smvm"]), "smvm_mes": largo(v["smvm_mes"]), "smvm_real": n(v["smvm_real"]), "smvm_real_mes": largo(v["smvm_real_mes"]),
@@ -182,18 +184,18 @@ def cifras(v):
                        f"{'creció' if mensual > 0 else 'cayó'} {n(mensual, 1)}% contra {MESES[(em.month - 2) % 12]}",
         "eil_ia": n(eil["rama"][0][2], 1), "eil_racha": str(v["eil_racha"]),
         "ent_min": n(min(v["ent_mismo_mes"]), 1), "ent_max": n(max(v["ent_mismo_mes"]), 1),
-        "desp": n(d, 1), "desp_miles": n(d / 100 * PUESTOS_EIL * 1000),
+        "desp_mil": n(d * 10), "desp_miles": n(d / 100 * PUESTOS_EIL * 1000),
         "desp_comp": "menos que hace un año" if d < d0 else "igual que hace un año" if d == d0 else "más que hace un año",
         "ramas_caen": "perdieron puestos " + con(caen),
-        "ramas_crecen": ("Solo " + ("crecieron " if len(crecen) > 1 or GRUPO[crecen[0][0]][1] else "creció ") + con(crecen) + ".") if crecen else "Ninguna rama creció.",
+        "ramas_crecen": ("Solo " + ("crecieron " if len(crecen) > 1 or GRUPO[crecen[0][0]][1] else "creció ") + con(crecen) + ".") if crecen else "Ninguna actividad creció.",
         "tamanos": f"Por tamaño, cayeron {con(tb)}.".replace(" y las empresas grandes", " y las grandes") if tb else "Por tamaño, ningún grupo cayó.",
         "gba": f"El Gran Buenos Aires {'cae' if gba < 0 else 'crece'} más que el interior ({signo(gba)} contra {signo(inte)})."
                if gba * inte > 0 and abs(gba) > abs(inte) else f"El Gran Buenos Aires varió {signo(gba)} y el interior, {signo(inte)}.",
         "exp_igual": n(x["igual"]), "exp_suma": n(x["suma"], 1), "exp_resta": n(x["resta"], 1),
         **{f"exp_{k}_css": str(x[k]) for k in x},
         "exp_de_diez": {8: "Ocho", 9: "Nueve"}.get(int(x["igual"] // 10), "?"),
-        "exp_texto": "Para los próximos tres meses, son " + ("más las empresas que esperan reducir personal que las que esperan sumar"
-                     if saldo < 0 else "más las empresas que esperan sumar personal que las que esperan reducirlo")
+        "exp_texto": "Para los próximos tres meses, son " + ("más las empresas que esperan achicarse que las que esperan tomar gente"
+                     if saldo < 0 else "más las empresas que esperan tomar gente que las que esperan achicarse")
                      + f" ({n(max(x['suma'], x['resta']), 1)}% contra {n(min(x['suma'], x['resta']), 1)}%).",
     }
 
@@ -207,13 +209,13 @@ def afirmaciones(v):
         ("Tablero: el monotributo es la única modalidad que crece", not v["otros_crecen"]),
         ("Título: el salario mediano no se recupera (abajo de nov-2023 y de 2017)", v["med_nov"] < 0 and v["med_2017"] < 0),
         ("El salario mediano compra menos que hace un año", v["med_ia"] < 0),
-        ("Tablero: hace {racha} meses que la mediana pierde contra la inflación (al menos 2)", v["racha"] >= 2),
+        ("Tablero: hace {racha} meses que el sueldo típico pierde contra la inflación (al menos 2)", v["racha"] >= 2),
         ("«Desde fines de 2025 vuelve a perder»", v["racha"] >= (v["sal"].year - 2025) * 12 + v["sal"].month - 11),
         ("La brecha entre promedio y mediana es la más alta desde 2017", v["br_anios"].idxmax() == v["br_anios"].index[-1]),
         ("Desde noviembre de 2023 el promedio sube y la mediana baja", v["br_prom"] > 0 > v["br_med"]),
         ("La brecha se abrió desde noviembre de 2023 y en el último año", v["br"] > v["br_nov"] and v["br"] > v["br_antes"]),
         ("La brecha es más alta de enero a abril", v["br_verano"] > v["br_resto"].max()),
-        ("Un sueldo mediano neto no cubre la canasta y en bruto sí", v["cob"] < 99.5 and v["cob_bruto"] >= 100),
+        ("Un sueldo típico de bolsillo no cubre la canasta y en bruto sí", v["cob"] < 99.5 and v["cob_bruto"] >= 100),
         ("La cobertura cayó en el último año porque la canasta subió más que el IPC", v["cob"] < v["cob_antes"] and v["cbt_ia"] > v["ipc_ia"]),
         ("La canasta solo se cubrió entre 2017 y agosto de 2018", v["bien"][0].year == 2017 and v["bien"][-1] == pd.Timestamp("2018-08-01")),
         ("Cobertura: máximo en julio de 2017 y mínimo en marzo de 2024", v["cob_max"] == pd.Timestamp("2017-07-01") and v["cob_min"] == pd.Timestamp("2024-03-01")),

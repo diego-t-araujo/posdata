@@ -51,7 +51,7 @@ function chart(id,get){
  const mo=new MutationObserver(draw);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
  return draw;
 }
-const SEC=[['p','Público','Público','--s1'],['f','Privado registrado','Registrado','--s2'],['i','Privado informal','Informal','--s3',1]];
+const SEC=[['p','Estado','Estado','--s1'],['f','Privado en blanco','En blanco','--s2'],['i','Informal','Informal','--s3',1]];
 const ser=src=>SEC.map(([k,n,s,c,d])=>({n,s,c,v:src[k],dash:!!d}));
 /* figuras de la cabecera (assets/figuras.js) */
 {const pub=i=>Math.round(D.med.p[i]/D.med.f[i]*100);
@@ -64,15 +64,15 @@ const ser=src=>SEC.map(([k,n,s,c,d])=>({n,s,c,v:src[k],dash:!!d}));
   {caja:'#r-perdio',d,v:real('p'),otros:dos(real,v=>pct(v)),ref:{v:0,s:'Igual que en 2017'},lee:v=>pct(v),fin:[pct(z(real('p'))),'el Estado']},
   {caja:'#r-canasta',d,v:D.raz.p,otros:dos(k=>D.raz[k],can),ref:{v:1,s:'Una canasta'},lee:v=>can(v)+' canastas',fin:[can(z(D.raz.p)),'el Estado']},
   {caja:'#r-frente',d,v:frente,ref:{v:0,s:'Igual que el privado'},lee:v=>pct(v),fin:[pct(z(frente)),'de diferencia']},
-  {caja:'#r-minimo',d,v:idx(D.pf),otros:[{v:idx(m0),fin:[nf(z(idx(m0))),'mínimo']}],lee:v=>nf(v),fin:[nf(z(idx(D.pf))),'sueldo público']},
-  {caja:'#r-iguales',d,v:D.prima.p,otros:[{v:D.prima.i,fin:[pct(z(D.prima.i),1),'informal']}],ref:{v:0,s:'Igual que el privado'},lee:v=>pct(v,1),fin:[pct(z(D.prima.p),1),'el Estado']}]});}
+  {caja:'#r-minimo',d,v:idx(D.pf),otros:[{v:idx(m0),fin:[nf(z(idx(m0))),'mínimo']}],lee:v=>nf(v),fin:[nf(z(idx(D.pf))),['sueldo','del Estado']]},
+  {caja:'#r-iguales',d,v:D.prima.p,otros:[{v:D.prima.i,fin:[pct(z(D.prima.i)),'informal']}],ref:{v:0,s:'Igual que el privado'},lee:v=>pct(v),fin:[pct(z(D.prima.p)),'el Estado']}]});}
 const pesos=v=>'$'+nf(v),veces=v=>nf(v,2)+'<span class="u"> veces</span>',ult=()=>k0===Y.length-1,es0=()=>k0===0;
 /* cuánto cambió contra 2017, para las tarjetas */
 const contra=(v,d=2)=>es0()?'en 2017, el punto de partida':`${sg(Math.round((v[k0]/v[0]-1)*100))} (${nf(v[0],d)} en 2017)`;
 const dif=v=>{const d=Math.round((v-1)*100);return d?`${Math.abs(d)}% ${d<0?'menos':'más'} por mes`:'cobran lo mismo por mes'};
 /* regiones y ramas */
 {const Z=D.zonas,NR=Object.keys(Z.reg.t),sv=$('figM').querySelector('svg'),mos=$('figR'),PAL={'Gran Buenos Aires':['Gran','Buenos Aires']};
- const SE={t:'asalariado',p:'asalariado público',f:'privado registrado',i:'privado informal'};
+ const SE={t:'trabajador',p:'empleado del Estado',f:'trabajador privado en blanco',i:'trabajador informal'};
  let sec='t',medida='idx';const pct=()=>medida==='idx'&&!es0(),cam=v=>Math.round((v[k0]/v[0]-1)*100),M$=v=>v>=999500?'$'+(v/1e6).toLocaleString('es-AR',{maximumFractionDigits:2})+' M':'$'+nf(v/1000)+' mil';
  const caja=Object.values(D.mapa).flatMap(o=>[...o.t.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map(m=>[+m[1],+m[2]])),X0=Math.min(...caja.map(p=>p[0])),X1=Math.max(...caja.map(p=>p[0])),Y0=Math.min(...caja.map(p=>p[1])),Y1=Math.max(...caja.map(p=>p[1]));
  let T=null;
@@ -86,72 +86,73 @@ const dif=v=>{const d=Math.round((v-1)*100);return d?`${Math.abs(d)}% ${d<0?'men
  const dibujar=modo=>{const R=Z.reg[sec],A=Z.ramas[sec],na=Object.keys(A).filter(k=>A[k].v),P=Z.pais[sec],y=Y[k0],o=f=>(a,b)=>f(a)-f(b),q=v=>v[k0]/v[0];
   const todos=[...NR.map(k=>R[k]),...na.map(k=>A[k].v)],M=Mos.tope(todos.map(cam)),pesosV=todos.map(v=>v[k0]),lo=Math.min(...pesosV),hi=Math.max(...pesosV),t=v=>pct()?cam(v)/M:.12+.88*(v[k0]-lo)/(hi-lo);
   const rp=NR.slice().sort(o(k=>q(R[k]))),ap=na.slice().sort(o(k=>q(A[k].v))),rm=NR.slice().sort(o(k=>-R[k][k0])),am=na.slice().sort(o(k=>-A[k].v[k0])),cae=NR.filter(k=>cam(R[k])<=-1).length,a0=ap[0],a1=ap[ap.length-1],pl=k=>/^(Servicios|Hoteles|Finanzas|Otros)| y com/.test(k);
-  $('tM').textContent=pct()?(cae?`El sueldo mediano cayó en ${cae===6?'las 6 regiones':`${cae} de las 6 regiones`}`:'El sueldo mediano no cayó en ninguna región'):`El sueldo mediano más alto está en ${/^Gran/.test(rm[0])?'el '+rm[0]:/^N/.test(rm[0])?'el '+rm[0]:rm[0]}`;
-  $('subM').textContent=pct()?`Ingreso real de un ${SE[sec]}, ${y} contra 2017.`:`Ingreso de un ${SE[sec]} en ${y}, en pesos de comienzos de 2026.`;
-  $('tR').textContent=pct()?(cam(A[a0].v)<0?`${a0} ${pl(a0)?'perdieron':'perdió'} ${-cam(A[a0].v)}%, la mayor caída entre las ramas`:`${a1} ${pl(a1)?'ganaron':'ganó'} ${cam(A[a1].v)}%, la mayor suba entre las ramas`):`${am[0]}: el sueldo mediano más alto entre las ramas`;
+  $('tM').textContent=pct()?(cae?`El sueldo típico perdió en ${cae===6?'las 6 regiones':`${cae} de las 6 regiones`}`:'El sueldo típico no perdió en ninguna región'):`El sueldo típico más alto está en ${/^Gran/.test(rm[0])?'el '+rm[0]:/^N/.test(rm[0])?'el '+rm[0]:rm[0]}`;
+  $('subM').textContent=pct()?`Cuánto más o menos compra el sueldo de un ${SE[sec]}, ${y} contra 2017.`:`Lo que cobra por mes un ${SE[sec]} en ${y}, en pesos de comienzos de 2026.`;
+  $('tR').textContent=pct()?(cam(A[a0].v)<0?`${a0} ${pl(a0)?'perdieron':'perdió'} ${-cam(A[a0].v)}%, más que ninguna otra actividad`:`${a1} ${pl(a1)?'ganaron':'ganó'} ${cam(A[a1].v)}%, más que ninguna otra actividad`):`${am[0]}: la actividad con el sueldo típico más alto`;
   const n=k=>`<span class="n">${k}</span>`,c=v=>es0()?pesos(v[0]):`${sg(cam(v))} hasta ${M$(v[k0])}`;
-  kpis('kM',[[{t:'Sueldo mediano, los tres sectores',p:'Sueldo mediano público',f:'Sueldo mediano registrado',i:'Sueldo mediano informal'}[sec],pesos(P[k0]),es0()?'en 2017, el punto de partida':`${sg(cam(P))} contra 2017`],
+  kpis('kM',[[{t:'Sueldo típico, entre todos',p:'Sueldo típico del Estado',f:'Sueldo típico privado en blanco',i:'Sueldo típico informal'}[sec],pesos(P[k0]),es0()?'en 2017, el punto de partida':`${sg(cam(P))} contra 2017`],
    es0()?['Región donde más se cobra',n(rm[0]),pesos(R[rm[0]][0])]:['Regiones donde cayó',`${cae}<span class="u"> de 6</span>`,`${rp[0]} ${sg(cam(R[rp[0]]))}`],
-   ...(es0()?[['Rama que mejor paga',n(am[0]),pesos(A[am[0]].v[0])],['Rama que peor paga',n(am[am.length-1]),pesos(A[am[am.length-1]].v[0])]]:[[`Rama que más ${cam(A[a0].v)<0?'perdió':'tardó'}`,n(a0),c(A[a0].v)],[`Rama que ${cam(A[a1].v)>0?'más ganó':'menos perdió'}`,n(a1),c(A[a1].v)]])]);
+   ...(es0()?[['Rubro que mejor paga',n(am[0]),pesos(A[am[0]].v[0])],['Rubro que peor paga',n(am[am.length-1]),pesos(A[am[am.length-1]].v[0])]]:[[`Rubro que más ${cam(A[a0].v)<0?'perdió':'tardó'}`,n(a0),c(A[a0].v)],[`Rubro que ${cam(A[a1].v)>0?'más ganó':'menos perdió'}`,n(a1),c(A[a1].v)]])]);
   $('eEsc').innerHTML=pct()?`<div class="ba" style="background:${Mos.barra(-1,-.5,0,.5,1)}"></div><div class="li"><span>−${M}% o más</span><span>0</span><span>+${M}% o más</span></div>`:`<div class="ba" style="background:${Mos.barra(.12,.34,.5,.75,1)}"></div><div class="li"><span>${M$(lo)}</span><span>${M$(hi)}</span></div>`;
   if(armar()){NR.forEach(k=>{sv.querySelector(`[data-p="${k}"]`).style.fill=Mos.color(t(R[k]))});rotulos(R)}
   Mos.pintar(mos,Object.keys(A).map(k=>{const v=A[k].v;return {k,v:A[k].o[k0],t:v?t(v):0,nu:v?(pct()?sg(cam(v)):M$(v[k0])):'',pu:v?(pct()?M$(v[k0]):nf(A[k].o[k0])+' mil personas'):'pocos casos para medirlas'}}));
   if(modo==='entra')Mov.aparecer([...sv.querySelectorAll('.pv')],[...mos.querySelectorAll('.tl2')])};
  const chispa=v=>{const a=Math.min(...v),b=Math.max(...v),x=i=>(i/9*150).toFixed(1),yy=q=>(30-(q-a)/(b-a||1)*26).toFixed(1);return `<svg width="156" height="36" style="position:static;display:block;margin-top:6px;overflow:visible"><path d="M${v.map((q,i)=>x(i)+','+yy(q)).join('L')}" fill="none" stroke="${css('--ink')}" stroke-width="1.5"/><circle cx="${x(k0)}" cy="${yy(v[k0])}" r="3.5" fill="${css('--s1')}"/></svg><div style="color:var(--mute);font-size:11px;display:flex;justify-content:space-between;width:150px"><i style="font-style:normal">2017</i><i style="font-style:normal">2026</i></div>`};
  const ficha=(k,v,mas)=>`<b>${k}</b><div>${pesos(v[k0])} en ${Y[k0]}</div>${es0()?'':`<div style="font-weight:600;color:${cam(v)<0?'#C4122F':'#0A7A3E'}">${sg(cam(v))} contra 2017</div>`}${mas}${chispa(v)}`;
- Mos.detalle($('figM'),'.pv',e=>{const k=e.dataset.p;return ficha(k,Z.reg[sec][k],sec==='t'?['p','f','i'].map(s=>`<div>${{p:'Público',f:'Registrado',i:'Informal'}[s]} ${M$(Z.reg[s][k][k0])}</div>`).join(''):'')});
+ Mos.detalle($('figM'),'.pv',e=>{const k=e.dataset.p;return ficha(k,Z.reg[sec][k],sec==='t'?['p','f','i'].map(s=>`<div>${{p:'Estado',f:'En blanco',i:'Informal'}[s]} ${M$(Z.reg[s][k][k0])}</div>`).join(''):'')});
  Mos.detalle(mos,'.tl2',e=>{const k=e.dataset.s,r=Z.ramas[sec][k],g=`<div>${nf(r.o[k0])} mil personas</div>`;return r.v?ficha(k,r.v,g):`<b>${k}</b>${g}<div>Hay pocos casos en la encuesta<br>para medir su sueldo.</div>`});
- segs('sS',[['Los tres sectores','t'],['Público','p'],['Privado registrado','f'],['Privado informal','i']],0,v=>{sec=v;dibujar()});
+ segs('sS',[['Todos','t'],['Estado','p'],['Privado en blanco','f'],['Informal','i']],0,v=>{sec=v;dibujar()});
  segs('sM',[['Desde 2017','idx'],['En pesos','pesos']],0,v=>{medida=v;dibujar()});
  let m0='';new ResizeObserver(()=>{const m=[mos.clientWidth,mos.clientHeight,sv.clientWidth,sv.clientHeight].join();if(mos.clientWidth&&m!==m0){m0=m;dibujar()}}).observe(mos);
  oyentes.push(()=>dibujar());Mov.alEntrar($('figM'),()=>dibujar('entra'));}
 /* sueldos */
 {let modo='idx';const I={p:idx(D.med.p),f:idx(D.med.f),i:idx(D.med.i)};
  const draw=chart('figA',()=>modo==='idx'?{series:ser(I),ref:100,fy:v=>sg(v-100),fv:v=>sg(v-100),endW:130}:{series:ser(D.med),fy:v=>'$'+nf(v/1e6,1)+'M',fv:v=>'$'+nf(v/1000,0)+' mil',endW:170});
- const tx=()=>$('subA').textContent=modo==='idx'?'Cambio del ingreso mensual real mediano respecto de 2017.':'Ingreso mensual mediano, en pesos de comienzos de 2026.';
+ const tx=()=>$('subA').textContent=modo==='idx'?'Cuánto más o menos compra cada sueldo típico que en 2017. Típico es el del medio: la mitad cobra más y la mitad, menos.':'Lo que cobra por mes el trabajador del medio, en pesos de comienzos de 2026.';
  legend('legA',ser(D.med));tx();segs('sA',[['Desde 2017','idx'],['En pesos','pesos']],0,v=>{modo=v;tx();draw()});
  oyentes.push(()=>{const f=(t,s)=>[t,es0()?pesos(D.med[s][0]):sg(I[s][k0]-100),es0()?'por mes, el punto de partida':`contra 2017, ${pesos(D.med[s][k0])} por mes`];
-  kpis('kA',[f('Sueldo mediano público','p'),f('Privado registrado','f'),f('Privado informal','i'),['Público por cada peso de un registrado',nf(D.pf[k0],2),contra(D.pf)]]);draw()});}
+  kpis('kA',[f('Sueldo típico del Estado','p'),f('Privado en blanco','f'),f('Informal','i'),['Por cada $100 del privado en blanco, el Estado paga','$'+nf(D.pf[k0]*100),es0()?'en 2017, el punto de partida':`$${nf(D.pf[0]*100)} en 2017`]]);draw()});}
 /* brechas */
-{let par='pf';const T={pf:['El sueldo público pasó de estar 10% arriba del privado registrado a 17% abajo','Sueldo público mediano por cada peso del privado registrado.','A trabajadores parecidos, el Estado hoy paga menos por hora'],
-   fi:['Un registrado cobra casi el doble que un informal, y cambió poco en diez años','Sueldo registrado mediano por cada peso de uno informal.','A trabajadores parecidos, el informal cobra bastante menos por hora']};
- const S={pf:[{n:'Público / privado registrado',s:'público / reg.',c:'--s1',v:D.pf,w:3}],fi:[{n:'Registrado / informal',s:'reg. / inf.',c:'--s1',v:D.fi,w:3},{n:'Público / informal',s:'púb. / inf.',c:'--s4',v:D.pi,dash:true}]};
+{let par='pf';const T={pf:['El Estado pagaba 10% más que el privado en blanco y hoy paga 17% menos','Cuántos pesos cobra el empleado típico del Estado por cada peso que cobra el del privado en blanco.','Entre personas parecidas, el Estado hoy paga menos por hora'],
+   fi:['El que está en blanco cobra casi el doble que el informal, y cambió poco en diez años','Cuántos pesos cobra el trabajador típico en blanco, o del Estado, por cada peso de un informal.','Entre personas parecidas, el informal cobra bastante menos por hora']};
+ const S={pf:[{n:'Estado, por cada peso del privado en blanco',s:'Estado',c:'--s1',v:D.pf,w:3}],fi:[{n:'En blanco, por cada peso de un informal',s:'En blanco',c:'--s1',v:D.fi,w:3},{n:'Estado, por cada peso de un informal',s:'Estado',c:'--s4',v:D.pi,dash:true}]};
  const dB=chart('figB',()=>({series:S[par],ref:1,refL:'1 = cobran lo mismo',refBelow:par==='pf',fy:v=>nf(v,par==='pf'?2:1),fv:v=>nf(v,2),endW:152,
-  extra:k=>par==='pf'?`<div style="color:var(--ink2);margin-top:4px">Público ${pesos(D.med.p[k])} · Registrado ${pesos(D.med.f[k])}</div>`:''}));
- const dF=chart('figF',()=>({series:par==='pf'?[{n:'Público',s:'Público',c:'--s1',v:D.prima.p,w:3}]:[{n:'Privado informal',s:'Informal',c:'--s1',v:D.prima.i,w:3}],ref:0,refL:'0 = igual que un registrado',refBelow:true,shade:true,fy:v=>sg(v),fv:v=>sg(Math.round(v)),endW:112}));
- const upd=()=>{const pr=D.prima[par==='pf'?'p':'i'],q=par==='pf'?'Un estatal':'Un informal',y=Y[k0];
+  extra:k=>par==='pf'?`<div style="color:var(--ink2);margin-top:4px">Estado ${pesos(D.med.p[k])} · En blanco ${pesos(D.med.f[k])}</div>`:''}));
+ const dF=chart('figF',()=>({series:par==='pf'?[{n:'Estado',s:'Estado',c:'--s1',v:D.prima.p,w:3}]:[{n:'Informal',s:'Informal',c:'--s1',v:D.prima.i,w:3}],ref:0,refL:'0 = igual que en blanco',refBelow:true,shade:true,fy:v=>sg(v),fv:v=>sg(Math.round(v)),endW:112}));
+ const cuanto=k=>par==='pf'?`$${nf(D.pf[k]*100)}<span class="u"> por cada $100</span>`:veces(D.fi[k]);
+ const upd=()=>{const pr=D.prima[par==='pf'?'p':'i'],q=par==='pf'?'Alguien del Estado':'Un informal',y=Y[k0];
   $('tB').textContent=T[par][0];$('subB').textContent=T[par][1];$('tF').textContent=T[par][2];legend('legB',S[par]);
-  kpis('kB',[[`${par==='pf'?'Público / registrado':'Registrado / informal'} en ${y}`,veces(D[par][k0]),par==='pf'?dif(D.pf[k0]):dif(D.fi[k0])],
-   ['El mismo cociente en 2017',veces(D[par][0]),dif(D[par][0])],
-   [`${q}, por hora y a igual perfil, en ${y}`,sg(Math.round(pr[k0])),'frente a un registrado'],['La misma diferencia en 2017',sg(Math.round(pr[0])),'por hora y a igual perfil']]);dB();dF()};
- segs('sB',[['Público y registrado','pf'],['Registrado e informal','fi']],0,v=>{par=v;upd()});oyentes.push(upd);}
+  kpis('kB',[[`${par==='pf'?'El Estado frente al privado en blanco':'En blanco frente al informal'}, ${y}`,cuanto(k0),par==='pf'?dif(D.pf[k0]):dif(D.fi[k0])],
+   ['Lo mismo, en 2017',cuanto(0),dif(D[par][0])],
+   [`${q}, por hora, en ${y}`,sg(Math.round(pr[k0])),'contra alguien parecido en blanco'],['Lo mismo, en 2017',sg(Math.round(pr[0])),'contra alguien parecido en blanco']]);dB();dF()};
+ segs('sB',[['Estado y privado en blanco','pf'],['En blanco e informal','fi']],0,v=>{par=v;upd()});oyentes.push(upd);}
 /* canasta */
 const sc=D.smvm.map((v,k)=>v/D.cbt[k]);
-{let modo='raz';const TX={raz:['Ni el sueldo mediano registrado ni el público alcanzan la canasta de una familia de cuatro','Canastas básicas totales que compra un sueldo mediano. Debajo de 1, un solo sueldo no alcanza para que el hogar no sea pobre.'],
-   asal:['Siete de cada diez estatales cobran menos que una canasta','Asalariados cuyo sueldo no alcanza una canasta básica total de una familia de cuatro.'],
-   hog:['Con todos los ingresos del hogar, uno de cada cinco hogares estatales no llega','Hogares cuyo ingreso total no alcanza una canasta de una familia de cuatro, según el sector de quien lo encabeza.']};
+{let modo='raz';const TX={raz:['Un solo sueldo típico no alcanza la canasta de una familia de cuatro','Cuántas canastas compra un sueldo típico. La canasta es lo que una familia necesita gastar para no ser pobre. Debajo de 1, no alcanza.'],
+   asal:['Siete de cada diez empleados del Estado cobran menos que una canasta','De cada 100 trabajadores, a cuántos su sueldo no les paga la canasta de una familia de cuatro.'],
+   hog:['Sumando todo lo que entra en la casa, no llega uno de cada cinco hogares de empleados del Estado','De cada 100 hogares, cuántos no llegan a la canasta de una familia de cuatro, según dónde trabaja quien lo sostiene.']};
  const draw=chart('figD',()=>{const r=modo==='raz';return {series:ser(D[modo]),ref:r?1:null,refL:r?'1 = la canasta completa':'',refBelow:true,zero:!r,fy:v=>r?nf(v,Math.round(v*100)%10?2:1):nf(v,0)+'%',fv:v=>r?nf(v,2):nf(v,1)+'%',endW:140}});
 
  /* tabla de calor: una fila por año, un color más fuerte cuantos más no llegan */
- const calor=()=>{const q=modo==='hog'?'hog':'asal',box=$('figH');$('tH').textContent=q==='hog'?'De cada 100 hogares, cuántos no llegan a una canasta':'De cada 100 asalariados, cuántos cobran menos que una canasta';
+ const calor=()=>{const q=modo==='hog'?'hog':'asal',box=$('figH');$('tH').textContent=q==='hog'?'De cada 100 hogares, cuántos no llegan a una canasta':'De cada 100 trabajadores, cuántos cobran menos que una canasta';
   if(!box.children.length){box.innerHTML='<i></i>'+SEC.map(s=>`<b>${s[2]}</b>`).join('')+Y.map((y,k)=>`<button type="button" data-k="${k}" aria-label="Elegir ${y}">${y}</button>`+SEC.map(()=>`<span data-f data-k="${k}"></span>`).join('')).join('');box.querySelectorAll('[data-f]').forEach((e,i)=>e.dataset.f='c'+i);
    box.onclick=e=>{const k=e.target.closest('[data-k]');if(k)ponerAnio(+k.dataset.k)}}
   box.querySelectorAll('span').forEach((e,i)=>{const v=D[q][SEC[i%3][0]][Math.floor(i/3)],t=-Math.max(0,v-5)/92;e.textContent=nf(v,0);e.style.background=Mos.color(t);e.style.color=Mos.tinta(t)});
   box.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('sel',+e.dataset.k===k0))};
  const upd=()=>{const r=modo==='raz',y=Y[k0],f=(t,s)=>[t,r?nf(D.raz[s][k0],2)+'<span class="u"> canastas</span>':nf(D[modo][s][k0],0)+'%',r?contra(D.raz[s]):es0()?'no llega en 2017':`no llega en ${y}, ${nf(D[modo][s][0],0)}% en 2017`];
   $('tD').textContent=TX[modo][0];$('subD').textContent=TX[modo][1];const h=modo==='hog',a=modo==='asal';
-  calor();kpis('kD',[f(h?'Hogares de estatales':a?'Asalariados públicos':'Sueldo mediano público','p'),f(h?'Hogares de registrados':a?'Asalariados registrados':'Privado registrado','f'),f(h?'Hogares de informales':a?'Asalariados informales':'Privado informal','i'),['Un salario mínimo',nf(sc[k0],2)+'<span class="u"> canastas</span>',contra(sc)]]);draw()};
- legend('legD',ser(D.raz));segs('sD',[['Canastas que compra','raz'],['Asalariados que no llegan','asal'],['Hogares que no llegan','hog']],0,v=>{modo=v;upd()});oyentes.push(upd);Mov.alEntrar($('figH'),()=>Mov.aparecer([...$('figH').querySelectorAll('span')]));}
+  calor();kpis('kD',[f(h?'Hogares de empleados del Estado':a?'Empleados del Estado':'Sueldo típico del Estado','p'),f(h?'Hogares con trabajo en blanco':a?'Trabajadores en blanco':'Privado en blanco','f'),f(h?'Hogares con trabajo informal':a?'Trabajadores informales':'Informal','i'),['Un salario mínimo',nf(sc[k0],2)+'<span class="u"> canastas</span>',contra(sc)]]);draw()};
+ legend('legD',ser(D.raz));segs('sD',[['Canastas que compra','raz'],['Trabajadores que no llegan','asal'],['Hogares que no llegan','hog']],0,v=>{modo=v;upd()});oyentes.push(upd);Mov.alEntrar($('figH'),()=>Mov.aparecer([...$('figH').querySelectorAll('span')]));}
 /* salario mínimo e inflación */
-{const s=[{n:'Público / privado registrado',s:'público / reg.',c:'--s1',v:idx(D.pf),w:3},{n:'Canastas que compra un salario mínimo',s:'mínimo / canasta',c:'--s2',v:idx(sc),dash:true}];
- legend('legE',[...s,{n:'Inflación interanual',c:'--plane'}]);
+{const s=[{n:'Sueldo del Estado, contra el privado en blanco',s:'sueldo del Estado',c:'--s1',v:idx(D.pf),w:3},{n:'Salario mínimo, medido en canastas',s:'salario mínimo',c:'--s2',v:idx(sc),dash:true}];
+ legend('legE',[...s,{n:'Inflación en un año',c:'--plane'}]);
  const draw=chart('figE',()=>({series:s,ref:100,bars:{v:D.infl},fy:v=>nf(v,0),fv:v=>nf(v,0),endW:170,
-  extra:k=>`<div style="color:var(--ink2);margin-top:4px">Cociente ${nf(D.pf[k],2)} · El mínimo compra ${nf(sc[k],2)} canastas${D.infl[k]!=null?` · inflación ${nf(D.infl[k],0)}%`:''}</div>`}));
- oyentes.push(()=>{const y=Y[k0];kpis('kE',[['Un salario mínimo compra',nf(sc[k0],2)+'<span class="u"> canastas</span>',contra(sc)],['Salario mínimo',pesos(D.smvm[k0]),`por mes, en pesos de ${y}`],['Público por cada peso de un registrado',nf(D.pf[k0],2),contra(D.pf)],['Inflación interanual',D.infl[k0]==null?'–':nf(D.infl[k0],0)+'%',D.infl[k0]==null?'sin dato para 2017':`de diciembre a febrero, ${y}`]]);draw()});}
+  extra:k=>`<div style="color:var(--ink2);margin-top:4px">El Estado paga $${nf(D.pf[k]*100)} por cada $100 del privado · El mínimo compra ${nf(sc[k],2)} canastas${D.infl[k]!=null?` · inflación ${nf(D.infl[k],0)}%`:''}</div>`}));
+ oyentes.push(()=>{const y=Y[k0];kpis('kE',[['Un salario mínimo compra',nf(sc[k0],2)+'<span class="u"> canastas</span>',contra(sc)],['Salario mínimo',pesos(D.smvm[k0]),`por mes, en pesos de ${y}`],['Por cada $100 del privado en blanco, el Estado paga','$'+nf(D.pf[k0]*100),es0()?'en 2017, el punto de partida':`$${nf(D.pf[0]*100)} en 2017`],['Inflación en un año',D.infl[k0]==null?'–':nf(D.infl[k0],0)+'%',D.infl[k0]==null?'sin dato para 2017':`de diciembre a febrero, ${y}`]]);draw()});}
 /* año y pestañas: un solo panel de controles que pasa de una a otra */
 function ponerAnio(k){k0=k;$('anio').value=k;$('anio').setAttribute('aria-valuetext',Y[k]);$('anioT').textContent=Y[k];oyentes.forEach(f=>f())}
 $('anio').max=Y.length-1;$('anio').oninput=ev=>ponerAnio(+ev.target.value);ponerAnio(k0);
-const FU='Fuente: elaboración propia en base a EPH-INDEC, primer trimestre de cada año.',FUENTE={mapa:FU+' Ciudades de cada región. Es una encuesta: pocos puntos de diferencia pueden ser azar.',sueldos:FU+' Asalariados, sin servicio doméstico ni planes de empleo.',brechas:FU+' Igual perfil quiere decir misma educación, edad, sexo y región.',canasta:FU+' Canasta del INDEC para 3,09 adultos equivalentes.',minimo:FU+' Salario mínimo, IPC y canastas, promedio de diciembre a febrero.'};
+const FU='Fuente: elaboración propia en base a EPH-INDEC, primer trimestre de cada año.',FUENTE={mapa:FU+' Informal: sin aportes jubilatorios. Es una encuesta: pocos puntos de diferencia pueden ser azar.',sueldos:FU+' Informal: sin aportes jubilatorios. No incluye servicio doméstico ni planes de empleo.',brechas:FU+' Parecido quiere decir con la misma educación, edad, sexo y región.',canasta:FU+' Canasta básica total del INDEC para una familia de cuatro.',minimo:FU+' Salario mínimo, IPC y canastas, promedio de diciembre a febrero.'};
 {const VS=Object.keys(FUENTE),ctl=$('ctl'),hh=()=>$('tablero').style.setProperty('--hh',$('dbtop').offsetHeight+'px');
  const ver=h=>{VS.forEach(k=>{$('v-'+k).hidden=k!==h;document.querySelector(`.db .tl a[data-v="${k}"]`).setAttribute('aria-current',k===h?'page':'false')});
   $('slot-'+h).appendChild(ctl);ctl.querySelectorAll('[data-solo]').forEach(x=>x.hidden=x.dataset.solo!==h);$('fuente').textContent=FUENTE[h];hh();Mov.entrar(h)};

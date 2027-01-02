@@ -41,8 +41,8 @@
         <div class="lectura">
           <p class="slogan activa">Ah, y una cosa más: <em>el dato.</em></p>
           <p>En 2023 Milei sacó 55,7%. Para 2027, nuestro modelo pronostica un balotaje empatado. <a href="informes/03.html">Ver el pronóstico</a></p>
-          <p>En 2017 el Estado pagaba 10% más que el sector privado registrado. Hoy paga 17% menos. <a href="informes/02.html">Ver la brecha salarial</a></p>
-          <p>El salario mediano registrado compra <span id="cae-01">21%</span> menos que en agosto de 2017. <a href="informes/01.html">Ver el informe de salario</a></p>
+          <p>En 2017 el Estado pagaba 10% más que el sector privado en blanco. Hoy paga 17% menos. <a href="informes/02.html">Ver la brecha salarial</a></p>
+          <p>Con el sueldo típico en blanco se compra <span id="cae-01">21%</span> menos que en agosto de 2017. <a href="informes/01.html">Ver el informe de salario</a></p>
         </div>
         <p class="pista"><span class="raton">Hacé clic en</span><span class="dedo">Tocá</span> la figura para seguir mirando</p>
       </div>
@@ -62,13 +62,13 @@
         <article class="informe-nota" data-figura="balotaje">
           <p class="dato-nota"><span class="num">Pronóstico</span> <span class="fecha">Diciembre de 2026</span></p>
           <h3><a href="informes/03.html">Pronóstico electoral: el balotaje de 2027</a></h3>
-          <p>Probado con 2023, nuestro modelo erró por un punto. Para 2027 pronostica un empate: Milei 50,1%, Kicillof 49,9%.</p>
+          <p>Nuestro modelo calcula el resultado con lo que cada lugar ya votó. Para 2027 le da un empate: Milei 50,1%, Kicillof 49,9%.</p>
           <a class="leer" href="informes/03.html" aria-label="Leer el pronóstico electoral">Leer</a>
         </article>
         <article class="informe-nota" data-figura="modelos">
           <p class="dato-nota"><span class="num">Técnica</span> <span class="fecha">Diciembre de 2026</span></p>
           <h3><a href="tecnica/estudio-mercado-vivienda.html">Dos modelos para estudiar un mercado de vivienda</a></h3>
-          <p>El hedónico separa qué hace caro a un terreno. SAE estima cuánto ganan los hogares donde la EPH no llega. Juntos permiten probar un proyecto antes de hacerlo.</p>
+          <p>Uno calcula qué hace caro a un terreno. El otro, cuánto ganan los hogares donde no llegan las encuestas. Juntos permiten probar un proyecto antes de hacerlo.</p>
           <a class="leer" href="tecnica/estudio-mercado-vivienda.html" aria-label="Leer el informe sobre modelo hedónico y SAE">Leer</a>
         </article>
         <article class="informe-nota" data-figura="bosque">
@@ -80,13 +80,13 @@
         <article class="informe-nota" data-figura="balanza">
           <p class="dato-nota"><span class="num">Se actualiza</span> <span class="fecha">Datos al primer trimestre de 2026</span></p>
           <h3><a href="informes/02.html">Brecha salarial en la Argentina: situación y evolución</a></h3>
-          <p>Todos los sueldos perdieron desde 2017, pero el del Estado perdió más. Pagaba 10% más que el sector privado registrado y en 2026 paga 17% menos. Cada personita es un 5% del sueldo privado.</p>
+          <p>Todos los sueldos perdieron contra los precios desde 2017, y el del Estado perdió más. Pagaba 10% más que el sector privado en blanco y en 2026 paga 17% menos. Cada personita es un 5% del sueldo privado.</p>
           <a class="leer" href="informes/02.html" aria-label="Leer el informe de brecha salarial">Leer</a>
         </article>
         <article class="informe-nota" data-figura="salario">
           <p class="dato-nota"><span class="num">Mensual</span> <span class="fecha">Datos a septiembre de 2026</span></p>
           <h3><a href="informes/01.html">Empleo y salario registrado: situación y evolución</a></h3>
-          <p>Desde noviembre de 2023 hay <span id="asal-01">414</span> mil asalariados registrados menos y <span id="mono-01">207</span> mil monotributistas más. La línea rosa es el salario mediano, descontada la inflación.</p>
+          <p>Desde noviembre de 2023 hay <span id="asal-01">414</span> mil empleados en blanco menos y <span id="mono-01">207</span> mil monotributistas más. La línea rosa es lo que compra el sueldo típico, el del medio.</p>
           <a class="leer" href="informes/01.html" aria-label="Leer el informe de empleo y salario registrado">Leer</a>
         </article>
       </div>
@@ -94,12 +94,12 @@
         <div class="marco-linea" aria-hidden="true"><svg></svg></div>
         <canvas id="puntos-informes" aria-hidden="true"></canvas>
         <div class="remates">
-          <p data-de="balotaje"><b>0,2 puntos</b> <span>los separan. Probado con 2023, el modelo erró por 1,2.</span></p>
-          <p data-de="modelos"><b>91%</b> <span>de las diferencias de precio explica el hedónico en avisos que no había visto.</span></p>
-          <p data-de="modelos-sae"><b>126</b> <span>radios censales sin encuesta tienen ahora un ingreso estimado con SAE.</span></p>
+          <p data-de="balotaje"><b>0,2 puntos</b> <span>los separan. Cuando lo probamos con 2023, el modelo le erró por 1,2.</span></p>
+          <p data-de="modelos"><b>91%</b> <span>de las diferencias de precio explica el modelo en avisos que no había visto.</span></p>
+          <p data-de="modelos-sae"><b>126</b> <span>zonas sin encuesta tienen ahora un ingreso estimado.</span></p>
           <p data-de="bosque"><b>500 árboles</b> <span>no le ganaron a repetir el resultado anterior.</span></p>
           <p data-de="balanza"><b>27 puntos</b> <span>perdió el sueldo del Estado frente al privado desde 2017.</span></p>
-          <p data-de="salario"><b id="remate-01"></b> <span>perdió el salario promedio, la línea gris. El mediano perdió más.</span></p>
+          <p data-de="salario"><b id="remate-01"></b> <span>perdió el sueldo promedio, la línea gris. El típico perdió más.</span></p>
         </div>
         <div id="marco-informes"></div>
         <span class="logo marca" aria-hidden="true">Posdata<span class="dp"></span></span>

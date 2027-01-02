@@ -9,9 +9,10 @@
      escalones: filas: [{n: nombre, v, s: cifra, c: color, tenue, claro, dice: [tenue, fuerte]}]; base, escala y ref opcionales; pies: [izquierda, derecha].
      nube: puntos: [[x, y]]; recta: [ordenada, pendiente]; arriba y pies, qué se lee en cada eje; fin.
    Un <article class="escena ancha"> abre su explicación a todo el ancho: con ella abierta, el camino baja por el margen.
-   Con «menos movimiento» todo queda dibujado desde el principio y sin personita. */
+   Mientras espera, la personita invita a bajar con un globito (.globo); al salir dice «Seguime» hasta el primer gráfico.
+   Con «menos movimiento» todo queda dibujado desde el principio y sin personita ni globito. */
 /* Si no sale de un punto de la figura, la personita espera parada debajo del epígrafe de la cabecera */
-function esperando() { const caja = document.querySelector('header .hcap'); caja.classList.add('conguia'); const r = caja.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.bottom + 54, caja, espera: true }; }
+function esperando() { const caja = document.querySelector('header .hcap'); caja.classList.add('conguia'); const r = caja.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.bottom + 48, caja, espera: true }; }
 function recorrido({ desde = esperando, alSalir = () => {}, hasta, escenas }) {
   const NS = 'http://www.w3.org/2000/svg', menos = matchMedia('(prefers-reduced-motion: reduce)'), MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
   const mes = d => d.length < 5 ? d : MES[+d.slice(5) - 1] + '-' + d.slice(2, 4), t = d => +d.slice(0, 4) * 12 + +d.slice(5);
@@ -21,6 +22,18 @@ function recorrido({ desde = esperando, alSalir = () => {}, hasta, escenas }) {
   hilo.innerHTML = '<path class="falta"/><path class="hecho"/><g class="guia"><text text-anchor="middle"><tspan class="m"></tspan> <tspan class="n"></tspan></text>'
     + `<g class="pj"><path d="M${-R} ${-R * 1.05}a${R} ${R} 0 0 1 ${2 * R} 0v${R * .67}a${R * .38} ${R * .38} 0 0 1 ${-R * .38} ${R * .38}h${-R * 1.24}a${R * .38} ${R * .38} 0 0 1 ${-R * .38} ${-R * .38}z"/><circle cy="${-R * 2.99}" r="${R * .7}"/><line class="mano" x1="${R * .72}" y1="${-R * 1.33}" x2="${R * .72}" y2="${-R * 3.08}"/></g></g>`;
   document.body.append(hilo);
+  // Lo que dice la personita mientras espera; camino al primer gráfico, solo «Seguime». El botón de la cabecera dice lo mismo para quien no la ve
+  const globo = document.createElement('a'); globo.className = 'globo'; globo.href = '#recorrido'; globo.tabIndex = -1; globo.setAttribute('aria-hidden', 'true'); document.body.append(globo);
+  const hablar = (v, x, y) => { const A = hilo.clientWidth, una = A <= 860, viaja = v > .002, ve = !todo && v < .97 && !(una && viaja); globo.classList.toggle('ya', ve); if (!ve) return;
+    const dice = viaja ? 'Seguime' : 'Deslizá para abajo y te voy contando'; if (globo.textContent !== dice) globo.textContent = dice;
+    // Si espera en la punta de un gráfico, el globito va debajo, para no tapar la línea
+    const bajo = !espera && !viaja, izq = bajo || x > A / 2 + 20; globo.classList.toggle('izq', izq); globo.classList.toggle('bajo', bajo);
+    globo.style.maxWidth = (bajo ? 128 : Math.min(210, (izq ? x : A - x) - 32)) + 'px';
+    globo.style.transform = bajo ? `translate(${f1(x + 16)}px,${f1(y + 16)}px) translate(-100%,0)` : `translate(${f1(izq ? x - 24 : x + 24)}px,${f1(y - 25)}px) translate(${izq ? '-100%' : '0'},-50%)`; };
+  // Si el lugar donde espera quedó más abajo que la pantalla, se asoma en la esquina hasta que se baja un poco
+  const asoma = document.createElement('a'); asoma.className = 'asoma'; asoma.href = '#recorrido'; asoma.tabIndex = -1; asoma.setAttribute('aria-hidden', 'true');
+  asoma.innerHTML = `<span>Deslizá para abajo y te voy contando</span><svg viewBox="-15 -44 30 44"><g class="pj">${hilo.querySelector('.pj').innerHTML}</g></svg>`; document.body.append(asoma);
+  const asomar = () => { const y = tramos[0]?.p[0][1]; const si = !todo && y > innerHeight + 14 && scrollY < 40; asoma.classList.toggle('ya', si); globo.style.visibility = si ? 'hidden' : ''; };
   // Marca de agua sobre cada gráfico, apenas visible
   escenas.forEach(e => document.querySelector(e.caja).insertAdjacentHTML('afterend', '<span class="logo agua" aria-hidden="true">Posdata<span class="dp"></span></span>'));
   const [falta, hecho, guia, rotulo] = ['.falta', '.hecho', '.guia', 'text'].map(s => hilo.querySelector(s)), [rm, rn] = rotulo.children;
@@ -100,7 +113,7 @@ function recorrido({ desde = esperando, alSalir = () => {}, hasta, escenas }) {
     const A = document.documentElement.clientWidth, V = innerHeight, sy = scrollY, una = A <= 860, riel = una ? A - 20 : A - Math.max(22, (A - Math.min(A * .9, 1240)) / 4), pag = el => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top + sy, w: r.width, h: r.height }; };
     escenas.forEach(e => { e.sv = document.querySelector(e.caja); grafico(e); const c = e.c = pag(e.sv), art = pag(e.sv.closest('article')); e.bajo = art.y + art.h; e.abierta = !una && !!e.sv.closest('.ancha')?.querySelector('details').open; e.pts = e.P.map(([x, y]) => [c.x + x, c.y + y]); });
     const fin = pag(hasta), o = desde(), cab = pag(document.querySelector('header .herogrid')), ps = [];
-    espera = !!o.espera; let de = [o.x, o.y + sy], baja = pag(o.caja), bajo = cab.y + cab.h, orilla = false, s0 = Math.max(0, de[1] - V * .68);
+    espera = !!o.espera; let de = [o.x, o.y + sy], baja = pag(o.caja), bajo = cab.y + cab.h, orilla = false, s0 = Math.max(0, de[1] - V * (una ? .5 : .68));
     const une = (a, s1) => {
       // En una columna el camino va por el margen, sin pisar el texto; en dos, cruza por el espacio entre un apartado y otro
       const libre = Math.max(una ? baja.y + baja.h : Math.max(baja.y + baja.h, bajo) + 14, de[1] + (espera && !ps.length ? 14 : -1e9)), y = una ? a[1] === fin.y ? a[1] - 40 : a.cy + 14 : Math.max(libre, a.cy - Math.max(30, (a.cy - libre) * .45));
@@ -113,8 +126,9 @@ function recorrido({ desde = esperando, alSalir = () => {}, hasta, escenas }) {
     ps.forEach(q => { if (q.tipo === 'camino') q.w = pesos(q.p); }); tramos = ps;
     const alto = fin.y + 10; hilo.setAttribute('width', A); hilo.setAttribute('height', alto); hilo.setAttribute('viewBox', `0 0 ${A} ${alto}`);
     falta.setAttribute('d', ps.filter(q => q.tipo === 'camino').map(q => camino(q.p)).join(''));
-    u = meta(); pintar();
+    u = meta(); pintar(); asomar();
   }
+  addEventListener('scroll', asomar, { passive: true });
   const meta = () => { const s = scrollY; for (let i = 0; i < tramos.length; i++) if (s < tramos[i].b) return i + tope((s - tramos[i].a) / (tramos[i].b - tramos[i].a)); return tramos.length; };
 
   /* Cuánto del camino va a cada altura: bajar pesa más que cruzar, así la personita no se escapa de la pantalla */
@@ -132,7 +146,7 @@ function recorrido({ desde = esperando, alSalir = () => {}, hasta, escenas }) {
     tramos.forEach((q, j) => q.e?.hasta(j < k ? 1 : j === k ? Math.max(p, 1e-4) : j === k + 1 && p > .8 ? 1e-4 : 0));
     const sale = !todo && (v > .002 || espera);
     if (sale !== fuera) { fuera = sale; alSalir(sale); guia.style.visibility = sale ? 'visible' : 'hidden'; }
-    guia.setAttribute('transform', `translate(${f1(x)} ${f1(y - 1)})`);
+    guia.setAttribute('transform', `translate(${f1(x)} ${f1(y - 1)})`); hablar(v, x, y);
     const lee = T.tipo === 'dato' && p < .995 && T.e.dice(x - T.e.c.x, i); rotulo.style.opacity = lee ? 1 : 0;
     if (lee) [rm.textContent, rn.textContent] = lee;
   }

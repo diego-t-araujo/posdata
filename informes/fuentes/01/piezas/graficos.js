@@ -92,12 +92,12 @@ const rI=k=>Math.max(0,R.d.indexOf(E.d[k])),rem=()=>{let a=rI(per.a),b=rI(per.b)
  const ca=serie(R.d,i=>!isSac(i),i=>R.med_n[i]*.83/(R.cbt[i]*3.09)*100),cx=iMax(ca.v),cn=iMin(ca.v);
  const bre=serie(R.d,i=>R.d[i]>='2017'&&!/-(01|02|03|04|06|12)$/.test(R.d[i]),i=>(R.ratio[i]-1)*100),z=v=>v[v.length-1];
  recorrido({desde:linea.fin,alSalir:f=>{linea.fuera=f},hasta:$('cierre'),escenas:[
-  {caja:'#r-empleo',...em,ref:{v:0,s:'Igual que en nov-23'},lee:v=>sig(Math.round(v))+' mil',fin:[sig(Math.round(z(em.v))),'mil asalariados'],otros:[{v:em.otro,fin:[sig(Math.round(z(em.otro)))+' mil','monotributo']}]},
+  {caja:'#r-empleo',...em,ref:{v:0,s:'Igual que en nov-23'},lee:v=>sig(Math.round(v))+' mil',fin:[sig(Math.round(z(em.v))),'mil empleados'],otros:[{v:em.otro,fin:[sig(Math.round(z(em.otro)))+' mil','monotributo']}]},
   {caja:'#r-entran',...en,lee:v=>'entran '+nf(v,1),fin:[nf(z(en.v),1),'entran'],otros:[{v:en.otro,fin:['salen '+nf(z(en.otro),1)]}],notas:[{i:iMax(en.v),s:`entraban ${nf(Math.max(...en.v),1)}`}]},
   {caja:'#r-canasta',...ca,ref:{v:100,s:'La canasta completa'},lee:v=>nf(v)+'%',fin:[nf(z(ca.v))+'%','de la canasta'],notas:[{i:cx,s:nf(ca.v[cx])+'%'},{i:cn,s:`${nf(ca.v[cn])}% en ${lab(ca.d[cn])}`,abajo:true}]},
   {caja:'#r-brecha',...bre,lee:v=>nf(v,1)+'%',fin:[nf(z(bre.v),1)+'%','de brecha'],notas:[{i:iMin(bre.v),s:`${nf(Math.min(...bre.v),1)}% en ${lab(bre.d[iMin(bre.v)])}`,abajo:true}]}]});}
 /* empleo */
-const serE=[{n:'Total registrado',s:'Total',c:'--ink',v:E.total.map(v=>+(v/E.total[E.d.indexOf('2023-11')]*100).toFixed(2)),w:2.75},{n:'Asalariados privados',s:'Privados',c:'--s1',v:E.priv_i},{n:'Asalariados públicos',s:'Públicos',c:'--s2',v:E.pub_i,off:true,dash:'7 4'},{n:'Casas particulares',s:'Casas part.',c:'--s3',v:E.casas_i,off:true,dash:'2 4',w:2.5},{n:'Monotributo',s:'Monotributo',c:'--s4',v:E.mono_i},{n:'Autónomos',s:'Autónomos',c:'--s5',v:E.auto_i,off:true,dash:'10 4'}];
+const serE=[{n:'Total en blanco',s:'Total',c:'--ink',v:E.total.map(v=>+(v/E.total[E.d.indexOf('2023-11')]*100).toFixed(2)),w:2.75},{n:'Empleados de empresas',s:'Empresas',c:'--s1',v:E.priv_i},{n:'Empleados del Estado',s:'Estado',c:'--s2',v:E.pub_i,off:true,dash:'7 4'},{n:'Casas particulares',s:'Casas part.',c:'--s3',v:E.casas_i,off:true,dash:'2 4',w:2.5},{n:'Monotributo',s:'Monotributo',c:'--s4',v:E.mono_i},{n:'Autónomos',s:'Autónomos',c:'--s5',v:E.auto_i,off:true,dash:'10 4'}];
 const keyE=['total','priv','pub','casas','mono','auto'];
 const drawE=chart('figE',{dates:E.d,series:serE,from:()=>per.a,to:()=>per.b,keep:()=>true,ref:100,fy:v=>nf(v,Number.isInteger(v)?0:1),fv:v=>nf(v,1),endW:140,
   extra:i=>`<div style="color:var(--ink2);margin-top:4px">Puestos: ${serE.filter(se=>!se.off).map((se,k)=>`${se.s} ${nf(E[keyE[serE.indexOf(se)]][i],0)} mil`).join(' · ')}</div>`});
@@ -106,7 +106,7 @@ const drawE=chart('figE',{dates:E.d,series:serE,from:()=>per.a,to:()=>per.b,keep
  paint();
  box.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const se=serE[+b.dataset.k];if(!se.off&&serE.filter(x=>!x.off).length===1)return;se.off=!se.off;const k=b.dataset.k;paint();box.querySelector(`[data-k="${k}"]`).focus({preventScroll:true});drawE()};
  oyentes.push(()=>{const {a,b}=per,sum=i=>E.priv[i]+E.pub[i],k=(t,f)=>[t,nf(f(b),0)+'<span class="u"> mil</span>',`${sig(Math.round(f(b)-f(a)))} mil desde ${lab(E.d[a])}`];
-  kpis('kE',[k('Asalariados privados',i=>E.priv[i]),k('Asalariados públicos',i=>E.pub[i]),k('Monotributistas, sin el social',i=>E.mono[i]),k('Asalariados, privados y públicos',sum)]);drawE()});}
+  kpis('kE',[k('Empleados de empresas',i=>E.priv[i]),k('Empleados del Estado',i=>E.pub[i]),k('Monotributistas, sin el social',i=>E.mono[i]),k('Empleados, entre los dos',sum)]);drawE()});}
 /* empleo privado por provincia y por sector, sin estacionalidad */
 {const PR=D.prov,RA=D.ramas,np=Object.keys(PR),nr=Object.keys(RA),CORTO={'Ciudad de Buenos Aires':'CABA','Santiago del Estero':'Sgo. del Estero'};
  let med='pct';const sv=$('figM').querySelector('svg'),mos=$('figS');
@@ -130,11 +130,11 @@ const drawE=chart('figE',{dates:E.d,series:serE,from:()=>per.a,to:()=>per.b,keep
  const mosaico=(E,M)=>Mos.pintar(mos,nr.map(k=>({k,v:E[k].b,t:E[k].p/M,nu:ver(E[k]),pu:nf(E[k].b)+' mil puestos'})));
  const dibujar=modo=>{const P=Object.fromEntries(np.map(k=>[k,dif(PR[k])])),S=Object.fromEntries(nr.map(k=>[k,dif(RA[k])])),M=tope(),ds=`${lab(E.d[per.a])} a ${lab(E.d[per.b])}`;
   const baja=np.filter(k=>P[k].p<=-.05).length,sube=np.filter(k=>P[k].p>=.05).length,porD=nr.slice().sort((a,b)=>S[a].d-S[b].d),porP=np.slice().sort((a,b)=>P[a].p-P[b].p),s0=porD[0],s1=porD[nr.length-1],p1=porP[np.length-1],i0=per.a,i1=per.b;
-  $('tM').textContent=baja>=sube?`Hay menos empleo privado en ${baja} de las 24 provincias`:`Hay más empleo privado en ${sube} de las 24 provincias`;
-  $('subM').textContent=`Asalariados registrados, ${ds}, sin estacionalidad.`;
+  $('tM').textContent=baja>=sube?`Hay menos empleo en blanco en ${baja} de las 24 provincias`:`Hay más empleo en blanco en ${sube} de las 24 provincias`;
+  $('subM').textContent=`Empleados de empresas privadas, ${ds}.`;
   const pl=k=>/^(Servicios|Hoteles|Finanzas)| y /.test(k);$('tS').textContent=-S[s0].d>S[s1].d?`${s0} ${pl(s0)?'perdieron':'perdió'} ${nf(-S[s0].d)} mil puestos, más que ningún otro sector`:`${s1} ${pl(s1)?'sumaron':'sumó'} ${nf(S[s1].d)} mil puestos, más que ningún otro sector`;
   const dp=E.priv[i1]-E.priv[i0];
-  kpis('kM',[['Asalariados privados',nf(E.priv[i1])+'<span class="u"> mil</span>',`${sig(Math.round(dp))} mil desde ${lab(E.d[i0])}`],['Provincias que perdieron puestos',`${baja}<span class="u"> de 24</span>`,P[porP[0]].p<0?`${porP[0]} ${pc(P[porP[0]].p)}`:'ninguna bajó'],
+  kpis('kM',[['Empleados de empresas',nf(E.priv[i1])+'<span class="u"> mil</span>',`${sig(Math.round(dp))} mil desde ${lab(E.d[i0])}`],['Provincias que perdieron puestos',`${baja}<span class="u"> de 24</span>`,P[porP[0]].p<0?`${porP[0]} ${pc(P[porP[0]].p)}`:'ninguna bajó'],
    ['Sector que más '+(S[s0].d<0?'perdió':'tardó'),`<span class="n">${s0}</span>`,`${mil(S[s0].d)} ${pc(S[s0].p)}`],['Provincia que más '+(P[p1].p>0?'creció':'resistió'),`<span class="n">${p1}</span>`,`${pc(P[p1].p)} ${mil(P[p1].d)}`]]);
   $('eEsc').innerHTML=`<div class="ba" style="background:linear-gradient(90deg,${[-1,-.5,0,.5,1].map(color)})"></div><div class="li"><span>−${M}% o más</span><span>0</span><span>+${M}% o más</span></div>`+(med==='pct'?'':`<div class="ci"><i style="background:#F66C89"></i>Puestos perdidos en la provincia</div><div class="ci"><i style="background:#5B93BF"></i>Puestos ganados</div>`);
   if(armar()){const R=Math.min(T.W*.13,T.H*.085),mx=Math.max(...np.map(k=>Math.abs(P[k].d)));
@@ -170,15 +170,15 @@ const drawE=chart('figE',{dates:E.d,series:serE,from:()=>per.a,to:()=>per.b,keep
  let corte='rama',col=2;const box=$('figF'),sub=$('subF');
  const draw=modo=>{let rows=EIL[corte].slice();const nfix=corte==='agl'?3:1;const head=rows.splice(0,nfix);rows.sort((a,b)=>b[col]-a[col]);rows=[...head,...rows];
    const M=Math.max(...rows.map(r=>Math.abs(r[col])),0.5)*1.75;
-   sub.textContent=EIL.mes+' contra '+(col===2?EIL.mesAnio:EIL.mesPrevio)+(corte==='rama'?', por rama de actividad.':corte==='tam'?', por tamaño de empresa.':', por aglomerado.');
+   sub.textContent=EIL.mes+' contra '+(col===2?EIL.mesAnio:EIL.mesPrevio)+(corte==='rama'?', por actividad.':corte==='tam'?', por tamaño de empresa.':', por ciudad.');
    Mov.piezas(box,()=>{box.innerHTML=rows.map((r,k)=>{const v=r[col],w=Math.abs(v)/M*50,l=v<0?50-w:50,c=v<0?'--pk':'--s2';
      const lbl=(v>0?'+':v<0?'−':'')+nf(Math.abs(v),1)+'%';
      return `<div data-f="n${r[0]}" class="nm${k<nfix?' tot':''}"${k===nfix-1&&nfix>1?' style="padding-bottom:8px"':''}>${r[0]}</div><div class="tr"><div class="z"></div>${v!==0?`<div data-f="b${r[0]}" data-g="${v<0?'r':'l'}" class="br" style="left:${l}%;width:${Math.max(w,.4)}%;background:var(${c})"></div>`:''}<div data-f="v${r[0]}" class="vl" style="${v<0?`right:${100-l}%;margin-right:6px`:`left:${l+w}%;margin-left:6px`}">${lbl}</div></div>`}).join('')},modo)};
  Mov.alEntrar(box,()=>draw('entra'));
- const G={rama:'rama',tam:'tamaño',agl:'aglomerado'};
+ const G={rama:'actividad',tam:'tamaño',agl:'ciudad'};
  const todo=()=>{draw();const T=EIL[corte][0],F=EIL[corte].slice(corte==='agl'?3:1).sort((a,b)=>a[col]-b[col]),mn=F[0],mx=F[F.length-1],v=r=>sig(r[col],1)+'%',cmp='contra '+(col===2?EIL.cortoAnio:EIL.cortoPrevio);
   $('tF').textContent=EIL.titulos[corte][col-1];
-  kpis('kF',[['Empleo privado en empresas',v(T),`en ${EIL.corto}, ${cmp}`],['Entradas y salidas en el mes',`${nf(EIL.entra,1)} y ${nf(EIL.sale,1)}`,'cada 100 trabajadores'],[col===2||mn[col]<0?`Donde más cae, por ${G[corte]}`:`Donde menos crece, por ${G[corte]}`,v(mn),mn[0].split(',')[0]],[`Donde ${mx[col]>0?'más crece':'no cayó'}, por ${G[corte]}`,v(mx),mx[0].split(',')[0]]])};
+  kpis('kF',[['Empleo privado en empresas',v(T),`en ${EIL.corto}, ${cmp}`],['Entraron y salieron en el mes',`${nf(EIL.entra,1)} y ${nf(EIL.sale,1)}`,'de cada 100 trabajadores'],[col===2||mn[col]<0?`Donde más cae, por ${G[corte]}`:`Donde menos crece, por ${G[corte]}`,v(mn),mn[0].split(',')[0]],[`Donde ${mx[col]>0?'más crece':'no cayó'}, por ${G[corte]}`,v(mx),mx[0].split(',')[0]]])};
  $('fCorte').onchange=ev=>{corte=ev.target.value;todo()};
  segs('fPer',[['Un año atrás',2],['Un mes atrás',1]],0,v=>{col=v;todo()});
  todo();}
@@ -188,21 +188,21 @@ const smvm_ia=yoy(R.smvm);
 const i23r=R.d.indexOf('2023-11');
 let modo='pesos',conSM=false;
 const money=v=>'$'+nf(v/1000,0)+' mil';
-const base=[{n:'Promedio',c:'--s2',v:R.prom,ia:R.prom_ia},{n:'Mediana',c:'--s1',v:R.med,ia:R.med_ia}],sm={n:'Salario mínimo',s:'SMVM',c:'--s4',v:R.smvm,ia:smvm_ia};
+const base=[{n:'Promedio',c:'--s2',v:R.prom,ia:R.prom_ia},{n:'Típico',c:'--s1',v:R.med,ia:R.med_ia}],sm={n:'Salario mínimo',s:'Mínimo',c:'--s4',v:R.smvm,ia:smvm_ia};
 const idxv=a=>a.map(v=>+(v/a[i23r]*100).toFixed(1));
 const serR=[];
 const oR={dates:R.d,series:serR,from:()=>rem().a0,to:()=>rem().b0,keep:i=>!isSac(i),endW:166,sinIa:true,
-  extra:i=>`<div style="color:var(--ink2);margin-top:4px">Var. real i.a.: mediana ${nf(R.med_ia[i],1)}% · promedio ${nf(R.prom_ia[i],1)}%${conSM?` · SMVM ${nf(smvm_ia[i],1)}%`:''}</div><div style="color:var(--ink2)">Nominal: mediana $${nf(R.med_n[i])} · promedio $${nf(R.prom_n[i])}${conSM?` · SMVM $${nf(R.smvm_n[i])} (${nf(R.smvm_n[i]/R.med_n[i]*100,0)}% de la mediana)`:''}</div>`};
+  extra:i=>`<div style="color:var(--ink2);margin-top:4px">Contra un año antes, sin inflación: típico ${nf(R.med_ia[i],1)}% · promedio ${nf(R.prom_ia[i],1)}%${conSM?` · mínimo ${nf(smvm_ia[i],1)}%`:''}</div><div style="color:var(--ink2)">En pesos de ese mes: típico $${nf(R.med_n[i])} · promedio $${nf(R.prom_n[i])}${conSM?` · mínimo $${nf(R.smvm_n[i])} (${nf(R.smvm_n[i]/R.med_n[i]*100,0)}% del típico)`:''}</div>`};
 const setR=()=>{serR.length=0;(conSM?[...base,sm]:base).forEach(se=>serR.push({...se,v:modo=='pesos'?se.v:idxv(se.v)}));
   if(modo=='pesos'){oR.fy=v=>'$'+nf(v/1e6,Math.round(v/1e4)%10?2:1)+'M';oR.fv=money;oR.ref=null}else{oR.fy=v=>nf(v,0);oR.fv=v=>nf(v,1);oR.ref=100}
   legend('legR',serR);
-  $('subR').textContent=(modo=='pesos'?`Remuneración bruta mensual, en pesos de ${D.mes}.`:'Remuneración bruta real, noviembre de 2023 = 100.')+' Sin junio ni diciembre, los meses con aguinaldo.'};
+  $('subR').textContent=(modo=='pesos'?`Sueldo por mes antes de los descuentos, en pesos de ${D.mes}.`:'Los dos arrancan en 100 en noviembre de 2023, descontada la inflación.')+' Típico es el del medio. Sin los meses de aguinaldo.'};
 setR();
 const drawR=chart('figR',oR);
-segs('rUni',[['En pesos','pesos'],['Base 100','idx']],0,v=>{modo=v;setR();drawR()});
+segs('rUni',[['En pesos','pesos'],['Desde nov-23','idx']],0,v=>{modo=v;setR();drawR()});
 segs('rSM',[['Sin mínimo',false],['Con mínimo',true]],0,v=>{conSM=v;setR();drawR()});
 /* cobertura de canastas */
-{const HOG=[{ae:1,n:'1 adulto',d:'Un adulto equivalente: varón de 30 a 45 años.'},{ae:2.46,n:'3 personas',d:'Hogar de 3 integrantes: mujer de 35 años, su hijo de 18 y su madre de 61 (2,46 adultos equivalentes).'},{ae:3.09,n:'4 personas',d:'Hogar de 4 integrantes: varón de 35 años, mujer de 31, un hijo de 6 y una hija de 8 (3,09 adultos equivalentes).'},{ae:3.25,n:'5 personas',d:'Hogar de 5 integrantes: pareja de 30 años con tres hijos de 5, 3 y 1 año (3,25 adultos equivalentes).'}];
+{const HOG=[{ae:1,n:'1 adulto',d:'Un varón de 30 a 45 años.'},{ae:2.46,n:'3 personas',d:'Hogar de 3 integrantes: mujer de 35 años, su hijo de 18 y su madre de 61.'},{ae:3.09,n:'4 personas',d:'Hogar de 4 integrantes: varón de 35 años, mujer de 31, un hijo de 6 y una hija de 8.'},{ae:3.25,n:'5 personas',d:'Hogar de 5 integrantes: pareja de 30 años con tres hijos de 5, 3 y 1 año.'}];
  let can='cbt',hog=HOG[2],neto=true,sal='med';const NETO=0.83;
  const cov=k=>R[k+'_n'].map((v,i)=>R[can][i]==null||isNaN(R[can][i])?null:(v*(neto?NETO:1))/(R[can][i]*hog.ae)*100);
  const pc=v=>nf(v,0)+'%';
@@ -231,28 +231,28 @@ segs('rSM',[['Sin mínimo',false],['Con mínimo',true]],0,v=>{conSM=v;setR();dra
    const k=Math.max(0,Math.min(idx.length-1,Math.floor((x-m.l)/bw))),i=idx[k];
    sv.querySelector('#cHl').innerHTML=`<rect x="${X(k)}" y="${m.t}" width="${bw}" height="${Y(0)-m.t}" fill="${css('--ink')}" fill-opacity=".06"/>`;
    const fac=neto?NETO:1;
-   tip.innerHTML=`<b>${lab(R.d[i])}</b><div>Cubre el ${pc(v[i])} de la canasta</div><div style="color:var(--ink2);margin-top:4px">Canasta del hogar: $${nf(R[can][i]*hog.ae)}</div><div style="color:var(--ink2)">Sueldo ${sal==='med'?'mediano':'promedio'} ${neto?'neto estimado':'bruto'}: $${nf(R[sal+'_n'][i]*fac)}</div>`;
+   tip.innerHTML=`<b>${lab(R.d[i])}</b><div>Cubre el ${pc(v[i])} de la canasta</div><div style="color:var(--ink2);margin-top:4px">Canasta del hogar: $${nf(R[can][i]*hog.ae)}</div><div style="color:var(--ink2)">Sueldo ${sal==='med'?'típico':'promedio'} ${neto?'de bolsillo, estimado':'bruto'}: $${nf(R[sal+'_n'][i]*fac)}</div>`;
    tip.style.display='block';const tw=tip.offsetWidth;let left=X(k)+bw+10;if(left+tw>W)left=X(k)-tw-10;tip.style.left=Math.max(0,left)+'px';tip.style.top=m.t+'px'});
  sv.addEventListener('pointerleave',()=>{tip.style.display='none';const h=sv.querySelector('#cHl');if(h)h.innerHTML=''});
  new ResizeObserver(()=>{if(sv.clientWidth!==st.W||sv.clientHeight!==st.H)draw('fijo')}).observe(sv);Mov.alEntrar(box,()=>draw('entra'));
  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
  new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
  const upd=()=>{$('hogDesc').textContent=hog.d;const {a0,b0,b:L}=rem(),vm=cov('med'),vp=cov('prom'),vs=cov(sal),P=L-12;
-   const nb=neto?'neto':'bruto',nc=v=>nf(v/100,2)+'<span class="u"> canastas</span>',ant=v=>`en ${lab(R.d[L])}${P>=0&&v[P]!=null?`, ${nf(v[P]/100,2)} un año antes`:''}`,qs=sal==='med'?'mediano':'promedio';
+   const nb=neto?'de bolsillo':'bruto',nc=v=>nf(v/100,2)+'<span class="u"> canastas</span>',ant=v=>`en ${lab(R.d[L])}${P>=0&&v[P]!=null?`, ${nf(v[P]/100,2)} un año antes`:''}`,qs=sal==='med'?'típico':'promedio';
    let n=0,ok=0;for(let i=a0;i<=b0;i++)if(!isSac(i)&&vs[i]!=null){n++;if(vs[i]>=100)ok++}
    $('tC').textContent=`Un sueldo ${qs} ${nb} ${vs[L]<200?`cubre el ${pc(vs[L])} de la canasta`:`compra ${nf(vs[L]/100,1)} canastas`} de ${can==='cbt'?'pobreza':'indigencia'} de ${hog.ae===1?'un adulto':'una familia de '+{3:'tres',4:'cuatro',5:'cinco'}[hog.n[0]]}`;
-   kpis('kC',[[`Compra un sueldo mediano ${nb}`,nc(vm[L]),ant(vm)],[`Compra un sueldo promedio ${nb}`,nc(vp[L]),ant(vp)],[`Meses en que alcanzó un sueldo ${qs}`,`${ok}<span class="u"> de ${n}</span>`,`de ${lab(R.d[a0])} a ${lab(R.d[b0])}`],[`${can==='cbt'?'Canasta total':'Canasta alimentaria'} del hogar`,'$'+nf(R[can][L]*hog.ae),`por mes, en ${lab(R.d[L])}`]]);
+   kpis('kC',[[`Compra un sueldo típico ${nb}`,nc(vm[L]),ant(vm)],[`Compra un sueldo promedio ${nb}`,nc(vp[L]),ant(vp)],[`Meses en que alcanzó un sueldo ${qs}`,`${ok}<span class="u"> de ${n}</span>`,`de ${lab(R.d[a0])} a ${lab(R.d[b0])}`],[`${can==='cbt'?'Canasta total':'Canasta alimentaria'} del hogar`,'$'+nf(R[can][L]*hog.ae),`por mes, en ${lab(R.d[L])}`]]);
    draw()};
- segs('cSal',[['Mediano','med'],['Promedio','prom']],0,v=>{sal=v;upd()});
- segs('cNet',[['Neto',true],['Bruto',false]],0,v=>{neto=v;upd()});
+ segs('cSal',[['Típico','med'],['Promedio','prom']],0,v=>{sal=v;upd()});
+ segs('cNet',[['De bolsillo',true],['Bruto',false]],0,v=>{neto=v;upd()});
  segs('cCan',[['Pobreza','cbt'],['Indigencia','cba']],0,v=>{can=v;upd()});
  $('cHog').innerHTML=HOG.map((h,i)=>`<option value="${i}"${h===hog?' selected':''}>${h.n}</option>`).join('');$('cHog').onchange=ev=>{hog=HOG[ev.target.value];upd()};
  oyentes.push(upd);}
 /* variación interanual */
-const serV=[{n:'Promedio',c:'--s2',v:R.prom_ia},{n:'Mediana',c:'--s1',v:R.med_ia}];
+const serV=[{n:'Promedio',c:'--s2',v:R.prom_ia},{n:'Típico',c:'--s1',v:R.med_ia}];
 const drawV=chart('figV',{dates:R.d,series:serV,from:()=>rem().a0,to:()=>rem().b0,keep:()=>true,ref:0,shade:{at:0,label:'Pierde contra la inflación'},fy:v=>(v>0?'+':'')+nf(v,Number.isInteger(v)?0:1)+'%',fv:v=>(v>0?'+':'')+nf(v,1)+'%',endW:120});
 oyentes.push(()=>{const {a,b}=rem(),v=(k,x=b,y=a)=>(R[k][x]/R[k][y]-1)*100,ds='desde '+lab(R.d[a]);let n=0;for(let i=b;i>=0&&R.med_ia[i]<0&&R.med_ia[i]!=null;i--)n++;
- kpis('kR',[['Sueldo mediano real',sig(v('med'),1)+'%',`${ds}, hoy $${nf(R.med[b])} brutos`],['Sueldo promedio real',sig(v('prom'),1)+'%',`${ds}, hoy $${nf(R.prom[b])} brutos`],['Mediano contra un año atrás',R.med_ia[b]==null?'–':sig(R.med_ia[b],1)+'%',R.med_ia[b]==null?'sin dato del año anterior':n>1?`${n} meses seguidos en baja`:`en ${lab(R.d[b])}`],['Salario mínimo real',sig(v('smvm'),1)+'%',`${ds}, es el ${nf(R.smvm[b]/R.med[b]*100,0)}% del mediano`]].map(k=>(k[2]=b===rI(E.d.length-1)?k[2]:k[2].replace('hoy',`en ${lab(R.d[b])},`),k)));
+ kpis('kR',[['Lo que compra el sueldo típico',sig(v('med'),1)+'%',`${ds}, hoy $${nf(R.med[b])} brutos`],['Lo que compra el promedio',sig(v('prom'),1)+'%',`${ds}, hoy $${nf(R.prom[b])} brutos`],['Típico, contra un año atrás',R.med_ia[b]==null?'–':sig(R.med_ia[b],1)+'%',R.med_ia[b]==null?'sin dato del año anterior':n>1?`${n} meses seguidos en baja`:`en ${lab(R.d[b])}`],['Lo que compra el mínimo',sig(v('smvm'),1)+'%',`${ds}, es el ${nf(R.smvm[b]/R.med[b]*100,0)}% del típico`]].map(k=>(k[2]=b===rI(E.d.length-1)?k[2]:k[2].replace('hoy',`en ${lab(R.d[b])},`),k)));
  drawR();drawV()});
 /* brecha */
 const UL=R.d.length-1-(isSac(R.d.length-1)?1:0);/* último mes sin aguinaldo */
@@ -271,18 +271,18 @@ const ea=yrs.map(y=>{const v=R.d.map((d,k)=>d.slice(0,4)===y&&+d.slice(5)<=MB?br
  const M=Math.max(...F.flatMap(r=>[Math.abs(r.m),Math.abs(r.p)]))*2.4,lo=Math.min(...F.flatMap(r=>[r.s,r.e]))-1.5,hi=Math.max(...F.flatMap(r=>[r.s,r.e]))+1.5,X=v=>(v-lo)/(hi-lo)*100;
  const bar=(v,c,i)=>{const w=Math.abs(v)/M*50,l=v<0?50-w:50;return `<div data-f="${c}${i}" data-g="${v<0?'r':'l'}" class="bar ${c}" style="left:${l}%;width:${w}%"></div><div class="lb ${c}" style="${v<0?`right:${100-l}%;margin-right:5px`:`left:${l+w}%;margin-left:5px`}">${pct(v)}</div>`};
  $('perSel').innerHTML=F.map((r,i)=>`<option value="${i}">${lab(r.a)} a ${lab(r.b)}</option>`).join('');
- $('perB').innerHTML='<div class="hd"><span></span><span>Variación real</span><span>Brecha, en %</span><span style="text-align:right">Cambio</span></div>'+F.map((r,i)=>`<button type="button" class="r" data-i="${i}"><span class="t"><b>${r.t}</b><span>${lab(r.a)} a ${lab(r.b)}</span></span>
+ $('perB').innerHTML='<div class="hd"><span></span><span>Cambio del sueldo</span><span>Brecha, en %</span><span style="text-align:right">En puntos</span></div>'+F.map((r,i)=>`<button type="button" class="r" data-i="${i}"><span class="t"><b>${r.t}</b><span>${lab(r.a)} a ${lab(r.b)}</span></span>
  <span class="dv" style="display:block"><span class="z"></span>${bar(r.m,'m',i)}${bar(r.p,'p',i)}</span>
  <span class="mz" style="display:block"><span class="ln" style="left:${X(Math.min(r.s,r.e))}%;width:${Math.abs(X(r.e)-X(r.s))}%"></span><span class="dt" style="left:${X(r.s)}%"></span><span class="dt e" style="left:${X(r.e)}%"></span><span class="lb" style="left:${X(r.s)}%;top:0;color:var(--ink2)">${nf(r.s,1)}</span><span class="lb e" style="left:${X(r.e)}%;top:30px">${nf(r.e,1)}</span></span>
- <span class="dd">${sig(r.e-r.s,1)} pp</span></button>`).join('').replace(/<(\/?)div/g,'<$1span');
+ <span class="dd">${sig(r.e-r.s,1)}</span></button>`).join('').replace(/<(\/?)div/g,'<$1span');
  Mov.alEntrar($('perB'),()=>Mov.piezas($('perB'),()=>{},'entra'));
  const pinta=()=>{const r=F[sel],t=`de ${lab(r.a)} a ${lab(r.b)}`;$('perSel').value=sel;$('perB').querySelectorAll('.r').forEach((x,i)=>x.setAttribute('aria-pressed',i===sel));
-  kpis('kB',[['Sueldo mediano real',pct(r.m),t],['Sueldo promedio real',pct(r.p),t],[`Brecha en ${lab(r.b)}`,nf(r.e,1)+'%',`${nf(r.s,1)}% en ${lab(r.a)}`],['La brecha se movió',sig(r.e-r.s,1)+'<span class="u"> puntos</span>',t,true]])};
+  kpis('kB',[['Lo que compra el sueldo típico',pct(r.m),t],['Lo que compra el promedio',pct(r.p),t],[`Brecha en ${lab(r.b)}`,nf(r.e,1)+'%',`${nf(r.s,1)}% en ${lab(r.a)}`],['La brecha se movió',sig(r.e-r.s,1)+'<span class="u"> puntos</span>',t,true]])};
  $('perSel').onchange=ev=>{sel=+ev.target.value;pinta()};$('perB').onclick=ev=>{const x=ev.target.closest('.r');if(x){sel=+x.dataset.i;pinta()}};pinta();}
 iniciar();
 /* pestañas: un solo panel de controles que pasa de una a otra */
-const FUENTE={empleo:'Fuente: SIPA. Mapa y sectores, sin estacionalidad; las tarjetas de totales, serie original.',evolucion:'Fuente: SIPA, serie original. Entradas y salidas: EIL, empresas privadas de 10 o más trabajadores.',contrata:'Fuente: Encuesta de Indicadores Laborales, '+D.eil.mes.toLowerCase()+'. Empresas privadas de 10 o más trabajadores en 11 aglomerados.',
- sueldos:'Fuente: SIPA e IPC-INDEC. Asalariados privados registrados.',canasta:'Fuente: SIPA y canastas del INDEC. Neto estimado, 83% del bruto.',brecha:'Fuente: SIPA e IPC-INDEC. Se comparan meses sin aguinaldo ni bonos: quedan afuera junio, diciembre y de enero a abril.'};
+const FUENTE={empleo:'Fuente: SIPA, los registros de la seguridad social. El mapa y los sectores descuentan los meses que siempre suben o bajan.',evolucion:'Fuente: SIPA, los registros de la seguridad social. Entradas y salidas: Encuesta de Indicadores Laborales, empresas de 10 o más trabajadores.',contrata:'Fuente: Encuesta de Indicadores Laborales, '+D.eil.mes.toLowerCase()+'. Empresas privadas de 10 o más trabajadores en 11 ciudades.',
+ sueldos:'Fuente: SIPA e inflación del INDEC. Empleados en blanco de empresas privadas.',canasta:'Fuente: SIPA y canastas del INDEC. De bolsillo: 83% del bruto, una estimación.',brecha:'Fuente: SIPA e inflación del INDEC. Se comparan meses sin aguinaldo ni bonos: quedan afuera junio, diciembre y de enero a abril.'};
 {const VS=Object.keys(FUENTE),ctl=$('ctl'),hh=()=>$('tablero').style.setProperty('--hh',$('dbtop').offsetHeight+'px');
  const ver=h=>{VS.forEach(k=>{$('v-'+k).hidden=k!==h;document.querySelector(`.db .tl a[data-v="${k}"]`).setAttribute('aria-current',k===h?'page':'false')});
   $('slot-'+h).appendChild(ctl);ctl.querySelectorAll('[data-solo]').forEach(x=>x.hidden=!x.dataset.solo.split(' ').includes(h));$('fuente').textContent=FUENTE[h];hh();Mov.entrar(h)};

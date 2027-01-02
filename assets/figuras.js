@@ -97,7 +97,7 @@ function balanza(m, k) {
   return { balancea: true, t: [...t, ...plato(der, 20, PAPEL)],
     trazos: [{ pts: [[m.x, piso], [m.x + m.w, piso]], c: APAGADO, w: 1.5 }, cuerda(izq), cuerda(der), base(izq, ROSA), base(der, PAPEL),
       { pts: [[cx, eje - .9 * g], [cx, piso]], c: NIEBLA, w: Math.max(3, g * .26) }, { pts: [[cx - 1.8 * g, piso], [cx + 1.8 * g, piso]], c: NIEBLA, w: Math.max(4, g * .36) }, { pts: [izq, [cx, eje], der], c: NIEBLA, w: Math.max(3, g * .26) }],
-    rot: [{ s: `Estado, ${k ? 2026 : 2017}`, x: cx - L, y: piso + 26, c: ROSA, al: 'center' }, { s: 'Privado registrado', x: cx + L, y: piso + 26, c: PAPEL, al: 'center' },
+    rot: [{ s: `Estado, ${k ? 2026 : 2017}`, x: cx - L, y: piso + 26, c: ROSA, al: 'center' }, { s: 'Privado en blanco', x: cx + L, y: piso + 26, c: PAPEL, al: 'center' },
       { s: `${d > 0 ? '+' : '−'}${Math.abs(d)}%`, x: cx - L, y: piso + 34 + z * .85, c: ROSA, z, al: 'center' }] };
 }
 

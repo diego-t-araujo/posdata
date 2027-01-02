@@ -14,6 +14,7 @@ Documento metodológico del informe de Posdata: [Empleo y salario registrado: si
 - **Período de comparación.** Desde noviembre de 2023.
 - **Empleo.** Puestos registrados por modalidad, noviembre de 2023 = 100. El monotributo social no se grafica porque cayó a un tercio por cambios en el régimen, pero sí está en el total registrado.
 - **Salario real.** Remuneración bruta de los asalariados privados registrados, en pesos de septiembre de 2026, deflactada por IPC.
+- **Palabras del informe.** El texto dice «sueldo típico» por la mediana, «en blanco» por registrado, «de bolsillo» por neto y «canasta» por la canasta básica total de una familia de cuatro.
 - **Aguinaldo.** Los gráficos de nivel y de canasta excluyen junio y diciembre. Si el período elegido empieza o termina en uno de esos meses, las cifras toman el mes más cercano dentro del período.
 - **Salario neto estimado.** 83% del bruto (11% de jubilación, 3% de obra social y 3% de PAMI). No descuenta Ganancias ni cuota sindical.
 - **Canasta del hogar.** Canasta por adulto equivalente multiplicada por las unidades de cada hogar del INDEC (1 para un adulto, 2,46, 3,09 y 3,25 para hogares de 3, 4 y 5 personas). La familia de cuatro es el hogar 2 del INDEC.

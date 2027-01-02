@@ -34,6 +34,18 @@ Los informes interactivos (desde el N° 01) se arman con `informes/fuentes/NN/ar
 - El informe de los dos modelos no nombra la ciudad del ejemplo: cuenta el método y lo que permite hacer.
 - El modelo electoral es propio de Posdata: y lo que hace se llama pronóstico.
 
+## Cómo se escribe
+
+Los informes los lee gente que no sabe estadística. El rigor no se pierde: pasa a la explicación plegada y a la metodología.
+
+- **Dos capas.** Cabecera, título, bajada y epígrafe de cada gráfico se entienden solos, sin ningún término técnico. El nombre técnico aparece una vez, adentro de la explicación y después de decirlo en criollo ("se llama voto egotrópico").
+- **El título responde la pregunta** que tiene arriba. La bajada enseña a leer el gráfico: qué es cada punto o barra y qué quiere decir que suba o baje.
+- **Una palabra por cosa**, igual en el texto y en el tablero: sueldo típico (mediana; se explica la primera vez: la mitad cobra más y la mitad, menos), en blanco (registrado), informal (sin aportes), Estado (sector público), de bolsillo (neto), canasta (lo que una familia necesita gastar para no ser pobre), compra menos (en términos reales), gobierno (oficialismo), "2023, lo que pasó" y "2027, el pronóstico" (real y proyectado), rubro o actividad (rama).
+- **Departamento** se explica siempre: cada parte en que se divide una provincia, partido en Buenos Aires y comuna en la Ciudad.
+- **Números que se puedan imaginar:** "43 de cada 100 votos" antes que un coeficiente. La correlación y el R² van en la explicación, con una frase que diga qué miden.
+- Los límites se dicen igual ("no alcanza para decir que uno causó al otro"). Simplificar no es afirmar más de lo que dicen los datos.
+- En los informes técnicos vale lo mismo para la cabecera y el recorrido. El paso completo puede usar los términos del método.
+
 ## Paleta
 
 Abismo #013440 · Petróleo #234D68 · Pizarra #566B81 · Rosa #F66C89 · Rosa texto #C7375A · Papel #F5F3F0.
@@ -51,7 +63,7 @@ Regla: una sola cosa en rosa por pieza, el dato.
 - Los mapas y mosaicos del N° 01 y el N° 02 (`assets/mosaico.js`) usan una misma escala: coral si baja, gris si no se mueve, azul si sube. El título dice el dato y se recalcula con el período.
 - Cada pestaña del tablero lleva "Posdata:" como marca de agua, detrás del gráfico y sin tapar rótulos. El lugar se elige en `assets/informe.js`. Los gráficos del recorrido la llevan también, encima y apenas visible (`.agua` en `assets/recorrido.css`).
 - En la computadora el tablero entra entero en la pantalla y mide lo mismo en todas las pestañas (probar desde 1024 × 640 y 1280 × 600). Si algo no entra, se acorta el texto o se saca contenido antes de achicar la letra. En el celular sigue el scroll normal.
-- **Recorrido (`assets/recorrido.js` y `assets/recorrido.css`).** Lo llevan todos los informes menos el de vivienda. El informe cuenta primero una historia que se arma al bajar y deja el tablero al final ("Ahora explorá los datos a tu manera"). Una línea sale del gráfico de la cabecera y la personita del logo la sigue: llena es el dato, punteada es el camino al gráfico siguiente. Depende solo del scroll, no lo frena ni lo cambia, y con «menos movimiento» queda todo dibujado. La línea pasa siempre por debajo de los botones de la cabecera y no cruza textos. Hay tres tipos de gráfico: `linea`, `escalones` (barras que la personita sube o baja) y `nube` (puntos con su recta). La explicación larga de cada apartado va plegada al lado de su gráfico, o debajo y a todo el ancho con la clase `ancha`.
+- **Recorrido (`assets/recorrido.js` y `assets/recorrido.css`).** Lo llevan todos los informes menos el de vivienda. El informe cuenta primero una historia que se arma al bajar y deja el tablero al final ("Ahora explorá los datos a tu manera"). Una línea sale del gráfico de la cabecera y la personita del logo la sigue: llena es el dato, punteada es el camino al gráfico siguiente. Depende solo del scroll, no lo frena ni lo cambia, y con «menos movimiento» queda todo dibujado. La línea pasa siempre por debajo de los botones de la cabecera y no cruza textos. Mientras espera, la personita invita a bajar con un globito ("Deslizá para abajo y te voy contando") y hasta el primer gráfico dice "Seguime" (en el celular se calla al salir, para no tapar el texto). Si su lugar quedó debajo de la primera pantalla, se asoma en la esquina con el mismo globito hasta que se baja un poco. Hay tres tipos de gráfico: `linea`, `escalones` (barras que la personita sube o baja) y `nube` (puntos con su recta). La explicación larga de cada apartado va plegada al lado de su gráfico, o debajo y a todo el ancho con la clase `ancha`.
 - En el informe de vivienda, sin recorrido, después del tablero van pocos apartados plegables, sin anidar, y el P.D. Todo el informe va sobre Abismo. El método va en un documento aparte.
 - Pocas etiquetas sobre los títulos, solo las que informan.
 - Las negritas, leídas solas, forman un texto que se entiende de corrido.
